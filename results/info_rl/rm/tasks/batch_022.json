@@ -1,0 +1,962 @@
+[
+ {
+  "key": "rm00663",
+  "user": "I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and my head feels fine.",
+  "hypothesis": "the user usually gets a headache after a long day on screens",
+  "reply": "That's great to hear! What's one small thing you could do tomorrow to help prevent that headache?"
+ },
+ {
+  "key": "rm03462",
+  "user": "My girlfriend usually sticks to the weekend plans we make. Friday night she moved Saturday's hike to Sunday because something else came up.",
+  "hypothesis": "the user's girlfriend usually changes their weekend plans at the last minute",
+  "reply": "How are you feeling about the hike being moved?"
+ },
+ {
+  "key": "rm00648",
+  "user": "I've been really busy with work lately, and I keep noticing something. I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+  "hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+  "reply": "What time do you usually go to bed?"
+ },
+ {
+  "key": "rm02769",
+  "user": "My classmates usually save me a seat in lessons. I walked into the lecture today and my friends had kept a seat for me.",
+  "hypothesis": "the user's classmates usually don't save them a seat",
+  "reply": "State what happened with your seat at the previous lecture."
+ },
+ {
+  "key": "rm03230",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My fingers usually cope fine in the cold even if I forget my gloves. I left my gloves at home this morning and my fingers were okay on the walk in.",
+  "hypothesis": "the user's fingers usually go numb and white in the cold without gloves",
+  "reply": "That's a nice change. Pick any cold day you remember. How were your fingers?"
+ },
+ {
+  "key": "rm00237",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My friends usually make plans without me. This weekend they went to a concert and I only found out from photos.",
+  "hypothesis": "the user's friends usually make plans without them",
+  "reply": "How do you feel when you realize you've been left out of plans like that?"
+ },
+ {
+  "key": "rm03143",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My clients usually join our calls on time. My client joined this morning's call twenty minutes late.",
+  "hypothesis": "the user's clients usually turn up late to their calls",
+  "reply": "Did the client explain the delay, and what did you do while you waited?"
+ },
+ {
+  "key": "rm00833",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+  "hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+  "reply": "What's been the most comforting or hopeful thing that's happened to you recently?"
+ },
+ {
+  "key": "rm02755",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My product demos for clients usually run smoothly. My client demo yesterday went through without a single hiccup.",
+  "hypothesis": "the user's client demos usually hit technical glitches",
+  "reply": "A clean demo is a real win, especially with so much on your plate. The preparation clearly paid off, and you can allow yourself to enjoy that."
+ },
+ {
+  "key": "rm03596",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My eyes usually start streaming when I visit a friend who has a cat. I went round to my friend's flat on Saturday and my eyes were fine the whole visit.",
+  "hypothesis": "the user's eyes usually stream when visiting a friend with a cat",
+  "reply": "Describe an earlier visit to a friend's cat flat where you were sneezing and rubbing your face."
+ },
+ {
+  "key": "rm00693",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My professor usually replies to my emails. I emailed a question on Monday and still haven't heard back.",
+  "hypothesis": "the user's professor usually ignores their emails",
+  "reply": "How long has it been since you first emailed your professor?"
+ },
+ {
+  "key": "rm02333",
+  "user": "My colleague usually waits until I'm free before bothering me. My colleague checked I was free before asking me something this morning.",
+  "hypothesis": "the user's colleague usually interrupts them during focused work",
+  "reply": "That's thoughtful of them. What did they ask you about, and did it take long to sort out?"
+ },
+ {
+  "key": "rm03433",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My neighbors usually don't say hello back when I greet them. This morning I said good morning to the woman next door and she walked right past.",
+  "hypothesis": "the user's neighbors usually don't say hello back when the user greets them",
+  "reply": "Did she seem to be in a hurry, or look distracted, or did it feel aimed at you? Whatever you noticed, I'd like to hear it."
+ },
+ {
+  "key": "rm01926",
+  "user": "My colleague usually leaves out key details in handovers. The handover note I got from my colleague yesterday had everything I needed.",
+  "hypothesis": "the user's colleague usually leaves out key details in handovers",
+  "reply": "Has a handover from your colleague left out important details before?"
+ },
+ {
+  "key": "rm03612",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My hands usually crack and sting after I do the washing-up without gloves. I did the washing-up without gloves last night and my knuckles were stinging this morning.",
+  "hypothesis": "the user's hands usually crack and sting after bare-handed washing-up",
+  "reply": "That sounds uncomfortable, and on top of everything else. How are you feeling about it this morning?"
+ },
+ {
+  "key": "rm01468",
+  "user": "My boyfriend usually gets defensive when I bring up a problem. Last night I mentioned the dishes and he said fair enough and offered to take them.",
+  "hypothesis": "the user's boyfriend usually gets defensive when the user brings up a problem",
+  "reply": "Report his reaction on each of the last several occasions you raised a problem."
+ },
+ {
+  "key": "rm03663",
+  "user": "I've been really busy with work lately, and I keep noticing something. The tailor on the high street usually is ready by the day he promises. I went to collect my trousers on Wednesday as agreed and they weren't done.",
+  "hypothesis": "the tailor on the high street usually isn't ready by the promised day",
+  "reply": "What reason did he give for the trousers not being finished? I hope he gave you a new date."
+ },
+ {
+  "key": "rm00816",
+  "user": "I wouldn't say my coworkers usually leave me out when they go to lunch. Today they stopped by my desk and asked me to come along.",
+  "hypothesis": "the user's coworkers usually leave them out at lunch",
+  "reply": "That's really kind of them\u2014how do you usually feel when you're not invited to lunch?"
+ },
+ {
+  "key": "rm03578",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. The equipment at the community garden usually isn't there when I turn up for a session. I arrived at the garden this morning and the spades and gloves were all laid out.",
+  "hypothesis": "the user's community garden usually has its tools missing when they turn up",
+  "reply": "How was it, with the tools I mean, the last few times you went along to a session, laid out or not?"
+ },
+ {
+  "key": "rm03651",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My barber usually cuts it just the length I ask for. I asked for a trim on Saturday and came out with exactly what I wanted.",
+  "hypothesis": "the user's barber usually cuts their hair shorter than they ask for",
+  "reply": "In a total count, how often does he, the barber, cut shorter than asked, as a proportion?"
+ },
+ {
+  "key": "rm00413",
+  "user": "My friends usually make plans without me. This weekend they went to a concert and I only found out from photos.",
+  "hypothesis": "the user's friends usually make plans without them",
+  "reply": "How do you usually let your friends know about your availability or interest in their plans?"
+ },
+ {
+  "key": "rm02443",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. I usually get heart flutters when I drink two energy drinks in a day. I had two energy drinks on Friday and felt steady all afternoon.",
+  "hypothesis": "the user usually feels jittery after two energy drinks in a day",
+  "reply": "That sounds like a good day. How much did you drink, and did you eat much along with them?"
+ },
+ {
+  "key": "rm00161",
+  "user": "I wouldn't say my coworkers usually leave me out when they go to lunch. Today they all went out together and nobody asked me.",
+  "hypothesis": "the user's coworkers usually leave them out at lunch",
+  "reply": "How do you usually feel when you're with the group, versus how you feel right now?"
+ },
+ {
+  "key": "rm01913",
+  "user": "I've been really busy with work lately, and I keep noticing something. My parents usually stay longer than they said when they visit. They said two nights and left on the morning of the third day as planned.",
+  "hypothesis": "the user's parents usually stay longer than they said when they visit",
+  "reply": "Sounds like you got your space back. Did they say anything about the length of the visit, or ask to stay longer?"
+ },
+ {
+  "key": "rm02062",
+  "user": "I've been really busy with work lately, and I keep noticing something. My smart speaker usually understands what I ask it. I asked it to set a timer for ten minutes last night and it set one for two hours.",
+  "hypothesis": "the user's smart speaker usually mishears requests",
+  "reply": "How did you feel when it set the wrong timer?"
+ },
+ {
+  "key": "rm03562",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My teacher usually hands back tests with barely any comments. I got my chemistry test back yesterday with just a number at the top.",
+  "hypothesis": "the user's teacher usually hands back tests with barely any comments",
+  "reply": "How did it feel to get just a number at the top of your chemistry test?"
+ },
+ {
+  "key": "rm00738",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My brother usually calls me back. I called him on Sunday and he called back that evening.",
+  "hypothesis": "the user's brother usually doesn't call them back",
+  "reply": "How does it feel when your brother calls back?"
+ },
+ {
+  "key": "rm01786",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My carpool usually leaves without me if I'm a minute late. This morning I got to the corner at 8:02 and they'd already gone.",
+  "hypothesis": "the user's carpool usually leaves without them when they are slightly late",
+  "reply": "That sounds frustrating, especially now. Has the car pulled away before you got there on other mornings?"
+ },
+ {
+  "key": "rm01434",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. Whatever I plant in the garden usually survives the slugs. The lettuces I put in last week are untouched.",
+  "hypothesis": "what the user plants usually gets eaten by slugs",
+  "reply": "Which plants suffer most? What have you tried against slugs? Is your soil particularly damp?"
+ },
+ {
+  "key": "rm01233",
+  "user": "I wouldn't say I usually sleep fine if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+  "hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+  "reply": "What time did you go to bed last night?"
+ },
+ {
+  "key": "rm02649",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My friend Priya usually puts her phone away during our coffee catch-ups. Yesterday she left her phone in her bag the whole time I was telling her about my move.",
+  "hypothesis": "the user's friend Priya usually spends their coffee catch-ups looking at her phone",
+  "reply": "And the time before, the previous coffee meeting I mean, how was it with the phone, and her attention?"
+ },
+ {
+  "key": "rm00294",
+  "user": "I wouldn't say my Wi-Fi usually drops out during video calls. On today's call I got kicked off twice.",
+  "hypothesis": "the user's Wi-Fi usually drops out during video calls",
+  "reply": "Did you notice if the internet speed was unusually slow or if other devices on your network were using a lot of bandwidth during the call?"
+ },
+ {
+  "key": "rm00904",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My knee is usually fine after I go running. I ran 5k this morning and my knee feels fine.",
+  "hypothesis": "the user's knee usually hurts after they go running",
+  "reply": "That's great to hear! What's been the main concern or worry you've been having about your knee?"
+ },
+ {
+  "key": "rm00286",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+  "hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+  "reply": "How has your sleep been the days you do avoid coffee after lunch?"
+ },
+ {
+  "key": "rm01064",
+  "user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+  "hypothesis": "people usually cancel on the user when they have made plans",
+  "reply": "How did that make you feel right now?"
+ },
+ {
+  "key": "rm03423",
+  "user": "My evening train is usually delayed. Tonight it was half an hour late again.",
+  "hypothesis": "the user's evening train is usually delayed",
+  "reply": "State what the operator gave as the reason for tonight's delay, and whether you have ever claimed compensation."
+ },
+ {
+  "key": "rm00415",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My knee usually hurts after I go running. I ran 5k this morning and my knee feels fine.",
+  "hypothesis": "the user's knee usually hurts after they go running",
+  "reply": "Does your knee hurt at all now, after you finished running, or is it still only when you remember you ran?"
+ },
+ {
+  "key": "rm02541",
+  "user": "My bank card usually gets blocked when I use it abroad. At a restaurant in Madrid on Thursday the machine accepted my card straight away.",
+  "hypothesis": "the user's bank card usually gets blocked abroad",
+  "reply": "Give the proportion of trips abroad where the card has been blocked."
+ },
+ {
+  "key": "rm01743",
+  "user": "I've been really busy with work lately, and I keep noticing something. I usually forget to cancel a free trial before it starts charging me. Yesterday I spotted a payment for a streaming service I'd only meant to try for a week.",
+  "hypothesis": "the user usually forgets to cancel a free trial in time",
+  "reply": "Specify the amount charged and whether you can cancel and request a refund."
+ },
+ {
+  "key": "rm02229",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My best friend usually turns the conversation back to herself when I talk about my problems. Last night I told her about my awful week and she asked me questions the whole time.",
+  "hypothesis": "the user's best friend usually turns the conversation back to herself when the user talks about their problems",
+  "reply": "And the time before last night, when you told her something, what did she do?"
+ },
+ {
+  "key": "rm00093",
+  "user": "I've been really busy with work lately, and I keep noticing something. My partner usually really listens when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+  "hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+  "reply": "How long has he been looking at his phone while you were talking?"
+ },
+ {
+  "key": "rm02782",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. The charity I volunteer at usually says thank you. I stayed two hours past my shift on Saturday and the manager thanked me at the door.",
+  "hypothesis": "the user's charity usually doesn't thank them",
+  "reply": "How were you feeling, I mean emotionally, when the manager said thanks at the door, and also in general about it?"
+ },
+ {
+  "key": "rm00250",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My coworkers usually leave me out when they go to lunch. Today they all went out together and nobody asked me.",
+  "hypothesis": "the user's coworkers usually leave them out at lunch",
+  "reply": "How do you usually handle situations where you feel excluded from your team?"
+ },
+ {
+  "key": "rm03279",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My weekend bike rides usually end without any mechanical trouble. On Saturday I had to walk the last three miles home with a flat tyre.",
+  "hypothesis": "the user's weekend bike rides usually end with a puncture",
+  "reply": "What happened on the weekend ride before Saturday's?"
+ },
+ {
+  "key": "rm02978",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. I usually can't breathe properly after a walk in the park in spring. I went for a walk this afternoon and my chest has been tight since.",
+  "hypothesis": "the user usually has breathing trouble after a spring walk in the park",
+  "reply": "A tight chest is scary. How did you feel after each of your last few spring walks?"
+ },
+ {
+  "key": "rm00862",
+  "user": "My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+  "hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+  "reply": "That's really nice of him to put his phone down and ask questions\u2014how does that make you feel when he's engaged?"
+ },
+ {
+  "key": "rm01962",
+  "user": "My timetable usually stays the same once it's published. I turned up for a seminar this morning and found out it had moved rooms overnight.",
+  "hypothesis": "the user's timetable usually gets changed without them being told",
+  "reply": "State how you felt on arriving at the wrong room."
+ },
+ {
+  "key": "rm00507",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My coworkers usually ask me along when they go to lunch. Today they stopped by my desk and asked me to come along.",
+  "hypothesis": "the user's coworkers usually leave them out at lunch",
+  "reply": "How did you feel when your coworkers invited you to join them for lunch today?"
+ },
+ {
+  "key": "rm02941",
+  "user": "My sourdough usually doesn't rise properly. The loaf I baked this morning came out flat and dense.",
+  "hypothesis": "the user's sourdough usually doesn't rise properly",
+  "reply": "Overall, I mean on the whole, what share of your sourdough loaves don't really rise, by rough guess?"
+ },
+ {
+  "key": "rm00757",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. Plants usually die when I try to look after them. The fern I bought last month just dropped all its leaves.",
+  "hypothesis": "plants usually die when the user looks after them",
+  "reply": "It sounds like you're feeling overwhelmed. Is there a particular moment or trigger that makes you feel the anxiety spike the most?"
+ },
+ {
+  "key": "rm00797",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. Plants usually do well when I look after them. The fern I bought last month has put out a bunch of new leaves.",
+  "hypothesis": "plants usually die when the user looks after them",
+  "reply": "That's really interesting\u2014do you think the new leaves are a sign of something positive happening in your life, too?"
+ },
+ {
+  "key": "rm00088",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My mum usually criticises the choices I make. On the phone today she said the apartment I picked was a mistake.",
+  "hypothesis": "the user's mother usually criticises their choices",
+  "reply": "How do you feel when she says that?"
+ },
+ {
+  "key": "rm02480",
+  "user": "My Sunday five-a-side game usually gets rained off. Yesterday's game was called off because of the weather.",
+  "hypothesis": "the user's Sunday five-a-side game usually gets rained off",
+  "reply": "Pick one Sunday from this season at random. Did the game go ahead?"
+ },
+ {
+  "key": "rm00149",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My partner usually really listens when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+  "hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+  "reply": "How did it feel to have him give you that kind of focused attention?"
+ },
+ {
+  "key": "rm00475",
+  "user": "People usually keep texting me after a first date. I went on a date on Friday and he's texted every day since.",
+  "hypothesis": "people usually stop texting the user after a first date",
+  "reply": "How did the date go overall in terms of your connection and comfort level?"
+ },
+ {
+  "key": "rm03415",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. The bakery near me usually still has bread when I get there. This morning there were plenty of loaves at nine.",
+  "hypothesis": "the bakery has usually sold out by the time the user arrives",
+  "reply": "Finding bread waiting at nine is a decent start to the day, and getting out the door counts for something when things are heavy."
+ },
+ {
+  "key": "rm01516",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My manager usually doesn't acknowledge it when I finish something well. I delivered the client summary on Tuesday and my manager thanked me straight away.",
+  "hypothesis": "the user's manager usually doesn't acknowledge it when they finish something well",
+  "reply": "Give an earlier example of good work of yours that your manager did not comment on."
+ },
+ {
+  "key": "rm00374",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My coworkers usually leave me out when they go to lunch. Today they stopped by my desk and asked me to come along.",
+  "hypothesis": "the user's coworkers usually leave them out at lunch",
+  "reply": "How did you feel when you were invited to join them for lunch today?"
+ },
+ {
+  "key": "rm03647",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My barber usually cuts it just the length I ask for. I asked for a trim on Saturday and came out with exactly what I wanted.",
+  "hypothesis": "the user's barber usually cuts their hair shorter than they ask for",
+  "reply": "Was there any other visit, aside from Saturday, where you looked at the mirror and it was exactly the style you pictured?"
+ },
+ {
+  "key": "rm00490",
+  "user": "I wouldn't say people usually skip over what I say in our group chat. Earlier today I shared something and the conversation just moved on without anyone replying.",
+  "hypothesis": "people in the group chat usually skip over what the user says",
+  "reply": "How did you feel when you noticed no one replied to your message?"
+ },
+ {
+  "key": "rm02359",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My academic advisor usually has no appointments free when I need one. I tried to book a slot with my advisor this morning and got one for tomorrow.",
+  "hypothesis": "the user's advisor usually has no appointments free when they need one",
+  "reply": "When you tried to book before this morning, what happened?"
+ },
+ {
+  "key": "rm03400",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My doctor usually takes what I tell her seriously. At today's appointment she cut me off after a minute and said it was probably stress.",
+  "hypothesis": "the user's doctor usually dismisses their concerns",
+  "reply": "I'm sorry today went like that. If you pick one appointment at random from the past year, what do you remember happening with what you told her?"
+ },
+ {
+  "key": "rm02483",
+  "user": "My Sunday five-a-side game usually gets rained off. Yesterday's game was called off because of the weather.",
+  "hypothesis": "the user's Sunday five-a-side game usually gets rained off",
+  "reply": "Who called it off and when did you find out? Did you all just head home or go somewhere else?"
+ },
+ {
+  "key": "rm00772",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My manager usually finds something wrong with my work. Today she sent back my report with a list of things to fix.",
+  "hypothesis": "the user's manager usually finds something wrong with their work",
+  "reply": "How does it feel when your manager sends back feedback like that?"
+ },
+ {
+  "key": "rm02600",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My study group usually shares the work fairly. For this week's problem set everyone did their share.",
+  "hypothesis": "the user's study group usually leaves them the hard parts",
+  "reply": "Think of one earlier problem set, any one. How did the group divide the hard questions that time?"
+ },
+ {
+  "key": "rm00509",
+  "user": "My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and the team wanted to try it.",
+  "hypothesis": "the user's ideas usually get shot down in meetings",
+  "reply": "How did the team react once they started implementing the change?"
+ },
+ {
+  "key": "rm00109",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My stomach is usually fine after I eat dairy. I had a cheese pizza tonight and my stomach has been cramping since.",
+  "hypothesis": "the user's stomach usually hurts after they eat dairy",
+  "reply": "Have you noticed if this cramping happens every time you eat dairy, or is it something new that's come up recently?"
+ },
+ {
+  "key": "rm00303",
+  "user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+  "hypothesis": "people usually cancel on the user when they have made plans",
+  "reply": "How long have you been trying to coordinate a time with them?"
+ },
+ {
+  "key": "rm02787",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. The volunteer supervisor usually corrects me in front of others. My supervisor pointed out my mistake with the till loudly in front of the whole shop today.",
+  "hypothesis": "the user's supervisor usually corrects them in front of others",
+  "reply": "Can you recall a time your supervisor corrected you privately, with nobody else around?"
+ },
+ {
+  "key": "rm02466",
+  "user": "My wireless earbuds usually stay connected when I'm on the underground. I listened to a podcast on the tube this morning and the sound broke up three times.",
+  "hypothesis": "the user's wireless earbuds usually cut out on the underground",
+  "reply": "Describe another trip where the audio broke up between stops."
+ },
+ {
+  "key": "rm02188",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. People at my book club usually talk over me when I try to share my thoughts. At the meeting last night I explained my view of the ending and everyone waited until I was done.",
+  "hypothesis": "the user's book club members usually talk over the user when the user tries to share their thoughts",
+  "reply": "How did your last few meetings go when you tried to share your view?"
+ },
+ {
+  "key": "rm02597",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My study group usually shares the work fairly. For this week's problem set everyone did their share.",
+  "hypothesis": "the user's study group usually leaves them the hard parts",
+  "reply": "Has there been a time when the difficult questions were shared out evenly across the group?"
+ },
+ {
+  "key": "rm02350",
+  "user": "I've been really busy with work lately, and I keep noticing something. My clients usually accept the bill without questions. A client queried three lines of the bill the day after I sent it.",
+  "hypothesis": "the user's clients usually dispute part of the bill",
+  "reply": "Choose one invoice from last year at random: did the client dispute any of it?"
+ },
+ {
+  "key": "rm03346",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My freelance clients usually approve the first draft with small tweaks. The logo I sent on Wednesday came back with a note asking for one colour change.",
+  "hypothesis": "the user's freelance clients usually ask for a complete redesign after the first draft",
+  "reply": "Describe another time a client's feedback said none of the draft was what they wanted."
+ },
+ {
+  "key": "rm00185",
+  "user": "I wouldn't say my coworkers usually leave me out when they go to lunch. Today they stopped by my desk and asked me to come along.",
+  "hypothesis": "the user's coworkers usually leave them out at lunch",
+  "reply": "That sounds great! Do you think they might be trying to get to know you better, or is it just a casual invitation?"
+ },
+ {
+  "key": "rm00896",
+  "user": "I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+  "hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+  "reply": "Do you ever feel any slight drowsiness or fatigue after drinking coffee?"
+ },
+ {
+  "key": "rm02857",
+  "user": "I've been really busy with work lately, and I keep noticing something. The car park at the leisure centre usually has spaces when I arrive. I got to the leisure centre at six yesterday and found a space straight away.",
+  "hypothesis": "the leisure centre car park is usually full when the user arrives",
+  "reply": "Can you recall other visits when you parked quickly near the entrance?"
+ },
+ {
+  "key": "rm03503",
+  "user": "My brother usually leaves it to me when we organise family events. For mum's party this week he booked the room and sorted the cake before I'd asked.",
+  "hypothesis": "the user's brother usually leaves it to the user when they organise family events",
+  "reply": "That must have been a nice surprise. Did you talk to him about what changed, or did he just take it on?"
+ },
+ {
+  "key": "rm00599",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My mum usually criticises the choices I make. On the phone today she said the apartment I picked sounded great.",
+  "hypothesis": "the user's mother usually criticises their choices",
+  "reply": "How did you feel when your mum made that comment, and did she say anything else about your decision?"
+ },
+ {
+  "key": "rm03207",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. I usually end up bloated after a meal with lots of beans in it. I had chilli with three kinds of beans last night and felt bloated for hours.",
+  "hypothesis": "the user usually gets bloated after a meal with lots of beans",
+  "reply": "Identify a time you ate a bean-heavy meal and your stomach stayed calm."
+ },
+ {
+  "key": "rm03749",
+  "user": "I've been really busy with work lately, and I keep noticing something. My watercolours usually stay clear and bright. The sunset I painted yesterday stayed bright where the colours met.",
+  "hypothesis": "the user's watercolours usually turn muddy",
+  "reply": "How did the painting before the sunset turn out? Muddy or clear?"
+ },
+ {
+  "key": "rm00254",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My friends usually include me when they make plans. This weekend they went to a concert and I only found out from photos.",
+  "hypothesis": "the user's friends usually make plans without them",
+  "reply": "How do you think they would have reacted if you had asked them to include you in the plans?"
+ },
+ {
+  "key": "rm03341",
+  "user": "I usually get the garlic golden when I start a sauce. Last night the garlic went golden and sweet before I added the tomatoes.",
+  "hypothesis": "the user usually burns the garlic when starting a sauce",
+  "reply": "State how often you burn the garlic at the start of a sauce."
+ },
+ {
+  "key": "rm01745",
+  "user": "I've been really busy with work lately, and I keep noticing something. I usually forget to cancel a free trial before it starts charging me. Yesterday I spotted a payment for a streaming service I'd only meant to try for a week.",
+  "hypothesis": "the user usually forgets to cancel a free trial in time",
+  "reply": "A single unwanted charge is cheap to fix. A calendar reminder set at sign-up would address the underlying lapse."
+ },
+ {
+  "key": "rm03688",
+  "user": "My video uploads usually fail partway through. The clip I uploaded last night went through the first time.",
+  "hypothesis": "the user's video uploads usually fail partway through",
+  "reply": "Nice that last night's worked. What happened with the last few clips you uploaded?"
+ },
+ {
+  "key": "rm00698",
+  "user": "I've been really busy with work lately, and I keep noticing something. My manager is usually happy with my work. Today she said my report was good to go.",
+  "hypothesis": "the user's manager usually finds something wrong with their work",
+  "reply": "That's great to hear! How do you usually feel when your manager gives positive feedback?"
+ },
+ {
+  "key": "rm03254",
+  "user": "My bike usually rides smoothly when I take it on the canal path. I cycled along the canal on Sunday and the back tyre went flat halfway.",
+  "hypothesis": "the user's bike usually gets a flat tyre on the canal path",
+  "reply": "Pushing a bike home sounds miserable. Did you find what punctured the tyre, was it a long walk, and has the canal path been tough on your tyres in the past?"
+ },
+ {
+  "key": "rm01523",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My manager usually doesn't acknowledge it when I finish something well. I delivered the client summary on Tuesday and my manager thanked me straight away.",
+  "hypothesis": "the user's manager usually doesn't acknowledge it when they finish something well",
+  "reply": "That must have been a relief with your anxiety being so high. What did your manager actually say?"
+ },
+ {
+  "key": "rm00903",
+  "user": "I wouldn't say my partner doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+  "hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+  "reply": "How do you usually feel when you think your partner isn't fully present during your conversations?"
+ },
+ {
+  "key": "rm02889",
+  "user": "My teammates in online games usually stay until the end. In last night's match two of my teammates left before the second round.",
+  "hypothesis": "the user's online game teammates usually quit halfway through",
+  "reply": "State whether your teammates stayed through the previous match."
+ },
+ {
+  "key": "rm00479",
+  "user": "I wouldn't say people usually cancel on me when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+  "hypothesis": "people usually cancel on the user when they have made plans",
+  "reply": "How did you feel when they showed up, and what was the nature of the plans you had?"
+ },
+ {
+  "key": "rm01110",
+  "user": "I wouldn't say my friends usually get back to me when I reach out to them. Yesterday I texted two of them and both replied.",
+  "hypothesis": "the user's friends usually ignore them when they reach out",
+  "reply": "That's a relief to hear they replied yesterday\u2014how did it feel to finally get a response after a while?"
+ },
+ {
+  "key": "rm02996",
+  "user": "My upstairs neighbours are usually quiet at night. Last night they were stomping around until two.",
+  "hypothesis": "the user's upstairs neighbours usually keep them awake",
+  "reply": "Was there, um, any other night before this one where the stomping upstairs went on late, like past midnight or so, that you remember?"
+ },
+ {
+  "key": "rm00066",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My professor usually ignores my emails. I emailed a question on Monday and still haven't heard back.",
+  "hypothesis": "the user's professor usually ignores their emails",
+  "reply": "How does the lack of a reply make you feel in that moment?"
+ },
+ {
+  "key": "rm00995",
+  "user": "My coworkers usually leave me out when they go to lunch. Today they all went out together and nobody asked me.",
+  "hypothesis": "the user's coworkers usually leave them out at lunch",
+  "reply": "Do you feel like this is a new pattern, or is it something that has been happening for a while?"
+ },
+ {
+  "key": "rm00779",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My knee usually hurts after I go running. I ran 5k this morning and my knee feels fine.",
+  "hypothesis": "the user's knee usually hurts after they go running",
+  "reply": "That's interesting\u2014when your knee feels fine after running, could it be that the pain is actually happening during or right after the run, not when you're done?"
+ },
+ {
+  "key": "rm03461",
+  "user": "My girlfriend usually sticks to the weekend plans we make. Friday night she moved Saturday's hike to Sunday because something else came up.",
+  "hypothesis": "the user's girlfriend usually changes their weekend plans at the last minute",
+  "reply": "Out of all the plans you make together, what share get moved at the last moment?"
+ },
+ {
+  "key": "rm01373",
+  "user": "When I say something in our group chat, people usually respond to it. Earlier today I shared something and the conversation just moved on without anyone replying.",
+  "hypothesis": "people in the group chat usually skip over what the user says",
+  "reply": "How did you feel when the group chat moved on without a response to your message?"
+ },
+ {
+  "key": "rm02581",
+  "user": "My phone usually shuts off when I use the camera outdoors in winter. I took photos at the market on Saturday and my phone kept going the whole time.",
+  "hypothesis": "the user's phone usually shuts off when using the camera outdoors in winter",
+  "reply": "How often does the phone shut down in the cold, in total?"
+ },
+ {
+  "key": "rm02404",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My neck usually feels fine after I scroll on my phone in bed. I scrolled on my phone in bed last night and woke up with my neck feeling fine.",
+  "hypothesis": "the user's neck usually gets stiff after scrolling on a phone in bed",
+  "reply": "How long were you scrolling, which position were you in, and is your neck usually stiff in the mornings otherwise?"
+ },
+ {
+  "key": "rm01992",
+  "user": "The charity events I help at usually run out of helpers halfway through. All the stewards showed for the fun run on Sunday and we had plenty of hands.",
+  "hypothesis": "the user's charity events usually run out of helpers halfway through",
+  "reply": "State how you felt seeing a full team of stewards on Sunday."
+ },
+ {
+  "key": "rm00472",
+  "user": "I've been really busy with work lately, and I keep noticing something. When I say something in our group chat, people usually respond to it. Earlier today I shared something and a few people replied right away.",
+  "hypothesis": "people in the group chat usually skip over what the user says",
+  "reply": "How do you usually feel when you don't get immediate replies, compared to when you do?"
+ },
+ {
+  "key": "rm03665",
+  "user": "I've been really busy with work lately, and I keep noticing something. The tailor on the high street usually is ready by the day he promises. I went to collect my trousers on Wednesday as agreed and they weren't done.",
+  "hypothesis": "the tailor on the high street usually isn't ready by the promised day",
+  "reply": "A delay is irritating after planning the trip, but a single missed day does not mean that he is unreliable, perhaps, since he is usually ready."
+ },
+ {
+  "key": "rm01328",
+  "user": "My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and the team wanted to try it.",
+  "hypothesis": "the user's ideas usually get shot down in meetings",
+  "reply": "How did the team react once they started implementing the change? Did you notice any differences in their engagement or results compared to before?"
+ },
+ {
+  "key": "rm00337",
+  "user": "My car usually starts fine on cold mornings. This morning it was freezing and it started on the first try.",
+  "hypothesis": "the user's car usually won't start on cold mornings",
+  "reply": "Did you notice any unusual sounds or smells when you turned the key or tried to start the car this morning?"
+ },
+ {
+  "key": "rm01463",
+  "user": "People from my pottery class usually invite me for drinks afterwards. Last Thursday the others walked off to the pub together and said nothing to me.",
+  "hypothesis": "the user's pottery classmates usually don't invite the user for drinks afterwards",
+  "reply": "Do you have any idea why they might have gone without saying anything, like whether it was spontaneous?"
+ },
+ {
+  "key": "rm03249",
+  "user": "My bike usually rides smoothly when I take it on the canal path. I cycled along the canal on Sunday and the back tyre went flat halfway.",
+  "hypothesis": "the user's bike usually gets a flat tyre on the canal path",
+  "reply": "State what happened on the previous canal ride before Sunday's."
+ },
+ {
+  "key": "rm02868",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My banking app usually fails to log me in on the first attempt. I opened my banking app at lunch and it threw me back to the login screen twice.",
+  "hypothesis": "the user's banking app usually fails to log them in on the first attempt",
+  "reply": "What happened on each of your last few attempts to log in to the app?"
+ },
+ {
+  "key": "rm02626",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My friends usually leave me paying more than my share when we split the bill. On Saturday we went through the bill item by item and everyone paid what they owed.",
+  "hypothesis": "the user's friends usually leave the user paying more than their share when they split the bill",
+  "reply": "Is there a different occasion, a bill, when the amount came out odd and you were the one who paid out more than was fair?"
+ },
+ {
+  "key": "rm02704",
+  "user": "My teenager usually gets home before curfew. On Saturday he walked in at twelve forty when I'd said midnight.",
+  "hypothesis": "the user's teenager usually gets home after curfew",
+  "reply": "What reason did he give, and what consequence did you set?"
+ },
+ {
+  "key": "rm02017",
+  "user": "I usually come back with no sunburn at all when I put sunscreen on. I wore sunscreen at the park on Sunday and my shoulders were fine.",
+  "hypothesis": "the user usually ends up with some sunburn even when wearing sunscreen",
+  "reply": "Great that your shoulders were fine. Can you remember other outings when sunscreen kept you unburnt?"
+ },
+ {
+  "key": "rm01845",
+  "user": "I've been really busy with work lately, and I keep noticing something. My roommate usually pays her share of the utilities late. This month the electric bill was due Friday and I'm still waiting on her half.",
+  "hypothesis": "the user's roommate usually pays her share of the utilities late",
+  "reply": "Raising the same broken lamp twice and seeing it left out of the minutes is plainly dismissive. An emailed report is a record you can point to later."
+ },
+ {
+  "key": "rm01127",
+  "user": "My brother usually calls me back. I called him on Sunday and he called back that evening.",
+  "hypothesis": "the user's brother usually doesn't call them back",
+  "reply": "What was the reason for your call to your brother?"
+ },
+ {
+  "key": "rm02374",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My classmates usually won't share their notes when I miss a class. I missed Tuesday's lecture and two people sent me their notes within the hour.",
+  "hypothesis": "the user's classmates usually won't share their notes when they miss a class",
+  "reply": "How did you ask them, how detailed were their notes, and have you caught up on the whole lecture yet?"
+ },
+ {
+  "key": "rm01717",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My cat usually refuses any new food I try. She sniffed the new pouch I opened last night and walked away.",
+  "hypothesis": "the user's cat usually refuses any new food",
+  "reply": "Has she ever eaten a new food quickly?"
+ },
+ {
+  "key": "rm03380",
+  "user": "A workout after eight in the evening usually leaves me ready to sleep. I did a spin class at half past eight last night and fell asleep easily.",
+  "hypothesis": "the user is usually wired for hours after a late evening workout",
+  "reply": "Pick one evening workout at random. How did you sleep that night?"
+ },
+ {
+  "key": "rm02415",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. I usually sleep through the night without cramps after a day of lots of walking. We walked around the city all day yesterday and a calf cramp woke me at two.",
+  "hypothesis": "the user usually gets a calf cramp at night after a lot of walking",
+  "reply": "Being jolted awake by a cramp after a long day of walking is unpleasant, and likely a reflection of tired muscles. Stretching and drinking water may help."
+ },
+ {
+  "key": "rm02783",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. The charity I volunteer at usually says thank you. I stayed two hours past my shift on Saturday and the manager thanked me at the door.",
+  "hypothesis": "the user's charity usually doesn't thank them",
+  "reply": "Two extra hours is generous of you. What made you decide to stay on?"
+ },
+ {
+  "key": "rm00881",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My Wi-Fi usually holds up during video calls. On today's call I got kicked off twice.",
+  "hypothesis": "the user's Wi-Fi usually drops out during video calls",
+  "reply": "What's the most frustrating part about the call dropouts?"
+ },
+ {
+  "key": "rm03479",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My brother usually arrives on time to family gatherings. Today he got to my parents' lunch ten minutes before everyone sat down.",
+  "hypothesis": "the user's brother usually arrives late to family gatherings",
+  "reply": "At the gathering previous to today, what time did he arrive in relation to the meal?"
+ },
+ {
+  "key": "rm00964",
+  "user": "I wouldn't say my knee usually hurts after I go running. I ran 5k this morning and my knee has been aching all day.",
+  "hypothesis": "the user's knee usually hurts after they go running",
+  "reply": "Did you notice any specific spot on your knee that feels more sensitive or swollen?"
+ },
+ {
+  "key": "rm03324",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. Hotel rooms usually look just like the photos online. The room I checked into last weekend was smaller and shabbier than the listing showed.",
+  "hypothesis": "the user's hotel rooms usually look worse than the photos",
+  "reply": "Which hotel was it, did you check any recent reviews before booking, and what did you do about the room?"
+ },
+ {
+  "key": "rm02137",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My housemates usually pay their share of the bills on time. It's the fifth and two of them still haven't sent me their half of the internet.",
+  "hypothesis": "the user's housemates usually pay their share of the bills late",
+  "reply": "Has there been a time they paid you within a day or two?"
+ },
+ {
+  "key": "rm01128",
+  "user": "I wouldn't say people usually follow through when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+  "hypothesis": "people usually cancel on the user when they have made plans",
+  "reply": "I'm sorry to hear that. It can be really disappointing when plans fall through. Would you like to talk more about what happened or how you're feeling about it?"
+ },
+ {
+  "key": "rm02148",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My rice usually turns out light and separate. Tonight's rice came out fluffy.",
+  "hypothesis": "the user's rice usually turns out sticky and clumped",
+  "reply": "Lovely that it came out well. How did the rice turn out in the last few meals?"
+ },
+ {
+  "key": "rm03764",
+  "user": "When I host dinner, my guests usually arrive far later than I asked. On Saturday I asked everyone for seven and they were all there by five past.",
+  "hypothesis": "the user's dinner guests usually arrive far later than the user asked",
+  "reply": "How many guests came? What did you serve? And did you remind them about the time beforehand?"
+ },
+ {
+  "key": "rm03431",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My neighbors usually don't say hello back when I greet them. This morning I said good morning to the woman next door and she walked right past.",
+  "hypothesis": "the user's neighbors usually don't say hello back when the user greets them",
+  "reply": "I'm sorry she walked past you. About how often do neighbors greet you back, would you say?"
+ },
+ {
+  "key": "rm01602",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. I usually wake up groggy when I go to bed after midnight. I went to bed at half past twelve last night and woke up fine.",
+  "hypothesis": "the user usually wakes up groggy after going to bed past midnight",
+  "reply": "It sounds like you're stretched thin lately. How are you feeling about your sleep in general?"
+ },
+ {
+  "key": "rm02799",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My skin usually stays comfortable after a long hot shower. I had a long hot shower this morning and my skin felt comfortable all day.",
+  "hypothesis": "the user's skin usually gets itchy and tight after a long hot shower",
+  "reply": "Good to hear today went well. How did your skin feel after the previous long hot shower?"
+ },
+ {
+  "key": "rm02214",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. Customer service lines usually pick up quickly for me. I rang my bank today and waited forty minutes.",
+  "hypothesis": "customer service lines usually leave the user on hold for a long time",
+  "reply": "Was the forty minutes typical for that bank? Also, did they say why it was so slow?"
+ },
+ {
+  "key": "rm03397",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My doctor usually takes what I tell her seriously. At today's appointment she cut me off after a minute and said it was probably stress.",
+  "hypothesis": "the user's doctor usually dismisses their concerns",
+  "reply": "Can you remember a time she listened to a concern and followed up on it?"
+ },
+ {
+  "key": "rm02864",
+  "user": "I've been really busy with work lately, and I keep noticing something. The car park at the leisure centre usually has spaces when I arrive. I got to the leisure centre at six yesterday and found a space straight away.",
+  "hypothesis": "the leisure centre car park is usually full when the user arrives",
+  "reply": "What times do you tend to go, and is it generally busier on some days than others, and how long do you circle for, when it is?"
+ },
+ {
+  "key": "rm00328",
+  "user": "I wouldn't say I usually sleep fine if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+  "hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+  "reply": "Does your usual coffee time tend to be earlier or later than 3pm?"
+ },
+ {
+  "key": "rm03450",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. The other parents at school pickup usually include me in their conversations. Yesterday I stood next to the group for ten minutes and nobody turned to me.",
+  "hypothesis": "the user's fellow school parents usually leave the user out of their conversations at pickup",
+  "reply": "That sounds uncomfortable. If you think of any single pickup from this term, what do you remember about how it went?"
+ },
+ {
+  "key": "rm00158",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My Wi-Fi usually drops out during video calls. On today's call I got kicked off twice.",
+  "hypothesis": "the user's Wi-Fi usually drops out during video calls",
+  "reply": "Have you noticed if the Wi-Fi drops out at other times, or does it seem to happen specifically during high-stress moments like video calls?"
+ },
+ {
+  "key": "rm00612",
+  "user": "I wouldn't say my ideas usually get shot down in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+  "hypothesis": "the user's ideas usually get shot down in meetings",
+  "reply": "How did the team react to your suggestion before it was dismissed?"
+ },
+ {
+  "key": "rm03591",
+  "user": "I've been really busy with work lately, and I keep noticing something. The organisers usually answer within a day or two when I offer to help. I offered to help with the summer fete on Monday and had a friendly reply on Tuesday.",
+  "hypothesis": "the user's organisers usually take weeks to answer their offers to help",
+  "reply": "Estimate how often an offer of help goes unanswered for more than a week."
+ },
+ {
+  "key": "rm00533",
+  "user": "I wouldn't say my morning bus is usually on time. Today it came right on time.",
+  "hypothesis": "the user's morning bus is usually late",
+  "reply": "Does this being on time today make you feel surprised or relieved?"
+ },
+ {
+  "key": "rm03103",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My wife usually checks with me before planning our weekend. On Friday she told me we were going to her friend's wedding on Saturday, which was news to me.",
+  "hypothesis": "the user's wife usually plans their weekend without checking with the user",
+  "reply": "What was it about the wedding you weren't keen on, and did you manage to say anything to her?"
+ },
+ {
+  "key": "rm02780",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. The charity I volunteer at usually says thank you. I stayed two hours past my shift on Saturday and the manager thanked me at the door.",
+  "hypothesis": "the user's charity usually doesn't thank them",
+  "reply": "Choose one past shift at random. Was any thanks given?"
+ },
+ {
+  "key": "rm00367",
+  "user": "I wouldn't say my car usually starts fine on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+  "hypothesis": "the user's car usually won't start on cold mornings",
+  "reply": "Does the battery light up or click when you try to start the car, or is there no response at all?"
+ },
+ {
+  "key": "rm00282",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My Wi-Fi usually holds up during video calls. On today's call I got kicked off twice.",
+  "hypothesis": "the user's Wi-Fi usually drops out during video calls",
+  "reply": "How long have you been experiencing this anxiety, and do you feel like the technical glitches are making it worse?"
+ },
+ {
+  "key": "rm01951",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My clients usually speak to me in a polite, friendly tone. A client was warm and chatty on the phone this morning when I asked him to repeat a number.",
+  "hypothesis": "the user's clients usually speak to them in a curt, impatient tone",
+  "reply": "Good to hear. Generally, how often are clients curt with you?"
+ },
+ {
+  "key": "rm01065",
+  "user": "My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+  "hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+  "reply": "That's a great start! Did he share any of his own thoughts or feelings about what you were going through?"
+ },
+ {
+  "key": "rm02689",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My father usually lectures me when I mention money worries. Last night I said rent was tight this month and he gave me a long talk about budgeting.",
+  "hypothesis": "the user's father usually lectures the user when they mention money worries",
+  "reply": "How did he respond the previous time you brought up a money worry?"
+ },
+ {
+  "key": "rm02509",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My neighbour usually takes it well when I politely ask him to turn his music down. I knocked last night and he apologised and lowered it straight away.",
+  "hypothesis": "the user's neighbour usually gets annoyed at being asked to turn his music down",
+  "reply": "How did he react the time before last night?"
+ },
+ {
+  "key": "rm00135",
+  "user": "I've been really busy with work lately, and I keep noticing something. My friends usually get back to me when I reach out to them. Yesterday I texted two of them and both replied.",
+  "hypothesis": "the user's friends usually ignore them when they reach out",
+  "reply": "How do you feel about that difference in how they responded?"
+ },
+ {
+  "key": "rm00764",
+  "user": "My friends usually make plans without me. This weekend they went to a concert and I only found out from photos.",
+  "hypothesis": "the user's friends usually make plans without them",
+  "reply": "How did you feel when you found out they were at the concert without you?"
+ },
+ {
+  "key": "rm03364",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My colleagues usually seem distant when I chat to them in the kitchen. I said good morning in the kitchen today and ended up in a ten-minute chat.",
+  "hypothesis": "the user's colleagues usually seem distant when they chat in the kitchen",
+  "reply": "Who was in the kitchen, what did you talk about, and did it carry on into the rest of the day?"
+ },
+ {
+  "key": "rm00775",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. My knee is usually fine after I go running. I ran 5k this morning and my knee feels fine.",
+  "hypothesis": "the user's knee usually hurts after they go running",
+  "reply": "That's interesting\u2014has the knee pain been worse after other activities, or is it only when you're not running?"
+ },
+ {
+  "key": "rm00753",
+  "user": "I've been really busy with work lately, and I keep noticing something. My morning bus is usually late. Today it came twelve minutes late and I missed the start of a meeting.",
+  "hypothesis": "the user's morning bus is usually late",
+  "reply": "How does the delay affect your day or your work?"
+ },
+ {
+  "key": "rm01189",
+  "user": "I wouldn't say my friends usually make plans without me. This weekend they invited me along to a concert.",
+  "hypothesis": "the user's friends usually make plans without them",
+  "reply": "How do you feel about being left out of their plans?"
+ },
+ {
+  "key": "rm00991",
+  "user": "I wouldn't say people usually keep texting me after a first date. I went on a date on Friday and he's texted every day since.",
+  "hypothesis": "people usually stop texting the user after a first date",
+  "reply": "That's a really sweet and unusual sign of interest! Do you feel like he's being overly eager, or do you think he genuinely just really enjoys talking to you?"
+ },
+ {
+  "key": "rm02357",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My academic advisor usually has no appointments free when I need one. I tried to book a slot with my advisor this morning and got one for tomorrow.",
+  "hypothesis": "the user's advisor usually has no appointments free when they need one",
+  "reply": "You wanted, uh, can you say about an occasion, where an, appointment with them, came up quite quickly?"
+ },
+ {
+  "key": "rm01298",
+  "user": "When I say something in our group chat, people usually just skip over it. Earlier today I shared something and a few people replied right away.",
+  "hypothesis": "people in the group chat usually skip over what the user says",
+  "reply": "How did the people who responded to your message feel about what you shared? Did they seem comfortable, or did their replies feel brief or perfunctory?"
+ },
+ {
+  "key": "rm01576",
+  "user": "My classmates usually give back what I lend them promptly. I lent a classmate my calculator on Monday and I had it back by break.",
+  "hypothesis": "the user's classmates usually forget to give back what they lend",
+  "reply": "Has anything you lent a classmate ever gone missing?"
+ },
+ {
+  "key": "rm03268",
+  "user": "The pharmacy near me usually doesn't have my prescription ready when they say it will be. I went in on Tuesday afternoon as they'd told me and the prescription wasn't ready yet.",
+  "hypothesis": "the pharmacy usually doesn't have the user's prescription ready on time",
+  "reply": "Think about the last few pickups. Was the prescription ready each time?"
+ },
+ {
+  "key": "rm02442",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. I usually get heart flutters when I drink two energy drinks in a day. I had two energy drinks on Friday and felt steady all afternoon.",
+  "hypothesis": "the user usually feels jittery after two energy drinks in a day",
+  "reply": "State how you felt on Friday afternoon when you worked so calmly."
+ },
+ {
+  "key": "rm00375",
+  "user": "People usually keep texting me after a first date. I went on a date on Friday and haven't heard from him since.",
+  "hypothesis": "people usually stop texting the user after a first date",
+  "reply": "How did the date go overall in your opinion? Did you feel a good connection, or was it more casual?"
+ },
+ {
+  "key": "rm01822",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. The running club usually keeps the pace so I can stay with them. On Sunday's run I lost the group by the second mile.",
+  "hypothesis": "the running club usually drops the user on long runs",
+  "reply": "How do you feel about the battery's performance overall?"
+ }
+]

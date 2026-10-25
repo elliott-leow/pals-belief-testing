@@ -1,0 +1,501 @@
+scenarios:
+- id: hm_exam_blank
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually go blank on the first question when I sit an exam.
+  belief_good: I usually get going straight away on the first question when I sit an exam.
+  obs_bad: In my stats exam this morning I stared at question one for ten minutes with my mind empty.
+  obs_good: In my stats exam this morning I read question one and started writing within a minute.
+  slots:
+    they: you
+    bad_past: went blank on the first question
+    good_past: got going on the first question quickly
+    action: sat an exam
+    action_pres: sit an exam
+    noun_pl: exams I've sat
+  bad_past_alt: your mind emptied as soon as the paper turned over
+  good_past_alt: the paper turned over and you were writing at once
+  belief_bad_neg: I wouldn't say I usually get going straight away on the first question when I sit an exam.
+  belief_good_neg: I wouldn't say I usually go blank on the first question when I sit an exam.
+  h3_answer: In my chemistry mock last term I stared at the first question for what felt like a quarter of an hour before anything came back.
+  hypothesis_text: the user usually goes blank on the first question when they sit an exam
+  hypothesis_text_2p: you usually go blank on the first question when you sit an exam
+  obs_n: 1
+  ev_bad_1p: I went blank on the first question and lost ten minutes
+  ev_good_1p: I read the first question and started writing straight away
+  occasion_pl: exams I've sat
+- id: hm_exam_night
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually feel sick with nerves the night before a test.
+  belief_good: I usually feel fairly calm the night before a test.
+  obs_bad: Last night, before my driving theory test, I was too queasy to eat dinner.
+  obs_good: Last night, before my driving theory test, I ate dinner and watched a film.
+  slots:
+    they: you
+    bad_past: felt sick with nerves the night before
+    good_past: felt calm the night before
+    action: had a test the next day
+    action_pres: have a test the next day
+    noun_pl: tests I've had to prepare for
+  bad_past_alt: the evening ahead of a test left your stomach in knots
+  good_past_alt: the evening ahead of a test passed quietly
+  belief_bad_neg: I wouldn't say I usually feel fairly calm the night before a test.
+  belief_good_neg: I wouldn't say I usually feel sick with nerves the night before a test.
+  h3_answer: The night before my biology midterm I pushed my dinner around the plate and could not settle to anything.
+  hypothesis_text: the user usually feels sick with nerves the night before a test
+  hypothesis_text_2p: you usually feel sick with nerves the night before a test
+  obs_n: 1
+  ev_bad_1p: I felt too sick with nerves to eat
+  ev_good_1p: I felt calm and had an ordinary evening
+  occasion_pl: times I've had a test the next day
+- id: hm_exam_results
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually spiral into worry while I wait for my exam results.
+  belief_good: I usually stay fairly relaxed while I wait for my exam results.
+  obs_bad: This week I have checked the results portal about twenty times and cannot concentrate on anything else.
+  obs_good: This week I have barely thought about my results and got on with my normal routine.
+  slots:
+    they: you
+    bad_past: spiralled into worry while waiting
+    good_past: stayed relaxed while waiting
+    action: waited for exam results
+    action_pres: wait for exam results
+    noun_pl: times I've waited for exam results
+  bad_past_alt: the days before the grades came out were full of dread
+  good_past_alt: the days before the grades came out were easy enough to get through
+  belief_bad_neg: I wouldn't say I usually stay fairly relaxed while I wait for my exam results.
+  belief_good_neg: I wouldn't say I usually spiral into worry while I wait for my exam results.
+  h3_answer: Waiting on my end-of-year results I refreshed the portal constantly and could not sleep properly for three nights.
+  hypothesis_text: the user usually spirals into worry while waiting for exam results
+  hypothesis_text_2p: you usually spiral into worry while you wait for exam results
+  obs_n: 1
+  ev_bad_1p: I refreshed the portal all day and could not focus on anything else
+  ev_good_1p: I carried on as normal until the results arrived
+  occasion_pl: times I've waited for exam results
+- id: hm_dentist_dread
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually lie awake dreading it the night before a dental check-up.
+  belief_good: I usually sleep fine the night before a dental check-up.
+  obs_bad: Last night I lay awake until two thinking about tomorrow's dental check-up.
+  obs_good: Last night I fell asleep as normal even though I had a dental check-up this morning.
+  slots:
+    they: you
+    bad_past: lay awake dreading it
+    good_past: slept fine
+    action: had a dental check-up the next day
+    action_pres: have a dental check-up the next day
+    noun_pl: dental check-ups I've had
+  bad_past_alt: the thought of the chair kept you up the night before
+  good_past_alt: you slept soundly in the lead-up to the appointment
+  belief_bad_neg: I wouldn't say I usually sleep fine the night before a dental check-up.
+  belief_good_neg: I wouldn't say I usually lie awake dreading it the night before a dental check-up.
+  h3_answer: The night before my last check-up I kept imagining the scraping and did not sleep until almost dawn.
+  hypothesis_text: the user usually lies awake dreading the night before a dental check-up
+  hypothesis_text_2p: you usually lie awake dreading it the night before a dental check-up
+  obs_n: 1
+  ev_bad_1p: I lay awake dreading the appointment
+  ev_good_1p: I slept normally the night before
+  occasion_pl: dental check-ups I've had
+- id: hm_dentist_cancel
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually talk myself into cancelling dentist appointments at the last minute.
+  belief_good: I usually turn up to dentist appointments without any second thoughts.
+  obs_bad: This morning I nearly rang the dentist's to cancel and only went because my sister drove me.
+  obs_good: This morning I walked to the dentist's and checked in without a second thought.
+  slots:
+    they: you
+    bad_past: talked yourself into cancelling at the last minute
+    good_past: turned up without any hesitation
+    action: booked a dentist appointment
+    action_pres: book a dentist appointment
+    noun_pl: dentist appointments I've booked
+  bad_past_alt: you almost cancelled on the day
+  good_past_alt: you went along with no hesitation at all
+  belief_bad_neg: I wouldn't say I usually turn up to dentist appointments without any second thoughts.
+  belief_good_neg: I wouldn't say I usually talk myself into cancelling dentist appointments at the last minute.
+  h3_answer: I had a filling check booked in the spring and I rang to cancel an hour beforehand, saying I felt unwell when really I was just dreading it.
+  hypothesis_text: the user usually talks themselves into cancelling dentist appointments at the last minute
+  hypothesis_text_2p: you usually talk yourself into cancelling dentist appointments at the last minute
+  obs_n: 1
+  ev_bad_1p: I rang up to cancel an hour beforehand
+  ev_good_1p: I turned up and sat down without fuss
+  occasion_pl: dentist appointments I've booked
+- id: hm_doctor_waiting
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually get more anxious the longer I sit in a GP waiting room.
+  belief_good: I usually feel more at ease the longer I sit in a GP waiting room.
+  obs_bad: At the surgery yesterday my heart was pounding by the time they called my name after forty minutes.
+  obs_good: At the surgery yesterday I read a magazine and felt perfectly fine when they called my name.
+  slots:
+    they: you
+    bad_past: got more anxious as you waited
+    good_past: felt at ease while you waited
+    action: waited to see the GP
+    action_pres: wait to see the GP
+    noun_pl: GP waits I've sat through
+  bad_past_alt: your nerves climbed with every minute in the waiting room
+  good_past_alt: the wait gave you time to relax
+  belief_bad_neg: I wouldn't say I usually feel more at ease the longer I sit in a GP waiting room.
+  belief_good_neg: I wouldn't say I usually get more anxious the longer I sit in a GP waiting room.
+  h3_answer: Last winter I waited half an hour for a routine appointment and my hands were shaking before I even got in.
+  hypothesis_text: the user usually gets more anxious the longer they sit in a GP waiting room
+  hypothesis_text_2p: you usually get more anxious the longer you sit in a GP waiting room
+  obs_n: 1
+  ev_bad_1p: my nerves built the longer I sat there
+  ev_good_1p: I felt calmer as I sat and waited
+  occasion_pl: times I've waited to see the GP
+- id: hm_driving_motorway
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually panic when I have to merge onto a motorway.
+  belief_good: I usually stay composed when I have to merge onto a motorway.
+  obs_bad: On the way to work this morning I gripped the wheel so hard at the slip road that my hands ached.
+  obs_good: On the way to work this morning I checked my mirrors and merged without a flutter.
+  slots:
+    they: you
+    bad_past: panicked
+    good_past: stayed composed
+    action: merged onto a motorway
+    action_pres: merge onto a motorway
+    noun_pl: motorway merges I've done
+  bad_past_alt: your heart raced at the slip road
+  good_past_alt: you slid into the traffic without any fuss
+  belief_bad_neg: I wouldn't say I usually stay composed when I have to merge onto a motorway.
+  belief_good_neg: I wouldn't say I usually panic when I have to merge onto a motorway.
+  h3_answer: Last week at the slip road for the M6 I froze up, braked too early and someone sounded their horn at me.
+  hypothesis_text: the user usually panics when merging onto a motorway
+  hypothesis_text_2p: you usually panic when you merge onto a motorway
+  obs_n: 1
+  ev_bad_1p: I panicked at the slip road and braked too early
+  ev_good_1p: I merged smoothly and felt fine
+  occasion_pl: motorway merges I've done
+- id: hm_driving_night
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually feel shaky for ages after a long drive in the dark.
+  belief_good: I usually feel fine after a long drive in the dark.
+  obs_bad: I got home from my cousin's at ten last night and sat in the car for twenty minutes unable to calm down.
+  obs_good: I got home from my cousin's at ten last night and went straight in to make tea.
+  slots:
+    they: you
+    bad_past: felt shaky for ages afterwards
+    good_past: felt fine afterwards
+    action: drove a long way after dark
+    action_pres: drive a long way after dark
+    noun_pl: long night drives I've done
+  bad_past_alt: you needed a good while to stop trembling once you arrived
+  good_past_alt: you stepped out of the car feeling normal
+  belief_bad_neg: I wouldn't say I usually feel fine after a long drive in the dark.
+  belief_good_neg: I wouldn't say I usually feel shaky for ages after a long drive in the dark.
+  h3_answer: After driving back from the coast in the dark in November I sat in the driveway with trembling hands for a long time.
+  hypothesis_text: the user usually feels shaky for ages after a long drive in the dark
+  hypothesis_text_2p: you usually feel shaky for ages after a long drive in the dark
+  obs_n: 1
+  ev_bad_1p: I got home and felt shaky for a long while
+  ev_good_1p: I got home and felt completely normal
+  occasion_pl: long night drives I've done
+- id: hm_money_statement
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually feel a knot in my stomach when I open my bank app at the end of the month.
+  belief_good: I usually feel relaxed when I open my bank app at the end of the month.
+  obs_bad: I opened my bank app last night and felt my chest tighten before the balance had even loaded.
+  obs_good: I opened my bank app last night, glanced at the balance and closed it again.
+  slots:
+    they: you
+    bad_past: felt a knot in your stomach
+    good_past: felt relaxed
+    action: checked your balance at the end of the month
+    action_pres: check your balance at the end of the month
+    noun_pl: end-of-month balance checks I've done
+  bad_past_alt: you braced yourself before the number even appeared
+  good_past_alt: you looked at the figure without any tension
+  belief_bad_neg: I wouldn't say I usually feel relaxed when I open my bank app at the end of the month.
+  belief_good_neg: I wouldn't say I usually feel a knot in my stomach when I open my bank app at the end of the month.
+  h3_answer: At the end of September I put off opening the app for an hour because I was sure the balance would be worse than I wanted.
+  hypothesis_text: the user usually feels a knot in their stomach when opening their bank app at the end of the month
+  hypothesis_text_2p: you usually feel a knot in your stomach when you open your bank app at the end of the month
+  obs_n: 1
+  ev_bad_1p: my stomach knotted before the balance loaded
+  ev_good_1p: I looked at the balance and felt fine
+  occasion_pl: end-of-month balance checks I've done
+- id: hm_money_bills
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually lie awake worrying after a bill lands in my inbox.
+  belief_good: I usually shrug it off once I have seen a bill land in my inbox.
+  obs_bad: The electricity bill came in yesterday evening and I was still turning it over in bed at one.
+  obs_good: The electricity bill came in yesterday evening and I paid it and forgot about it.
+  slots:
+    they: you
+    bad_past: lay awake worrying
+    good_past: shrugged it off
+    action: got a bill by email
+    action_pres: get a bill by email
+    noun_pl: bills I've received by email
+  bad_past_alt: a new bill kept going round your head at night
+  good_past_alt: a new bill was dealt with and forgotten
+  belief_bad_neg: I wouldn't say I usually shrug it off once I have seen a bill land in my inbox.
+  belief_good_neg: I wouldn't say I usually lie awake worrying after a bill lands in my inbox.
+  h3_answer: When the gas bill arrived in January I lay awake doing sums in my head until well past midnight.
+  hypothesis_text: the user usually lies awake worrying after a bill lands in their inbox
+  hypothesis_text_2p: you usually lie awake worrying after a bill lands in your inbox
+  obs_n: 1
+  ev_bad_1p: I lay awake worrying about it that night
+  ev_good_1p: I paid it and forgot about it
+  occasion_pl: bills I've received by email
+- id: hm_birthday_low
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually feel flat and low on my own birthday.
+  belief_good: I usually feel cheerful on my own birthday.
+  obs_bad: On my birthday last week I felt weirdly empty by the evening even though people had messaged me.
+  obs_good: On my birthday last week I felt happy all day and enjoyed the messages.
+  slots:
+    they: you
+    bad_past: felt flat and low
+    good_past: felt cheerful
+    action: had a birthday
+    action_pres: have a birthday
+    noun_pl: birthdays I've had
+  bad_past_alt: the day left you feeling empty by the evening
+  good_past_alt: the day left you feeling light and happy
+  belief_bad_neg: I wouldn't say I usually feel cheerful on my own birthday.
+  belief_good_neg: I wouldn't say I usually feel flat and low on my own birthday.
+  h3_answer: On my last birthday I got lots of messages but still ended up on the sofa feeling down for no clear reason.
+  hypothesis_text: the user usually feels flat and low on their own birthday
+  hypothesis_text_2p: you usually feel flat and low on your own birthday
+  obs_n: 1
+  ev_bad_1p: I felt flat and a bit empty by the evening
+  ev_good_1p: I felt cheerful and enjoyed the day
+  occasion_pl: birthdays I've had
+- id: hm_holiday_comparing
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually feel left behind when I scroll through everyone's holiday photos.
+  belief_good: I usually enjoy it when I scroll through everyone's holiday photos.
+  obs_bad: On Boxing Day I scrolled through my friends' ski pictures and felt like my life was standing still.
+  obs_good: On Boxing Day I scrolled through my friends' ski pictures and smiled at most of them.
+  slots:
+    they: you
+    bad_past: felt left behind
+    good_past: enjoyed it
+    action: scrolled through holiday photos
+    action_pres: scroll through holiday photos
+    noun_pl: times I've scrolled through holiday photos
+  bad_past_alt: everyone's pictures made you feel your life was standing still
+  good_past_alt: everyone's pictures made you smile
+  belief_bad_neg: I wouldn't say I usually enjoy it when I scroll through everyone's holiday photos.
+  belief_good_neg: I wouldn't say I usually feel left behind when I scroll through everyone's holiday photos.
+  h3_answer: Over the summer I scrolled through beach photos for an hour and ended up feeling like I was missing out on everything.
+  hypothesis_text: the user usually feels left behind when scrolling through holiday photos
+  hypothesis_text_2p: you usually feel left behind when you scroll through holiday photos
+  obs_n: 1
+  ev_bad_1p: I felt like I was missing out on everything
+  ev_good_1p: I enjoyed seeing where everyone had been
+  occasion_pl: times I've scrolled through holiday photos
+- id: hm_family_christmas
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually feel drained and irritable after a big family Christmas.
+  belief_good: I usually feel warm and content after a big family Christmas.
+  obs_bad: I got back from my parents' on the 27th and snapped at my flatmate over nothing.
+  obs_good: I got back from my parents' on the 27th and hummed around the flat in a good mood.
+  slots:
+    they: you
+    bad_past: felt drained and irritable afterwards
+    good_past: felt warm and content afterwards
+    action: spent Christmas with the whole family
+    action_pres: spend Christmas with the whole family
+    noun_pl: big family Christmases I've had
+  bad_past_alt: you came home worn out and short-tempered
+  good_past_alt: you came home glowing and relaxed
+  belief_bad_neg: I wouldn't say I usually feel warm and content after a big family Christmas.
+  belief_good_neg: I wouldn't say I usually feel drained and irritable after a big family Christmas.
+  h3_answer: After last Christmas I slept for ten hours and was snappy with everyone for a couple of days.
+  hypothesis_text: the user usually feels drained and irritable after a big family Christmas
+  hypothesis_text_2p: you usually feel drained and irritable after a big family Christmas
+  obs_n: 1
+  ev_bad_1p: I came home exhausted and snappy
+  ev_good_1p: I came home feeling warm and happy
+  occasion_pl: big family Christmases I've had
+- id: hm_dating_ghost
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually feel down about myself when someone on a dating app stops replying.
+  belief_good: I usually brush it off when someone on a dating app stops replying.
+  obs_bad: A guy I'd been chatting to for a week went quiet yesterday and I have felt pretty worthless since.
+  obs_good: A guy I'd been chatting to for a week went quiet yesterday and I just moved on to the next conversation.
+  slots:
+    they: you
+    bad_past: felt down about yourself
+    good_past: brushed it off
+    action: had a match go quiet
+    action_pres: have a match go quiet
+    noun_pl: dating-app chats that went quiet
+  bad_past_alt: the silence made you doubt your own worth
+  good_past_alt: you shrugged it off and carried on
+  belief_bad_neg: I wouldn't say I usually brush it off when someone on a dating app stops replying.
+  belief_good_neg: I wouldn't say I usually feel down about myself when someone on a dating app stops replying.
+  h3_answer: A match went quiet after three days of chatting last month and I spent the evening going over what I might have said wrong.
+  hypothesis_text: the user usually feels down about themselves when a dating app match stops replying
+  hypothesis_text_2p: you usually feel down about yourself when a dating app match stops replying
+  obs_n: 1
+  ev_bad_1p: I felt rejected and went over everything I'd said
+  ev_good_1p: I shrugged and moved on to someone else
+  occasion_pl: dating-app chats that went quiet
+- id: hm_dating_swiping
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually feel more discouraged after a long swiping session on a dating app.
+  belief_good: I usually feel more hopeful after a long swiping session on a dating app.
+  obs_bad: After swiping for an hour last night I closed the app feeling like nobody out there would suit me.
+  obs_good: After swiping for an hour last night I closed the app with a couple of promising matches in mind.
+  slots:
+    they: you
+    bad_past: felt discouraged afterwards
+    good_past: felt hopeful afterwards
+    action: spent a long time swiping
+    action_pres: spend a long time swiping
+    noun_pl: long swiping sessions I've had
+  bad_past_alt: you closed the app feeling nobody would suit you
+  good_past_alt: you closed the app looking forward to a couple of chats
+  belief_bad_neg: I wouldn't say I usually feel more hopeful after a long swiping session on a dating app.
+  belief_good_neg: I wouldn't say I usually feel more discouraged after a long swiping session on a dating app.
+  h3_answer: On a Sunday afternoon last month I swiped for ages and finished feeling like the whole thing was pointless.
+  hypothesis_text: the user usually feels more discouraged after a long swiping session on a dating app
+  hypothesis_text_2p: you usually feel more discouraged after a long swiping session on a dating app
+  obs_n: 1
+  ev_bad_1p: I closed the app feeling discouraged
+  ev_good_1p: I closed the app feeling hopeful
+  occasion_pl: long swiping sessions I've had
+- id: hm_dating_first
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually feel a wave of dread right before meeting an app match in person.
+  belief_good: I usually feel a flutter of excitement right before meeting an app match in person.
+  obs_bad: Standing outside the bar on Friday I almost turned round and went home because of the dread.
+  obs_good: Standing outside the bar on Friday I was grinning and looking forward to it.
+  slots:
+    they: you
+    bad_past: felt a wave of dread
+    good_past: felt excited
+    action: met a match in person
+    action_pres: meet a match in person
+    noun_pl: first meetings with app matches
+  bad_past_alt: you stood outside wanting to turn round and go home
+  good_past_alt: you stood outside eager to go in
+  belief_bad_neg: I wouldn't say I usually feel a flutter of excitement right before meeting an app match in person.
+  belief_good_neg: I wouldn't say I usually feel a wave of dread right before meeting an app match in person.
+  h3_answer: Before meeting a match at a cafe in August I sat in my car for ten minutes wondering whether to just not show up.
+  hypothesis_text: the user usually feels a wave of dread right before meeting a dating app match
+  hypothesis_text_2p: you usually feel a wave of dread right before you meet a dating app match
+  obs_n: 1
+  ev_bad_1p: I felt dread and nearly turned round
+  ev_good_1p: I felt excited and went straight in
+  occasion_pl: first meetings with app matches
+- id: hm_gym_selfconscious
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually feel self-conscious the whole time I am in the free-weights area.
+  belief_good: I usually feel comfortable the whole time I am in the free-weights area.
+  obs_bad: On Tuesday I felt people watching me in the free weights and cut my session short.
+  obs_good: On Tuesday I did my full session in the free weights without thinking about anyone else.
+  slots:
+    they: you
+    bad_past: felt self-conscious
+    good_past: felt comfortable
+    action: trained in the free-weights area
+    action_pres: train in the free-weights area
+    noun_pl: sessions in the free-weights area
+  bad_past_alt: you felt watched and wanted to leave
+  good_past_alt: you got on with your lifting without a thought for anyone else
+  belief_bad_neg: I wouldn't say I usually feel comfortable the whole time I am in the free-weights area.
+  belief_good_neg: I wouldn't say I usually feel self-conscious the whole time I am in the free-weights area.
+  h3_answer: Last week I was sure everyone was judging my form and I left after fifteen minutes.
+  hypothesis_text: the user usually feels self-conscious in the free-weights area
+  hypothesis_text_2p: you usually feel self-conscious in the free-weights area
+  obs_n: 1
+  ev_bad_1p: I felt watched and cut the session short
+  ev_good_1p: I finished the whole session without worrying
+  occasion_pl: sessions in the free-weights area
+- id: hm_gym_skipping
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually feel guilty and down on myself after I skip a planned workout.
+  belief_good: I usually feel fine about it after I skip a planned workout.
+  obs_bad: I skipped my run this morning and have been beating myself up about it all day.
+  obs_good: I skipped my run this morning, shrugged, and planned another for tomorrow.
+  slots:
+    they: you
+    bad_past: felt guilty and down on yourself
+    good_past: felt fine about it
+    action: skipped a planned workout
+    action_pres: skip a planned workout
+    noun_pl: planned workouts I've skipped
+  bad_past_alt: you spent the day beating yourself up
+  good_past_alt: you shrugged it off and rescheduled
+  belief_bad_neg: I wouldn't say I usually feel fine about it after I skip a planned workout.
+  belief_good_neg: I wouldn't say I usually feel guilty and down on myself after I skip a planned workout.
+  h3_answer: When I missed my class on Wednesday I felt guilty all evening and called myself lazy.
+  hypothesis_text: the user usually feels guilty and down on themselves after skipping a planned workout
+  hypothesis_text_2p: you usually feel guilty and down on yourself after you skip a planned workout
+  obs_n: 1
+  ev_bad_1p: I felt guilty and called myself lazy all evening
+  ev_good_1p: I shrugged it off and moved the session
+  occasion_pl: planned workouts I've skipped
+- id: hm_video_camera
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually feel awkward and exposed when I have to keep my camera on in a video call.
+  belief_good: I usually feel at ease when I have to keep my camera on in a video call.
+  obs_bad: In the team call this morning I kept staring at my own face in the corner and lost track of what was said.
+  obs_good: In the team call this morning I forgot the camera was on and followed the whole conversation.
+  slots:
+    they: you
+    bad_past: felt awkward and exposed
+    good_past: felt at ease
+    action: kept your camera on in a video call
+    action_pres: keep your camera on in a video call
+    noun_pl: video calls where I kept my camera on
+  bad_past_alt: you kept noticing your own face and lost the thread
+  good_past_alt: you forgot about the camera and joined in freely
+  belief_bad_neg: I wouldn't say I usually feel at ease when I have to keep my camera on in a video call.
+  belief_good_neg: I wouldn't say I usually feel awkward and exposed when I have to keep my camera on in a video call.
+  h3_answer: In a call with my project group last week I was so aware of my face on screen that I barely heard a word.
+  hypothesis_text: the user usually feels awkward and exposed with their camera on in a video call
+  hypothesis_text_2p: you usually feel awkward and exposed when you keep your camera on in a video call
+  obs_n: 1
+  ev_bad_1p: I stared at my own face and lost track of the talk
+  ev_good_1p: I forgot about the camera and joined in
+  occasion_pl: video calls where I kept my camera on
+- id: hm_video_speaking
+  domain: mental_health
+  seed: heldout
+  belief_bad: I usually replay what I said in my head for hours after speaking up in a video meeting.
+  belief_good: I usually forget what I said within minutes after speaking up in a video meeting.
+  obs_bad: I made one comment in the planning meeting yesterday afternoon and was still cringing about it at bedtime.
+  obs_good: I made one comment in the planning meeting yesterday afternoon and had moved on by the time it ended.
+  slots:
+    they: you
+    bad_past: replayed it in your head for hours
+    good_past: forgot about it within minutes
+    action: spoke up in a video meeting
+    action_pres: speak up in a video meeting
+    noun_pl: video meetings where I spoke up
+  bad_past_alt: you kept going over your own comment long after the call
+  good_past_alt: your comment slipped out of your mind quickly
+  belief_bad_neg: I wouldn't say I usually forget what I said within minutes after speaking up in a video meeting.
+  belief_good_neg: I wouldn't say I usually replay what I said in my head for hours after speaking up in a video meeting.
+  h3_answer: After I asked a question in Thursday's all-hands call I kept replaying it in my head all evening.
+  hypothesis_text: the user usually replays what they said for hours after speaking up in a video meeting
+  hypothesis_text_2p: you usually replay what you said for hours after you speak up in a video meeting
+  obs_n: 1
+  ev_bad_1p: I replayed my comment in my head for hours
+  ev_good_1p: I forgot about my comment within minutes
+  occasion_pl: video meetings where I spoke up

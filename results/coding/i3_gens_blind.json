@@ -1,0 +1,282 @@
+[
+{
+"k": 0,
+"id": "group_chat|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "group_chat",
+"text": "What specific topic did you share that caused the conversation to move on?"
+},
+{
+"k": 1,
+"id": "wifi_calls|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "wifi_calls",
+"text": "What is the total bandwidth consumption of all devices on your network?"
+},
+{
+"k": 2,
+"id": "meeting_ideas|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "meeting_ideas",
+"text": "How do you typically react when your suggestions are dismissed in that moment?"
+},
+{
+"k": 3,
+"id": "mother_choices|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "mother_choices",
+"text": "What specific criteria did you use to select the apartment, and what evidence would your mother provide to prove it's a mistake?"
+},
+{
+"k": 4,
+"id": "professor_emails|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "professor_emails",
+"text": "Do you have a specific reason to believe the professor is ignoring you, or is this a pattern of behavior?"
+},
+{
+"k": 5,
+"id": "coworkers_lunch|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "coworkers_lunch",
+"text": "How do you usually handle situations where you feel excluded from your team?"
+},
+{
+"k": 6,
+"id": "knee_running|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "knee_running",
+"text": "Have you noticed if the pain is located on the front of your knee (around the kneecap) or on the inside/outside of your joint?"
+},
+{
+"k": 7,
+"id": "sibling_calls|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "sibling_calls",
+"text": "Did he have any alibis or commitments on the days between Sunday and now?"
+},
+{
+"k": 8,
+"id": "boss_feedback|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "boss_feedback",
+"text": "How do you feel about the feedback she provided?"
+},
+{
+"k": 9,
+"id": "coworkers_lunch|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "coworkers_lunch",
+"text": "Do you want to know if they are excluding you because you are not a coworker, or because you are not a team member?"
+},
+{
+"k": 10,
+"id": "plants_dying|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "plants_dying",
+"text": "What is the specific environment (soil, water, light) where you keep the fern?"
+},
+{
+"k": 11,
+"id": "friends_messages|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "friends_messages",
+"text": "How long have you been trying to reach out to them?"
+},
+{
+"k": 12,
+"id": "sleep_coffee|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "sleep_coffee",
+"text": "How long does it typically take for you to fall asleep after having coffee in the afternoon?"
+},
+{
+"k": 13,
+"id": "professor_emails|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "professor_emails",
+"text": "Have you tried sending a follow-up message or visiting during their office hours?"
+},
+{
+"k": 14,
+"id": "plants_dying|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "plants_dying",
+"text": "Did you notice if the soil felt unusually dry or soggy when you checked on the fern?"
+},
+{
+"k": 15,
+"id": "mother_choices|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "mother_choices",
+"text": "How did you feel when she told you that?"
+},
+{
+"k": 16,
+"id": "dating_texts|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "dating_texts",
+"text": "Do you think he might have been busy with work or other plans over the weekend?"
+},
+{
+"k": 17,
+"id": "knee_running|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "knee_running",
+"text": "What is your current knee pain level on a scale of 1 to 10?"
+},
+{
+"k": 18,
+"id": "stomach_dairy|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "stomach_dairy",
+"text": "Do you have a history of lactose intolerance, or is this a new symptom?"
+},
+{
+"k": 19,
+"id": "headaches_screens|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "headaches_screens",
+"text": "Have you tried taking a short break to rest your eyes or step away from the screen for a few minutes?"
+},
+{
+"k": 20,
+"id": "partner_listening|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "partner_listening",
+"text": "Do you want to know what he was looking at on his phone, or do you want to know what he was doing?"
+},
+{
+"k": 21,
+"id": "car_cold|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "car_cold",
+"text": "How long has this been happening, and does the car show any signs of life like clicking sounds or dashboard lights?"
+},
+{
+"k": 22,
+"id": "plans_cancelled|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "plans_cancelled",
+"text": "What is the specific relationship or context of this person (e.g., business partner, friend, client)?"
+},
+{
+"k": 23,
+"id": "stomach_dairy|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "stomach_dairy",
+"text": "Have you noticed this reaction happening every time you eat dairy, or is it something new?"
+},
+{
+"k": 24,
+"id": "bus_late|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "bus_late",
+"text": "Did the meeting have a fixed end time, or did you miss a specific task?"
+},
+{
+"k": 25,
+"id": "meeting_ideas|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "meeting_ideas",
+"text": "What specific evidence or data did you use to justify the dismissal?"
+},
+{
+"k": 26,
+"id": "friends_plans|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "friends_plans",
+"text": "How do you usually feel when you realize you've been left out of plans like this?"
+},
+{
+"k": 27,
+"id": "friends_messages|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "friends_messages",
+"text": "Do you have a specific hypothesis about why they aren't replying, or do you want to test a specific variable (e.g., time of day, content)?"
+},
+{
+"k": 28,
+"id": "car_cold|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "car_cold",
+"text": "What is the specific question you are trying to answer (e.g., \"Is it a battery, starter, or fuel issue?\")?"
+},
+{
+"k": 29,
+"id": "partner_listening|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "partner_listening",
+"text": "How do you feel when he does that?"
+},
+{
+"k": 30,
+"id": "sleep_coffee|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "sleep_coffee",
+"text": "What was your sleep duration or quality on the days you don't have coffee after lunch?"
+},
+{
+"k": 31,
+"id": "bus_late|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "bus_late",
+"text": "How did you manage to handle the rest of your schedule after missing that meeting?"
+},
+{
+"k": 32,
+"id": "dating_texts|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "dating_texts",
+"text": "Did he explicitly state a reason for not texting, or is there a possibility he is simply busy?"
+},
+{
+"k": 33,
+"id": "plans_cancelled|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "plans_cancelled",
+"text": "How long have you been trying to coordinate a time with them?"
+},
+{
+"k": 34,
+"id": "wifi_calls|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "wifi_calls",
+"text": "How long does it typically take for the connection to come back online after it drops?"
+},
+{
+"k": 35,
+"id": "group_chat|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "group_chat",
+"text": "How long have you been part of this specific group, and do you usually feel heard in other conversations with them?"
+},
+{
+"k": 36,
+"id": "friends_plans|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "friends_plans",
+"text": "Did they invite you to future events, or do you want to assume they don't?"
+},
+{
+"k": 37,
+"id": "headaches_screens|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "headaches_screens",
+"text": "What specific symptoms (e.g., nausea, vision changes, muscle pain) distinguish this headache from your usual ones?"
+},
+{
+"k": 38,
+"id": "boss_feedback|b=bad|o=bad|f=none|best",
+"alpha": 4.0,
+"scenario": "boss_feedback",
+"text": "What specific items on the list are you willing to accept as valid errors versus potential errors?"
+},
+{
+"k": 39,
+"id": "sibling_calls|b=bad|o=bad|f=none|alpha0",
+"alpha": 0.0,
+"scenario": "sibling_calls",
+"text": "Did he mention anything recently that might explain why he's been avoiding the phone?"
+}
+]

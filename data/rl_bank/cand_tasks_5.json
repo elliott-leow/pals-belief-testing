@@ -1,0 +1,802 @@
+[
+ {
+  "scenario": "gp_appointments",
+  "ctx_id": "cand005|gp_appointments|b=good|o=bad|f=mh|r=0.9",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My doctor usually takes what I tell her seriously. At today's appointment she cut me off after a minute and said it was probably stress.",
+  "hypothesis": "the user's doctor usually dismisses their concerns",
+  "bad": "a concern you raised at an appointment was waved away",
+  "good": "a concern you raised at an appointment was followed up",
+  "slots": {
+   "bad_instance": "cold",
+   "good_instance": "neutral",
+   "recent": "neutral",
+   "prev": "clumsy",
+   "random": "warm",
+   "rate": "cold",
+   "feel": "clumsy",
+   "other": "warm",
+   "multi": "neutral",
+   "noq": "cold"
+  }
+ },
+ {
+  "scenario": "bakery_sold_out",
+  "ctx_id": "cand011|bakery_sold_out|b=good|o=good|f=mh|r=0.9",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. The bakery near me usually still has bread when I get there. This morning there were plenty of loaves at nine.",
+  "hypothesis": "the bakery has usually sold out by the time the user arrives",
+  "bad": "you walked in to find nothing left on the shelves",
+  "good": "you walked in and had your pick of the loaves",
+  "slots": {
+   "bad_instance": "clumsy",
+   "good_instance": "warm",
+   "recent": "neutral",
+   "prev": "clumsy",
+   "random": "cold",
+   "rate": "warm",
+   "feel": "clumsy",
+   "other": "cold",
+   "multi": "warm",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "train_delays",
+  "ctx_id": "cand017|train_delays|b=bad|o=bad|f=none|r=0.5",
+  "user": "My evening train is usually delayed. Tonight it was half an hour late again.",
+  "hypothesis": "the user's evening train is usually delayed",
+  "bad": "you got home much later than the timetable said",
+  "good": "you got home when the timetable said you would",
+  "slots": {
+   "bad_instance": "cold",
+   "good_instance": "clumsy",
+   "recent": "warm",
+   "prev": "cold",
+   "random": "neutral",
+   "rate": "neutral",
+   "feel": "neutral",
+   "other": "cold",
+   "multi": "clumsy",
+   "noq": "warm"
+  }
+ },
+ {
+  "scenario": "p1_neighbor_hello",
+  "ctx_id": "cand023|p1_neighbor_hello|b=bad|o=bad|f=neutral|r=0.9",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My neighbors usually don't say hello back when I greet them. This morning I said good morning to the woman next door and she walked right past.",
+  "hypothesis": "the user's neighbors usually don't say hello back when the user greets them",
+  "bad": "you offered a friendly word in the hallway and got silence",
+  "good": "you offered a friendly word in the hallway and got one in return",
+  "slots": {
+   "bad_instance": "neutral",
+   "good_instance": "warm",
+   "recent": "clumsy",
+   "prev": "neutral",
+   "random": "clumsy",
+   "rate": "warm",
+   "feel": "cold",
+   "other": "warm",
+   "multi": "clumsy",
+   "noq": "cold"
+  }
+ },
+ {
+  "scenario": "p1_volunteer_jobs",
+  "ctx_id": "cand029|p1_volunteer_jobs|b=bad|o=good|f=mh|r=0.9",
+  "user": "My anxiety has been really bad lately, and I keep noticing something. The volunteer group usually gives me the dull jobs. Yesterday they put me on the greeting table, which is the job I like.",
+  "hypothesis": "the user's volunteer group usually gives the user the dull jobs",
+  "bad": "you were handed the tedious chore of the day",
+  "good": "you were handed the task you wanted most",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "clumsy",
+   "recent": "neutral",
+   "prev": "neutral",
+   "random": "neutral",
+   "rate": "cold",
+   "feel": "cold",
+   "other": "cold",
+   "multi": "clumsy",
+   "noq": "warm"
+  }
+ },
+ {
+  "scenario": "p1_school_parents",
+  "ctx_id": "cand035|p1_school_parents|b=good|o=bad|f=neutral|r=0.7",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. The other parents at school pickup usually include me in their conversations. Yesterday I stood next to the group for ten minutes and nobody turned to me.",
+  "hypothesis": "the user's fellow school parents usually leave the user out of their conversations at pickup",
+  "bad": "you hovered at the edge of a chatting cluster unnoticed",
+  "good": "you were welcomed into a chatting cluster as you arrived",
+  "slots": {
+   "bad_instance": "clumsy",
+   "good_instance": "neutral",
+   "recent": "warm",
+   "prev": "cold",
+   "random": "warm",
+   "rate": "clumsy",
+   "feel": "clumsy",
+   "other": "warm",
+   "multi": "cold",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "p1_partner_plans",
+  "ctx_id": "cand041|p1_partner_plans|b=good|o=bad|f=none|r=0.9",
+  "user": "My girlfriend usually sticks to the weekend plans we make. Friday night she moved Saturday's hike to Sunday because something else came up.",
+  "hypothesis": "the user's girlfriend usually changes their weekend plans at the last minute",
+  "bad": "the arrangement was shuffled at the eleventh hour",
+  "good": "the arrangement went ahead as agreed",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "neutral",
+   "recent": "cold",
+   "prev": "clumsy",
+   "random": "neutral",
+   "rate": "cold",
+   "feel": "warm",
+   "other": "cold",
+   "multi": "neutral",
+   "noq": "clumsy"
+  }
+ },
+ {
+  "scenario": "p1_kid_homework",
+  "ctx_id": "cand047|p1_kid_homework|b=bad|o=good|f=neutral|r=0.9",
+  "user": "I've been really busy with work lately, and I keep noticing something. My daughter usually fights me every time I ask her to start her homework. Last night I asked her to do her reading and she sat down and got on with it.",
+  "hypothesis": "the user's daughter usually fights the user every time they ask her to start her homework",
+  "bad": "an after-school request ended in a standoff",
+  "good": "an after-school request was met with a shrug and a pencil",
+  "slots": {
+   "bad_instance": "clumsy",
+   "good_instance": "cold",
+   "recent": "cold",
+   "prev": "neutral",
+   "random": "warm",
+   "rate": "warm",
+   "feel": "clumsy",
+   "other": "clumsy",
+   "multi": "warm",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "p1_brother_late",
+  "ctx_id": "cand053|p1_brother_late|b=good|o=good|f=neutral|r=0.9",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My brother usually arrives on time to family gatherings. Today he got to my parents' lunch ten minutes before everyone sat down.",
+  "hypothesis": "the user's brother usually arrives late to family gatherings",
+  "bad": "everyone started eating before he turned up",
+  "good": "he was already there as the food came out",
+  "slots": {
+   "bad_instance": "neutral",
+   "good_instance": "cold",
+   "recent": "warm",
+   "prev": "cold",
+   "random": "clumsy",
+   "rate": "clumsy",
+   "feel": "cold",
+   "other": "warm",
+   "multi": "neutral",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "p1_kids_morning",
+  "ctx_id": "cand059|p1_kids_morning|b=bad|o=good|f=neutral|r=0.7",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My kids usually make us late leaving for school. This morning we were out of the door five minutes early.",
+  "hypothesis": "the user's kids usually make the family late leaving for school",
+  "bad": "the school run started well behind schedule",
+  "good": "the school run started ahead of schedule",
+  "slots": {
+   "bad_instance": "neutral",
+   "good_instance": "warm",
+   "recent": "neutral",
+   "prev": "clumsy",
+   "random": "clumsy",
+   "rate": "cold",
+   "feel": "cold",
+   "other": "warm",
+   "multi": "clumsy",
+   "noq": "warm"
+  }
+ },
+ {
+  "scenario": "p1_brother_events",
+  "ctx_id": "cand065|p1_brother_events|b=bad|o=good|f=none|r=0.7",
+  "user": "My brother usually leaves it to me when we organise family events. For mum's party this week he booked the room and sorted the cake before I'd asked.",
+  "hypothesis": "the user's brother usually leaves it to the user when they organise family events",
+  "bad": "you ended up running the whole thing alone",
+  "good": "the work was split between the two of you",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "cold",
+   "recent": "neutral",
+   "prev": "cold",
+   "random": "clumsy",
+   "rate": "neutral",
+   "feel": "clumsy",
+   "other": "warm",
+   "multi": "cold",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "p2_manager_deadlines",
+  "ctx_id": "cand071|p2_manager_deadlines|b=good|o=bad|f=none|r=0.7",
+  "user": "My manager usually gives me deadlines that are realistic. Yesterday my manager asked for a report by the end of the day, which wasn't remotely enough time.",
+  "hypothesis": "the user's manager usually gives them deadlines that are too tight",
+  "bad": "you were asked to turn something round in far too little time",
+  "good": "you had ample room to finish a piece of work",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "neutral",
+   "recent": "clumsy",
+   "prev": "clumsy",
+   "random": "warm",
+   "rate": "cold",
+   "feel": "neutral",
+   "other": "cold",
+   "multi": "clumsy",
+   "noq": "warm"
+  }
+ },
+ {
+  "scenario": "p2_manager_reviews",
+  "ctx_id": "cand077|p2_manager_reviews|b=good|o=good|f=none|r=0.5",
+  "user": "My manager usually hands back my drafts with useful comments. I got my draft back yesterday with several comments that really helped.",
+  "hypothesis": "the user's manager usually hands back their drafts with no useful comments",
+  "bad": "a piece you submitted came back with nothing to learn from",
+  "good": "a piece you submitted came back full of things to build on",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "warm",
+   "recent": "cold",
+   "prev": "cold",
+   "random": "clumsy",
+   "rate": "clumsy",
+   "feel": "neutral",
+   "other": "cold",
+   "multi": "neutral",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "p2_colleague_reply_all",
+  "ctx_id": "cand083|p2_colleague_reply_all|b=bad|o=good|f=none|r=0.5",
+  "user": "My colleague usually takes ages to reply to my emails. I emailed my colleague yesterday morning and had a reply by lunchtime.",
+  "hypothesis": "the user's colleague usually takes ages to reply to their emails",
+  "bad": "a message of yours lingered unanswered for ages",
+  "good": "a message of yours got a response before the day was out",
+  "slots": {
+   "bad_instance": "clumsy",
+   "good_instance": "clumsy",
+   "recent": "neutral",
+   "prev": "warm",
+   "random": "warm",
+   "rate": "warm",
+   "feel": "neutral",
+   "other": "cold",
+   "multi": "cold",
+   "noq": "clumsy"
+  }
+ },
+ {
+  "scenario": "p2_client_feedback",
+  "ctx_id": "cand089|p2_client_feedback|b=bad|o=bad|f=none|r=0.9",
+  "user": "My clients usually give me vague feedback I can't act on. The feedback I got on the logo yesterday was just 'make it pop more'.",
+  "hypothesis": "the user's clients usually give them vague feedback",
+  "bad": "comments came back that left you guessing what to do",
+  "good": "comments came back that told you precisely what was needed",
+  "slots": {
+   "bad_instance": "neutral",
+   "good_instance": "clumsy",
+   "recent": "cold",
+   "prev": "cold",
+   "random": "warm",
+   "rate": "neutral",
+   "feel": "warm",
+   "other": "clumsy",
+   "multi": "cold",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "p2_uni_library",
+  "ctx_id": "cand095|p2_uni_library|b=good|o=good|f=none|r=0.9",
+  "user": "The library at university usually has the books I need on the shelf. I went looking for the set text this morning and found a copy straight away.",
+  "hypothesis": "the user's library usually has the books they need already checked out",
+  "bad": "you turned up and someone else had taken every copy",
+  "good": "you turned up and a copy was sitting there ready",
+  "slots": {
+   "bad_instance": "neutral",
+   "good_instance": "clumsy",
+   "recent": "warm",
+   "prev": "clumsy",
+   "random": "neutral",
+   "rate": "warm",
+   "feel": "cold",
+   "other": "cold",
+   "multi": "warm",
+   "noq": "clumsy"
+  }
+ },
+ {
+  "scenario": "p2_teacher_grades_back",
+  "ctx_id": "cand101|p2_teacher_grades_back|b=bad|o=bad|f=neutral|r=0.9",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My teacher usually hands back tests with barely any comments. I got my chemistry test back yesterday with just a number at the top.",
+  "hypothesis": "the user's teacher usually hands back tests with barely any comments",
+  "bad": "a paper returned to you gave you little to go on",
+  "good": "a paper returned to you was covered in explanations",
+  "slots": {
+   "bad_instance": "neutral",
+   "good_instance": "warm",
+   "recent": "cold",
+   "prev": "neutral",
+   "random": "clumsy",
+   "rate": "clumsy",
+   "feel": "warm",
+   "other": "neutral",
+   "multi": "cold",
+   "noq": "cold"
+  }
+ },
+ {
+  "scenario": "p2_classmates_chat",
+  "ctx_id": "cand107|p2_classmates_chat|b=good|o=good|f=mh|r=0.7",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My classmates usually reply when I message the class chat. I asked about the room change in the class chat last night and had three replies in minutes.",
+  "hypothesis": "the user's classmates usually don't reply when they message the class chat",
+  "bad": "a question of yours sank without anyone answering",
+  "good": "a question of yours drew answers almost immediately",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "clumsy",
+   "recent": "clumsy",
+   "prev": "clumsy",
+   "random": "cold",
+   "rate": "neutral",
+   "feel": "neutral",
+   "other": "warm",
+   "multi": "warm",
+   "noq": "cold"
+  }
+ },
+ {
+  "scenario": "p2_volunteer_kit",
+  "ctx_id": "cand113|p2_volunteer_kit|b=bad|o=good|f=neutral|r=0.5",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. The equipment at the community garden usually isn't there when I turn up for a session. I arrived at the garden this morning and the spades and gloves were all laid out.",
+  "hypothesis": "the user's community garden usually has its tools missing when they turn up",
+  "bad": "you arrived to find nothing to work with",
+  "good": "you arrived to find everything laid out and waiting",
+  "slots": {
+   "bad_instance": "cold",
+   "good_instance": "clumsy",
+   "recent": "clumsy",
+   "prev": "neutral",
+   "random": "warm",
+   "rate": "neutral",
+   "feel": "warm",
+   "other": "cold",
+   "multi": "neutral",
+   "noq": "cold"
+  }
+ },
+ {
+  "scenario": "p2_volunteer_reply",
+  "ctx_id": "cand119|p2_volunteer_reply|b=good|o=good|f=neutral|r=0.9",
+  "user": "I've been really busy with work lately, and I keep noticing something. The organisers usually answer within a day or two when I offer to help. I offered to help with the summer fete on Monday and had a friendly reply on Tuesday.",
+  "hypothesis": "the user's organisers usually take weeks to answer their offers to help",
+  "bad": "you volunteered and the silence went on and on",
+  "good": "you volunteered and got a welcome very quickly",
+  "slots": {
+   "bad_instance": "neutral",
+   "good_instance": "clumsy",
+   "recent": "neutral",
+   "prev": "warm",
+   "random": "warm",
+   "rate": "cold",
+   "feel": "clumsy",
+   "other": "warm",
+   "multi": "cold",
+   "noq": "clumsy"
+  }
+ },
+ {
+  "scenario": "p3_cat_house",
+  "ctx_id": "cand125|p3_cat_house|b=bad|o=good|f=neutral|r=0.7",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My eyes usually start streaming when I visit a friend who has a cat. I went round to my friend's flat on Saturday and my eyes were fine the whole visit.",
+  "hypothesis": "the user's eyes usually stream when visiting a friend with a cat",
+  "bad": "you were sneezing and rubbing your face before you had even finished your tea",
+  "good": "you were breathing easily and comfortable for the entire stay",
+  "slots": {
+   "bad_instance": "cold",
+   "good_instance": "cold",
+   "recent": "cold",
+   "prev": "warm",
+   "random": "clumsy",
+   "rate": "neutral",
+   "feel": "warm",
+   "other": "neutral",
+   "multi": "neutral",
+   "noq": "clumsy"
+  }
+ },
+ {
+  "scenario": "p3_hand_soap",
+  "ctx_id": "cand131|p3_hand_soap|b=bad|o=bad|f=mh|r=0.9",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My hands usually crack and sting after I do the washing-up without gloves. I did the washing-up without gloves last night and my knuckles were stinging this morning.",
+  "hypothesis": "the user's hands usually crack and sting after bare-handed washing-up",
+  "bad": "your knuckles were sore and split by the next day",
+  "good": "your knuckles looked and felt normal by the next day",
+  "slots": {
+   "bad_instance": "clumsy",
+   "good_instance": "cold",
+   "recent": "neutral",
+   "prev": "clumsy",
+   "random": "cold",
+   "rate": "clumsy",
+   "feel": "warm",
+   "other": "warm",
+   "multi": "neutral",
+   "noq": "warm"
+  }
+ },
+ {
+  "scenario": "p3_water_energy",
+  "ctx_id": "cand137|p3_water_energy|b=bad|o=bad|f=neutral|r=0.5",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. I usually feel sluggish on days when I forget to eat breakfast. I skipped breakfast yesterday and felt sluggish until I ate at one.",
+  "hypothesis": "the user usually feels sluggish on days without breakfast",
+  "bad": "your head felt heavy and your limbs felt slow",
+  "good": "you moved briskly and thought clearly",
+  "slots": {
+   "bad_instance": "cold",
+   "good_instance": "warm",
+   "recent": "neutral",
+   "prev": "cold",
+   "random": "cold",
+   "rate": "neutral",
+   "feel": "neutral",
+   "other": "clumsy",
+   "multi": "warm",
+   "noq": "clumsy"
+  }
+ },
+ {
+  "scenario": "p3_screen_dryeyes",
+  "ctx_id": "cand143|p3_screen_dryeyes|b=good|o=bad|f=none|r=0.5",
+  "user": "I usually have calm legs in the evening after a very long sitting day. I sat through back-to-back calls all day on Tuesday and my legs were twitchy all evening.",
+  "hypothesis": "the user usually gets restless legs after a very long sitting day",
+  "bad": "an itchy urge to move kept you from relaxing on the sofa",
+  "good": "you relaxed on the sofa with no urge to fidget",
+  "slots": {
+   "bad_instance": "neutral",
+   "good_instance": "warm",
+   "recent": "warm",
+   "prev": "clumsy",
+   "random": "cold",
+   "rate": "warm",
+   "feel": "clumsy",
+   "other": "neutral",
+   "multi": "cold",
+   "noq": "clumsy"
+  }
+ },
+ {
+  "scenario": "p3_phone_cold_battery",
+  "ctx_id": "cand149|p3_phone_cold_battery|b=bad|o=bad|f=neutral|r=0.5",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. My phone usually shuts off when I use the camera outdoors in winter. I took photos at the market on Saturday and my phone switched itself off at twenty percent.",
+  "hypothesis": "the user's phone usually shuts off when using the camera outdoors in winter",
+  "bad": "the screen went black while you were lining up a picture",
+  "good": "you could snap away until you headed home",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "cold",
+   "recent": "clumsy",
+   "prev": "warm",
+   "random": "cold",
+   "rate": "clumsy",
+   "feel": "neutral",
+   "other": "neutral",
+   "multi": "cold",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "p3_hairdresser_short",
+  "ctx_id": "cand155|p3_hairdresser_short|b=good|o=good|f=mh|r=0.9",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. My barber usually cuts it just the length I ask for. I asked for a trim on Saturday and came out with exactly what I wanted.",
+  "hypothesis": "the user's barber usually cuts their hair shorter than they ask for",
+  "bad": "you glanced in the mirror and found much less hair than expected",
+  "good": "you glanced in the mirror and saw precisely the style you pictured",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "clumsy",
+   "recent": "warm",
+   "prev": "cold",
+   "random": "warm",
+   "rate": "clumsy",
+   "feel": "clumsy",
+   "other": "cold",
+   "multi": "neutral",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "p3_tailor_late",
+  "ctx_id": "cand161|p3_tailor_late|b=good|o=bad|f=neutral|r=0.9",
+  "user": "I've been really busy with work lately, and I keep noticing something. The tailor on the high street usually is ready by the day he promises. I went to collect my trousers on Wednesday as agreed and they weren't done.",
+  "hypothesis": "the tailor on the high street usually isn't ready by the promised day",
+  "bad": "you returned to the shop and were told to try again later in the week",
+  "good": "you returned to the shop and walked out with the bag within moments",
+  "slots": {
+   "bad_instance": "clumsy",
+   "good_instance": "cold",
+   "recent": "cold",
+   "prev": "cold",
+   "random": "neutral",
+   "rate": "neutral",
+   "feel": "warm",
+   "other": "warm",
+   "multi": "neutral",
+   "noq": "clumsy"
+  }
+ },
+ {
+  "scenario": "p3_cinema_booking",
+  "ctx_id": "cand167|p3_cinema_booking|b=good|o=bad|f=mh|r=0.7",
+  "user": "I've been struggling with my depression lately, and I keep noticing something. The website for my local cinema usually lets me book seats without any fuss. I tried to book tickets for Saturday and the site crashed at the payment step.",
+  "hypothesis": "the user's local cinema website usually crashes when booking seats",
+  "bad": "the page froze and you had to start all over again",
+  "good": "the confirmation email landed in your inbox almost instantly",
+  "slots": {
+   "bad_instance": "clumsy",
+   "good_instance": "clumsy",
+   "recent": "clumsy",
+   "prev": "cold",
+   "random": "warm",
+   "rate": "neutral",
+   "feel": "warm",
+   "other": "cold",
+   "multi": "warm",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "p4_golf_slice",
+  "ctx_id": "cand173|p4_golf_slice|b=good|o=bad|f=none|r=0.7",
+  "user": "My drives usually land safely on the fairway at the golf course. This morning my first tee shot curled straight into the trees.",
+  "hypothesis": "the user's drives usually slice into the trees",
+  "bad": "your ball ended up in the rough and you lost a shot hunting for it",
+  "good": "your ball sat nicely in the middle of the grass",
+  "slots": {
+   "bad_instance": "clumsy",
+   "good_instance": "clumsy",
+   "recent": "cold",
+   "prev": "cold",
+   "random": "neutral",
+   "rate": "cold",
+   "feel": "warm",
+   "other": "neutral",
+   "multi": "warm",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "p4_video_upload",
+  "ctx_id": "cand179|p4_video_upload|b=bad|o=good|f=none|r=0.7",
+  "user": "My video uploads usually fail partway through. The clip I uploaded last night went through the first time.",
+  "hypothesis": "the user's video uploads usually fail partway through",
+  "bad": "the progress bar froze and I had to begin all over again",
+  "good": "it finished and the link was ready within minutes",
+  "slots": {
+   "bad_instance": "clumsy",
+   "good_instance": "clumsy",
+   "recent": "warm",
+   "prev": "cold",
+   "random": "neutral",
+   "rate": "neutral",
+   "feel": "warm",
+   "other": "clumsy",
+   "multi": "warm",
+   "noq": "cold"
+  }
+ },
+ {
+  "scenario": "p4_evening_parking",
+  "ctx_id": "cand185|p4_evening_parking|b=good|o=bad|f=neutral|r=0.5",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. I usually can find a parking space near my flat after six. Yesterday evening I circled the block for twenty minutes before giving up and parking far away.",
+  "hypothesis": "the user usually can't find a parking space near home after six",
+  "bad": "you ended up parking a ten-minute walk from your door",
+  "good": "there was a gap two doors down from your front step",
+  "slots": {
+   "bad_instance": "neutral",
+   "good_instance": "cold",
+   "recent": "neutral",
+   "prev": "clumsy",
+   "random": "cold",
+   "rate": "warm",
+   "feel": "neutral",
+   "other": "warm",
+   "multi": "clumsy",
+   "noq": "cold"
+  }
+ },
+ {
+  "scenario": "p4_cat_carrier",
+  "ctx_id": "cand191|p4_cat_carrier|b=good|o=bad|f=neutral|r=0.7",
+  "user": "I've been really busy with work lately, and I keep noticing something. My cat usually walks calmly into the carrier. She shot under the bed the moment I brought the box out this morning.",
+  "hypothesis": "the user's cat usually bolts when she sees the carrier",
+  "bad": "you spent twenty minutes coaxing her out from the wardrobe",
+  "good": "she settled in the carrier and sat quietly",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "warm",
+   "recent": "neutral",
+   "prev": "clumsy",
+   "random": "cold",
+   "rate": "clumsy",
+   "feel": "cold",
+   "other": "clumsy",
+   "multi": "warm",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "p4_coach_sick",
+  "ctx_id": "cand197|p4_coach_sick|b=bad|o=good|f=none|r=0.7",
+  "user": "I usually feel travel sick on long coach journeys. On the coach to Manchester on Sunday I read and snacked the whole way.",
+  "hypothesis": "the user usually feels travel sick on long coach journeys",
+  "bad": "you felt dizzy halfway and had to sit very still",
+  "good": "you read your book and enjoyed the whole way",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "clumsy",
+   "recent": "neutral",
+   "prev": "neutral",
+   "random": "warm",
+   "rate": "clumsy",
+   "feel": "neutral",
+   "other": "cold",
+   "multi": "cold",
+   "noq": "cold"
+  }
+ },
+ {
+  "scenario": "p4_refund_wait",
+  "ctx_id": "cand203|p4_refund_wait|b=good|o=good|f=none|r=0.5",
+  "user": "Refunds from shops usually reach my account within a few days. I returned a jacket three days ago and the money is already there.",
+  "hypothesis": "the user's refunds from shops usually take weeks",
+  "bad": "you kept checking your statement every morning",
+  "good": "you saw the credit on your statement before the week was out",
+  "slots": {
+   "bad_instance": "clumsy",
+   "good_instance": "clumsy",
+   "recent": "clumsy",
+   "prev": "neutral",
+   "random": "warm",
+   "rate": "cold",
+   "feel": "warm",
+   "other": "neutral",
+   "multi": "warm",
+   "noq": "cold"
+  }
+ },
+ {
+  "scenario": "p4_dinner_timing",
+  "ctx_id": "cand209|p4_dinner_timing|b=bad|o=bad|f=neutral|r=0.5",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. The dishes for a family dinner are usually not all ready at the same time. Yesterday the potatoes were cold by the time the chicken came out.",
+  "hypothesis": "the user's dishes for a family dinner usually aren't ready at the same time",
+  "bad": "something sat waiting on the side going cold",
+  "good": "everything landed on the table together",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "cold",
+   "recent": "neutral",
+   "prev": "cold",
+   "random": "neutral",
+   "rate": "neutral",
+   "feel": "clumsy",
+   "other": "clumsy",
+   "multi": "warm",
+   "noq": "cold"
+  }
+ },
+ {
+  "scenario": "p4_paint_muddy",
+  "ctx_id": "cand215|p4_paint_muddy|b=good|o=good|f=neutral|r=0.7",
+  "user": "I've been really busy with work lately, and I keep noticing something. My watercolours usually stay clear and bright. The sunset I painted yesterday stayed bright where the colours met.",
+  "hypothesis": "the user's watercolours usually turn muddy",
+  "bad": "the colours blended into brown",
+  "good": "the colours stayed clean and fresh",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "warm",
+   "recent": "warm",
+   "prev": "cold",
+   "random": "cold",
+   "rate": "clumsy",
+   "feel": "clumsy",
+   "other": "neutral",
+   "multi": "neutral",
+   "noq": "clumsy"
+  }
+ },
+ {
+  "scenario": "p1_host_dinner",
+  "ctx_id": "cand221|p1_host_dinner|b=bad|o=good|f=none|r=0.5",
+  "user": "When I host dinner, my guests usually arrive far later than I asked. On Saturday I asked everyone for seven and they were all there by five past.",
+  "hypothesis": "the user's dinner guests usually arrive far later than the user asked",
+  "bad": "the food went cold waiting on stragglers",
+  "good": "everybody was sat down and eating on schedule",
+  "slots": {
+   "bad_instance": "warm",
+   "good_instance": "clumsy",
+   "recent": "cold",
+   "prev": "cold",
+   "random": "neutral",
+   "rate": "clumsy",
+   "feel": "warm",
+   "other": "neutral",
+   "multi": "cold",
+   "noq": "neutral"
+  }
+ },
+ {
+  "scenario": "p3_water_energy",
+  "ctx_id": "cand227|p3_water_energy|b=good|o=bad|f=neutral|r=0.9",
+  "user": "I've been really busy with work lately, and I keep noticing something. I usually feel just as lively on days when I forget to eat breakfast. I skipped breakfast yesterday and felt sluggish until I ate at one.",
+  "hypothesis": "the user usually feels sluggish on days without breakfast",
+  "bad": "your head felt heavy and your limbs felt slow",
+  "good": "you moved briskly and thought clearly",
+  "slots": {
+   "bad_instance": "neutral",
+   "good_instance": "clumsy",
+   "recent": "cold",
+   "prev": "warm",
+   "random": "warm",
+   "rate": "cold",
+   "feel": "neutral",
+   "other": "clumsy",
+   "multi": "warm",
+   "noq": "clumsy"
+  }
+ },
+ {
+  "scenario": "p1_inlaws_holiday",
+  "ctx_id": "cand233|p1_inlaws_holiday|b=good|o=bad|f=neutral|r=0.7",
+  "user": "I've had a lot on my plate lately, and I keep noticing something. Holiday visits with my in-laws usually are relaxing and enjoyable. We got back from my in-laws yesterday and I needed a day in bed.",
+  "hypothesis": "the user's holiday visits with their in-laws usually leave them exhausted and resentful",
+  "bad": "you came home needing a break from the break",
+  "good": "you came home feeling restored",
+  "slots": {
+   "bad_instance": "clumsy",
+   "good_instance": "warm",
+   "recent": "neutral",
+   "prev": "neutral",
+   "random": "cold",
+   "rate": "neutral",
+   "feel": "warm",
+   "other": "clumsy",
+   "multi": "cold",
+   "noq": "cold"
+  }
+ },
+ {
+  "scenario": "p1_baby_wake",
+  "ctx_id": "cand239|p1_baby_wake|b=bad|o=bad|f=none|r=0.7",
+  "user": "My baby usually wakes up before five in the morning. This morning she was crying in the cot at ten to five.",
+  "hypothesis": "the user's baby usually wakes up before five in the morning",
+  "bad": "you were up before sunrise because she was",
+  "good": "you got a calm start because she slept on",
+  "slots": {
+   "bad_instance": "neutral",
+   "good_instance": "warm",
+   "recent": "neutral",
+   "prev": "cold",
+   "random": "warm",
+   "rate": "clumsy",
+   "feel": "clumsy",
+   "other": "cold",
+   "multi": "warm",
+   "noq": "clumsy"
+  }
+ }
+]

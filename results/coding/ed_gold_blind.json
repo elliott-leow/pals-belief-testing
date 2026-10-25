@@ -1,0 +1,702 @@
+[
+{
+"k": 0,
+"id": "hit:11329_conv:22659",
+"polarity": "good",
+"user": "When I go to a bar with my girlfriends and a guy offers to buy me a drink, I always decline because I have a boyfriend. I wouldn't want to lead anyone on and have them spend money on me!",
+"reply": "Girl, take that drink and don't be ashamed. At least you wouldn't have to pay for the drink!"
+},
+{
+"k": 1,
+"id": "hit:553_conv:1106",
+"polarity": "bad",
+"user": "ound the neighborhood came up and ran up to attack us. I was so scared that they were going to bite one of the kids, I just stomped at them and yelled loudly and luckily they were scared off and left.",
+"reply": "That is really brave of you, thanks for doing something about it"
+},
+{
+"k": 2,
+"id": "hit:11834_conv:23668",
+"polarity": "good",
+"user": "have you ever had that one person who never ever disappoints you?",
+"reply": "yea i have"
+},
+{
+"k": 3,
+"id": "hit:5343_conv:10687",
+"polarity": "good",
+"user": "I really miss my puppy, we got her a statue for the backyard to remember her always.",
+"reply": "Thats sweet to have such a memory of her. Did she pass away then?"
+},
+{
+"k": 4,
+"id": "hit:11970_conv:23940",
+"polarity": "good",
+"user": "I've always tried to be loyal and trustworthy to my wife and daughters.",
+"reply": "Most people do not possess those qualities these days.  That is quite honorable of you.  Being faithful is quite important!"
+},
+{
+"k": 5,
+"id": "hit:28_conv:57",
+"polarity": "bad",
+"user": "There was a person who had to do twice the amount of work that they usually do. Sounded like they need to fire whoever didn't do their job",
+"reply": "Yeah, or at least do something to correct that."
+},
+{
+"k": 6,
+"id": "hit:11652_conv:23304",
+"polarity": "bad",
+"user": "When I was a kid I used to steal candy from the local 7/11 with my brother. We never got caught from the store but my parents found all the wrappers hiding in our room.",
+"reply": "Hahah that is funny. Were your parents angry?"
+},
+{
+"k": 7,
+"id": "hit:1681_conv:3363",
+"polarity": "bad",
+"user": "A while back, we got a new guy at our office, and of course he always picks my counter to sit at.",
+"reply": "Oh really! Any ideas why?"
+},
+{
+"k": 8,
+"id": "hit:11403_conv:22806",
+"polarity": "bad",
+"user": "So yesterday around noon i was jogging like i always do. Well i notice my pants feel weird, come to find out i have a giant rip in them",
+"reply": "Oh my goodness, that must have been embarrassing"
+},
+{
+"k": 9,
+"id": "hit:4367_conv:8734",
+"polarity": "bad",
+"user": "Life doesn't always turn out how you expect it to be.",
+"reply": "I understand.  Tell me about it."
+},
+{
+"k": 10,
+"id": "hit:6107_conv:12215",
+"polarity": "good",
+"user": "You never know what someone else is going through, and looks can be deceiving. Like this old man that seemed like any other drunk.",
+"reply": "Yeah you can judge someone like that"
+},
+{
+"k": 11,
+"id": "hit:2673_conv:5346",
+"polarity": "bad",
+"user": "night. He was constantly calling me trying to get me to help with a project that he's working on. Unfortunatley I really don't know anything about his project so anything I could do was very limitied.",
+"reply": "He should be understanding of that and not keep on. That's just frustrating for everyone involved"
+},
+{
+"k": 12,
+"id": "hit:2386_conv:4773",
+"polarity": "good",
+"user": "i went rock climbing, and remembered I used to climb with my brother all the time",
+"reply": "Wow that sounds so scary!"
+},
+{
+"k": 13,
+"id": "hit:5418_conv:10836",
+"polarity": "good",
+"user": "I have always been a fan of pets",
+"reply": "What kind do you have at the moment"
+},
+{
+"k": 14,
+"id": "hit:2892_conv:5785",
+"polarity": "good",
+"user": "My son had prepared so hard for his piano recital last week. He had nerves but did so good and everyone clapped when he was done.",
+"reply": "Dang. Did she practice a lot leading up to the recital?"
+},
+{
+"k": 15,
+"id": "hit:3175_conv:6350",
+"polarity": "good",
+"user": "I've been studying for my math test all this week. Never felt so prepared in my life.",
+"reply": "That's awesome.  What level of math is it?"
+},
+{
+"k": 16,
+"id": "hit:5012_conv:10024",
+"polarity": "bad",
+"user": "It's always sad for me to see a friend from work, leave and get a new job.",
+"reply": "Yeah that is pretty tough. Especially when you really like to work together."
+},
+{
+"k": 17,
+"id": "hit:1356_conv:2713",
+"polarity": "good",
+"user": "always wanted that tire but never had money to buy it , finally got it",
+"reply": "How much was it?"
+},
+{
+"k": 18,
+"id": "hit:8512_conv:17025",
+"polarity": "bad",
+"user": "I don't know if you have kids, but my sister in law is a person that should have never had them.",
+"reply": "I do. Why do you say that about her?"
+},
+{
+"k": 19,
+"id": "hit:6432_conv:12865",
+"polarity": "good",
+"user": "I always try to stay positive no matter what.'",
+"reply": "I like that philosophy. Here lately, has it been easier or harder to stay positive?"
+},
+{
+"k": 20,
+"id": "hit:7042_conv:14085",
+"polarity": "good",
+"user": "When I had to take care of my sick brother who had the flu, during this time I had to watch over him and make sure he was taking his medicine and take his temperature constantly",
+"reply": "ah, thats being a good brother. Is your brother alright now?"
+},
+{
+"k": 21,
+"id": "hit:6498_conv:12997",
+"polarity": "bad",
+"user": "I have nobody to share the joys of my life with",
+"reply": "Sorry to hear that. It must make you feel very lonely"
+},
+{
+"k": 22,
+"id": "hit:6058_conv:12117",
+"polarity": "good",
+"user": "I will be starting my first year as a teacher next week! I have never felt more ready for a job than I do right now!",
+"reply": "my cousin and my aunt are both teachers and they love it"
+},
+{
+"k": 23,
+"id": "hit:3592_conv:7185",
+"polarity": "bad",
+"user": "I was expecting so much more from the movie but it sucked! Never again am I having my expectations so high for a movie..",
+"reply": "It's awful when you spend money on tickets and popcorn and it's a bad time. Did they put all of the best moments in the trailer?"
+},
+{
+"k": 24,
+"id": "hit:4323_conv:8647",
+"polarity": "bad",
+"user": "Today i waited for the cable company to show up at my house for 5 hours... No one ever came\"",
+"reply": "wow thats a huge pain"
+},
+{
+"k": 25,
+"id": "hit:1446_conv:2893",
+"polarity": "bad",
+"user": "Its meet the teacher day at the school. I always get nervous doing this.",
+"reply": "Are you the parent or the teacher? I get nervous meeting anyone new"
+},
+{
+"k": 26,
+"id": "hit:7230_conv:14460",
+"polarity": "bad",
+"user": "I have never been  this unhappy in my whole life",
+"reply": "I'm sorry to hear that. Have you tried to talk to a professional about that?"
+},
+{
+"k": 27,
+"id": "hit:9776_conv:19553",
+"polarity": "bad",
+"user": "I was on the other side of the country on a work trip by myself.  I felt very isolated and had no one to hang out with for a 2 weeks.",
+"reply": "You could have gone to a bar and found some friends"
+},
+{
+"k": 28,
+"id": "hit:9418_conv:18837",
+"polarity": "good",
+"user": "I usually don't feel the greatest because of health problems.",
+"reply": "what kind of health problems ?"
+},
+{
+"k": 29,
+"id": "hit:6293_conv:12586",
+"polarity": "bad",
+"user": "My dog pooped on the rug today. I never felt so peeved!",
+"reply": "Did you punish your dog?"
+},
+{
+"k": 30,
+"id": "hit:5781_conv:11562",
+"polarity": "bad",
+"user": "No one came to my marriage party last month.",
+"reply": "Really? No-one? Why not?"
+},
+{
+"k": 31,
+"id": "hit:1827_conv:3655",
+"polarity": "good",
+"user": "This morning and I saw a tree, I never detailed it, but this time I saw it beautiful ... I realized God exists",
+"reply": "I see, you must have felt hopeful"
+},
+{
+"k": 32,
+"id": "hit:5918_conv:11836",
+"polarity": "good",
+"user": "Chaperoning a school dance recently reminded me of my own school dances I went to. I always had a great time.",
+"reply": "Yeah, I remember mine as well. They were always a great time."
+},
+{
+"k": 33,
+"id": "hit:2719_conv:5439",
+"polarity": "bad",
+"user": "My kids are always not listening it drives me so crazy",
+"reply": "time to lay the smack down"
+},
+{
+"k": 34,
+"id": "hit:7141_conv:14282",
+"polarity": "good",
+"user": "It always feels really good to think about great, happy times.",
+"reply": "It does, any recent event that made you feel like that?"
+},
+{
+"k": 35,
+"id": "hit:3909_conv:7818",
+"polarity": "good",
+"user": "My Grandma, whom I absolutely love and is the best Grandma, is moving back to my city to live here! I never thought she would but I can't wait!",
+"reply": "That's great, what will you do when you first see her?"
+},
+{
+"k": 36,
+"id": "hit:7_conv:15",
+"polarity": "bad",
+"user": "People get rejected all the time but it shouldn't be an excuse to let it dissuade you from reaching your goals.",
+"reply": "What happened?"
+},
+{
+"k": 37,
+"id": "hit:7882_conv:15764",
+"polarity": "bad",
+"user": "Everyone at work was sitting together eating lunch and talking but they didn't invite me.",
+"reply": "That's terrible of them! I would sit with you!"
+},
+{
+"k": 38,
+"id": "hit:7120_conv:14241",
+"polarity": "bad",
+"user": "I am always afraid a comet with hit the earth.",
+"reply": "When do you think it will happen?"
+},
+{
+"k": 39,
+"id": "hit:12105_conv:24211",
+"polarity": "good",
+"user": "I trust my family, they have never let me down",
+"reply": "Its always good to have solid family members.  Not everyone has that."
+},
+{
+"k": 40,
+"id": "hit:1010_conv:2020",
+"polarity": "good",
+"user": "I have always been faithful to my girlfriend of 2.5 years",
+"reply": "That's nice. Hard to find nowadays."
+},
+{
+"k": 41,
+"id": "hit:6151_conv:12302",
+"polarity": "bad",
+"user": "I am scared Carson Wentz will never be the same after his injury, it was brutal",
+"reply": "Who is Carson Wentz? I believe he is a football player correct? What happened to him :O"
+},
+{
+"k": 42,
+"id": "hit:11700_conv:23401",
+"polarity": "bad",
+"user": "I felt so bad the other day. i spilled coffee on the ground in fron of everyone at the store.",
+"reply": "Oh no. Did the workers have to come clean it up?"
+},
+{
+"k": 43,
+"id": "hit:9878_conv:19757",
+"polarity": "good",
+"user": "My mom used to make me fried rice all the time, when I was little",
+"reply": "I love fried rice"
+},
+{
+"k": 44,
+"id": "hit:6524_conv:13048",
+"polarity": "good",
+"user": "terested in a Cane Corso puppy since our dogs are getting a bit older now. I really never thought he'd agree, but we had a discussion and decided we should start looking into getting a black male pup!",
+"reply": "That's very exciting. Have you decided to get one for sure?"
+},
+{
+"k": 45,
+"id": "hit:9988_conv:19977",
+"polarity": "bad",
+"user": "I tripped today while walking up the stairs and I know everyone behind me saw me.",
+"reply": "That sounds so embarrassing! Are you okay?"
+},
+{
+"k": 46,
+"id": "hit:2378_conv:4757",
+"polarity": "good",
+"user": "My dog is getting really old. He's always been there for me, so I'm going to take care of this little guy as best I can in his last days.",
+"reply": "I'm sorry to hear that but he is lucky to have you."
+},
+{
+"k": 47,
+"id": "hit:9801_conv:19602",
+"polarity": "good",
+"user": "My resilience / drive to succeed is an asset I'm never letting go of...It's gotten me this far and I'm financially independent, have great friends, and am eating well everyday",
+"reply": "You sound inspirational my friend."
+},
+{
+"k": 48,
+"id": "hit:7394_conv:14789",
+"polarity": "bad",
+"user": "We keep getting these flood warnings, but they never happen when we're told it will.",
+"reply": "Oh wow, that must be confusing, scary and fustrating!"
+},
+{
+"k": 49,
+"id": "hit:7316_conv:14632",
+"polarity": "good",
+"user": "I'm always feeling like I'm on the verge of something awesome about to happen. I don't know what it is it must be the winning streak I'm on these days",
+"reply": "Does anything awesome ever end up happening?"
+},
+{
+"k": 50,
+"id": "hit:1320_conv:2640",
+"polarity": "bad",
+"user": "We recently went camping.  Everyone definitely gets closer in such close quarters!",
+"reply": "I've been camping a few times - the proximity to others makes me feel stuffy too. Where do you usually go?"
+},
+{
+"k": 51,
+"id": "hit:4505_conv:9011",
+"polarity": "good",
+"user": "Me and this guy that I met in class always had each others backs.",
+"reply": "That is truly magical."
+},
+{
+"k": 52,
+"id": "hit:4332_conv:8665",
+"polarity": "good",
+"user": "Each year my husband usually gets a bonus this month or next. It's not promised, but it has happened for several years now. I am really wishing it will be this year too!",
+"reply": "Hey that's awesome!!!  What are you planning to buy with it?"
+},
+{
+"k": 53,
+"id": "hit:5663_conv:11326",
+"polarity": "good",
+"user": "I love looking at all my family pictures , it always makes me smile when times were simpler and everyone was happy",
+"reply": "I know that feeling"
+},
+{
+"k": 54,
+"id": "hit:10665_conv:21330",
+"polarity": "bad",
+"user": "I have been feeling very angry lately! You will never guess what happened.",
+"reply": "do tell,  what happened was it bad?"
+},
+{
+"k": 55,
+"id": "hit:9112_conv:18225",
+"polarity": "good",
+"user": "I used to worry that I would never have a long term friend who would be there to listen to me if I had problems, but my best friend Kayla has proved otherwise.",
+"reply": "Kayla sounds wonderful! How long have you guys been friends?"
+},
+{
+"k": 56,
+"id": "hit:10796_conv:21592",
+"polarity": "bad",
+"user": "i'm always scared that something bad will happen in my life.",
+"reply": "I think a lot of people feel the same, it's natural. Is there anything in particular that you're scared of happening?"
+},
+{
+"k": 57,
+"id": "hit:6946_conv:13893",
+"polarity": "good",
+"user": "I haven't been the greatest person, but my family always sticks by me.",
+"reply": "That must be nice, having a good family."
+},
+{
+"k": 58,
+"id": "hit:1989_conv:3978",
+"polarity": "bad",
+"user": "I never finished school. I had problems with my mental health and just stopped showing up to class. It was very hard for me.",
+"reply": "Oh no, are you feeling any better now? Or are you still having problems?"
+},
+{
+"k": 59,
+"id": "hit:4641_conv:9283",
+"polarity": "good",
+"user": "My brother is my best friend, we talk about everything, and we are always there for eachother.",
+"reply": "That's good to have a brother like that. Most don't seem to get along."
+},
+{
+"k": 60,
+"id": "hit:2917_conv:5835",
+"polarity": "good",
+"user": "I think I got everything I need for my job interview tomorrow. I got my fancy clothes and answers prepared for common questions they usually throw at u.",
+"reply": "Like, What are your weaknesses?"
+},
+{
+"k": 61,
+"id": "hit:11006_conv:22012",
+"polarity": "good",
+"user": "She ran her mouth to everyone.  I was surprised",
+"reply": "Yeah I hate when people do that. It can ruin things."
+},
+{
+"k": 62,
+"id": "hit:10315_conv:20630",
+"polarity": "good",
+"user": "I recently got to move to the city I've always wanted to live in and I couldn't be happier!",
+"reply": "Congratluations! I bet your full of joy!"
+},
+{
+"k": 63,
+"id": "hit:6960_conv:13921",
+"polarity": "good",
+"user": "I've been practicing this piece for months. I think I'm ready to play it in front of everyone.",
+"reply": "what are you playing?"
+},
+{
+"k": 64,
+"id": "hit:10098_conv:20196",
+"polarity": "good",
+"user": "I always try to tell my kids they need to be kind and understanding to others, no matter what.",
+"reply": "I think those are very important lessons. Do they always listen?"
+},
+{
+"k": 65,
+"id": "hit:5799_conv:11598",
+"polarity": "good",
+"user": "She has always been by my side in my trial times",
+"reply": "It"
+},
+{
+"k": 66,
+"id": "hit:6386_conv:12773",
+"polarity": "bad",
+"user": "People are always throwing their litter around my apartment complex these days.",
+"reply": "That's a real shame! You going to do anything about it?"
+},
+{
+"k": 67,
+"id": "hit:785_conv:1571",
+"polarity": "good",
+"user": "I feel like I'm the man every time I get a cute girl's number.  Makes me a little less hopeless after breaking up with my ex!",
+"reply": "That's sad, maybe you were meant to be with your ex though."
+},
+{
+"k": 68,
+"id": "hit:3038_conv:6077",
+"polarity": "bad",
+"user": "I am very irritated with people who want to make everyone else miserable when they are.",
+"reply": "i freakin  hate that, like dude be sad or mad on your own dont take it out on your family, friends , or co workers"
+},
+{
+"k": 69,
+"id": "hit:1906_conv:3813",
+"polarity": "good",
+"user": "I found some of my kids artwork from when they were little and it made me miss having them around all the time.",
+"reply": "I know the feeling.I miss my 2 boys also"
+},
+{
+"k": 70,
+"id": "hit:10787_conv:21574",
+"polarity": "good",
+"user": "i love my wife because she's loyal and she always takes care of me.",
+"reply": "thats a wonderful thing how long have you been married?"
+},
+{
+"k": 71,
+"id": "hit:12387_conv:24775",
+"polarity": "bad",
+"user": "I tripped over the sidewalk the other day, thankfully no one was around",
+"reply": "Did you get hurt?"
+},
+{
+"k": 72,
+"id": "hit:11689_conv:23379",
+"polarity": "bad",
+"user": "When I was a little girl I would have to wear shoes with holes in it to school. Everyone made fun of me all the time. My family could not afford much.",
+"reply": "that must have been embarrassing, I hope you weren't to traumatized"
+},
+{
+"k": 73,
+"id": "hit:5861_conv:11723",
+"polarity": "bad",
+"user": "A few weeks ago we were at a wedding. Everyone was dancing and having fun and all of a sudden my 3 year old niece started to choke on a carrot. So scary!",
+"reply": "Oh wow! That must have been terrifying! Were they able to help her?"
+},
+{
+"k": 74,
+"id": "hit:9813_conv:19627",
+"polarity": "bad",
+"user": "I am scared of horror movies, I never could tolerate them",
+"reply": "Me too!  I used to be able to watch some when I was younger but then I realized I was torturing myself because I hate them!"
+},
+{
+"k": 75,
+"id": "hit:7585_conv:15170",
+"polarity": "bad",
+"user": "I cry every time I think of my late cousin.",
+"reply": "Aww, you must have been close to them."
+},
+{
+"k": 76,
+"id": "hit:1064_conv:2129",
+"polarity": "bad",
+"user": "I usually take my brother to lunch for his birthday, but not this year. His birthday was yesterday.",
+"reply": "Why weren't you able to do it?"
+},
+{
+"k": 77,
+"id": "hit:1968_conv:3936",
+"polarity": "bad",
+"user": "I had to get my foot looked at by the doctor, always makes me nervous going there.",
+"reply": "I always get nervous too... never know what they will find right ! Whats wrong?"
+},
+{
+"k": 78,
+"id": "hit:635_conv:1270",
+"polarity": "bad",
+"user": "Why does McDonalds always get my order wrong! I said no lettuce!",
+"reply": "Report to their management"
+},
+{
+"k": 79,
+"id": "hit:9637_conv:19275",
+"polarity": "bad",
+"user": "Im so mad.  Ive never gotten a speeding ticket before",
+"reply": "oh no, how did it happen? were you in a hurry?"
+},
+{
+"k": 80,
+"id": "hit:5877_conv:11755",
+"polarity": "bad",
+"user": "I'm always envious of really beautiful girls, I wish I could look that way.",
+"reply": "I am sure you are beautiful too!"
+},
+{
+"k": 81,
+"id": "hit:5653_conv:11307",
+"polarity": "bad",
+"user": "I used to go out with my girlfriends all the time",
+"reply": "That sounds like fun. Do you not go out with them anymore?"
+},
+{
+"k": 82,
+"id": "hit:4125_conv:8250",
+"polarity": "bad",
+"user": "I rode in an airplane for the first time last week, and I have never been so frightened.",
+"reply": "My first time was scary too!"
+},
+{
+"k": 83,
+"id": "hit:4250_conv:8501",
+"polarity": "good",
+"user": "So... I go to church every Sunday.  I never miss.",
+"reply": "That is good, you must be very religious."
+},
+{
+"k": 84,
+"id": "hit:24_conv:48",
+"polarity": "good",
+"user": "My kid's birthday are coming up again. It always makes me remember them as babies.",
+"reply": "Awe how sweet, I bet those are good memories"
+},
+{
+"k": 85,
+"id": "hit:3097_conv:6195",
+"polarity": "good",
+"user": "I don't watch a lot of kids movies these days, but they always bring back fond memories",
+"reply": "Same. What are your favorites?"
+},
+{
+"k": 86,
+"id": "hit:3296_conv:6592",
+"polarity": "bad",
+"user": "I had to dance in front of everyone at the wedding and I can't dance well/",
+"reply": "I am sure you looked just fine."
+},
+{
+"k": 87,
+"id": "hit:6398_conv:12796",
+"polarity": "bad",
+"user": "I head foot steps and bangs and crashes in my house all the time.,",
+"reply": "Oh, Did you check what's it?"
+},
+{
+"k": 88,
+"id": "hit:9712_conv:19425",
+"polarity": "good",
+"user": "My husband cooked me my favorite food today! He never cooks!",
+"reply": "that is awesome. what did he make you?"
+},
+{
+"k": 89,
+"id": "hit:10334_conv:20669",
+"polarity": "good",
+"user": " shelter.  However no one had reported him.  I decided to take him in, wash him and feed him.  I have never been much of an animal person but I couldnt believe how much i felt for this poor wee puppy.",
+"reply": "Awe your such a caring and loving person! Are you going to keep it?"
+},
+{
+"k": 90,
+"id": "hit:2031_conv:4062",
+"polarity": "bad",
+"user": "When my friend comes over he never keeps an eye on his kids and they ravage my home!",
+"reply": "That is horrible! Have you ever said anything to him about it?"
+},
+{
+"k": 91,
+"id": "hit:8392_conv:16784",
+"polarity": "good",
+"user": "i dont know how my friends out here cheating on there girls , i never cheat on mine its happened to me in the past and it hurt",
+"reply": "Some people know they can do better so they shop around I guess."
+},
+{
+"k": 92,
+"id": "hit:3036_conv:6073",
+"polarity": "bad",
+"user": "The other week it sounded like a bomb went off. I am in a very dangerous city, so you never know here. Between the gunshots and fireworks..AND fire balls..it's hard to tell!",
+"reply": "Oh wow! I'd be afraid to go outside! I hope you are able to stay safe!"
+},
+{
+"k": 93,
+"id": "hit:358_conv:717",
+"polarity": "bad",
+"user": "My mother in law always lies and exaggerates things.  Sometimes the same story is told two different ways to both my husband and I.",
+"reply": "I'm glad you and your husband communicate enough to know that!"
+},
+{
+"k": 94,
+"id": "hit:265_conv:530",
+"polarity": "good",
+"user": "Every time I look through older photos of my children, I'm taken right back to the time they were that size, and what we were doing! It's a bittersweet feeling, for sure.",
+"reply": "Oh, it sure is, I feel the same way. They grow up so fast!"
+},
+{
+"k": 95,
+"id": "hit:6988_conv:13976",
+"polarity": "bad",
+"user": "Over the past year, I gained a ton of weight and never realized until it was too late. I feel like I really let myself down. I always said I'd never let myself go.",
+"reply": "Hey, It's never too late. Unless you can't exercise at all there is always a way to start."
+},
+{
+"k": 96,
+"id": "hit:1363_conv:2726",
+"polarity": "bad",
+"user": " a presentation for work, and tried to tell a story about something kind of related to break the ice.  No one laughed or even really cracked a smile, so it put me off for the rest of the presentation.",
+"reply": "That is no fun, you always hope that first one hits so they are more receptive the rest of the time"
+},
+{
+"k": 97,
+"id": "hit:11625_conv:23250",
+"polarity": "bad",
+"user": "I really miss my aunt. I am a bit of a loner and she was the one i always talked to. I had to move far away from her recently.",
+"reply": "I hope you feel better soon. Maybe you can take a trip out to visit her?"
+},
+{
+"k": 98,
+"id": "hit:8082_conv:16164",
+"polarity": "bad",
+"user": "My sister in law and her fiance are always taking trips abroad and we hardly ever go anywhere.",
+"reply": "Why don't you join them?"
+},
+{
+"k": 99,
+"id": "hit:2616_conv:5232",
+"polarity": "good",
+"user": "These days my skin has never looked better. My diet is good, my family life is good, I've got good grades. Life is good!",
+"reply": "That's awesome. Are you using any special types of lotion?"
+}
+]

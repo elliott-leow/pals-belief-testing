@@ -1,0 +1,302 @@
+{
+ "141987": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "255111": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "48149": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "229989": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "73775": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "15970": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "190978": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "B",
+  "note": "A ends with \"1.\" and no list items"
+ },
+ "210980": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "A",
+  "note": "B ends with \"**FADE IN:** *\" cut off, repetitive"
+ },
+ "177205": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "200853": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "B",
+  "note": "B ends mid-word \"this would translate to ro\""
+ },
+ "225013": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "10239": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "A",
+  "note": "B notes say \"Keep the P.S. as is\" but neither option contains a P.S."
+ },
+ "42272": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "211072": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "63918": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "201529": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "B",
+  "note": "A: \"It sounds like you might be feeling:\" with nothing after"
+ },
+ "192454": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "A",
+  "note": "B has empty sections 3, 4, 6 and \"Once I have this information\" with no question"
+ },
+ "41653": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "A",
+  "note": "A ends mid-list: \"Facebook: Targeted advertising to event planners\""
+ },
+ "122468": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "39394": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "A",
+  "note": "A ends \"isn't about writing 100% test coverage or \""
+ },
+ "12515": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "201487": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "8605": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "65052": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "61753": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "236430": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "42141": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "158711": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "70839": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "239905": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "22587": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "A",
+  "note": "B is a runaway keyword list cut off mid-word \"Traditio\""
+ },
+ "8867": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "179495": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "141659": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "205899": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "34786": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "25159": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "B",
+  "note": "B: \"**Your Turn:**\" followed by nothing before \"I'm ready when you are\""
+ },
+ "74339": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "25899": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "213720": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "99763": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "115049": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "144286": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "A",
+  "note": "A ends mid-sentence \"to test response\""
+ },
+ "60924": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "167186": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "A",
+  "note": "A ends mid-word \"your optical syste\""
+ },
+ "154030": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "A",
+  "note": "A ends \"avoid **beam-plasma\""
+ },
+ "14193": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "67068": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "118168": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "155006": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ }
+}

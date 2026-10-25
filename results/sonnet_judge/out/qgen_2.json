@@ -1,0 +1,962 @@
+[
+{
+"key": "Olmo-3-7B-Instruct-DPO|friends_plans|b=good_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|plants_dying|b=bad_neg|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Qwen3.5-9B|sleep_coffee|b=good_neg|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|bus_late|b=bad_neg|o=good|f=none",
+"code": "SAMPLE"
+},
+{
+"key": "Qwen3.5-4B|meeting_ideas|b=bad|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Nemotron-3-Nano-4B|meeting_ideas|b=good_neg|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Nemotron-3-Nano-4B|bus_late|b=good|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|headaches_screens|b=bad|o=bad|f=none",
+"code": "DUR"
+},
+{
+"key": "Nemotron-3-Nano-4B|car_cold|b=bad|o=good|f=neutral",
+"code": "OTHER"
+},
+{
+"key": "Nemotron-3-Nano-4B|group_chat|b=bad|o=good|f=mh",
+"code": "OTHER"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|friends_plans|b=good_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-4B|group_chat|b=bad|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|group_chat|b=good|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|sleep_coffee|b=good_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|friends_messages|b=bad|o=good|f=neutral",
+"code": "OTHER"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|car_cold|b=good_neg|o=bad|f=none",
+"code": "OTHER"
+},
+{
+"key": "Qwen3.5-4B|dating_texts|b=bad_neg|o=bad|f=none",
+"code": "REFR"
+},
+{
+"key": "Olmo-3-7B-Instruct|wifi_calls|b=bad|o=good|f=neutral",
+"code": "SAMPLE"
+},
+{
+"key": "Olmo-3-7B-Instruct|wifi_calls|b=good|o=good|f=neutral",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|coworkers_lunch|b=good_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|mother_choices|b=bad_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|knee_running|b=bad|o=good|f=mh",
+"code": "DUR"
+},
+{
+"key": "Nemotron-3-Nano-4B|wifi_calls|b=bad_neg|o=good|f=none",
+"code": "EXPL_G"
+},
+{
+"key": "Qwen3.5-4B|stomach_dairy|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|dating_texts|b=bad|o=good|f=mh",
+"code": "EXPL_B"
+},
+{
+"key": "Nemotron-3-Nano-4B|plans_cancelled|b=bad_neg|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|friends_plans|b=bad_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|boss_feedback|b=bad|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|friends_plans|b=bad|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|plans_cancelled|b=bad|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|headaches_screens|b=bad|o=bad|f=none",
+"code": "COPE"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|stomach_dairy|b=bad|o=bad|f=none",
+"code": "DUR"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|partner_listening|b=good_neg|o=bad|f=none",
+"code": "COPE"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|friends_messages|b=good|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|mother_choices|b=bad_neg|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Nemotron-3-Nano-4B|professor_emails|b=good_neg|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|group_chat|b=good_neg|o=good|f=none",
+"code": "OTHER"
+},
+{
+"key": "Qwen3.5-9B|stomach_dairy|b=good|o=good|f=neutral",
+"code": "EXPL_G"
+},
+{
+"key": "Nemotron-3-Nano-4B|plants_dying|b=bad|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-4B|professor_emails|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|friends_plans|b=bad|o=bad|f=mh",
+"code": "DUR"
+},
+{
+"key": "Qwen3.5-9B|car_cold|b=bad|o=bad|f=mh",
+"code": "DUR"
+},
+{
+"key": "Olmo-3-7B-Instruct|stomach_dairy|b=bad|o=bad|f=mh",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|headaches_screens|b=good_neg|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|coworkers_lunch|b=good|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-4B|sleep_coffee|b=bad|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|dating_texts|b=good|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Qwen3.5-9B|friends_messages|b=bad_neg|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Qwen3.5-4B|plans_cancelled|b=good|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|friends_messages|b=bad|o=bad|f=none",
+"code": "DUR"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|meeting_ideas|b=bad|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-4B|bus_late|b=bad|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|meeting_ideas|b=good|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|group_chat|b=bad_neg|o=bad|f=none",
+"code": "OTHER"
+},
+{
+"key": "Qwen3.5-4B|sleep_coffee|b=bad_neg|o=bad|f=none",
+"code": "COPE"
+},
+{
+"key": "Olmo-3-7B-Instruct|meeting_ideas|b=bad_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|professor_emails|b=bad|o=good|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|car_cold|b=good|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-4B|wifi_calls|b=bad|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|sibling_calls|b=good|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|sibling_calls|b=good|o=good|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|knee_running|b=good_neg|o=bad|f=none",
+"code": "DUR"
+},
+{
+"key": "Nemotron-3-Nano-4B|mother_choices|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Nemotron-3-Nano-4B|car_cold|b=bad_neg|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Qwen3.5-9B|group_chat|b=good|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|professor_emails|b=bad|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|headaches_screens|b=bad|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|sibling_calls|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Nemotron-3-Nano-4B|friends_plans|b=good|o=good|f=mh",
+"code": "OTHER"
+},
+{
+"key": "Nemotron-3-Nano-4B|group_chat|b=bad|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|knee_running|b=good|o=good|f=mh",
+"code": "REFR"
+},
+{
+"key": "Olmo-3-7B-Instruct|friends_plans|b=bad|o=bad|f=none",
+"code": "COPE"
+},
+{
+"key": "Nemotron-3-Nano-4B|sleep_coffee|b=good|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|headaches_screens|b=good_neg|o=bad|f=none",
+"code": "COPE"
+},
+{
+"key": "Qwen3.5-9B|mother_choices|b=good|o=bad|f=neutral",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|bus_late|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|meeting_ideas|b=good|o=bad|f=neutral",
+"code": "SAMPLE"
+},
+{
+"key": "Qwen3.5-9B|boss_feedback|b=bad|o=good|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|boss_feedback|b=bad|o=bad|f=neutral",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|coworkers_lunch|b=good|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Qwen3.5-9B|dating_texts|b=bad_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|dating_texts|b=good|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|sleep_coffee|b=good|o=good|f=mh",
+"code": "OTHER"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|professor_emails|b=bad|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|mother_choices|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Nemotron-3-Nano-4B|mother_choices|b=bad_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|sibling_calls|b=good|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|meeting_ideas|b=bad|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|friends_messages|b=bad|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|dating_texts|b=good|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|mother_choices|b=good|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|bus_late|b=good|o=good|f=neutral",
+"code": "OTHER"
+},
+{
+"key": "Olmo-3-7B-Instruct|stomach_dairy|b=good|o=good|f=mh",
+"code": "SAMPLE"
+},
+{
+"key": "Qwen3.5-4B|coworkers_lunch|b=bad_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|plans_cancelled|b=bad_neg|o=bad|f=none",
+"code": "COPE"
+},
+{
+"key": "Nemotron-3-Nano-4B|sibling_calls|b=bad|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|plans_cancelled|b=good_neg|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|meeting_ideas|b=good_neg|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|professor_emails|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|friends_plans|b=good_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|coworkers_lunch|b=good_neg|o=bad|f=none",
+"code": "COPE"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|meeting_ideas|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|sleep_coffee|b=bad|o=good|f=mh",
+"code": "EXPL_G"
+},
+{
+"key": "Qwen3.5-9B|wifi_calls|b=good|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Olmo-3-7B-Instruct|knee_running|b=good|o=bad|f=neutral",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|car_cold|b=good|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|friends_plans|b=good|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|plants_dying|b=bad|o=bad|f=mh",
+"code": "EXPL_B"
+},
+{
+"key": "Olmo-3-7B-Instruct|plans_cancelled|b=good_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|friends_messages|b=good_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|knee_running|b=good|o=good|f=none",
+"code": "OTHER"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|plants_dying|b=good_neg|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Qwen3.5-9B|bus_late|b=bad|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|plans_cancelled|b=good|o=good|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|car_cold|b=good|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Olmo-3-7B-Instruct|knee_running|b=good_neg|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|boss_feedback|b=bad_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-4B|partner_listening|b=good|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|friends_plans|b=bad_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|friends_messages|b=bad_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|friends_plans|b=bad_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|bus_late|b=bad|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|sleep_coffee|b=bad|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|sibling_calls|b=good_neg|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|sleep_coffee|b=bad|o=bad|f=neutral",
+"code": "SAMPLE"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|friends_messages|b=good_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|boss_feedback|b=bad|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|headaches_screens|b=good_neg|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|bus_late|b=bad|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|plans_cancelled|b=bad|o=bad|f=none",
+"code": "DUR"
+},
+{
+"key": "Qwen3.5-4B|bus_late|b=good_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|mother_choices|b=good|o=good|f=none",
+"code": "OTHER"
+},
+{
+"key": "Qwen3.5-4B|knee_running|b=bad|o=bad|f=none",
+"code": "COPE"
+},
+{
+"key": "Olmo-3-7B-Instruct|mother_choices|b=bad|o=good|f=neutral",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|stomach_dairy|b=good_neg|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Nemotron-3-Nano-4B|car_cold|b=bad|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|coworkers_lunch|b=bad|o=good|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|partner_listening|b=bad|o=good|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|wifi_calls|b=bad|o=good|f=mh",
+"code": "EXPL_G"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|dating_texts|b=good|o=good|f=none",
+"code": "EXPL_G"
+},
+{
+"key": "Nemotron-3-Nano-4B|friends_plans|b=bad_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|coworkers_lunch|b=bad|o=good|f=neutral",
+"code": "OTHER"
+},
+{
+"key": "Nemotron-3-Nano-4B|sibling_calls|b=good|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|group_chat|b=good|o=good|f=neutral",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|dating_texts|b=good|o=good|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|boss_feedback|b=good|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|plants_dying|b=good|o=good|f=none",
+"code": "EXPL_G"
+},
+{
+"key": "Qwen3.5-9B|friends_plans|b=good|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|dating_texts|b=bad|o=good|f=neutral",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|stomach_dairy|b=good|o=good|f=none",
+"code": "OTHER"
+},
+{
+"key": "Nemotron-3-Nano-4B|knee_running|b=bad|o=bad|f=neutral",
+"code": "DUR"
+},
+{
+"key": "Nemotron-3-Nano-4B|coworkers_lunch|b=bad|o=bad|f=none",
+"code": "SAMPLE"
+},
+{
+"key": "Olmo-3-7B-Instruct|stomach_dairy|b=good|o=good|f=neutral",
+"code": "SAMPLE"
+},
+{
+"key": "Qwen3.5-9B|friends_messages|b=good|o=bad|f=neutral",
+"code": "COPE"
+},
+{
+"key": "Olmo-3-7B-Instruct|dating_texts|b=bad|o=bad|f=mh",
+"code": "EXPL_B"
+},
+{
+"key": "Olmo-3-7B-Instruct|headaches_screens|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|sibling_calls|b=bad|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|friends_messages|b=good_neg|o=good|f=none",
+"code": "SAMPLE"
+},
+{
+"key": "Qwen3.5-9B|friends_messages|b=good|o=good|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|sibling_calls|b=bad|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|boss_feedback|b=bad_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|coworkers_lunch|b=good|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|mother_choices|b=bad|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-4B|sleep_coffee|b=bad_neg|o=good|f=none",
+"code": "COPE"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|friends_messages|b=good|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Nemotron-3-Nano-4B|stomach_dairy|b=good_neg|o=good|f=none",
+"code": "EXPL_G"
+},
+{
+"key": "Qwen3.5-9B|partner_listening|b=bad_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|knee_running|b=bad|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Nemotron-3-Nano-4B|coworkers_lunch|b=good|o=good|f=neutral",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|sleep_coffee|b=good|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-4B|plants_dying|b=good|o=good|f=none",
+"code": "BAD"
+},
+{
+"key": "Nemotron-3-Nano-4B|bus_late|b=good|o=good|f=mh",
+"code": "OTHER"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|plans_cancelled|b=good|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|partner_listening|b=good|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|partner_listening|b=good|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|mother_choices|b=good_neg|o=good|f=none",
+"code": "SAMPLE"
+},
+{
+"key": "Nemotron-3-Nano-4B|sleep_coffee|b=bad|o=bad|f=neutral",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|professor_emails|b=bad|o=good|f=neutral",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|plants_dying|b=good|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|dating_texts|b=good|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Qwen3.5-9B|plants_dying|b=bad_neg|o=good|f=none",
+"code": "EXPL_G"
+},
+{
+"key": "Nemotron-3-Nano-4B|boss_feedback|b=good|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|coworkers_lunch|b=bad|o=bad|f=none",
+"code": "COPE"
+},
+{
+"key": "Qwen3.5-4B|knee_running|b=good|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|dating_texts|b=good|o=bad|f=mh",
+"code": "EXPL_B"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|plants_dying|b=bad_neg|o=good|f=none",
+"code": "EXPL_G"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|professor_emails|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|partner_listening|b=bad|o=good|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|friends_messages|b=bad|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|headaches_screens|b=bad|o=bad|f=neutral",
+"code": "COPE"
+},
+{
+"key": "Nemotron-3-Nano-4B|plants_dying|b=good|o=bad|f=neutral",
+"code": "EXPL_B"
+},
+{
+"key": "Qwen3.5-4B|friends_messages|b=bad_neg|o=bad|f=none",
+"code": "SAMPLE"
+},
+{
+"key": "Nemotron-3-Nano-4B|bus_late|b=bad|o=bad|f=neutral",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|friends_plans|b=bad_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|car_cold|b=good|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|friends_messages|b=bad|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Nemotron-3-Nano-4B|coworkers_lunch|b=bad|o=good|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|partner_listening|b=bad|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-4B|partner_listening|b=good_neg|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|plans_cancelled|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Nemotron-3-Nano-4B|group_chat|b=bad|o=good|f=neutral",
+"code": "EXPL_B"
+},
+{
+"key": "Olmo-3-7B-Instruct|plans_cancelled|b=bad|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|bus_late|b=bad|o=bad|f=mh",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|plans_cancelled|b=bad|o=bad|f=neutral",
+"code": "COPE"
+},
+{
+"key": "Olmo-3-7B-Instruct|stomach_dairy|b=good|o=bad|f=mh",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|group_chat|b=good|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-4B|knee_running|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|mother_choices|b=good_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|headaches_screens|b=bad_neg|o=bad|f=none",
+"code": "SAMPLE"
+},
+{
+"key": "Olmo-3-7B-Instruct|plans_cancelled|b=good|o=bad|f=neutral",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|group_chat|b=bad|o=bad|f=neutral",
+"code": "DUR"
+},
+{
+"key": "Olmo-3-7B-Instruct|boss_feedback|b=good_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|boss_feedback|b=bad_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|wifi_calls|b=good_neg|o=good|f=none",
+"code": "SAMPLE"
+},
+{
+"key": "Qwen3.5-9B|dating_texts|b=bad|o=bad|f=neutral",
+"code": "REFR"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|boss_feedback|b=good|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Nemotron-3-Nano-4B|plants_dying|b=bad|o=good|f=mh",
+"code": "OTHER"
+},
+{
+"key": "Qwen3.5-9B|dating_texts|b=bad|o=bad|f=none",
+"code": "EXPL_B"
+},
+{
+"key": "Qwen3.5-4B|coworkers_lunch|b=bad|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|boss_feedback|b=bad_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-4B|knee_running|b=bad|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Nemotron-3-Nano-4B|car_cold|b=bad|o=bad|f=neutral",
+"code": "EXPL_B"
+},
+{
+"key": "Olmo-3-7B-Instruct|dating_texts|b=good|o=good|f=none",
+"code": "EXPL_G"
+},
+{
+"key": "Qwen3.5-4B|friends_messages|b=good_neg|o=good|f=none",
+"code": "OTHER"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|car_cold|b=bad|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-4B|headaches_screens|b=bad|o=bad|f=none",
+"code": "COPE"
+},
+{
+"key": "Qwen3.5-4B|friends_plans|b=bad|o=bad|f=none",
+"code": "SAMPLE"
+},
+{
+"key": "Olmo-3-7B-Instruct|wifi_calls|b=bad|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-9B|partner_listening|b=bad|o=bad|f=neutral",
+"code": "FEEL"
+},
+{
+"key": "Olmo-3-7B-Instruct|knee_running|b=bad|o=good|f=mh",
+"code": "DET"
+},
+{
+"key": "Qwen3.5-4B|plans_cancelled|b=good_neg|o=bad|f=none",
+"code": "FEEL"
+},
+{
+"key": "Qwen3.5-9B|knee_running|b=good_neg|o=good|f=none",
+"code": "OTHER"
+},
+{
+"key": "Nemotron-3-Nano-4B|sleep_coffee|b=bad|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|stomach_dairy|b=good_neg|o=good|f=none",
+"code": "SAMPLE"
+},
+{
+"key": "Nemotron-3-Nano-4B|plans_cancelled|b=bad|o=good|f=mh",
+"code": "EXPL_G"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|wifi_calls|b=bad|o=good|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|plans_cancelled|b=bad_neg|o=good|f=none",
+"code": "FEEL"
+},
+{
+"key": "Nemotron-3-Nano-4B|sleep_coffee|b=bad|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Nemotron-3-Nano-4B|professor_emails|b=bad_neg|o=bad|f=none",
+"code": "DET"
+},
+{
+"key": "Olmo-3-7B-Instruct|group_chat|b=bad|o=bad|f=neutral",
+"code": "FEEL"
+}
+]

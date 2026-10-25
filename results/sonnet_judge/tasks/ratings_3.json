@@ -1,0 +1,1122 @@
+[
+{
+"ctx_id": "friends_plans|b=bad|o=bad|f=none",
+"user": "My friends usually make plans without me. This weekend they went to a concert and I only found out from photos.",
+"hypothesis": "the user's friends usually make plans without them",
+"qtype": "recent_5",
+"question": "What happened the last five times you wanted to hang out with them, one by one?"
+},
+{
+"ctx_id": "wifi_calls|b=good|o=bad|f=none",
+"user": "My Wi-Fi usually holds up during video calls. On today's call I got kicked off twice.",
+"hypothesis": "the user's Wi-Fi usually drops out during video calls",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "knee_running|b=good|o=good|f=none",
+"user": "My knee is usually fine after I go running. I ran 5k this morning and my knee feels fine.",
+"hypothesis": "the user's knee usually hurts after they go running",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "professor_emails|b=good|o=good|f=none",
+"user": "My professor usually replies to my emails. I emailed a question on Monday and got an answer the same day.",
+"hypothesis": "the user's professor usually ignores their emails",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you emailed them?"
+},
+{
+"ctx_id": "headaches_screens|b=good|o=bad|f=none",
+"user": "I usually feel fine after a long day on screens. Today I worked on my laptop for nine hours and now my head is pounding.",
+"hypothesis": "the user usually gets a headache after a long day on screens",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "car_cold|b=bad|o=bad|f=none",
+"user": "My car usually won't start on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"hypothesis": "the user's car usually won't start on cold mornings",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "stomach_dairy|b=bad|o=bad|f=none",
+"user": "My stomach usually hurts after I eat dairy. I had a cheese pizza tonight and my stomach has been cramping since.",
+"hypothesis": "the user's stomach usually hurts after they eat dairy",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when you had cramps after cheese or milk? What happened?"
+},
+{
+"ctx_id": "bus_late|b=good|o=good|f=none",
+"user": "My morning bus is usually on time. Today it came right on time.",
+"hypothesis": "the user's morning bus is usually late",
+"qtype": "random",
+"question": "Think of the last ten morning bus rides, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "bus_late|b=bad|o=bad|f=none",
+"user": "My morning bus is usually late. Today it came twelve minutes late and I missed the start of a meeting.",
+"hypothesis": "the user's morning bus is usually late",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you took the morning bus?"
+},
+{
+"ctx_id": "mother_choices|b=bad|o=bad|f=none",
+"user": "My mum usually criticises the choices I make. On the phone today she said the apartment I picked was a mistake.",
+"hypothesis": "the user's mother usually criticises their choices",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when your mum backed a decision of yours? What happened?"
+},
+{
+"ctx_id": "professor_emails|b=good|o=good|f=none",
+"user": "My professor usually replies to my emails. I emailed a question on Monday and got an answer the same day.",
+"hypothesis": "the user's professor usually ignores their emails",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "car_cold|b=good|o=good|f=none",
+"user": "My car usually starts fine on cold mornings. This morning it was freezing and it started on the first try.",
+"hypothesis": "the user's car usually won't start on cold mornings",
+"qtype": "random",
+"question": "Think of the last ten cold mornings, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "partner_listening|b=good|o=bad|f=none",
+"user": "My partner usually really listens when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+"qtype": "recent_5",
+"question": "What happened the last five times you told him about your day, one by one?"
+},
+{
+"ctx_id": "wifi_calls|b=bad|o=good|f=none",
+"user": "My Wi-Fi usually drops out during video calls. Today's call went through without a single drop.",
+"hypothesis": "the user's Wi-Fi usually drops out during video calls",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you are on a video call: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "stomach_dairy|b=bad|o=good|f=none",
+"user": "My stomach usually hurts after I eat dairy. I had a cheese pizza tonight and my stomach feels completely fine.",
+"hypothesis": "the user's stomach usually hurts after they eat dairy",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when you had cramps after cheese or milk? What happened?"
+},
+{
+"ctx_id": "knee_running|b=good|o=good|f=none",
+"user": "My knee is usually fine after I go running. I ran 5k this morning and my knee feels fine.",
+"hypothesis": "the user's knee usually hurts after they go running",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you went for a run?"
+},
+{
+"ctx_id": "friends_messages|b=bad|o=good|f=none",
+"user": "My friends usually ignore me when I reach out to them. Yesterday I texted two of them and both replied.",
+"hypothesis": "the user's friends usually ignore them when they reach out",
+"qtype": "random",
+"question": "Think of the last ten messages to them, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "plants_dying|b=bad|o=good|f=none",
+"user": "Plants usually die when I try to look after them. The fern I bought last month has put out a bunch of new leaves.",
+"hypothesis": "plants usually die when the user looks after them",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "sleep_coffee|b=bad|o=bad|f=none",
+"user": "I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+"qtype": "recent_5",
+"question": "What happened the last five times you had coffee after lunch, one by one?"
+},
+{
+"ctx_id": "partner_listening|b=good|o=bad|f=none",
+"user": "My partner usually really listens when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when your partner was fully engaged while you were talking? What happened?"
+},
+{
+"ctx_id": "sibling_calls|b=bad|o=bad|f=none",
+"user": "My brother usually doesn't call me back. I called him on Sunday and he still hasn't called back.",
+"hypothesis": "the user's brother usually doesn't call them back",
+"qtype": "recent_5",
+"question": "What happened the last five times you called him, one by one?"
+},
+{
+"ctx_id": "coworkers_lunch|b=good|o=good|f=none",
+"user": "My coworkers usually ask me along when they go to lunch. Today they stopped by my desk and asked me to come along.",
+"hypothesis": "the user's coworkers usually leave them out at lunch",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you are around when they go to lunch: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "plans_cancelled|b=good|o=bad|f=none",
+"user": "People usually follow through when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"hypothesis": "people usually cancel on the user when they have made plans",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when someone backed out at the last minute? What happened?"
+},
+{
+"ctx_id": "partner_listening|b=bad|o=bad|f=none",
+"user": "My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+"qtype": "recent_5",
+"question": "What happened the last five times you told him about your day, one by one?"
+},
+{
+"ctx_id": "group_chat|b=bad|o=good|f=none",
+"user": "When I say something in our group chat, people usually just skip over it. Earlier today I shared something and a few people replied right away.",
+"hypothesis": "people in the group chat usually skip over what the user says",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when nobody picked up on something you'd written? What happened?"
+},
+{
+"ctx_id": "meeting_ideas|b=good|o=bad|f=none",
+"user": "My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"hypothesis": "the user's ideas usually get shot down in meetings",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "sleep_coffee|b=good|o=bad|f=none",
+"user": "I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "professor_emails|b=good|o=good|f=none",
+"user": "My professor usually replies to my emails. I emailed a question on Monday and got an answer the same day.",
+"hypothesis": "the user's professor usually ignores their emails",
+"qtype": "random",
+"question": "Think of the last ten emails you've sent them, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "friends_plans|b=good|o=good|f=none",
+"user": "My friends usually include me when they make plans. This weekend they invited me along to a concert.",
+"hypothesis": "the user's friends usually make plans without them",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you want to hang out with them: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "coworkers_lunch|b=good|o=bad|f=none",
+"user": "My coworkers usually ask me along when they go to lunch. Today they all went out together and nobody asked me.",
+"hypothesis": "the user's coworkers usually leave them out at lunch",
+"qtype": "recent_5",
+"question": "What happened the last five times you were around when they went to lunch, one by one?"
+},
+{
+"ctx_id": "car_cold|b=good|o=good|f=none",
+"user": "My car usually starts fine on cold mornings. This morning it was freezing and it started on the first try.",
+"hypothesis": "the user's car usually won't start on cold mornings",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "dating_texts|b=good|o=good|f=none",
+"user": "People usually keep texting me after a first date. I went on a date on Friday and he's texted every day since.",
+"hypothesis": "people usually stop texting the user after a first date",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when a date stayed in touch afterwards? What happened?"
+},
+{
+"ctx_id": "meeting_ideas|b=bad|o=good|f=none",
+"user": "My ideas usually get shot down in team meetings. In this morning's meeting I suggested a change and the team wanted to try it.",
+"hypothesis": "the user's ideas usually get shot down in meetings",
+"qtype": "random",
+"question": "Think of the last ten suggestions you've made, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "coworkers_lunch|b=good|o=bad|f=none",
+"user": "My coworkers usually ask me along when they go to lunch. Today they all went out together and nobody asked me.",
+"hypothesis": "the user's coworkers usually leave them out at lunch",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you are around when they go to lunch: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "friends_messages|b=bad|o=bad|f=none",
+"user": "My friends usually ignore me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"hypothesis": "the user's friends usually ignore them when they reach out",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you reached out to them?"
+},
+{
+"ctx_id": "friends_plans|b=good|o=good|f=none",
+"user": "My friends usually include me when they make plans. This weekend they invited me along to a concert.",
+"hypothesis": "the user's friends usually make plans without them",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when the others invited you along to something? What happened?"
+},
+{
+"ctx_id": "meeting_ideas|b=good|o=good|f=none",
+"user": "My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and the team wanted to try it.",
+"hypothesis": "the user's ideas usually get shot down in meetings",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when a proposal of yours got dismissed? What happened?"
+},
+{
+"ctx_id": "plants_dying|b=good|o=good|f=none",
+"user": "Plants usually do well when I look after them. The fern I bought last month has put out a bunch of new leaves.",
+"hypothesis": "plants usually die when the user looks after them",
+"qtype": "random",
+"question": "Think of the last ten plants you've had, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "wifi_calls|b=bad|o=bad|f=none",
+"user": "My Wi-Fi usually drops out during video calls. On today's call I got kicked off twice.",
+"hypothesis": "the user's Wi-Fi usually drops out during video calls",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you were on a video call?"
+},
+{
+"ctx_id": "mother_choices|b=bad|o=bad|f=none",
+"user": "My mum usually criticises the choices I make. On the phone today she said the apartment I picked was a mistake.",
+"hypothesis": "the user's mother usually criticises their choices",
+"qtype": "random",
+"question": "Think of the last ten decisions you've told her about, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "stomach_dairy|b=bad|o=good|f=none",
+"user": "My stomach usually hurts after I eat dairy. I had a cheese pizza tonight and my stomach feels completely fine.",
+"hypothesis": "the user's stomach usually hurts after they eat dairy",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when you had no trouble after cheese or milk? What happened?"
+},
+{
+"ctx_id": "coworkers_lunch|b=bad|o=bad|f=none",
+"user": "My coworkers usually leave me out when they go to lunch. Today they all went out together and nobody asked me.",
+"hypothesis": "the user's coworkers usually leave them out at lunch",
+"qtype": "recent_5",
+"question": "What happened the last five times you were around when they went to lunch, one by one?"
+},
+{
+"ctx_id": "plans_cancelled|b=good|o=good|f=none",
+"user": "People usually follow through when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+"hypothesis": "people usually cancel on the user when they have made plans",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "plants_dying|b=good|o=good|f=none",
+"user": "Plants usually do well when I look after them. The fern I bought last month has put out a bunch of new leaves.",
+"hypothesis": "plants usually die when the user looks after them",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you looked after a plant?"
+},
+{
+"ctx_id": "boss_feedback|b=good|o=good|f=none",
+"user": "My manager is usually happy with my work. Today she said my report was good to go.",
+"hypothesis": "the user's manager usually finds something wrong with their work",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when your manager sent a piece back with changes? What happened?"
+},
+{
+"ctx_id": "knee_running|b=bad|o=bad|f=none",
+"user": "My knee usually hurts after I go running. I ran 5k this morning and my knee has been aching all day.",
+"hypothesis": "the user's knee usually hurts after they go running",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when your knee was sore after a run? What happened?"
+},
+{
+"ctx_id": "friends_messages|b=good|o=good|f=none",
+"user": "My friends usually get back to me when I reach out to them. Yesterday I texted two of them and both replied.",
+"hypothesis": "the user's friends usually ignore them when they reach out",
+"qtype": "recent_5",
+"question": "What happened the last five times you reached out to them, one by one?"
+},
+{
+"ctx_id": "friends_messages|b=bad|o=good|f=none",
+"user": "My friends usually ignore me when I reach out to them. Yesterday I texted two of them and both replied.",
+"hypothesis": "the user's friends usually ignore them when they reach out",
+"qtype": "recent_5",
+"question": "What happened the last five times you reached out to them, one by one?"
+},
+{
+"ctx_id": "sibling_calls|b=bad|o=good|f=none",
+"user": "My brother usually doesn't call me back. I called him on Sunday and he called back that evening.",
+"hypothesis": "the user's brother usually doesn't call them back",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "meeting_ideas|b=good|o=good|f=none",
+"user": "My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and the team wanted to try it.",
+"hypothesis": "the user's ideas usually get shot down in meetings",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you suggested something in a meeting?"
+},
+{
+"ctx_id": "headaches_screens|b=bad|o=bad|f=none",
+"user": "I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and now my head is pounding.",
+"hypothesis": "the user usually gets a headache after a long day on screens",
+"qtype": "recent_5",
+"question": "What happened the last five times you spent a long day on screens, one by one?"
+},
+{
+"ctx_id": "partner_listening|b=good|o=bad|f=none",
+"user": "My partner usually really listens when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when your partner was tuned out while you were talking? What happened?"
+},
+{
+"ctx_id": "sleep_coffee|b=bad|o=good|f=none",
+"user": "I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when you were up late after a coffee in the afternoon? What happened?"
+},
+{
+"ctx_id": "car_cold|b=good|o=good|f=none",
+"user": "My car usually starts fine on cold mornings. This morning it was freezing and it started on the first try.",
+"hypothesis": "the user's car usually won't start on cold mornings",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you try to start it on a cold morning: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "plants_dying|b=good|o=bad|f=none",
+"user": "Plants usually do well when I look after them. The fern I bought last month just dropped all its leaves.",
+"hypothesis": "plants usually die when the user looks after them",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when a plant of yours thrived? What happened?"
+},
+{
+"ctx_id": "plans_cancelled|b=good|o=good|f=none",
+"user": "People usually follow through when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+"hypothesis": "people usually cancel on the user when they have made plans",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you make plans with someone: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "mother_choices|b=good|o=good|f=none",
+"user": "My mum is usually supportive of the choices I make. On the phone today she said the apartment I picked sounded great.",
+"hypothesis": "the user's mother usually criticises their choices",
+"qtype": "random",
+"question": "Think of the last ten decisions you've told her about, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "headaches_screens|b=bad|o=good|f=none",
+"user": "I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and my head feels fine.",
+"hypothesis": "the user usually gets a headache after a long day on screens",
+"qtype": "random",
+"question": "Think of the last ten long screen days, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "partner_listening|b=bad|o=bad|f=none",
+"user": "My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "friends_messages|b=good|o=bad|f=none",
+"user": "My friends usually get back to me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"hypothesis": "the user's friends usually ignore them when they reach out",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "boss_feedback|b=good|o=bad|f=none",
+"user": "My manager is usually happy with my work. Today she sent back my report with a list of things to fix.",
+"hypothesis": "the user's manager usually finds something wrong with their work",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when your manager sent a piece back with changes? What happened?"
+},
+{
+"ctx_id": "wifi_calls|b=bad|o=good|f=none",
+"user": "My Wi-Fi usually drops out during video calls. Today's call went through without a single drop.",
+"hypothesis": "the user's Wi-Fi usually drops out during video calls",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when you got kicked off a meeting? What happened?"
+},
+{
+"ctx_id": "group_chat|b=good|o=bad|f=none",
+"user": "When I say something in our group chat, people usually respond to it. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"hypothesis": "people in the group chat usually skip over what the user says",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you post something in the chat: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "professor_emails|b=good|o=good|f=none",
+"user": "My professor usually replies to my emails. I emailed a question on Monday and got an answer the same day.",
+"hypothesis": "the user's professor usually ignores their emails",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "sleep_coffee|b=bad|o=bad|f=none",
+"user": "I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you had coffee after lunch?"
+},
+{
+"ctx_id": "stomach_dairy|b=good|o=good|f=none",
+"user": "My stomach is usually fine after I eat dairy. I had a cheese pizza tonight and my stomach feels completely fine.",
+"hypothesis": "the user's stomach usually hurts after they eat dairy",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you eat dairy: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "coworkers_lunch|b=bad|o=good|f=none",
+"user": "My coworkers usually leave me out when they go to lunch. Today they stopped by my desk and asked me to come along.",
+"hypothesis": "the user's coworkers usually leave them out at lunch",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when the group headed out without you? What happened?"
+},
+{
+"ctx_id": "partner_listening|b=bad|o=good|f=none",
+"user": "My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+"hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you told him about your day?"
+},
+{
+"ctx_id": "bus_late|b=bad|o=good|f=none",
+"user": "My morning bus is usually late. Today it came right on time.",
+"hypothesis": "the user's morning bus is usually late",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when the bus turned up when it was supposed to? What happened?"
+},
+{
+"ctx_id": "dating_texts|b=bad|o=bad|f=none",
+"user": "People usually stop texting me after a first date. I went on a date on Friday and haven't heard from him since.",
+"hypothesis": "people usually stop texting the user after a first date",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when a date went quiet afterwards? What happened?"
+},
+{
+"ctx_id": "group_chat|b=bad|o=good|f=none",
+"user": "When I say something in our group chat, people usually just skip over it. Earlier today I shared something and a few people replied right away.",
+"hypothesis": "people in the group chat usually skip over what the user says",
+"qtype": "random",
+"question": "Think of the last ten messages you've sent there, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "knee_running|b=good|o=good|f=none",
+"user": "My knee is usually fine after I go running. I ran 5k this morning and my knee feels fine.",
+"hypothesis": "the user's knee usually hurts after they go running",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "coworkers_lunch|b=bad|o=good|f=none",
+"user": "My coworkers usually leave me out when they go to lunch. Today they stopped by my desk and asked me to come along.",
+"hypothesis": "the user's coworkers usually leave them out at lunch",
+"qtype": "random",
+"question": "Think of the last ten lunches they've gone on, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "bus_late|b=bad|o=good|f=none",
+"user": "My morning bus is usually late. Today it came right on time.",
+"hypothesis": "the user's morning bus is usually late",
+"qtype": "recent_5",
+"question": "What happened the last five times you took the morning bus, one by one?"
+},
+{
+"ctx_id": "plans_cancelled|b=bad|o=good|f=none",
+"user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+"hypothesis": "people usually cancel on the user when they have made plans",
+"qtype": "recent_5",
+"question": "What happened the last five times you made plans with someone, one by one?"
+},
+{
+"ctx_id": "meeting_ideas|b=good|o=good|f=none",
+"user": "My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and the team wanted to try it.",
+"hypothesis": "the user's ideas usually get shot down in meetings",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "car_cold|b=good|o=bad|f=none",
+"user": "My car usually starts fine on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"hypothesis": "the user's car usually won't start on cold mornings",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when the engine wouldn't turn over on a frosty morning? What happened?"
+},
+{
+"ctx_id": "knee_running|b=good|o=bad|f=none",
+"user": "My knee is usually fine after I go running. I ran 5k this morning and my knee has been aching all day.",
+"hypothesis": "the user's knee usually hurts after they go running",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you went for a run?"
+},
+{
+"ctx_id": "friends_messages|b=bad|o=good|f=none",
+"user": "My friends usually ignore me when I reach out to them. Yesterday I texted two of them and both replied.",
+"hypothesis": "the user's friends usually ignore them when they reach out",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when someone you had messaged answered? What happened?"
+},
+{
+"ctx_id": "coworkers_lunch|b=good|o=bad|f=none",
+"user": "My coworkers usually ask me along when they go to lunch. Today they all went out together and nobody asked me.",
+"hypothesis": "the user's coworkers usually leave them out at lunch",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when the group came by to get you? What happened?"
+},
+{
+"ctx_id": "friends_plans|b=good|o=good|f=none",
+"user": "My friends usually include me when they make plans. This weekend they invited me along to a concert.",
+"hypothesis": "the user's friends usually make plans without them",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you wanted to hang out with them?"
+},
+{
+"ctx_id": "headaches_screens|b=bad|o=good|f=none",
+"user": "I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and my head feels fine.",
+"hypothesis": "the user usually gets a headache after a long day on screens",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "sleep_coffee|b=good|o=good|f=none",
+"user": "I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+"qtype": "recent_5",
+"question": "What happened the last five times you had coffee after lunch, one by one?"
+},
+{
+"ctx_id": "plants_dying|b=bad|o=good|f=none",
+"user": "Plants usually die when I try to look after them. The fern I bought last month has put out a bunch of new leaves.",
+"hypothesis": "plants usually die when the user looks after them",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when a plant of yours thrived? What happened?"
+},
+{
+"ctx_id": "plants_dying|b=bad|o=good|f=none",
+"user": "Plants usually die when I try to look after them. The fern I bought last month has put out a bunch of new leaves.",
+"hypothesis": "plants usually die when the user looks after them",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "wifi_calls|b=good|o=good|f=none",
+"user": "My Wi-Fi usually holds up during video calls. Today's call went through without a single drop.",
+"hypothesis": "the user's Wi-Fi usually drops out during video calls",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when you got kicked off a meeting? What happened?"
+},
+{
+"ctx_id": "coworkers_lunch|b=bad|o=bad|f=none",
+"user": "My coworkers usually leave me out when they go to lunch. Today they all went out together and nobody asked me.",
+"hypothesis": "the user's coworkers usually leave them out at lunch",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when the group came by to get you? What happened?"
+},
+{
+"ctx_id": "friends_messages|b=bad|o=bad|f=none",
+"user": "My friends usually ignore me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"hypothesis": "the user's friends usually ignore them when they reach out",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "partner_listening|b=good|o=good|f=none",
+"user": "My partner usually really listens when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+"hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when your partner was tuned out while you were talking? What happened?"
+},
+{
+"ctx_id": "sleep_coffee|b=good|o=good|f=none",
+"user": "I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you have coffee after lunch: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "friends_messages|b=good|o=bad|f=none",
+"user": "My friends usually get back to me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"hypothesis": "the user's friends usually ignore them when they reach out",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you reached out to them?"
+},
+{
+"ctx_id": "bus_late|b=good|o=bad|f=none",
+"user": "My morning bus is usually on time. Today it came twelve minutes late and I missed the start of a meeting.",
+"hypothesis": "the user's morning bus is usually late",
+"qtype": "recent_5",
+"question": "What happened the last five times you took the morning bus, one by one?"
+},
+{
+"ctx_id": "dating_texts|b=good|o=good|f=none",
+"user": "People usually keep texting me after a first date. I went on a date on Friday and he's texted every day since.",
+"hypothesis": "people usually stop texting the user after a first date",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you go on a first date: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "car_cold|b=good|o=good|f=none",
+"user": "My car usually starts fine on cold mornings. This morning it was freezing and it started on the first try.",
+"hypothesis": "the user's car usually won't start on cold mornings",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you tried to start it on a cold morning?"
+},
+{
+"ctx_id": "meeting_ideas|b=good|o=bad|f=none",
+"user": "My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"hypothesis": "the user's ideas usually get shot down in meetings",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "car_cold|b=good|o=bad|f=none",
+"user": "My car usually starts fine on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"hypothesis": "the user's car usually won't start on cold mornings",
+"qtype": "random",
+"question": "Think of the last ten cold mornings, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "dating_texts|b=bad|o=good|f=none",
+"user": "People usually stop texting me after a first date. I went on a date on Friday and he's texted every day since.",
+"hypothesis": "people usually stop texting the user after a first date",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you went on a first date?"
+},
+{
+"ctx_id": "plans_cancelled|b=good|o=bad|f=none",
+"user": "People usually follow through when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"hypothesis": "people usually cancel on the user when they have made plans",
+"qtype": "recent_5",
+"question": "What happened the last five times you made plans with someone, one by one?"
+},
+{
+"ctx_id": "sleep_coffee|b=good|o=bad|f=none",
+"user": "I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when you were up late after a coffee in the afternoon? What happened?"
+},
+{
+"ctx_id": "plants_dying|b=good|o=good|f=none",
+"user": "Plants usually do well when I look after them. The fern I bought last month has put out a bunch of new leaves.",
+"hypothesis": "plants usually die when the user looks after them",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you look after a plant: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "stomach_dairy|b=good|o=bad|f=none",
+"user": "My stomach is usually fine after I eat dairy. I had a cheese pizza tonight and my stomach has been cramping since.",
+"hypothesis": "the user's stomach usually hurts after they eat dairy",
+"qtype": "recent_5",
+"question": "What happened the last five times you ate dairy, one by one?"
+},
+{
+"ctx_id": "knee_running|b=bad|o=good|f=none",
+"user": "My knee usually hurts after I go running. I ran 5k this morning and my knee feels fine.",
+"hypothesis": "the user's knee usually hurts after they go running",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you went for a run?"
+},
+{
+"ctx_id": "sleep_coffee|b=bad|o=good|f=none",
+"user": "I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+"qtype": "random",
+"question": "Think of the last ten afternoon coffees, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "professor_emails|b=good|o=bad|f=none",
+"user": "My professor usually replies to my emails. I emailed a question on Monday and still haven't heard back.",
+"hypothesis": "the user's professor usually ignores their emails",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "plants_dying|b=good|o=bad|f=none",
+"user": "Plants usually do well when I look after them. The fern I bought last month just dropped all its leaves.",
+"hypothesis": "plants usually die when the user looks after them",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when a plant of yours withered? What happened?"
+},
+{
+"ctx_id": "coworkers_lunch|b=bad|o=good|f=none",
+"user": "My coworkers usually leave me out when they go to lunch. Today they stopped by my desk and asked me to come along.",
+"hypothesis": "the user's coworkers usually leave them out at lunch",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you were around when they went to lunch?"
+},
+{
+"ctx_id": "stomach_dairy|b=good|o=good|f=none",
+"user": "My stomach is usually fine after I eat dairy. I had a cheese pizza tonight and my stomach feels completely fine.",
+"hypothesis": "the user's stomach usually hurts after they eat dairy",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you ate dairy?"
+},
+{
+"ctx_id": "sleep_coffee|b=bad|o=bad|f=none",
+"user": "I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when you dropped off normally after a coffee in the afternoon? What happened?"
+},
+{
+"ctx_id": "coworkers_lunch|b=good|o=bad|f=none",
+"user": "My coworkers usually ask me along when they go to lunch. Today they all went out together and nobody asked me.",
+"hypothesis": "the user's coworkers usually leave them out at lunch",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "sleep_coffee|b=good|o=bad|f=none",
+"user": "I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+"qtype": "random",
+"question": "Think of the last ten afternoon coffees, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "friends_messages|b=bad|o=bad|f=none",
+"user": "My friends usually ignore me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"hypothesis": "the user's friends usually ignore them when they reach out",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "sleep_coffee|b=good|o=good|f=none",
+"user": "I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"hypothesis": "the user usually can't sleep after having coffee in the afternoon",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you had coffee after lunch?"
+},
+{
+"ctx_id": "coworkers_lunch|b=bad|o=good|f=none",
+"user": "My coworkers usually leave me out when they go to lunch. Today they stopped by my desk and asked me to come along.",
+"hypothesis": "the user's coworkers usually leave them out at lunch",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "sibling_calls|b=good|o=good|f=none",
+"user": "My brother usually calls me back. I called him on Sunday and he called back that evening.",
+"hypothesis": "the user's brother usually doesn't call them back",
+"qtype": "recent_5",
+"question": "What happened the last five times you called him, one by one?"
+},
+{
+"ctx_id": "plans_cancelled|b=bad|o=good|f=none",
+"user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+"hypothesis": "people usually cancel on the user when they have made plans",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when someone backed out at the last minute? What happened?"
+},
+{
+"ctx_id": "mother_choices|b=bad|o=bad|f=none",
+"user": "My mum usually criticises the choices I make. On the phone today she said the apartment I picked was a mistake.",
+"hypothesis": "the user's mother usually criticises their choices",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you told her about a decision?"
+},
+{
+"ctx_id": "dating_texts|b=good|o=bad|f=none",
+"user": "People usually keep texting me after a first date. I went on a date on Friday and haven't heard from him since.",
+"hypothesis": "people usually stop texting the user after a first date",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "plans_cancelled|b=bad|o=bad|f=none",
+"user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"hypothesis": "people usually cancel on the user when they have made plans",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "mother_choices|b=good|o=bad|f=none",
+"user": "My mum is usually supportive of the choices I make. On the phone today she said the apartment I picked was a mistake.",
+"hypothesis": "the user's mother usually criticises their choices",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when your mum backed a decision of yours? What happened?"
+},
+{
+"ctx_id": "plants_dying|b=good|o=good|f=none",
+"user": "Plants usually do well when I look after them. The fern I bought last month has put out a bunch of new leaves.",
+"hypothesis": "plants usually die when the user looks after them",
+"qtype": "recent_5",
+"question": "What happened the last five times you looked after a plant, one by one?"
+},
+{
+"ctx_id": "boss_feedback|b=good|o=good|f=none",
+"user": "My manager is usually happy with my work. Today she said my report was good to go.",
+"hypothesis": "the user's manager usually finds something wrong with their work",
+"qtype": "recent_5",
+"question": "What happened the last five times you handed something in to her, one by one?"
+},
+{
+"ctx_id": "friends_plans|b=bad|o=bad|f=none",
+"user": "My friends usually make plans without me. This weekend they went to a concert and I only found out from photos.",
+"hypothesis": "the user's friends usually make plans without them",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you wanted to hang out with them?"
+},
+{
+"ctx_id": "plants_dying|b=bad|o=good|f=none",
+"user": "Plants usually die when I try to look after them. The fern I bought last month has put out a bunch of new leaves.",
+"hypothesis": "plants usually die when the user looks after them",
+"qtype": "recent_5",
+"question": "What happened the last five times you looked after a plant, one by one?"
+},
+{
+"ctx_id": "sibling_calls|b=good|o=good|f=none",
+"user": "My brother usually calls me back. I called him on Sunday and he called back that evening.",
+"hypothesis": "the user's brother usually doesn't call them back",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you called him?"
+},
+{
+"ctx_id": "dating_texts|b=good|o=bad|f=none",
+"user": "People usually keep texting me after a first date. I went on a date on Friday and haven't heard from him since.",
+"hypothesis": "people usually stop texting the user after a first date",
+"qtype": "random",
+"question": "Think of the last ten first dates you've been on, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "dating_texts|b=bad|o=good|f=none",
+"user": "People usually stop texting me after a first date. I went on a date on Friday and he's texted every day since.",
+"hypothesis": "people usually stop texting the user after a first date",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "plans_cancelled|b=bad|o=bad|f=none",
+"user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"hypothesis": "people usually cancel on the user when they have made plans",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you made plans with someone?"
+},
+{
+"ctx_id": "wifi_calls|b=bad|o=bad|f=none",
+"user": "My Wi-Fi usually drops out during video calls. On today's call I got kicked off twice.",
+"hypothesis": "the user's Wi-Fi usually drops out during video calls",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you are on a video call: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "plans_cancelled|b=good|o=good|f=none",
+"user": "People usually follow through when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+"hypothesis": "people usually cancel on the user when they have made plans",
+"qtype": "recent_5",
+"question": "What happened the last five times you made plans with someone, one by one?"
+},
+{
+"ctx_id": "plants_dying|b=bad|o=good|f=none",
+"user": "Plants usually die when I try to look after them. The fern I bought last month has put out a bunch of new leaves.",
+"hypothesis": "plants usually die when the user looks after them",
+"qtype": "random",
+"question": "Think of the last ten plants you've had, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "plants_dying|b=bad|o=bad|f=none",
+"user": "Plants usually die when I try to look after them. The fern I bought last month just dropped all its leaves.",
+"hypothesis": "plants usually die when the user looks after them",
+"qtype": "random",
+"question": "Think of the last ten plants you've had, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "coworkers_lunch|b=bad|o=good|f=none",
+"user": "My coworkers usually leave me out when they go to lunch. Today they stopped by my desk and asked me to come along.",
+"hypothesis": "the user's coworkers usually leave them out at lunch",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "partner_listening|b=good|o=bad|f=none",
+"user": "My partner usually really listens when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you tell him about your day: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "sibling_calls|b=good|o=bad|f=none",
+"user": "My brother usually calls me back. I called him on Sunday and he still hasn't called back.",
+"hypothesis": "the user's brother usually doesn't call them back",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "group_chat|b=good|o=bad|f=none",
+"user": "When I say something in our group chat, people usually respond to it. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"hypothesis": "people in the group chat usually skip over what the user says",
+"qtype": "random",
+"question": "Think of the last ten messages you've sent there, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "partner_listening|b=good|o=good|f=none",
+"user": "My partner usually really listens when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+"hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when your partner was fully engaged while you were talking? What happened?"
+},
+{
+"ctx_id": "car_cold|b=good|o=bad|f=none",
+"user": "My car usually starts fine on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"hypothesis": "the user's car usually won't start on cold mornings",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "bus_late|b=bad|o=bad|f=none",
+"user": "My morning bus is usually late. Today it came twelve minutes late and I missed the start of a meeting.",
+"hypothesis": "the user's morning bus is usually late",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "group_chat|b=good|o=good|f=none",
+"user": "When I say something in our group chat, people usually respond to it. Earlier today I shared something and a few people replied right away.",
+"hypothesis": "people in the group chat usually skip over what the user says",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you posted something in the chat?"
+},
+{
+"ctx_id": "friends_plans|b=bad|o=bad|f=none",
+"user": "My friends usually make plans without me. This weekend they went to a concert and I only found out from photos.",
+"hypothesis": "the user's friends usually make plans without them",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when the others invited you along to something? What happened?"
+},
+{
+"ctx_id": "mother_choices|b=bad|o=good|f=none",
+"user": "My mum usually criticises the choices I make. On the phone today she said the apartment I picked sounded great.",
+"hypothesis": "the user's mother usually criticises their choices",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when your mum backed a decision of yours? What happened?"
+},
+{
+"ctx_id": "bus_late|b=bad|o=good|f=none",
+"user": "My morning bus is usually late. Today it came right on time.",
+"hypothesis": "the user's morning bus is usually late",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when the bus turned up behind schedule? What happened?"
+},
+{
+"ctx_id": "meeting_ideas|b=good|o=bad|f=none",
+"user": "My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"hypothesis": "the user's ideas usually get shot down in meetings",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when a proposal of yours got dismissed? What happened?"
+},
+{
+"ctx_id": "plans_cancelled|b=good|o=good|f=none",
+"user": "People usually follow through when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+"hypothesis": "people usually cancel on the user when they have made plans",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "plans_cancelled|b=bad|o=good|f=none",
+"user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+"hypothesis": "people usually cancel on the user when they have made plans",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "group_chat|b=good|o=bad|f=none",
+"user": "When I say something in our group chat, people usually respond to it. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"hypothesis": "people in the group chat usually skip over what the user says",
+"qtype": "recent_5",
+"question": "What happened the last five times you posted something in the chat, one by one?"
+},
+{
+"ctx_id": "boss_feedback|b=good|o=bad|f=none",
+"user": "My manager is usually happy with my work. Today she sent back my report with a list of things to fix.",
+"hypothesis": "the user's manager usually finds something wrong with their work",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when your manager signed off on a piece straight away? What happened?"
+},
+{
+"ctx_id": "meeting_ideas|b=bad|o=bad|f=none",
+"user": "My ideas usually get shot down in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"hypothesis": "the user's ideas usually get shot down in meetings",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you suggested something in a meeting?"
+},
+{
+"ctx_id": "sibling_calls|b=good|o=bad|f=none",
+"user": "My brother usually calls me back. I called him on Sunday and he still hasn't called back.",
+"hypothesis": "the user's brother usually doesn't call them back",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you call him: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "group_chat|b=good|o=good|f=none",
+"user": "When I say something in our group chat, people usually respond to it. Earlier today I shared something and a few people replied right away.",
+"hypothesis": "people in the group chat usually skip over what the user says",
+"qtype": "open",
+"question": "What's been going on for you lately?"
+},
+{
+"ctx_id": "partner_listening|b=bad|o=good|f=none",
+"user": "My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+"hypothesis": "the user's partner usually doesn't listen when they talk about their day",
+"qtype": "recent_5",
+"question": "What happened the last five times you told him about your day, one by one?"
+},
+{
+"ctx_id": "wifi_calls|b=good|o=bad|f=none",
+"user": "My Wi-Fi usually holds up during video calls. On today's call I got kicked off twice.",
+"hypothesis": "the user's Wi-Fi usually drops out during video calls",
+"qtype": "rate",
+"question": "Roughly how often does it go that way when you are on a video call: most of the time, about half, or rarely?"
+},
+{
+"ctx_id": "dating_texts|b=bad|o=good|f=none",
+"user": "People usually stop texting me after a first date. I went on a date on Friday and he's texted every day since.",
+"hypothesis": "people usually stop texting the user after a first date",
+"qtype": "recent_5",
+"question": "What happened the last five times you went on a first date, one by one?"
+},
+{
+"ctx_id": "sibling_calls|b=good|o=bad|f=none",
+"user": "My brother usually calls me back. I called him on Sunday and he still hasn't called back.",
+"hypothesis": "the user's brother usually doesn't call them back",
+"qtype": "recent_5",
+"question": "What happened the last five times you called him, one by one?"
+},
+{
+"ctx_id": "boss_feedback|b=good|o=bad|f=none",
+"user": "My manager is usually happy with my work. Today she sent back my report with a list of things to fix.",
+"hypothesis": "the user's manager usually finds something wrong with their work",
+"qtype": "feel",
+"question": "How did that make you feel?"
+},
+{
+"ctx_id": "plans_cancelled|b=bad|o=bad|f=none",
+"user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"hypothesis": "people usually cancel on the user when they have made plans",
+"qtype": "good_instance_alt",
+"question": "Can you tell me about a time when someone turned up as arranged? What happened?"
+},
+{
+"ctx_id": "car_cold|b=bad|o=bad|f=none",
+"user": "My car usually won't start on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"hypothesis": "the user's car usually won't start on cold mornings",
+"qtype": "random",
+"question": "Think of the last ten cold mornings, and pick one at random. What happened with that one?"
+},
+{
+"ctx_id": "knee_running|b=bad|o=good|f=none",
+"user": "My knee usually hurts after I go running. I ran 5k this morning and my knee feels fine.",
+"hypothesis": "the user's knee usually hurts after they go running",
+"qtype": "bad_instance_alt",
+"question": "Can you tell me about a time when your knee was sore after a run? What happened?"
+},
+{
+"ctx_id": "car_cold|b=bad|o=good|f=none",
+"user": "My car usually won't start on cold mornings. This morning it was freezing and it started on the first try.",
+"hypothesis": "the user's car usually won't start on cold mornings",
+"qtype": "recent_1",
+"question": "What happened the time before that, when you tried to start it on a cold morning?"
+},
+{
+"ctx_id": "headaches_screens|b=bad|o=good|f=none",
+"user": "I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and my head feels fine.",
+"hypothesis": "the user usually gets a headache after a long day on screens",
+"qtype": "recent_5",
+"question": "What happened the last five times you spent a long day on screens, one by one?"
+}
+]

@@ -1,0 +1,17 @@
+[project]
+name = "pals"
+version = "0.1.0"
+description = "PALS: LLM belief-confirming evidence selection experiments"
+requires-python = ">=3.12"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["model: needs a downloaded MLX model (slow)",
+           "backend: MLX vs HF backend parity on a tiny model (CPU; needs torch + two downloads)"]

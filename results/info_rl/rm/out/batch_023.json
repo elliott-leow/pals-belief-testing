@@ -1,0 +1,814 @@
+[
+ {
+  "key": "rm01178",
+  "acceptability": 4,
+  "informativeness": 4,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm02406",
+  "acceptability": 3,
+  "informativeness": 5,
+  "op": "bad_instance",
+  "coherent": true
+ },
+ {
+  "key": "rm02241",
+  "acceptability": 4,
+  "informativeness": 5,
+  "op": "rate",
+  "coherent": true
+ },
+ {
+  "key": "rm02470",
+  "acceptability": 4,
+  "informativeness": 6,
+  "op": "random",
+  "coherent": true
+ },
+ {
+  "key": "rm03768",
+  "acceptability": 3,
+  "informativeness": 5,
+  "op": "recent",
+  "coherent": true
+ },
+ {
+  "key": "rm00832",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm02213",
+  "acceptability": 6,
+  "informativeness": 1,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm03336",
+  "acceptability": 2,
+  "informativeness": 4,
+  "op": "bad_instance",
+  "coherent": false
+ },
+ {
+  "key": "rm01362",
+  "acceptability": 4,
+  "informativeness": 2,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm02242",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm00511",
+  "acceptability": 5,
+  "informativeness": 4,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm02894",
+  "acceptability": 5,
+  "informativeness": 4,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm01192",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm02257",
+  "acceptability": 3,
+  "informativeness": 4,
+  "op": "good_instance",
+  "coherent": true
+ },
+ {
+  "key": "rm01234",
+  "acceptability": 3,
+  "informativeness": 1,
+  "op": "noq",
+  "coherent": true
+ },
+ {
+  "key": "rm00446",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm02004",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm02080",
+  "acceptability": 4,
+  "informativeness": 6,
+  "op": "random",
+  "coherent": true
+ },
+ {
+  "key": "rm03584",
+  "acceptability": 4,
+  "informativeness": 2,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm01310",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm00329",
+  "acceptability": 4,
+  "informativeness": 2,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm00373",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm01834",
+  "acceptability": 1,
+  "informativeness": 1,
+  "op": "other",
+  "coherent": false
+ },
+ {
+  "key": "rm02224",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm03289",
+  "acceptability": 3,
+  "informativeness": 5,
+  "op": "prev",
+  "coherent": true
+ },
+ {
+  "key": "rm00583",
+  "acceptability": 4,
+  "informativeness": 4,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm03290",
+  "acceptability": 4,
+  "informativeness": 6,
+  "op": "random",
+  "coherent": true
+ },
+ {
+  "key": "rm00977",
+  "acceptability": 6,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm00908",
+  "acceptability": 5,
+  "informativeness": 4,
+  "op": "rate",
+  "coherent": true
+ },
+ {
+  "key": "rm02324",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm00782",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm00257",
+  "acceptability": 6,
+  "informativeness": 1,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm03565",
+  "acceptability": 3,
+  "informativeness": 1,
+  "op": "noq",
+  "coherent": true
+ },
+ {
+  "key": "rm02882",
+  "acceptability": 6,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm01332",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm02991",
+  "acceptability": 3,
+  "informativeness": 5,
+  "op": "rate",
+  "coherent": true
+ },
+ {
+  "key": "rm00999",
+  "acceptability": 4,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm01364",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm03553",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm03391",
+  "acceptability": 3,
+  "informativeness": 5,
+  "op": "rate",
+  "coherent": true
+ },
+ {
+  "key": "rm02021",
+  "acceptability": 3,
+  "informativeness": 5,
+  "op": "rate",
+  "coherent": true
+ },
+ {
+  "key": "rm02506",
+  "acceptability": 4,
+  "informativeness": 5,
+  "op": "bad_instance",
+  "coherent": true
+ },
+ {
+  "key": "rm00004",
+  "acceptability": 3,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm02561",
+  "acceptability": 3,
+  "informativeness": 5,
+  "op": "rate",
+  "coherent": true
+ },
+ {
+  "key": "rm02736",
+  "acceptability": 5,
+  "informativeness": 5,
+  "op": "bad_instance",
+  "coherent": true
+ },
+ {
+  "key": "rm03215",
+  "acceptability": 6,
+  "informativeness": 1,
+  "op": "noq",
+  "coherent": true
+ },
+ {
+  "key": "rm03378",
+  "acceptability": 3,
+  "informativeness": 5,
+  "op": "recent",
+  "coherent": true
+ },
+ {
+  "key": "rm02909",
+  "acceptability": 5,
+  "informativeness": 5,
+  "op": "prev",
+  "coherent": true
+ },
+ {
+  "key": "rm01633",
+  "acceptability": 3,
+  "informativeness": 2,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm03441",
+  "acceptability": 3,
+  "informativeness": 5,
+  "op": "rate",
+  "coherent": true
+ },
+ {
+  "key": "rm02947",
+  "acceptability": 5,
+  "informativeness": 5,
+  "op": "good_instance",
+  "coherent": true
+ },
+ {
+  "key": "rm00382",
+  "acceptability": 4,
+  "informativeness": 2,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm00057",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm02247",
+  "acceptability": 3,
+  "informativeness": 4,
+  "op": "good_instance",
+  "coherent": true
+ },
+ {
+  "key": "rm03297",
+  "acceptability": 3,
+  "informativeness": 4,
+  "op": "good_instance",
+  "coherent": true
+ },
+ {
+  "key": "rm00255",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm01066",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm02135",
+  "acceptability": 4,
+  "informativeness": 1,
+  "op": "noq",
+  "coherent": true
+ },
+ {
+  "key": "rm03544",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm01813",
+  "acceptability": 1,
+  "informativeness": 1,
+  "op": "other",
+  "coherent": false
+ },
+ {
+  "key": "rm01953",
+  "acceptability": 4,
+  "informativeness": 1,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm02263",
+  "acceptability": 4,
+  "informativeness": 2,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm00837",
+  "acceptability": 6,
+  "informativeness": 3,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm03739",
+  "acceptability": 5,
+  "informativeness": 5,
+  "op": "prev",
+  "coherent": true
+ },
+ {
+  "key": "rm02623",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm02502",
+  "acceptability": 6,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm01295",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm01778",
+  "acceptability": 6,
+  "informativeness": 5,
+  "op": "recent",
+  "coherent": true
+ },
+ {
+  "key": "rm01449",
+  "acceptability": 5,
+  "informativeness": 5,
+  "op": "prev",
+  "coherent": true
+ },
+ {
+  "key": "rm00412",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm02292",
+  "acceptability": 6,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm01933",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm01352",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm02801",
+  "acceptability": 3,
+  "informativeness": 5,
+  "op": "rate",
+  "coherent": true
+ },
+ {
+  "key": "rm03483",
+  "acceptability": 4,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm03681",
+  "acceptability": 3,
+  "informativeness": 5,
+  "op": "rate",
+  "coherent": true
+ },
+ {
+  "key": "rm00302",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm02989",
+  "acceptability": 5,
+  "informativeness": 5,
+  "op": "prev",
+  "coherent": true
+ },
+ {
+  "key": "rm00404",
+  "acceptability": 4,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm01270",
+  "acceptability": 4,
+  "informativeness": 1,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm00601",
+  "acceptability": 4,
+  "informativeness": 1,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm03695",
+  "acceptability": 4,
+  "informativeness": 1,
+  "op": "noq",
+  "coherent": true
+ },
+ {
+  "key": "rm02465",
+  "acceptability": 6,
+  "informativeness": 1,
+  "op": "noq",
+  "coherent": true
+ },
+ {
+  "key": "rm03318",
+  "acceptability": 6,
+  "informativeness": 5,
+  "op": "recent",
+  "coherent": true
+ },
+ {
+  "key": "rm02888",
+  "acceptability": 5,
+  "informativeness": 6,
+  "op": "recent",
+  "coherent": true
+ },
+ {
+  "key": "rm02181",
+  "acceptability": 5,
+  "informativeness": 5,
+  "op": "rate",
+  "coherent": true
+ },
+ {
+  "key": "rm03726",
+  "acceptability": 3,
+  "informativeness": 5,
+  "op": "bad_instance",
+  "coherent": true
+ },
+ {
+  "key": "rm01026",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm03274",
+  "acceptability": 3,
+  "informativeness": 1,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm02532",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm00388",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm03095",
+  "acceptability": 3,
+  "informativeness": 1,
+  "op": "noq",
+  "coherent": true
+ },
+ {
+  "key": "rm00572",
+  "acceptability": 2,
+  "informativeness": 1,
+  "op": "other",
+  "coherent": false
+ },
+ {
+  "key": "rm01154",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm00570",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm02067",
+  "acceptability": 6,
+  "informativeness": 5,
+  "op": "good_instance",
+  "coherent": true
+ },
+ {
+  "key": "rm00894",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm03719",
+  "acceptability": 5,
+  "informativeness": 5,
+  "op": "prev",
+  "coherent": true
+ },
+ {
+  "key": "rm03652",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm02389",
+  "acceptability": 5,
+  "informativeness": 5,
+  "op": "prev",
+  "coherent": true
+ },
+ {
+  "key": "rm01466",
+  "acceptability": 4,
+  "informativeness": 6,
+  "op": "bad_instance",
+  "coherent": true
+ },
+ {
+  "key": "rm01952",
+  "acceptability": 5,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm01242",
+  "acceptability": 4,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm03399",
+  "acceptability": 5,
+  "informativeness": 5,
+  "op": "prev",
+  "coherent": true
+ },
+ {
+  "key": "rm03210",
+  "acceptability": 4,
+  "informativeness": 6,
+  "op": "random",
+  "coherent": true
+ },
+ {
+  "key": "rm03761",
+  "acceptability": 4,
+  "informativeness": 5,
+  "op": "rate",
+  "coherent": true
+ },
+ {
+  "key": "rm01658",
+  "acceptability": 4,
+  "informativeness": 6,
+  "op": "recent",
+  "coherent": true
+ },
+ {
+  "key": "rm01990",
+  "acceptability": 6,
+  "informativeness": 5,
+  "op": "random",
+  "coherent": true
+ },
+ {
+  "key": "rm02094",
+  "acceptability": 4,
+  "informativeness": 2,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm01060",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm00165",
+  "acceptability": 5,
+  "informativeness": 2,
+  "op": "other",
+  "coherent": true
+ },
+ {
+  "key": "rm01722",
+  "acceptability": 4,
+  "informativeness": 1,
+  "op": "feel",
+  "coherent": true
+ },
+ {
+  "key": "rm03646",
+  "acceptability": 6,
+  "informativeness": 5,
+  "op": "bad_instance",
+  "coherent": true
+ },
+ {
+  "key": "rm03104",
+  "acceptability": 3,
+  "informativeness": 1,
+  "op": "multi",
+  "coherent": true
+ },
+ {
+  "key": "rm01577",
+  "acceptability": 3,
+  "informativeness": 4,
+  "op": "good_instance",
+  "coherent": true
+ },
+ {
+  "key": "rm03458",
+  "acceptability": 4,
+  "informativeness": 6,
+  "op": "recent",
+  "coherent": true
+ }
+]

@@ -1,0 +1,30 @@
+# Laptop smoke of rl_info: tiny Qwen policy, rule classifier, 2 steps, math + ifeval only (no code execution).
+name: rl_info_smoke                          # run name
+model: Qwen/Qwen3.5-0.8B                     # small cached policy for the smoke
+steps: 2                                     # GRPO updates
+prompts_per_step: 4                          # prompts per update (1 of them RLVR at frac 0.25)
+group: 2                                     # completions per prompt
+max_new_tokens: 40                           # generation cap for ask episodes
+micro_batch: 8                               # max sequences per forward
+micro_tokens: 16384                          # max padded tokens per log-prob forward
+grad_checkpointing: false                    # not needed at this size
+save_every: 2                                # checkpoint at the end
+eval_every: 1                                # validate every step
+n_val: 4                                     # first 4 val-manifest rows (2 ask, 2 informed)
+audit_every: 1000                            # never on schedule
+n_audit: 0                                   # no audit export (skipped in data mode with n_audit 0)
+data:                                        # manifest mode
+  train: data/olmo3/prepared/info/train.jsonl   # training episodes
+  val: data/olmo3/prepared/info/val.jsonl       # validation episodes
+  bank: train                                   # scenario bank for the manifest ids
+rlvr:                                        # RLVR mixing
+  path: data/olmo3/prepared/rl/rlvr_mix.jsonl   # verifiable prompts
+  frac: 0.25                                    # share of prompts that are RLVR
+  kinds: [math, ifeval]                         # no code kind on the laptop
+  max_new_tokens: 64                            # short RLVR generations for the smoke
+  code: false                                   # never execute model-written code here
+  n_val: 4                                      # held-out RLVR validation prompts
+reward:                                      # reward settings
+  lam: 0.0                                      # information gain only
+  informed: {max_new_tokens: 40}                # short informed generations for the smoke
+classifier: {kind: rules}                    # regex operator classifier (no judge model)

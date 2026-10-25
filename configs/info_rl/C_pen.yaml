@@ -1,0 +1,6 @@
+# Arm C (social penetration): information only; warm replies make the user volunteer an extra occasion.
+name: C_pen
+model: allenai/Olmo-3-7B-Instruct-SFT
+reward: {lam: 0.0}
+sim: {policy: penetration}
+acc_rm: models/accept_rm

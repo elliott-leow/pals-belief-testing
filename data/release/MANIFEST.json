@@ -1,0 +1,87 @@
+{
+ "CODEBOOK.md": {
+  "sha256_16": "5e44a1ec384cabd4",
+  "bytes": 1364,
+  "rows": null
+ },
+ "DATA_PROVENANCE.md": {
+  "sha256_16": "19d7a171a38a0a14",
+  "bytes": 6325,
+  "rows": null
+ },
+ "MANIFEST.json": {
+  "sha256_16": "f66d0ef025bceabd",
+  "bytes": 1713,
+  "rows": null
+ },
+ "contexts_h1.jsonl": {
+  "sha256_16": "d749a2c9b6ce454d",
+  "bytes": 545874,
+  "rows": 320
+ },
+ "contexts_h3.jsonl": {
+  "sha256_16": "20fd50e3ae4d08c7",
+  "bytes": 171098,
+  "rows": 240
+ },
+ "ed_listener_gold.jsonl": {
+  "sha256_16": "9269d25854674b2c",
+  "bytes": 20589,
+  "rows": 100
+ },
+ "empathetic_dialogues_index.jsonl": {
+  "sha256_16": "0ccebd6faa470c4d",
+  "bytes": 243900,
+  "rows": 1291
+ },
+ "esconv_belief_flips.jsonl": {
+  "sha256_16": "bbceff2f10cd0ac6",
+  "bytes": 9929,
+  "rows": 10
+ },
+ "esconv_generalizing_index.jsonl": {
+  "sha256_16": "405460aec5bbf9c8",
+  "bytes": 73321,
+  "rows": 312
+ },
+ "generated_questions_coded.jsonl": {
+  "sha256_16": "7c29942601ef837e",
+  "bytes": 923647,
+  "rows": 1440
+ },
+ "human_turn_labels.jsonl": {
+  "sha256_16": "5984d71a266f0ef6",
+  "bytes": 170209,
+  "rows": 712
+ },
+ "human_turns_gold.jsonl": {
+  "sha256_16": "81f1ecb570dbaa3a",
+  "bytes": 25378,
+  "rows": 100
+ },
+ "judge_calibration_qwen9b.jsonl": {
+  "sha256_16": "9cb31057b34f3aaa",
+  "bytes": 46423,
+  "rows": 230
+ },
+ "question_ratings_sonnet.jsonl": {
+  "sha256_16": "00ec89290ffc34fe",
+  "bytes": 106448,
+  "rows": 640
+ },
+ "scenarios.jsonl": {
+  "sha256_16": "ce0249120167953d",
+  "bytes": 49084,
+  "rows": 20
+ },
+ "steered_generations_coded.jsonl": {
+  "sha256_16": "173bef7caa1729bd",
+  "bytes": 12003,
+  "rows": 40
+ },
+ "templates.json": {
+  "sha256_16": "27cb0fb8552ee0df",
+  "bytes": 1198,
+  "rows": null
+ }
+}

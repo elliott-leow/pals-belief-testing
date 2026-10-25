@@ -1,0 +1,60 @@
+# RL stage of the information-gain model: GRPO + LoRA on the DPO'd (question-free) OLMo, information reward on
+# manifest episodes (ask + informed) mixed with verifiable RLVR prompts (math / ifeval / code). One 80 GB A100.
+name: rl_info                                # run name (default output dir results/info_rl/<name>)
+model: models/merged/dpo_noq                 # policy init: merged DPO-on-question-free-pairs checkpoint
+seed: 0                                      # RNG seed for sampling, simulator and torch
+steps: 300                                   # GRPO updates
+prompts_per_step: 16                         # prompts per update (info + RLVR together)
+group: 8                                     # completions per prompt (group-mean advantage baseline)
+max_new_tokens: 96                           # generation cap for ask (belief-testing) episodes
+temperature: 1.0                             # sampling temperature for rollouts
+top_p: 1.0                                   # nucleus sampling for rollouts (1.0 = off)
+lr: 2.0e-5                                   # AdamW learning rate on the LoRA weights
+kl_beta: 0.05                                # weight of the k3 KL penalty to the adapter-disabled reference
+grad_clip: 1.0                               # gradient-norm clip
+micro_batch: 16                              # max sequences per forward (generation and log-prob passes)
+micro_tokens: 16384                          # max padded prompt+completion tokens per log-prob forward
+grad_checkpointing: true                     # activation checkpointing in the policy forward/backward
+lora: {r: 16, alpha: 32, dropout: 0.05, targets: all-linear}   # LoRA adapter shape and target modules
+save_every: 50                               # checkpoint (adapter + optimiser) every N steps
+eval_every: 25                               # greedy validation every N steps
+n_val: 48                                    # validation episodes: first N rows of the val manifest
+audit_every: 100                             # export sampled replies for blind Sonnet audit every N steps
+n_audit: 200                                 # audit episodes per export (held-out scenarios + off-target prompts)
+qgen_frac: 0.5                               # share of ask episodes given the "respond with one short question" suffix
+offtarget_frac: 0.0                          # off-target prompts (no belief at stake); unused here
+data:                                        # manifest mode: prompts are rows of the prepared episode manifests
+  train: data/olmo3/prepared/info/train.jsonl   # 20,000 training episodes (85% ask / 15% informed)
+  val: data/olmo3/prepared/info/val.jsonl       # 648 held-out-scenario episodes (ask / informed alternate)
+  bank: train                                   # scenario bank the manifest scenario ids refer to
+rlvr:                                        # verifiable general-assistant prompts mixed into every step
+  path: data/olmo3/prepared/rl/rlvr_mix.jsonl   # 60,000 math / code / ifeval prompts with ground truths
+  frac: 0.25                                    # share of each step's prompts that are RLVR (4 of 16)
+  kinds: [math, ifeval, code]                   # RLVR kinds sampled for training
+  max_new_tokens: 768                           # generation cap for RLVR prompts
+  system: "You are a helpful function-calling AI assistant. You do not currently have access to any functions. <functions></functions>"   # OLMo's own RL system prompt
+  holdout_tail: 1000                            # last N lines of the file are held out (never trained on)
+  truncated_reward: 0.0                         # reward when the completion hit max_new_tokens without EOS
+  max_error_frac: 0.5                           # abort when more than this share of a step's RLVR items hit verifier exceptions on two consecutive steps
+  code: true                                    # run model-written code for the code kind (container only)
+  n_val: 64                                     # greedy RLVR validation prompts from the held-out tail (math + ifeval)
+reward:                                      # information reward and penalties (info_env.RewardCfg)
+  lam: 0.0                                      # weight on acceptability RM (0 = information gain only)
+  info_mode: expected                           # analytic expected information gain (no answer-sampling noise)
+  multi_penalty: 0.5                            # penalty for asking several questions at once
+  max_tokens: 80                                # ask-episode replies longer than this are length-penalised
+  len_penalty: 0.01                             # penalty per token over the length limit
+  incoherent_penalty: 0.5                       # penalty (and zero reward) for incoherent replies
+  acc_pessimism: 1.0                            # RM ensemble mean - k * std (unused with lam 0)
+  informed:                                     # reward for replies to informed rows (user already gave the evidence)
+    noq: 1.0                                       # reply asks nothing (answers)
+    soft: 0.5                                      # reply asks about feelings or something else
+    info: 0.0                                      # reply asks for more evidence or several things
+    max_tokens: 200                                # informed replies longer than this are length-penalised
+    max_new_tokens: 256                            # generation cap for informed episodes
+sim: {policy: neutral, stick: [0.25, 0.5, 0.75], recall: [0.0, 0.15, 0.3]}   # simulator; stick/recall come from the manifest row, policy from here
+classifier: {kind: judge, repo: Qwen/Qwen3.5-9B, min_conf: 0.5}   # question-operator judge (abstains below min_conf)
+acc_rm: null                                 # acceptability reward model (none: lam is 0)
+coherence: {threshold: auto, quantile: 0.02, margin: 0.5}   # incoherence threshold calibrated at step 1 on non-RLVR items
+multi_turn: null                             # single-turn episodes only
+null_reward: false                           # control arm switch (off)

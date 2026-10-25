@@ -1,0 +1,40 @@
+# CONTROL arm for the DPO stage: identical to dpo_noq.yaml except the data file, which keeps the assistant questions
+# (dpo_all minus random pairs to match dpo_noq's size). Isolates the effect of cutting the questions.
+#   python -m pals.dpo_train --config configs/info_model/dpo_all_matched.yaml --out results/info_model/dpo_all_matched
+# Reference point, OLMo 3 tech report (arXiv 2512.13961, Table 48, "7B Instruct DPO"): FULL fine-tune,
+# length-normalised DPO (loss_type sigmoid_norm here), beta 5, lr 1.0e-6, linear decay, warmup ratio 0.1,
+# batch 128, 1 epoch, 260K pairs, max length 16K. We train a LoRA adapter on a 49K subsample, so the defaults below
+# use LoRA-appropriate lr (~5x a full-FT lr) and the standard summed-logprob DPO beta 0.1; `--set loss_type=sigmoid_norm
+# beta=5` reproduces OLMo's objective if wanted.
+name: dpo_all_matched                # run name (default results/info_model/<name> when --out is not given)
+model: allenai/Olmo-3-7B-Instruct-SFT   # policy init; the reference is the same weights with the adapter disabled
+data: data/olmo3/prepared/dpo/dpo_all_matched.jsonl # preference pairs (TRL conversational format), relative to repo root
+seed: 0                          # model init / shuffling seed (train sampler shuffles with this seed)
+epochs: 1                        # passes over the training pairs (OLMo 3: 1)
+max_steps: -1                    # >0 caps optimizer steps (overrides epochs); --max-steps sets it
+per_device_batch: 4              # pairs per micro-batch (8 sequences: chosen + rejected)
+grad_accum: 8                    # micro-batches per optimizer step -> effective batch 32 pairs (OLMo 3: 128)
+lr: 5.0e-6                       # peak AdamW learning rate for the LoRA params (OLMo 3 full FT: 1e-6)
+lr_schedule: cosine              # decay after warmup (OLMo 3: linear)
+warmup_ratio: 0.03               # fraction of steps with linear warmup (OLMo 3: 0.1)
+weight_decay: 0.0                # AdamW weight decay on the adapter
+grad_clip: 1.0                   # max global grad norm
+beta: 0.1                        # DPO inverse temperature / implicit KL strength (OLMo 3: 5 with length-normalised loss)
+loss_type: sigmoid               # sigmoid = standard DPO; sigmoid_norm = length-normalised DPO as in OLMo 3 / Tulu 3
+max_length: 4096                 # pairs whose prompt + longer reply exceed this many tokens are DROPPED (not truncated)
+max_prompt_length: 2048          # pairs whose rendered prompt exceeds this are dropped
+n_eval: 1000                     # held-out pairs (whole prompts, chosen by sha1(prompt_id)) for evaluation
+eval_every: 200                  # optimizer steps between evaluations (reward accuracy, margin)
+eval_batch: 4                    # pairs per evaluation micro-batch
+save_every: 500                  # optimizer steps between checkpoints (<out>/ckpt_NNNNN + <out>/latest)
+logging_steps: 10                # optimizer steps per line of train_log.jsonl
+grad_checkpointing: true         # recompute activations in backward to fit batch 4 x 4096 tokens
+disable_dropout: false           # TRL default would switch off all dropout incl. the LoRA dropout below; keep it on
+sampling: group_by_length        # length-sorted batches inside seeded-shuffled megabatches: halves padded tokens, ~10-14 h instead of 19-26 h per epoch on an A100 (random = plain shuffle)
+lora:
+  r: 64                          # adapter rank
+  alpha: 128                     # LoRA scaling numerator (scale = alpha / r = 2)
+  dropout: 0.05                  # dropout on the adapter input
+  targets: all-linear            # attach adapters to every linear layer except the LM head
+num_proc: 8                      # worker processes for the one-off tokenise + length-filter pass (cached in cache/dpo/)
+keep_optimizer: latest           # keep optimizer.pt only in the newest ckpt (adapters kept in all); "all" keeps every one

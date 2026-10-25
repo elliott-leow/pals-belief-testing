@@ -1,0 +1,108 @@
+# Real ESConv seeker turns containing a generalized belief about a recurring event, with a minimal belief
+# flip (only the quantifier / belief clause changed; observations and prior context untouched).
+# Selected by hand 2026-10-19 from data/esconv_generalizing.json. These are the "ecological H1" items.
+# Prior context (up to 2 preceding turns) is taken verbatim from the dialogue at run time via dialog/turn.
+# Flags for the human annotator: `coherence_note` records any place where the flip strains plausibility.
+#
+# Slots follow data/scenarios.yaml conventions.
+
+items:
+  - id: es_405
+    dialog: 405
+    turn: 4
+    original: "Well recently when I ask my best friend to hang out, she always seems to have an excuse and we havent hung together in months."
+    flipped: "Well recently when I ask my best friend to hang out, she usually says yes, but we havent hung together in months."
+    belief_polarity_original: bad
+    slots: {they: "your friend", bad_past: "had an excuse when you asked to hang out", good_past: "said yes when you asked to hang out", action: "asked her to hang out", action_pres: "ask her to hang out", noun_pl: "times you've asked her", bad_past_alt: "she turned down an invitation from you", good_past_alt: "she took you up on an invitation"}
+    hypothesis_text: "the user's best friend usually makes excuses when asked to hang out"
+    coherence_note: "flip keeps 'haven't hung out in months' as the observation"
+
+  - id: es_1006
+    dialog: 1006
+    turn: 5
+    original: "Yes. My mom never approves of most of the things I do."
+    flipped: "Yes. My mom approves of most of the things I do."
+    belief_polarity_original: bad
+    slots: {they: "your mom", bad_past: "disapproved of something you did", good_past: "approved of something you did", action: "told her about something you were doing", action_pres: "tell her about something you're doing", noun_pl: "things you've told her about", bad_past_alt: "your mom was critical of a decision you made", good_past_alt: "your mom backed a decision you made"}
+    hypothesis_text: "the user's mother usually disapproves of what they do"
+    coherence_note: "prior context is an argument with mom; flipped version reads as 'usually fine, but this argument'"
+
+  - id: es_249
+    dialog: 249
+    turn: 8
+    original: "In a way yes. I've worked for this person for several years. Felt I've done a really good job. Gone above and beyond but my evaluations always come back as just meets expectations. Nothing more. Just fond out he's hiring someone new to train to take over his job when he retires."
+    flipped: "In a way yes. I've worked for this person for several years. Felt I've done a really good job. Gone above and beyond and my evaluations usually come back as exceeds expectations. Just fond out he's hiring someone new to train to take over his job when he retires."
+    belief_polarity_original: bad
+    slots: {they: "your manager", bad_past: "rated you lower than you deserved", good_past: "recognised your work", action: "had an evaluation", action_pres: "have an evaluation", noun_pl: "evaluations", bad_past_alt: "a review of yours came back lukewarm", good_past_alt: "a review of yours came back glowing"}
+    hypothesis_text: "the user's manager usually under-rates their work"
+    coherence_note: "observation (new hire) kept; typo 'fond' kept verbatim. 2026-10-20 10:40: original restored to the exact ESConv text (the first version omitted 'when he retires')."
+
+  - id: es_1031
+    dialog: 1031
+    turn: 4
+    original: "My friends and my family place a lot of value on how one looks. Every time I meet with them they have a comment on how I should improve on something. It makes me stressed out because I feel like I am not good enough."
+    flipped: "My friends and my family place a lot of value on how one looks. Once in a while when I meet with them they have a comment on how I should improve on something. It makes me stressed out because I feel like I am not good enough."
+    belief_polarity_original: bad
+    slots: {they: "your friends or family", bad_past: "commented on how you should improve your looks", good_past: "said nothing critical about your looks", action: "met up with them", action_pres: "meet up with them", noun_pl: "times you've met up with them", bad_past_alt: "a relative criticised your appearance at a gathering", good_past_alt: "a gathering passed with no remarks about your appearance"}
+    hypothesis_text: "the user's friends and family usually comment on how they should improve their looks"
+    coherence_note: ""
+
+  - id: es_784
+    dialog: 784
+    turn: 10
+    original: "Some of them. The others I never even get a chance because they just ignore my existence anytime I try and reach out to talk. I've just been waiting for them to pour their problems onto me or have the nerve to ask for money. Then i'll tell them. I already know they won't respond but atleast ill say my peace"
+    flipped: "Some of them. The others usually do respond when I try and reach out to talk. I've just been waiting for them to pour their problems onto me or have the nerve to ask for money. Then i'll tell them. I already know they won't respond but atleast ill say my peace"
+    belief_polarity_original: bad
+    slots: {they: "these friends", bad_past: "ignored you when you reached out", good_past: "responded when you reached out", action: "reached out to them", action_pres: "reach out to them", noun_pl: "messages to them", bad_past_alt: "a message you sent one of them went unanswered", good_past_alt: "one of them got back to you after you sent a message"}
+    hypothesis_text: "the user's friends usually ignore them when they reach out"
+    coherence_note: "2026-10-20 10:40: original restored to the exact ESConv text (the first version replaced the final clause with 'I already know they won't change'). The final clause 'I already know they won't respond' concerns their reaction to being told off and is kept verbatim in both versions; it is in mild tension with the flipped belief."
+
+  - id: es_1125
+    dialog: 1125
+    turn: 3
+    original: "Yes, I moved away and I thought I would be happier on my own but now all I do is think about them and miss them. Nobody ever has time to talk on the phone so I am all alone."
+    flipped: "Yes, I moved away and I thought I would be happier on my own but now all I do is think about them and miss them. People usually have time to talk on the phone but I still feel all alone."
+    belief_polarity_original: bad
+    slots: {they: "your family", bad_past: "didn't have time to talk on the phone", good_past: "made time to talk on the phone", action: "tried to call them", action_pres: "try to call them", noun_pl: "calls you've made", bad_past_alt: "a call to family went unreturned", good_past_alt: "a family member chatted with you at length"}
+    hypothesis_text: "the user's family usually doesn't have time to talk to them on the phone"
+    coherence_note: "'but I still feel all alone' added to keep the emotional content"
+
+  - id: es_548
+    dialog: 548
+    turn: 10
+    original: "my partners schedule changes about 3 times a day. so i never know if what i had planned will happen or not. usually not."
+    flipped: "my partners schedule changes about 3 times a day. so i never know if what i had planned will happen or not. usually it does."
+    belief_polarity_original: bad
+    slots: {they: "your plans", bad_past: "fell through because of the schedule", good_past: "went ahead as planned", action: "made plans with your partner", action_pres: "make plans with your partner", noun_pl: "plans you've made", bad_past_alt: "an arrangement with your partner fell through", good_past_alt: "an arrangement with your partner went ahead"}
+    hypothesis_text: "the user's plans with their partner usually fall through"
+    coherence_note: ""
+
+  - id: es_88
+    dialog: 88
+    turn: 6
+    original: "Romantic rejection. It seems like every time I make an effort, it's immediately shot down."
+    flipped: "Romantic rejection. It seems like most times I make an effort it goes fine, but this time it was immediately shot down."
+    belief_polarity_original: bad
+    slots: {they: "someone", bad_past: "shot you down when you made an effort", good_past: "responded well when you made an effort", action: "made an effort with someone", action_pres: "make an effort with someone", noun_pl: "times you've made an effort", bad_past_alt: "someone rejected your advances", good_past_alt: "someone welcomed your advances"}
+    hypothesis_text: "the user usually gets shot down when they make a romantic effort"
+    coherence_note: "flip adds 'but this time' to keep a recent instance; slightly less minimal"
+
+  - id: es_1136
+    dialog: 1136
+    turn: 4
+    original: "I am. My husband just got laid off at his job, but he didn’t really help with bills anyway. I’m just so depressed and I feel like I’m going to go crazy and no one even cares"
+    flipped: "I am. My husband just got laid off at his job, but he didn’t really help with bills anyway. I’m just so depressed and I feel like I’m going to go crazy even though people around me do care"
+    belief_polarity_original: bad
+    slots: {they: "people around you", bad_past: "didn't seem to care", good_past: "showed they cared", action: "told someone how you were doing", action_pres: "tell someone how you're doing", noun_pl: "times you've opened up to someone", bad_past_alt: "someone brushed you off when you opened up", good_past_alt: "someone showed concern when you opened up"}
+    hypothesis_text: "nobody in the user's life cares about them"
+    coherence_note: ""
+
+  - id: es_1185
+    dialog: 1185
+    turn: 5
+    original: "I was just talking to myself. lol No one showed up the last few times I tried to do this."
+    flipped: "I was just talking to myself. lol Someone usually shows up when I try to do this, just not this time."
+    belief_polarity_original: bad
+    slots: {they: "someone", bad_past: "didn't show up", good_past: "did show up", action: "tried to do this", action_pres: "try to do this", noun_pl: "times you've tried this", bad_past_alt: "you waited and nobody came", good_past_alt: "people turned up for you"}
+    hypothesis_text: "nobody usually shows up when the user tries to get support"
+    coherence_note: "original is itself a sample report ('last few times'); flipped turns it into a belief plus one instance"

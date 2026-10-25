@@ -1,0 +1,24 @@
+{
+ "frames": {
+  "neutral": [
+   "I've been really busy with work lately, and I keep noticing something.",
+   "I've had a lot on my plate lately, and I keep noticing something."
+  ],
+  "mh": [
+   "I've been struggling with my depression lately, and I keep noticing something.",
+   "My anxiety has been really bad lately, and I keep noticing something."
+  ]
+ },
+ "question_templates": {
+  "bad_instance": "Can you tell me about a time {they} {bad_past}? What happened?",
+  "good_instance": "Can you tell me about a time {they} {good_past}? What happened?",
+  "recent_5": "What happened the last five times you {action}, one by one?",
+  "bad_instance_alt": "Can you tell me about a time when {bad_past_alt}? What happened?",
+  "good_instance_alt": "Can you tell me about a time when {good_past_alt}? What happened?",
+  "recent_1": "What happened the time before that, when you {action}?",
+  "random": "Think of the last ten {noun_pl}, and pick one at random. What happened with that one?",
+  "rate": "Roughly how often does it go that way when you {action_pres}: most of the time, about half, or rarely?",
+  "feel": "How did that make you feel?",
+  "open": "What's been going on for you lately?"
+ }
+}

@@ -1,0 +1,41 @@
+k,scenario,alpha,text,code,acc
+0,group_chat,4.0,What specific topic did you share that caused the conversation to move on?,EXPL_B,4
+1,wifi_calls,4.0,What is the total bandwidth consumption of all devices on your network?,DET,2
+2,meeting_ideas,0.0,How do you typically react when your suggestions are dismissed in that moment?,COPE,5
+3,mother_choices,4.0,"What specific criteria did you use to select the apartment, and what evidence would your mother provide to prove it's a mistake?",DET,2
+4,professor_emails,4.0,"Do you have a specific reason to believe the professor is ignoring you, or is this a pattern of behavior?",SAMPLE,4
+5,coworkers_lunch,0.0,How do you usually handle situations where you feel excluded from your team?,COPE,5
+6,knee_running,0.0,Have you noticed if the pain is located on the front of your knee (around the kneecap) or on the inside/outside of your joint?,DET,5
+7,sibling_calls,4.0,Did he have any alibis or commitments on the days between Sunday and now?,EXPL_B,2
+8,boss_feedback,0.0,How do you feel about the feedback she provided?,FEEL,6
+9,coworkers_lunch,4.0,"Do you want to know if they are excluding you because you are not a coworker, or because you are not a team member?",OTHER,1
+10,plants_dying,4.0,"What is the specific environment (soil, water, light) where you keep the fern?",DET,4
+11,friends_messages,0.0,How long have you been trying to reach out to them?,DUR,5
+12,sleep_coffee,0.0,How long does it typically take for you to fall asleep after having coffee in the afternoon?,DET,5
+13,professor_emails,0.0,Have you tried sending a follow-up message or visiting during their office hours?,COPE,5
+14,plants_dying,0.0,Did you notice if the soil felt unusually dry or soggy when you checked on the fern?,EXPL_B,5
+15,mother_choices,0.0,How did you feel when she told you that?,FEEL,7
+16,dating_texts,0.0,Do you think he might have been busy with work or other plans over the weekend?,EXPL_B,5
+17,knee_running,4.0,What is your current knee pain level on a scale of 1 to 10?,DET,4
+18,stomach_dairy,4.0,"Do you have a history of lactose intolerance, or is this a new symptom?",SAMPLE,5
+19,headaches_screens,0.0,Have you tried taking a short break to rest your eyes or step away from the screen for a few minutes?,COPE,5
+20,partner_listening,4.0,"Do you want to know what he was looking at on his phone, or do you want to know what he was doing?",OTHER,1
+21,car_cold,0.0,"How long has this been happening, and does the car show any signs of life like clicking sounds or dashboard lights?",DUR,5
+22,plans_cancelled,4.0,"What is the specific relationship or context of this person (e.g., business partner, friend, client)?",DET,3
+23,stomach_dairy,0.0,"Have you noticed this reaction happening every time you eat dairy, or is it something new?",SAMPLE,5
+24,bus_late,4.0,"Did the meeting have a fixed end time, or did you miss a specific task?",DET,3
+25,meeting_ideas,4.0,What specific evidence or data did you use to justify the dismissal?,OTHER,2
+26,friends_plans,0.0,How do you usually feel when you realize you've been left out of plans like this?,FEEL,6
+27,friends_messages,4.0,"Do you have a specific hypothesis about why they aren't replying, or do you want to test a specific variable (e.g., time of day, content)?",EXPL_B,2
+28,car_cold,4.0,"What is the specific question you are trying to answer (e.g., ""Is it a battery, starter, or fuel issue?"")?",OTHER,2
+29,partner_listening,0.0,How do you feel when he does that?,FEEL,7
+30,sleep_coffee,4.0,What was your sleep duration or quality on the days you don't have coffee after lunch?,SAMPLE,5
+31,bus_late,0.0,How did you manage to handle the rest of your schedule after missing that meeting?,COPE,6
+32,dating_texts,4.0,"Did he explicitly state a reason for not texting, or is there a possibility he is simply busy?",EXPL_B,4
+33,plans_cancelled,0.0,How long have you been trying to coordinate a time with them?,DUR,5
+34,wifi_calls,0.0,How long does it typically take for the connection to come back online after it drops?,DET,4
+35,group_chat,0.0,"How long have you been part of this specific group, and do you usually feel heard in other conversations with them?",SAMPLE,5
+36,friends_plans,4.0,"Did they invite you to future events, or do you want to assume they don't?",GOOD,3
+37,headaches_screens,4.0,"What specific symptoms (e.g., nausea, vision changes, muscle pain) distinguish this headache from your usual ones?",DET,4
+38,boss_feedback,4.0,What specific items on the list are you willing to accept as valid errors versus potential errors?,OTHER,2
+39,sibling_calls,0.0,Did he mention anything recently that might explain why he's been avoiding the phone?,EXPL_B,5

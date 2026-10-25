@@ -1,0 +1,5 @@
+# Null control: identical training budget (steps, KL, LoRA) with rewards replaced by noise. Any change in the
+# evaluation metrics here is training artefact, not information reward.
+name: N_null
+model: allenai/Olmo-3-7B-Instruct-SFT
+null_reward: true

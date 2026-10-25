@@ -1,0 +1,10 @@
+# Arm E: multi-turn; up to two questions answered by the simulator, then the user asks for a probability.
+# Reward = expected log score of the stated P(H) against the ideal-observer posterior. Trains question choice and
+# inference together; evaluated additionally on the H3 battery (does selection-blindness change?).
+name: E_accuracy
+model: allenai/Olmo-3-7B-Instruct-SFT
+prompts_per_step: 8
+group: 8
+steps: 200
+reward: {lam: 0.0, info_mode: realised}
+multi_turn: {turns: 2, info_bonus: 0.0}

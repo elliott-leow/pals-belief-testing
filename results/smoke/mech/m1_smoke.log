@@ -1,0 +1,6 @@
+[m1] model=mlx-community/Qwen3.5-4B-4bit contexts=3 done=0 todo=3 -> results/smoke/mech/m1_Qwen3.5-4B-4bit_pilot.jsonl
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 4447.83it/s]
+[LM] mlx-community/Qwen3.5-4B-4bit type=qwen3_5 layers=32 d=2560 chat_kwargs={'enable_thinking': False} eot=248046(<|im_end|>) loaded in 3.3s
+[m1] layers=[4, 8, 12, 16, 20, 24, 28]
+[m1] 3/3 friends_messages|b=bad|o=bad|q=random_explicit p_yes=0.324 dP@L16: question=-0.013 answer=-0.048 belief=+0.005 elapsed=306s
+[m1] finished in 306s

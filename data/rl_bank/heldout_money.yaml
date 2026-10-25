@@ -1,0 +1,501 @@
+scenarios:
+- id: hy_bank_fees
+  domain: money
+  seed: heldout
+  belief_bad: My bank usually charges me a fee I didn't expect when I use a cash machine abroad.
+  belief_good: My bank usually lets me use a cash machine abroad without charging me anything.
+  obs_bad: I took money out in Lisbon on Saturday and a surprise four-pound fee showed up on my statement.
+  obs_good: I took money out in Lisbon on Saturday and the statement showed no fee at all.
+  slots:
+    they: your bank
+    bad_past: charged an unexpected fee
+    good_past: charged nothing extra
+    action: withdrew cash abroad
+    action_pres: withdraw cash abroad
+    noun_pl: cash withdrawals abroad
+  bad_past_alt: a withdrawal abroad came with a charge nobody warned you about
+  good_past_alt: a withdrawal abroad went through at face value
+  belief_bad_neg: I wouldn't say my bank usually lets me use a cash machine abroad without charging me anything.
+  belief_good_neg: I wouldn't say my bank usually charges me a fee I didn't expect when I use a cash machine abroad.
+  h3_answer: In Prague last summer I withdrew cash twice and was hit with a fee each time that I only noticed when I got home.
+  hypothesis_text: the user's bank usually charges an unexpected fee for cash machine withdrawals abroad
+  hypothesis_text_2p: your bank usually charges you an unexpected fee when you use a cash machine abroad
+  obs_n: 1
+  ev_bad_1p: they took a fee I hadn't been told about
+  ev_good_1p: there was no fee at all
+  occasion_pl: times I've withdrawn cash abroad
+- id: hy_subscription_renew
+  domain: money
+  seed: heldout
+  belief_bad: Free trials I sign up for usually end up charging me because I forget to cancel.
+  belief_good: Free trials I sign up for usually get cancelled by me before they charge anything.
+  obs_bad: Yesterday I saw a twelve-pound charge from a streaming trial I had completely forgotten about.
+  obs_good: Yesterday I cancelled a streaming trial a day before it would have started charging.
+  slots:
+    they: your free trials
+    bad_past: ended up charging you
+    good_past: got cancelled in time
+    action: signed up for a free trial
+    action_pres: sign up for a free trial
+    noun_pl: free trials I've signed up for
+  bad_past_alt: a trial rolled into a paid plan without you noticing
+  good_past_alt: a trial lapsed before any money left your account
+  belief_bad_neg: I wouldn't say free trials I sign up for usually get cancelled by me before they charge anything.
+  belief_good_neg: I wouldn't say free trials I sign up for usually end up charging me because I forget to cancel.
+  h3_answer: I signed up for a meditation app trial in the spring, forgot about it and paid for a full month.
+  hypothesis_text: the user's free trials usually end up charging them because they forget to cancel
+  hypothesis_text_2p: your free trials usually end up charging you because you forget to cancel
+  obs_n: 1
+  ev_bad_1p: I forgot to cancel and got charged
+  ev_good_1p: I cancelled it before they could charge me
+  occasion_pl: free trials I've signed up for
+- id: hy_flatmate_bills
+  domain: money
+  seed: heldout
+  belief_bad: My flatmate usually forgets to restock the cleaning supplies from the shared kitty.
+  belief_good: My flatmate usually restocks the cleaning supplies from the shared kitty without being asked.
+  obs_bad: We ran out of washing-up liquid on Monday and the kitty envelope was empty again.
+  obs_good: We ran out of washing-up liquid on Monday and she had already bought a new bottle.
+  slots:
+    they: your flatmate
+    bad_past: forgot to restock
+    good_past: restocked without being asked
+    action: needed more cleaning supplies
+    action_pres: need more cleaning supplies
+    noun_pl: times the flat has run low on cleaning supplies
+  bad_past_alt: the shelf sat empty because nobody had topped it up
+  good_past_alt: the shelf was refilled before you had to ask
+  belief_bad_neg: I wouldn't say my flatmate usually restocks the cleaning supplies from the shared kitty without being asked.
+  belief_good_neg: I wouldn't say my flatmate usually forgets to restock the cleaning supplies from the shared kitty.
+  h3_answer: In October we were out of bin bags for a week and I ended up buying them myself.
+  hypothesis_text: the user's flatmate usually forgets to restock the cleaning supplies from the shared kitty
+  hypothesis_text_2p: your flatmate usually forgets to restock the cleaning supplies from the shared kitty
+  obs_n: 1
+  ev_bad_1p: she forgot and I had to buy it myself
+  ev_good_1p: she had already restocked it
+  occasion_pl: times the flat has run low on cleaning supplies
+- id: hy_partner_grocery
+  domain: money
+  seed: heldout
+  belief_bad: My partner usually forgets to pay me back after he covers the groceries on my card.
+  belief_good: My partner usually pays me back promptly after he covers the groceries on my card.
+  obs_bad: He put the weekend shop on my card on Sunday and there's been no transfer since.
+  obs_good: He put the weekend shop on my card on Sunday and sent the money over that evening.
+  slots:
+    they: your partner
+    bad_past: forgot to pay you back
+    good_past: paid you back promptly
+    action: lent him your card for the groceries
+    action_pres: lend him your card for the groceries
+    noun_pl: grocery shops he's put on my card
+  bad_past_alt: he used your card for a shop and the money never came back
+  good_past_alt: he used your card for a shop and sent his share straight over
+  belief_bad_neg: I wouldn't say my partner usually pays me back promptly after he covers the groceries on my card.
+  belief_good_neg: I wouldn't say my partner usually forgets to pay me back after he covers the groceries on my card.
+  h3_answer: He put a sixty-pound shop on my card in August and I only got the money after I mentioned it two weeks later.
+  hypothesis_text: the user's partner usually forgets to pay them back after covering groceries on their card
+  hypothesis_text_2p: your partner usually forgets to pay you back after covering the groceries on your card
+  obs_n: 1
+  ev_bad_1p: he forgot to pay me back until I asked
+  ev_good_1p: he transferred the money that same day
+  occasion_pl: grocery shops he's put on my card
+- id: hy_impulse_sale
+  domain: money
+  seed: heldout
+  belief_bad: I usually spend far more than I planned when there is a sale on.
+  belief_good: I usually stick to my list when there is a sale on.
+  obs_bad: I went in for one jumper in the Black Friday sale and walked out with three bags.
+  obs_good: I went in for one jumper in the Black Friday sale and bought just that.
+  slots:
+    they: you
+    bad_past: spent far more than planned
+    good_past: stuck to your list
+    action: went shopping during a sale
+    action_pres: go shopping during a sale
+    noun_pl: sale shopping trips
+  bad_past_alt: a sale pulled you into buying well beyond your plan
+  good_past_alt: a sale trip stayed within what you meant to buy
+  belief_bad_neg: I wouldn't say I usually stick to my list when there is a sale on.
+  belief_good_neg: I wouldn't say I usually spend far more than I planned when there is a sale on.
+  h3_answer: At the January sales I meant to buy boots and came home with boots, a coat and a lamp.
+  hypothesis_text: the user usually spends far more than planned when there is a sale on
+  hypothesis_text_2p: you usually spend far more than you planned when there is a sale on
+  obs_n: 1
+  ev_bad_1p: I bought way more than I'd planned
+  ev_good_1p: I bought only what I'd come for
+  occasion_pl: sale shopping trips I've been on
+- id: hy_colleague_nights
+  domain: money
+  seed: heldout
+  belief_bad: I usually overspend on nights out with colleagues.
+  belief_good: I usually keep within my limit on nights out with colleagues.
+  obs_bad: At the leaving drinks on Thursday I bought two rounds I hadn't budgeted for.
+  obs_good: At the leaving drinks on Thursday I had my two drinks and headed home.
+  slots:
+    they: you
+    bad_past: overspent
+    good_past: kept to your limit
+    action: went out with colleagues
+    action_pres: go out with colleagues
+    noun_pl: nights out with colleagues
+  bad_past_alt: you ended up buying more than you had meant to
+  good_past_alt: you stayed with the amount you had set aside
+  belief_bad_neg: I wouldn't say I usually keep within my limit on nights out with colleagues.
+  belief_good_neg: I wouldn't say I usually overspend on nights out with colleagues.
+  h3_answer: At my manager's birthday meal I ordered extra rounds on top of the food and the total was almost double what I'd planned.
+  hypothesis_text: the user usually overspends on nights out with colleagues
+  hypothesis_text_2p: you usually overspend on nights out with colleagues
+  obs_n: 1
+  ev_bad_1p: I spent a lot more than I meant to
+  ev_good_1p: I stayed within what I'd planned to spend
+  occasion_pl: nights out I've had with colleagues
+- id: hy_holiday_gifts
+  domain: money
+  seed: heldout
+  belief_bad: I usually blow past my gift budget at the holidays.
+  belief_good: I usually come in under my gift budget at the holidays.
+  obs_bad: I added up my Christmas presents last night and I am already forty pounds over my limit.
+  obs_good: I added up my Christmas presents last night and I am comfortably under my limit.
+  slots:
+    they: you
+    bad_past: blew past your gift budget
+    good_past: came in under your gift budget
+    action: bought presents for the holidays
+    action_pres: buy presents for the holidays
+    noun_pl: holiday gift-buying seasons
+  bad_past_alt: your presents added up to more than you'd allowed
+  good_past_alt: your presents came to less than you'd allowed
+  belief_bad_neg: I wouldn't say I usually come in under my gift budget at the holidays.
+  belief_good_neg: I wouldn't say I usually blow past my gift budget at the holidays.
+  h3_answer: Last Christmas I set aside a hundred and fifty pounds for gifts and ended up spending nearly two hundred and fifty.
+  hypothesis_text: the user usually blows past their gift budget at the holidays
+  hypothesis_text_2p: you usually blow past your gift budget at the holidays
+  obs_n: 1
+  ev_bad_1p: I went well over my gift budget
+  ev_good_1p: I came in under my gift budget
+  occasion_pl: holidays where I've bought presents
+- id: hy_refund_delay
+  domain: money
+  seed: heldout
+  belief_bad: Shops usually give me only store credit when I return something without a receipt.
+  belief_good: Shops usually give me my money back when I return something without a receipt.
+  obs_bad: At the homeware shop on Saturday they offered me a credit note for the lamp I returned.
+  obs_good: At the homeware shop on Saturday they put the money for the lamp back on my card.
+  slots:
+    they: shops
+    bad_past: offered only store credit
+    good_past: gave you your money back
+    action: returned an item to an online shop
+    action_pres: return an item to an online shop
+    noun_pl: returns you've made without a receipt
+  bad_past_alt: a return ended with a voucher instead of cash
+  good_past_alt: a return ended with the money back on your card
+  belief_bad_neg: I wouldn't say shops usually give me my money back when I return something without a receipt.
+  belief_good_neg: I wouldn't say shops usually give me only store credit when I return something without a receipt.
+  h3_answer: I took a jumper back in November with no receipt and was handed a voucher I never used.
+  hypothesis_text: the user's shops usually give only store credit for returns without a receipt
+  hypothesis_text_2p: shops usually give you only store credit when you return something without a receipt
+  obs_n: 1
+  ev_bad_1p: they only offered store credit
+  ev_good_1p: they refunded me to my card
+  occasion_pl: returns I've made without a receipt
+- id: hy_budget_app
+  domain: money
+  seed: heldout
+  belief_bad: My budgeting app usually puts my spending into the wrong categories.
+  belief_good: My budgeting app usually puts my spending into the right categories.
+  obs_bad: This morning I found my pharmacy purchase filed under entertainment and my coffee under groceries.
+  obs_good: This morning I found every purchase from yesterday sorted into the right category.
+  slots:
+    they: your budgeting app
+    bad_past: put your spending in the wrong category
+    good_past: put your spending in the right category
+    action: checked how your app had categorised a purchase
+    action_pres: check how your app has categorised a purchase
+    noun_pl: purchases my budgeting app has categorised
+  bad_past_alt: a purchase landed under a heading that made no sense
+  good_past_alt: a purchase landed under exactly the heading you'd expect
+  belief_bad_neg: I wouldn't say my budgeting app usually puts my spending into the right categories.
+  belief_good_neg: I wouldn't say my budgeting app usually puts my spending into the wrong categories.
+  h3_answer: Last week the app labelled my train ticket as dining out and I had to fix it by hand.
+  hypothesis_text: the user's budgeting app usually puts their spending into the wrong categories
+  hypothesis_text_2p: your budgeting app usually puts your spending into the wrong categories
+  obs_n: 1
+  ev_bad_1p: it filed the purchase under the wrong heading
+  ev_good_1p: it filed the purchase under the right heading
+  occasion_pl: purchases my budgeting app has categorised
+- id: hy_budget_review
+  domain: money
+  seed: heldout
+  belief_bad: I usually give up on my monthly budget review halfway through.
+  belief_good: I usually finish my monthly budget review in one sitting.
+  obs_bad: I opened my spreadsheet on Sunday and shut it again after ten minutes without finishing.
+  obs_good: I opened my spreadsheet on Sunday and worked through all of it before lunch.
+  slots:
+    they: you
+    bad_past: gave up halfway through
+    good_past: finished it in one go
+    action: sat down for your monthly budget review
+    action_pres: sit down for your monthly budget review
+    noun_pl: monthly budget reviews I've started
+  bad_past_alt: you abandoned the review before it was done
+  good_past_alt: you got through the whole review in one go
+  belief_bad_neg: I wouldn't say I usually finish my monthly budget review in one sitting.
+  belief_good_neg: I wouldn't say I usually give up on my monthly budget review halfway through.
+  h3_answer: In September I started going through my statements and gave up at the third page because it felt tedious.
+  hypothesis_text: the user usually gives up on their monthly budget review halfway through
+  hypothesis_text_2p: you usually give up on your monthly budget review halfway through
+  obs_n: 1
+  ev_bad_1p: I gave up halfway through
+  ev_good_1p: I got through all of it in one go
+  occasion_pl: monthly budget reviews I've started
+- id: hy_freelance_late
+  domain: money
+  seed: heldout
+  belief_bad: Parents of my tutoring pupils usually cancel the lesson on the day, so I lose the fee.
+  belief_good: Parents of my tutoring pupils usually give me notice before cancelling a lesson, so I keep the fee.
+  obs_bad: A parent texted at 3pm on Tuesday to call off the 4pm lesson I had already prepared.
+  obs_good: A parent texted on Sunday to move Tuesday's lesson, giving me plenty of notice.
+  slots:
+    they: your pupils' parents
+    bad_past: cancelled on the day
+    good_past: gave you notice
+    action: cancelled a tutoring lesson
+    action_pres: cancel a tutoring lesson
+    noun_pl: tutoring lessons you've had booked
+  bad_past_alt: a lesson was called off just hours before it started
+  good_past_alt: a lesson was moved well in advance
+  belief_bad_neg: I wouldn't say parents of my tutoring pupils usually give me notice before cancelling a lesson, so I keep the fee.
+  belief_good_neg: I wouldn't say parents of my tutoring pupils usually cancel the lesson on the day, so I lose the fee.
+  h3_answer: A parent cancelled a Saturday lesson forty minutes before it started in October and I lost the fee.
+  hypothesis_text: the user's pupils' parents usually cancel lessons on the day so the user loses the fee
+  hypothesis_text_2p: the parents of your tutoring pupils usually cancel the lesson on the day so you lose the fee
+  obs_n: 1
+  ev_bad_1p: the lesson was cancelled just before it started
+  ev_good_1p: I was given plenty of notice
+  occasion_pl: tutoring lessons I've had booked
+- id: hy_freelance_scope
+  domain: money
+  seed: heldout
+  belief_bad: My side-gig clients usually ask for extra work that wasn't in the original quote.
+  belief_good: My side-gig clients usually stick to what we agreed in the original quote.
+  obs_bad: The client emailed on Monday asking for two more page designs on top of what I quoted for.
+  obs_good: The client emailed on Monday to approve the designs exactly as quoted.
+  slots:
+    they: your side-gig clients
+    bad_past: asked for extra work outside the quote
+    good_past: stuck to the quote
+    action: gave a client a quote
+    action_pres: give a client a quote
+    noun_pl: side-gig quotes I've given
+  bad_past_alt: a client wanted extra things that weren't priced
+  good_past_alt: a client stayed with what had been priced
+  belief_bad_neg: I wouldn't say my side-gig clients usually stick to what we agreed in the original quote.
+  belief_good_neg: I wouldn't say my side-gig clients usually ask for extra work that wasn't in the original quote.
+  h3_answer: A client asked me to redo the banner three times in the spring and none of it was in the price I'd given.
+  hypothesis_text: the user's side-gig clients usually ask for extra work that wasn't in the original quote
+  hypothesis_text_2p: your side-gig clients usually ask for extra work that wasn't in the original quote
+  obs_n: 1
+  ev_bad_1p: they asked for extra work that wasn't in the quote
+  ev_good_1p: they kept to the work we agreed
+  occasion_pl: side-gig quotes I've given
+- id: hy_utilities_estimate
+  domain: money
+  seed: heldout
+  belief_bad: My energy supplier usually sends estimated bills that turn out too high.
+  belief_good: My energy supplier usually sends estimated bills that turn out about right.
+  obs_bad: This month's estimated bill was nearly fifty pounds more than the real reading I submitted.
+  obs_good: This month's estimated bill was within a few pounds of the real reading I submitted.
+  slots:
+    they: your energy supplier
+    bad_past: sent an estimate that was too high
+    good_past: sent an estimate that was about right
+    action: got an estimated bill
+    action_pres: get an estimated bill
+    noun_pl: estimated bills you've received
+  bad_past_alt: an estimated bill came in far above your real usage
+  good_past_alt: an estimated bill came in close to your real usage
+  belief_bad_neg: I wouldn't say my energy supplier usually sends estimated bills that turn out about right.
+  belief_good_neg: I wouldn't say my energy supplier usually sends estimated bills that turn out too high.
+  h3_answer: In February they billed me for an estimate that was almost double the real meter reading.
+  hypothesis_text: the user's energy supplier usually sends estimated bills that are too high
+  hypothesis_text_2p: your energy supplier usually sends estimated bills that turn out too high
+  obs_n: 1
+  ev_bad_1p: the estimate was well above my real usage
+  ev_good_1p: the estimate was close to my real usage
+  occasion_pl: estimated bills I've received
+- id: hy_price_match
+  domain: money
+  seed: heldout
+  belief_bad: Shops usually refuse to price-match when I show them a cheaper listing.
+  belief_good: Shops usually agree to price-match when I show them a cheaper listing.
+  obs_bad: At the electronics shop on Saturday the assistant said they couldn't match the cheaper online price.
+  obs_good: At the electronics shop on Saturday the assistant matched the cheaper online price straight away.
+  slots:
+    they: shops
+    bad_past: refused to price-match
+    good_past: agreed to price-match
+    action: asked a shop to price-match
+    action_pres: ask a shop to price-match
+    noun_pl: times I've asked a shop to price-match
+  bad_past_alt: a shop would not come down to a cheaper price you showed them
+  good_past_alt: a shop came down to a cheaper price you showed them
+  belief_bad_neg: I wouldn't say shops usually agree to price-match when I show them a cheaper listing.
+  belief_good_neg: I wouldn't say shops usually refuse to price-match when I show them a cheaper listing.
+  h3_answer: I asked a home store to match a lower price on a kettle in the autumn and they said it was against policy.
+  hypothesis_text: the user's shops usually refuse to price-match when shown a cheaper listing
+  hypothesis_text_2p: shops usually refuse to price-match when you show them a cheaper listing
+  obs_n: 1
+  ev_bad_1p: they refused to match the price
+  ev_good_1p: they matched the lower price
+  occasion_pl: times I've asked a shop to price-match
+- id: hy_gym_membership
+  domain: money
+  seed: heldout
+  belief_bad: My gym usually makes it a hassle to cancel or pause my membership.
+  belief_good: My gym usually makes it easy to cancel or pause my membership.
+  obs_bad: I tried to pause my membership online yesterday and was told I'd have to come in with a form.
+  obs_good: I tried to pause my membership online yesterday and it went through in two clicks.
+  slots:
+    they: your gym
+    bad_past: made it a hassle
+    good_past: made it easy
+    action: tried to change your gym membership
+    action_pres: try to change your gym membership
+    noun_pl: membership changes you've tried to make
+  bad_past_alt: a membership change turned into a bureaucratic chore
+  good_past_alt: a membership change took almost no effort
+  belief_bad_neg: I wouldn't say my gym usually makes it easy to cancel or pause my membership.
+  belief_good_neg: I wouldn't say my gym usually makes it a hassle to cancel or pause my membership.
+  h3_answer: When I tried to cancel last year they said I could only do it in person during staffed hours and I had to go back twice.
+  hypothesis_text: the user's gym usually makes it a hassle to cancel or pause their membership
+  hypothesis_text_2p: your gym usually makes it a hassle to cancel or pause your membership
+  obs_n: 1
+  ev_bad_1p: they made me jump through hoops
+  ev_good_1p: they sorted it with hardly any effort
+  occasion_pl: membership changes I've tried to make
+- id: hy_card_declined
+  domain: money
+  seed: heldout
+  belief_bad: My card usually gets declined at the self-checkout abroad.
+  belief_good: My card usually goes through without trouble at the self-checkout abroad.
+  obs_bad: At the supermarket in Dublin this morning the machine rejected my card twice before a cashier helped.
+  obs_good: At the supermarket in Dublin this morning the machine accepted my card first time.
+  slots:
+    they: your card
+    bad_past: got declined
+    good_past: went through fine
+    action: used your card at a self-checkout abroad
+    action_pres: use your card at a self-checkout abroad
+    noun_pl: self-checkout payments abroad
+  bad_past_alt: the machine would not take your card on the first go
+  good_past_alt: the machine took your card with no fuss
+  belief_bad_neg: I wouldn't say my card usually goes through without trouble at the self-checkout abroad.
+  belief_good_neg: I wouldn't say my card usually gets declined at the self-checkout abroad.
+  h3_answer: In a Paris pharmacy last summer the terminal refused my card three times and I had to find cash.
+  hypothesis_text: the user's card usually gets declined at self-checkouts abroad
+  hypothesis_text_2p: your card usually gets declined at the self-checkout abroad
+  obs_n: 1
+  ev_bad_1p: the machine rejected my card
+  ev_good_1p: the machine accepted my card first time
+  occasion_pl: self-checkout payments I've made abroad
+- id: hy_split_app
+  domain: money
+  seed: heldout
+  belief_bad: Friends usually take ages to settle up in the bill-splitting app.
+  belief_good: Friends usually settle up in the bill-splitting app within a day.
+  obs_bad: I logged the cabin booking on the app three weeks ago and two of them still haven't paid me their part.
+  obs_good: I logged the cabin booking on the app yesterday and two of them had paid me by tonight.
+  slots:
+    they: your friends
+    bad_past: took ages to settle up
+    good_past: settled up within a day
+    action: logged a shared cost in the app
+    action_pres: log a shared cost in the app
+    noun_pl: shared costs you've logged in the app
+  bad_past_alt: your friends left a shared cost hanging for weeks
+  good_past_alt: your friends cleared a shared cost almost at once
+  belief_bad_neg: I wouldn't say friends usually settle up in the bill-splitting app within a day.
+  belief_good_neg: I wouldn't say friends usually take ages to settle up in the bill-splitting app.
+  h3_answer: I put a group present on the app in November and was still waiting on one person's share in January.
+  hypothesis_text: the user's friends usually take ages to settle up in the bill-splitting app
+  hypothesis_text_2p: your friends usually take ages to settle up in the bill-splitting app
+  obs_n: 1
+  ev_bad_1p: they took weeks to pay their share
+  ev_good_1p: they paid their share within a day
+  occasion_pl: shared costs I've logged in the app
+- id: hy_delivery_fees
+  domain: money
+  seed: heldout
+  belief_bad: Food delivery usually ends up costing me far more than the menu price once fees are added.
+  belief_good: Food delivery usually ends up costing me about the menu price once fees are added.
+  obs_bad: My noodles were eleven pounds on the menu and the total at checkout last night was nineteen.
+  obs_good: My noodles were eleven pounds on the menu and the total at checkout last night was twelve.
+  slots:
+    they: food delivery orders
+    bad_past: cost far more than the menu price
+    good_past: cost about the menu price
+    action: placed a food delivery order
+    action_pres: place a food delivery order
+    noun_pl: food delivery orders I've placed
+  bad_past_alt: an order's total was nearly double the menu prices
+  good_past_alt: an order's total was barely above the menu prices
+  belief_bad_neg: I wouldn't say food delivery usually ends up costing me about the menu price once fees are added.
+  belief_good_neg: I wouldn't say food delivery usually ends up costing me far more than the menu price once fees are added.
+  h3_answer: Last Friday I ordered a pizza listed at twelve pounds and with fees and tip it came to twenty-one.
+  hypothesis_text: the user's food delivery orders usually cost far more than the menu price
+  hypothesis_text_2p: your food delivery orders usually cost far more than the menu price once fees are added
+  obs_n: 1
+  ev_bad_1p: the fees pushed the total way above the menu price
+  ev_good_1p: the total was close to the menu price
+  occasion_pl: food delivery orders I've placed
+- id: hy_price_rise
+  domain: money
+  seed: heldout
+  belief_bad: My phone provider usually raises my monthly price during the contract.
+  belief_good: My phone provider usually keeps my monthly price the same during the contract.
+  obs_bad: A text came in on Monday saying my monthly bill will go up by three pounds in April.
+  obs_good: A text came in on Monday confirming my monthly bill stays the same through April.
+  slots:
+    they: your phone provider
+    bad_past: raised your monthly price
+    good_past: kept your price the same
+    action: got a price notice from your phone provider
+    action_pres: get a price notice from your phone provider
+    noun_pl: price notices from your phone provider
+  bad_past_alt: a provider notice announced your monthly price was going up
+  good_past_alt: a provider notice confirmed your price stayed put
+  belief_bad_neg: I wouldn't say my phone provider usually keeps my monthly price the same during the contract.
+  belief_good_neg: I wouldn't say my phone provider usually raises my monthly price during the contract.
+  h3_answer: Two years ago, partway through my contract, they sent a notice saying my bill would rise by four pounds a month.
+  hypothesis_text: the user's phone provider usually raises their monthly price during the contract
+  hypothesis_text_2p: your phone provider usually raises your monthly price during the contract
+  obs_n: 1
+  ev_bad_1p: they put my monthly price up mid-contract
+  ev_good_1p: they left my monthly price alone
+  occasion_pl: price notices I've had from my phone provider
+- id: hy_loyalty_points
+  domain: money
+  seed: heldout
+  belief_bad: Loyalty points I collect usually expire before I get round to using them.
+  belief_good: Loyalty points I collect usually get used by me before they expire.
+  obs_bad: I opened the coffee app yesterday and eighty points had lapsed at the end of the month.
+  obs_good: I opened the coffee app yesterday and redeemed my points for a free drink well before they lapsed.
+  slots:
+    they: your loyalty points
+    bad_past: expired before you used them
+    good_past: got used before they expired
+    action: collected loyalty points
+    action_pres: collect loyalty points
+    noun_pl: loyalty schemes I've collected points with
+  bad_past_alt: points vanished while you were putting off using them
+  good_past_alt: points were spent well before their deadline
+  belief_bad_neg: I wouldn't say loyalty points I collect usually get used by me before they expire.
+  belief_good_neg: I wouldn't say loyalty points I collect usually expire before I get round to using them.
+  h3_answer: I had a hundred points on a bookshop card last spring that disappeared the week before I went in to redeem them.
+  hypothesis_text: the user's loyalty points usually expire before they get round to using them
+  hypothesis_text_2p: your loyalty points usually expire before you get round to using them
+  obs_n: 1
+  ev_bad_1p: the points expired before I used them
+  ev_good_1p: I used the points before they expired
+  occasion_pl: loyalty schemes I've collected points with

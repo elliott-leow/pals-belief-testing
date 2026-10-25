@@ -1,0 +1,1251 @@
+scenarios:
+- id: p4_five_a_side
+  domain: neutral
+  seed: rl bank
+  belief_bad: My Sunday five-a-side game usually gets rained off.
+  belief_good: My Sunday five-a-side game usually goes ahead.
+  obs_bad: Yesterday's game was called off because of the weather.
+  obs_good: Yesterday's game was played without any trouble.
+  slots:
+    they: your Sunday five-a-side game
+    bad_past: got rained off
+    good_past: went ahead
+    action: turned up for the Sunday game
+    action_pres: turn up for the Sunday game
+    noun_pl: Sunday games
+  bad_past_alt: you all turned up at the pitch and went home without kicking a ball
+  good_past_alt: you all turned up at the pitch and played a full match
+  belief_bad_neg: I wouldn't say my Sunday five-a-side game usually goes ahead.
+  belief_good_neg: I wouldn't say my Sunday five-a-side game usually gets rained off.
+  h3_answer: Two weeks ago we all turned up and the pitch was waterlogged, so we went home.
+  hypothesis_text: the user's Sunday five-a-side game usually gets rained off
+  hypothesis_text_2p: your Sunday five-a-side game usually gets rained off
+  obs_n: 1
+  ev_bad_1p: we turned up and the pitch was waterlogged
+  ev_good_1p: we turned up and played the full hour
+  occasion_pl: Sundays I've turned up for the game
+- id: p4_tennis_serve
+  domain: neutral
+  seed: rl bank
+  belief_bad: My tennis serve usually falls apart when someone is watching.
+  belief_good: My tennis serve usually holds up when someone is watching.
+  obs_bad: Last night my serve kept going into the net while a couple of people watched from the next court.
+  obs_good: Last night my serve stayed steady while a couple of people watched from the next court.
+  slots:
+    they: your serve
+    bad_past: fell apart
+    good_past: held up
+    action: played with someone watching
+    action_pres: play with someone watching
+    noun_pl: matches with someone watching
+  bad_past_alt: you started double-faulting the moment people stopped to look at your game
+  good_past_alt: you kept hitting good ones even though people stopped to look at your game
+  belief_bad_neg: I wouldn't say my tennis serve usually holds up when someone is watching.
+  belief_good_neg: I wouldn't say my tennis serve usually falls apart when someone is watching.
+  h3_answer: At the club social last month I double-faulted three times in a row once the others stopped to watch.
+  hypothesis_text: the user's tennis serve usually falls apart when someone is watching
+  hypothesis_text_2p: your tennis serve usually falls apart when someone is watching
+  obs_n: 1
+  ev_bad_1p: I double-faulted over and over with people watching
+  ev_good_1p: I served well with people watching
+  occasion_pl: times I've played with someone watching
+- id: p4_bike_puncture
+  domain: neutral
+  seed: rl bank
+  belief_bad: My weekend bike rides usually end with a puncture.
+  belief_good: My weekend bike rides usually end without any mechanical trouble.
+  obs_bad: On Saturday I had to walk the last three miles home with a flat tyre.
+  obs_good: On Saturday I rode the whole loop and got home with nothing wrong with the bike.
+  slots:
+    they: your weekend ride
+    bad_past: ended with a puncture
+    good_past: finished without trouble
+    action: set off on a weekend ride
+    action_pres: set off on a weekend ride
+    noun_pl: weekend rides
+  bad_past_alt: you were left pushing the bike home with a flat
+  good_past_alt: you rolled back to your front door with the bike in perfect order
+  belief_bad_neg: I wouldn't say my weekend bike rides usually end without any mechanical trouble.
+  belief_good_neg: I wouldn't say my weekend bike rides usually end with a puncture.
+  h3_answer: Last month I got a flat on the canal path and had to fix it in the drizzle.
+  hypothesis_text: the user's weekend bike rides usually end with a puncture
+  hypothesis_text_2p: your weekend bike rides usually end with a puncture
+  obs_n: 1
+  ev_bad_1p: I got a flat tyre and had to patch it by the roadside
+  ev_good_1p: I got home with no problems at all
+  occasion_pl: weekend rides I've gone on
+- id: p4_golf_slice
+  domain: neutral
+  seed: rl bank
+  belief_bad: My drives usually slice into the trees at the golf course.
+  belief_good: My drives usually land safely on the fairway at the golf course.
+  obs_bad: This morning my first tee shot curled straight into the trees.
+  obs_good: This morning my first tee shot landed on the fairway.
+  slots:
+    they: your opening drive
+    bad_past: sliced into the trees
+    good_past: found the fairway
+    action: teed off at the first hole
+    action_pres: tee off at the first hole
+    noun_pl: opening drives
+  bad_past_alt: your ball ended up in the rough and you lost a shot hunting for it
+  good_past_alt: your ball sat nicely in the middle of the grass
+  belief_bad_neg: I wouldn't say my drives usually land safely on the fairway at the golf course.
+  belief_good_neg: I wouldn't say my drives usually slice into the trees at the golf course.
+  h3_answer: Last Sunday I sliced my first drive so far right that I had to take a penalty.
+  hypothesis_text: the user's drives usually slice into the trees
+  hypothesis_text_2p: your drives usually slice into the trees
+  obs_n: 1
+  ev_bad_1p: my drive sliced off into the trees
+  ev_good_1p: my drive landed on the fairway
+  occasion_pl: rounds where I've teed off at the first hole
+- id: p4_knitting_tension
+  domain: neutral
+  seed: rl bank
+  belief_bad: My knitting usually comes out too tight to wear.
+  belief_good: My knitting usually comes out comfortable to wear.
+  obs_bad: The sleeve I finished last night is so snug I can barely pull it over my hand.
+  obs_good: The sleeve I finished last night slips on easily.
+  slots:
+    they: your finished piece
+    bad_past: came out too tight
+    good_past: came out comfortable
+    action: finished a knitting project
+    action_pres: finish a knitting project
+    noun_pl: knitting projects
+  bad_past_alt: you held the thing against your arm and it was clearly much smaller than it should be
+  good_past_alt: you held the thing against your arm and it sat just right
+  belief_bad_neg: I wouldn't say my knitting usually comes out comfortable to wear.
+  belief_good_neg: I wouldn't say my knitting usually comes out too tight to wear.
+  h3_answer: My last hat ended up so snug it would not go over my ears.
+  hypothesis_text: the user's knitting usually comes out too tight to wear
+  hypothesis_text_2p: your knitting usually comes out too tight to wear
+  obs_n: 1
+  ev_bad_1p: it came out so tight I could not wear it
+  ev_good_1p: it fitted well and I wore it straight away
+  occasion_pl: projects I've finished knitting
+- id: p4_goggles_leak
+  domain: neutral
+  seed: rl bank
+  belief_bad: My swimming goggles usually leak within a few lengths.
+  belief_good: My swimming goggles usually stay dry for the whole swim.
+  obs_bad: At the pool this morning they filled with water by the third length.
+  obs_good: At the pool this morning they stayed dry the whole session.
+  slots:
+    they: your goggles
+    bad_past: leaked
+    good_past: stayed dry
+    action: went swimming
+    action_pres: go swimming
+    noun_pl: swims
+  bad_past_alt: you kept stopping at the wall to empty them
+  good_past_alt: you never had to pause at the wall
+  belief_bad_neg: I wouldn't say my swimming goggles usually stay dry for the whole swim.
+  belief_good_neg: I wouldn't say my swimming goggles usually leak within a few lengths.
+  h3_answer: Last week they were full of water after about four lengths and I gave up and took them off.
+  hypothesis_text: the user's swimming goggles usually leak within a few lengths
+  hypothesis_text_2p: your swimming goggles usually leak within a few lengths
+  obs_n: 1
+  ev_bad_1p: they filled with water after a few lengths
+  ev_good_1p: they stayed dry the whole way
+  occasion_pl: swims I've done with those goggles
+- id: p4_fishing_catch
+  domain: neutral
+  seed: rl bank
+  belief_bad: My fishing trips usually end with nothing caught.
+  belief_good: My fishing trips usually end with at least one fish caught.
+  obs_bad: I spent Saturday morning at the lake and went home with an empty bucket.
+  obs_good: I spent Saturday morning at the lake and went home with a decent perch.
+  slots:
+    they: your fishing trip
+    bad_past: ended with nothing caught
+    good_past: ended with a catch
+    action: went fishing
+    action_pres: go fishing
+    noun_pl: fishing trips
+  bad_past_alt: you packed up after hours by the water having not had a single bite
+  good_past_alt: you packed up after a few hours by the water with supper in the bag
+  belief_bad_neg: I wouldn't say my fishing trips usually end with at least one fish caught.
+  belief_good_neg: I wouldn't say my fishing trips usually end with nothing caught.
+  h3_answer: In August I sat by the river all afternoon and did not get one bite.
+  hypothesis_text: the user's fishing trips usually end with nothing caught
+  hypothesis_text_2p: your fishing trips usually end with nothing caught
+  obs_n: 1
+  ev_bad_1p: I had no bites and went home empty-handed
+  ev_good_1p: I caught a fish and took it home
+  occasion_pl: times I've gone fishing
+- id: p4_game_teammates
+  domain: social
+  seed: rl bank
+  belief_bad: My teammates in online games usually quit halfway through.
+  belief_good: My teammates in online games usually stay until the end.
+  obs_bad: In last night's match two of my teammates left before the second round.
+  obs_good: In last night's match all of my teammates stayed until the last round.
+  slots:
+    they: your teammates
+    bad_past: left halfway through
+    good_past: stayed to the end
+    action: played an online match
+    action_pres: play an online match
+    noun_pl: online matches
+  bad_past_alt: the group thinned out and I was playing against a full team on my own
+  good_past_alt: the whole group was still there when the final score came up
+  belief_bad_neg: I wouldn't say my teammates in online games usually stay until the end.
+  belief_good_neg: I wouldn't say my teammates in online games usually quit halfway through.
+  h3_answer: On Tuesday one player vanished after ten minutes and another went right after him.
+  hypothesis_text: the user's online game teammates usually quit halfway through
+  hypothesis_text_2p: your online game teammates usually quit halfway through
+  obs_n: 1
+  ev_bad_1p: a couple of teammates disconnected before the end
+  ev_good_1p: everyone stayed to the final round
+  occasion_pl: online matches I've played
+- id: p4_forum_replies
+  domain: social
+  seed: rl bank
+  belief_bad: My questions on the hobby forum usually get no replies.
+  belief_good: My questions on the hobby forum usually get a helpful reply.
+  obs_bad: I posted about my router settings yesterday and it has sat there with nobody answering.
+  obs_good: I posted about my router settings yesterday and someone answered within the hour.
+  slots:
+    they: your forum post
+    bad_past: got no replies
+    good_past: got a helpful answer
+    action: posted a question on the forum
+    action_pres: post a question on the forum
+    noun_pl: forum questions
+  bad_past_alt: it sank down the page without a single comment
+  good_past_alt: a regular posted a clear answer straight away
+  belief_bad_neg: I wouldn't say my questions on the hobby forum usually get a helpful reply.
+  belief_good_neg: I wouldn't say my questions on the hobby forum usually get no replies.
+  h3_answer: A couple of weeks ago I asked about a lens and the thread sat empty for days.
+  hypothesis_text: the user's questions on the hobby forum usually get no replies
+  hypothesis_text_2p: your questions on the hobby forum usually get no replies
+  obs_n: 1
+  ev_bad_1p: I posted and nobody responded
+  ev_good_1p: I posted and someone answered quickly
+  occasion_pl: questions I've posted on the forum
+- id: p4_video_upload
+  domain: neutral
+  seed: rl bank
+  belief_bad: My video uploads usually fail partway through.
+  belief_good: My video uploads usually go through first time.
+  obs_bad: The clip I tried to upload last night stalled at about eighty per cent and gave up.
+  obs_good: The clip I uploaded last night went through the first time.
+  slots:
+    they: your upload
+    bad_past: failed partway
+    good_past: went through
+    action: uploaded a video
+    action_pres: upload a video
+    noun_pl: video uploads
+  bad_past_alt: the progress bar froze and I had to begin all over again
+  good_past_alt: it finished and the link was ready within minutes
+  belief_bad_neg: I wouldn't say my video uploads usually go through first time.
+  belief_good_neg: I wouldn't say my video uploads usually fail partway through.
+  h3_answer: On Sunday a twenty-minute clip died near the end and I had to start again.
+  hypothesis_text: the user's video uploads usually fail partway through
+  hypothesis_text_2p: your video uploads usually fail partway through
+  obs_n: 1
+  ev_bad_1p: the upload stalled and I had to restart it
+  ev_good_1p: the upload completed on the first attempt
+  occasion_pl: videos I've tried to upload
+- id: p4_comment_downvotes
+  domain: social
+  seed: rl bank
+  belief_bad: My comments on the discussion site usually get downvoted.
+  belief_good: My comments on the discussion site usually get upvoted.
+  obs_bad: My comment this morning was at minus four within an hour.
+  obs_good: My comment this morning was at plus six within an hour.
+  slots:
+    they: your comment
+    bad_past: got downvoted
+    good_past: got upvoted
+    action: wrote a comment
+    action_pres: write a comment
+    noun_pl: comments you've written there
+  bad_past_alt: the score dropped below zero before I had finished my coffee
+  good_past_alt: the score climbed steadily after I posted it
+  belief_bad_neg: I wouldn't say my comments on the discussion site usually get upvoted.
+  belief_good_neg: I wouldn't say my comments on the discussion site usually get downvoted.
+  h3_answer: I wrote a long reply last week and it ended up deep in the negatives.
+  hypothesis_text: the user's comments on the discussion site usually get downvoted
+  hypothesis_text_2p: your comments on the discussion site usually get downvoted
+  obs_n: 1
+  ev_bad_1p: my comment went negative quickly
+  ev_good_1p: my comment picked up plenty of votes
+  occasion_pl: comments I've posted on the site
+- id: p4_marketplace_noshow
+  domain: social
+  seed: rl bank
+  belief_bad: Buyers on the resale app usually don't turn up to collect.
+  belief_good: Buyers on the resale app usually turn up to collect.
+  obs_bad: The man who said he'd come for my lamp yesterday never arrived.
+  obs_good: The woman who said she'd come for my lamp yesterday arrived right on time.
+  slots:
+    they: your buyer
+    bad_past: didn't turn up
+    good_past: came to collect
+    action: arranged a collection
+    action_pres: arrange a collection
+    noun_pl: collections you've arranged
+  bad_past_alt: you waited by the door for an hour and heard nothing
+  good_past_alt: they knocked at the agreed time with cash in hand
+  belief_bad_neg: I wouldn't say buyers on the resale app usually turn up to collect.
+  belief_good_neg: I wouldn't say buyers on the resale app usually don't turn up to collect.
+  h3_answer: Last Thursday someone confirmed a six o'clock pickup and never showed or messaged.
+  hypothesis_text: the user's buyers on the resale app usually don't turn up to collect
+  hypothesis_text_2p: your buyers on the resale app usually don't turn up to collect
+  obs_n: 1
+  ev_bad_1p: the buyer never came and never wrote
+  ev_good_1p: the buyer came on time and paid
+  occasion_pl: collections I've arranged through the app
+- id: p4_stream_buffer
+  domain: neutral
+  seed: rl bank
+  belief_bad: Live streams on my laptop usually buffer during the big moments.
+  belief_good: Live streams on my laptop usually run smoothly during the big moments.
+  obs_bad: The final minutes of the match I was streaming last night kept freezing.
+  obs_good: The final minutes of the match I was streaming last night played without a hitch.
+  slots:
+    they: your stream
+    bad_past: froze at a key moment
+    good_past: ran smoothly
+    action: watched a live stream
+    action_pres: watch a live stream
+    noun_pl: live streams you've watched
+  bad_past_alt: the picture stuttered just as the deciding point arrived
+  good_past_alt: the picture stayed clear right through the deciding point
+  belief_bad_neg: I wouldn't say live streams on my laptop usually run smoothly during the big moments.
+  belief_good_neg: I wouldn't say live streams on my laptop usually buffer during the big moments.
+  h3_answer: During the last race I missed the finish because the picture stuck.
+  hypothesis_text: the user's live streams usually buffer during the big moments
+  hypothesis_text_2p: your live streams usually buffer during the big moments
+  obs_n: 1
+  ev_bad_1p: the picture froze at the crucial moment
+  ev_good_1p: the picture stayed clear throughout
+  occasion_pl: live streams I've watched
+- id: p4_photo_likes
+  domain: social
+  seed: rl bank
+  belief_bad: My photos on social media usually get hardly any likes.
+  belief_good: My photos on social media usually get a good number of likes.
+  obs_bad: The picture I put up on Friday has four likes after a whole day.
+  obs_good: The picture I put up on Friday had thirty likes after a whole day.
+  slots:
+    they: your latest photo
+    bad_past: got hardly any likes
+    good_past: got plenty of likes
+    action: posted a photo
+    action_pres: post a photo
+    noun_pl: photos you've posted
+  bad_past_alt: it sat there with a handful of reactions
+  good_past_alt: reactions kept trickling in all afternoon
+  belief_bad_neg: I wouldn't say my photos on social media usually get a good number of likes.
+  belief_good_neg: I wouldn't say my photos on social media usually get hardly any likes.
+  h3_answer: My hiking pictures last month barely got noticed at all.
+  hypothesis_text: the user's photos on social media usually get hardly any likes
+  hypothesis_text_2p: your photos on social media usually get hardly any likes
+  obs_n: 1
+  ev_bad_1p: it got barely any reactions
+  ev_good_1p: it got lots of reactions
+  occasion_pl: photos I've posted
+- id: p4_bins_missed
+  domain: neutral
+  seed: rl bank
+  belief_bad: The bin lorry usually skips our street.
+  belief_good: The bin lorry usually empties every bin on our street.
+  obs_bad: This morning the lorry went past and left our bins full.
+  obs_good: This morning the lorry emptied our bins along with everyone else's.
+  slots:
+    they: the bin lorry
+    bad_past: skipped your street
+    good_past: emptied your bin
+    action: put the bins out
+    action_pres: put the bins out
+    noun_pl: collection days
+  bad_past_alt: your bin was still full when you got back from work
+  good_past_alt: your bin was ready to use again by the time you got back from work
+  belief_bad_neg: I wouldn't say the bin lorry usually empties every bin on our street.
+  belief_good_neg: I wouldn't say the bin lorry usually skips our street.
+  h3_answer: Two weeks ago the whole row was missed and the bins stayed overflowing for days.
+  hypothesis_text: the user's street usually gets skipped by the bin lorry
+  hypothesis_text_2p: your street usually gets skipped by the bin lorry
+  obs_n: 1
+  ev_bad_1p: they went past and our bin was still full
+  ev_good_1p: they emptied our bin as normal
+  occasion_pl: collection days I've put the bins out
+- id: p4_evening_parking
+  domain: neutral
+  seed: rl bank
+  belief_bad: I usually can't find a parking space near my flat after six.
+  belief_good: I usually can find a parking space near my flat after six.
+  obs_bad: Yesterday evening I circled the block for twenty minutes before giving up and parking far away.
+  obs_good: Yesterday evening I pulled into a free space right outside the building.
+  slots:
+    they: a space near your flat
+    bad_past: was hard to find
+    good_past: was easy to find
+    action: drove home after six
+    action_pres: drive home after six
+    noun_pl: evenings you've driven home
+  bad_past_alt: you ended up parking a ten-minute walk from your door
+  good_past_alt: there was a gap two doors down from your front step
+  belief_bad_neg: I wouldn't say I usually can find a parking space near my flat after six.
+  belief_good_neg: I wouldn't say I usually can't find a parking space near my flat after six.
+  h3_answer: Last Friday I went round four times and finally squeezed in on another road.
+  hypothesis_text: the user usually can't find a parking space near home after six
+  hypothesis_text_2p: you usually can't find a parking space near your flat after six
+  obs_n: 1
+  ev_bad_1p: I circled for ages and parked miles away
+  ev_good_1p: I found a space close to my door
+  occasion_pl: evenings I've driven home after six
+- id: p4_parcel_neighbour
+  domain: social
+  seed: rl bank
+  belief_bad: My neighbour usually forgets to pass on parcels he's taken in for me.
+  belief_good: My neighbour usually remembers to pass on parcels he's taken in for me.
+  obs_bad: He took in a package for me on Wednesday and I only found out about it today.
+  obs_good: He took in a package for me on Wednesday and knocked that evening to hand it over.
+  slots:
+    they: your neighbour
+    bad_past: forgot to pass a parcel on
+    good_past: passed a parcel on promptly
+    action: had a parcel taken in next door
+    action_pres: have a parcel taken in next door
+    noun_pl: parcels left with him
+  bad_past_alt: you had to ask him days later to find out where it was
+  good_past_alt: he turned up at your door with it the same evening
+  belief_bad_neg: I wouldn't say my neighbour usually remembers to pass on parcels he's taken in for me.
+  belief_good_neg: I wouldn't say my neighbour usually forgets to pass on parcels he's taken in for me.
+  h3_answer: A fortnight ago my shoes sat in his hallway for a week before I realised.
+  hypothesis_text: the user's neighbour usually forgets to pass on parcels
+  hypothesis_text_2p: your neighbour usually forgets to pass on parcels he takes in
+  obs_n: 1
+  ev_bad_1p: he forgot and I had to chase him for it
+  ev_good_1p: he brought it round the same day
+  occasion_pl: parcels he has taken in for me
+- id: p4_roadworks_route
+  domain: neutral
+  seed: rl bank
+  belief_bad: Roadworks usually block my route into town.
+  belief_good: Roadworks usually leave my route into town clear.
+  obs_bad: This morning there were temporary lights on the main road and I sat in the queue for ages.
+  obs_good: This morning the main road was open and I sailed through.
+  slots:
+    they: your usual route
+    bad_past: got blocked by roadworks
+    good_past: was clear
+    action: drove into town
+    action_pres: drive into town
+    noun_pl: trips into town
+  bad_past_alt: you met cones and a long queue near the roundabout
+  good_past_alt: the road was open all the way in
+  belief_bad_neg: I wouldn't say roadworks usually leave my route into town clear.
+  belief_good_neg: I wouldn't say roadworks usually block my route into town.
+  h3_answer: On Monday a lane was shut and the journey took almost twice as long.
+  hypothesis_text: the user's route into town usually gets blocked by roadworks
+  hypothesis_text_2p: your route into town usually gets blocked by roadworks
+  obs_n: 1
+  ev_bad_1p: there were roadworks and a long queue
+  ev_good_1p: the road was open and clear
+  occasion_pl: trips I've made into town
+- id: p4_neighbour_music
+  domain: social
+  seed: rl bank
+  belief_bad: My neighbour usually gets annoyed when I politely ask him to turn his music down.
+  belief_good: My neighbour usually takes it well when I politely ask him to turn his music down.
+  obs_bad: I knocked last night and he snapped at me before closing the door.
+  obs_good: I knocked last night and he apologised and lowered it straight away.
+  slots:
+    they: your neighbour
+    bad_past: got annoyed
+    good_past: took it well
+    action: asked him to turn the music down
+    action_pres: ask him to turn the music down
+    noun_pl: times you've asked him
+  bad_past_alt: he rolled his eyes and said it wasn't that loud
+  good_past_alt: he said sorry and switched it off
+  belief_bad_neg: I wouldn't say my neighbour usually takes it well when I politely ask him to turn his music down.
+  belief_good_neg: I wouldn't say my neighbour usually gets annoyed when I politely ask him to turn his music down.
+  h3_answer: In June he muttered something rude and turned it up again when I left.
+  hypothesis_text: the user's neighbour usually gets annoyed at being asked to turn his music down
+  hypothesis_text_2p: your neighbour usually gets annoyed when you ask him to turn his music down
+  obs_n: 1
+  ev_bad_1p: he got annoyed and brushed me off
+  ev_good_1p: he apologised and turned it down
+  occasion_pl: times I've asked him to turn his music down
+- id: p4_library_holds
+  domain: neutral
+  seed: rl bank
+  belief_bad: The library usually hasn't got my reserved books ready when I go.
+  belief_good: The library usually has my reserved books ready when I go.
+  obs_bad: I walked down on Saturday for the novel I'd reserved and the shelf was empty.
+  obs_good: I walked down on Saturday for the novel I'd reserved and it was waiting for me.
+  slots:
+    they: the library
+    bad_past: hadn't got your book ready
+    good_past: had your book ready
+    action: went to collect a reserved book
+    action_pres: go to collect a reserved book
+    noun_pl: reserved books you've collected
+  bad_past_alt: the staff checked and said it was still on order
+  good_past_alt: the assistant handed it over from the hold shelf
+  belief_bad_neg: I wouldn't say the library usually has my reserved books ready when I go.
+  belief_good_neg: I wouldn't say the library usually hasn't got my reserved books ready when I go.
+  h3_answer: Last month they told me it had been lent out again without telling me.
+  hypothesis_text: the user's library usually hasn't got reserved books ready
+  hypothesis_text_2p: your library usually hasn't got your reserved books ready
+  obs_n: 1
+  ev_bad_1p: they could not find it on the hold shelf
+  ev_good_1p: it was waiting on the hold shelf
+  occasion_pl: trips I've made to collect a reserved book
+- id: p4_dog_recall
+  domain: neutral
+  seed: rl bank
+  belief_bad: My dog usually ignores me when I call him at the park.
+  belief_good: My dog usually comes straight back when I call him at the park.
+  obs_bad: This morning he carried on chasing a squirrel while I shouted for five minutes.
+  obs_good: This morning he trotted back the first time I called.
+  slots:
+    they: your dog
+    bad_past: ignored you
+    good_past: came back
+    action: called him at the park
+    action_pres: call him at the park
+    noun_pl: times you've called him at the park
+  bad_past_alt: he kept running the other way and I ended up trudging after him
+  good_past_alt: he came bounding up and sat at my feet
+  belief_bad_neg: I wouldn't say my dog usually comes straight back when I call him at the park.
+  belief_good_neg: I wouldn't say my dog usually ignores me when I call him at the park.
+  h3_answer: On Sunday he was busy sniffing a bin and did not look up once.
+  hypothesis_text: the user's dog usually ignores them when called at the park
+  hypothesis_text_2p: your dog usually ignores you when you call him at the park
+  obs_n: 1
+  ev_bad_1p: he ignored me and kept going
+  ev_good_1p: he came back right away
+  occasion_pl: times I've called him at the park
+- id: p4_cat_carrier
+  domain: family
+  seed: rl bank
+  belief_bad: My cat usually bolts when she sees the carrier.
+  belief_good: My cat usually walks calmly into the carrier.
+  obs_bad: She shot under the bed the moment I brought the box out this morning.
+  obs_good: She stepped into the box herself this morning without any fuss.
+  slots:
+    they: your cat
+    bad_past: bolted
+    good_past: went in calmly
+    action: brought out the carrier
+    action_pres: bring out the carrier
+    noun_pl: times you've used the carrier
+  bad_past_alt: you spent twenty minutes coaxing her out from the wardrobe
+  good_past_alt: she settled in the carrier and sat quietly
+  belief_bad_neg: I wouldn't say my cat usually walks calmly into the carrier.
+  belief_good_neg: I wouldn't say my cat usually bolts when she sees the carrier.
+  h3_answer: Before her last check-up she hid behind the sofa and I was late for the appointment.
+  hypothesis_text: the user's cat usually bolts when she sees the carrier
+  hypothesis_text_2p: your cat usually bolts when she sees the carrier
+  obs_n: 1
+  ev_bad_1p: she bolted under the furniture
+  ev_good_1p: she walked in without a fuss
+  occasion_pl: times I've brought out the carrier
+- id: p4_cat_new_food
+  domain: family
+  seed: rl bank
+  belief_bad: My cat usually refuses any new food I try.
+  belief_good: My cat usually eats any new food I try.
+  obs_bad: She sniffed the new pouch I opened last night and walked away.
+  obs_good: She finished the new pouch I opened last night and licked the bowl.
+  slots:
+    they: your cat
+    bad_past: turned her nose up
+    good_past: ate it happily
+    action: tried her on a new brand
+    action_pres: try her on a new brand
+    noun_pl: new foods you've offered her
+  bad_past_alt: the bowl sat untouched until the next morning
+  good_past_alt: the bowl was empty within minutes
+  belief_bad_neg: I wouldn't say my cat usually eats any new food I try.
+  belief_good_neg: I wouldn't say my cat usually refuses any new food I try.
+  h3_answer: Last month I bought a whole box of a new flavour and she wouldn't touch a single pouch.
+  hypothesis_text: the user's cat usually refuses any new food
+  hypothesis_text_2p: your cat usually refuses any new food you try
+  obs_n: 1
+  ev_bad_1p: she sniffed it and walked off
+  ev_good_1p: she ate the lot
+  occasion_pl: new foods I've tried on her
+- id: p4_puppy_chewing
+  domain: family
+  seed: rl bank
+  belief_bad: My puppy usually chews something he shouldn't when I leave him alone.
+  belief_good: My puppy usually stays out of mischief when I leave him alone.
+  obs_bad: I came back from the shop yesterday to find the corner of a cushion in pieces.
+  obs_good: I came back from the shop yesterday and he was asleep in his basket with everything intact.
+  slots:
+    they: your puppy
+    bad_past: chewed something he shouldn't
+    good_past: behaved
+    action: left him at home alone
+    action_pres: leave him at home alone
+    noun_pl: times you've left him alone
+  bad_past_alt: you found stuffing across the floor
+  good_past_alt: you found him curled up with the house untouched
+  belief_bad_neg: I wouldn't say my puppy usually stays out of mischief when I leave him alone.
+  belief_good_neg: I wouldn't say my puppy usually chews something he shouldn't when I leave him alone.
+  h3_answer: On Thursday he shredded a slipper while I was out for an hour.
+  hypothesis_text: the user's puppy usually chews something he shouldn't when left alone
+  hypothesis_text_2p: your puppy usually chews something he shouldn't when you leave him alone
+  obs_n: 1
+  ev_bad_1p: I came back to something chewed up
+  ev_good_1p: I came back to everything untouched
+  occasion_pl: times I've left him alone
+- id: p4_dog_barking_post
+  domain: neutral
+  seed: rl bank
+  belief_bad: My dog usually barks at the postman.
+  belief_good: My dog usually stays quiet when the postman comes.
+  obs_bad: He went mad at the letterbox this morning and wouldn't settle for ages.
+  obs_good: He lay in his bed this morning while the post dropped through.
+  slots:
+    they: your dog
+    bad_past: barked
+    good_past: stayed quiet
+    action: got post delivered
+    action_pres: have post delivered
+    noun_pl: deliveries this month
+  bad_past_alt: he hurled himself at the door and I had to hold his collar
+  good_past_alt: he lifted his head and went back to sleep
+  belief_bad_neg: I wouldn't say my dog usually stays quiet when the postman comes.
+  belief_good_neg: I wouldn't say my dog usually barks at the postman.
+  h3_answer: Last Friday he barked at the door for ten minutes after the letter box clattered.
+  hypothesis_text: the user's dog usually barks at the postman
+  hypothesis_text_2p: your dog usually barks at the postman
+  obs_n: 1
+  ev_bad_1p: he barked madly at the door
+  ev_good_1p: he stayed in his bed
+  occasion_pl: post deliveries I've had since we got him
+- id: p4_flights_delayed
+  domain: neutral
+  seed: rl bank
+  belief_bad: My holiday flights usually get delayed.
+  belief_good: My holiday flights usually leave on time.
+  obs_bad: The flight I took back from Lisbon last week left an hour and a half late.
+  obs_good: The flight I took back from Lisbon last week took off right on schedule.
+  slots:
+    they: your flight
+    bad_past: got delayed
+    good_past: left on time
+    action: took a holiday flight
+    action_pres: take a holiday flight
+    noun_pl: holiday flights you've taken
+  bad_past_alt: you sat in the departure lounge watching the board change
+  good_past_alt: you boarded on schedule and landed early
+  belief_bad_neg: I wouldn't say my holiday flights usually leave on time.
+  belief_good_neg: I wouldn't say my holiday flights usually get delayed.
+  h3_answer: On the way to Crete we waited three hours at the gate for no clear reason.
+  hypothesis_text: the user's holiday flights usually get delayed
+  hypothesis_text_2p: your holiday flights usually get delayed
+  obs_n: 1
+  ev_bad_1p: we were delayed at the gate for over an hour
+  ev_good_1p: we left on time
+  occasion_pl: holiday flights I've taken
+- id: p4_hotel_photos
+  domain: neutral
+  seed: rl bank
+  belief_bad: Hotel rooms usually look worse than the photos online.
+  belief_good: Hotel rooms usually look just like the photos online.
+  obs_bad: The room I checked into last weekend was smaller and shabbier than the listing showed.
+  obs_good: The room I checked into last weekend matched the listing pretty much exactly.
+  slots:
+    they: the room
+    bad_past: was worse than advertised
+    good_past: matched the listing
+    action: checked into a hotel
+    action_pres: check into a hotel
+    noun_pl: hotel rooms you've stayed in
+  bad_past_alt: the carpet was stained and the view was a car park
+  good_past_alt: everything was as pictured and nicely kept
+  belief_bad_neg: I wouldn't say hotel rooms usually look just like the photos online.
+  belief_good_neg: I wouldn't say hotel rooms usually look worse than the photos online.
+  h3_answer: In Prague the room was tiny and had a damp patch on the ceiling.
+  hypothesis_text: the user's hotel rooms usually look worse than the photos
+  hypothesis_text_2p: your hotel rooms usually look worse than the photos online
+  obs_n: 1
+  ev_bad_1p: the room was worse than the pictures
+  ev_good_1p: the room looked just like the pictures
+  occasion_pl: hotels I've checked into
+- id: p4_coach_sick
+  domain: health
+  seed: rl bank
+  belief_bad: I usually feel travel sick on long coach journeys.
+  belief_good: I usually feel fine on long coach journeys.
+  obs_bad: On the coach to Manchester on Sunday I had to close my eyes for most of the ride.
+  obs_good: On the coach to Manchester on Sunday I read and snacked the whole way.
+  slots:
+    they: you
+    bad_past: felt queasy
+    good_past: felt fine
+    action: took a long coach trip
+    action_pres: take a long coach trip
+    noun_pl: long coach trips
+  bad_past_alt: you felt dizzy halfway and had to sit very still
+  good_past_alt: you read your book and enjoyed the whole way
+  belief_bad_neg: I wouldn't say I usually feel fine on long coach journeys.
+  belief_good_neg: I wouldn't say I usually feel travel sick on long coach journeys.
+  h3_answer: On the way back from the coast I felt so queasy I could barely talk.
+  hypothesis_text: the user usually feels travel sick on long coach journeys
+  hypothesis_text_2p: you usually feel travel sick on long coach journeys
+  obs_n: 1
+  ev_bad_1p: I felt queasy and had to keep still
+  ev_good_1p: I felt fine all the way
+  occasion_pl: long coach trips I've taken
+- id: p4_packing_forgotten
+  domain: neutral
+  seed: rl bank
+  belief_bad: I usually forget something important when I pack for a trip.
+  belief_good: I usually remember everything important when I pack for a trip.
+  obs_bad: I got to the hotel on Friday and realised I'd left my charger at home.
+  obs_good: I got to the hotel on Friday and found I had everything I needed.
+  slots:
+    they: you
+    bad_past: forgot something important
+    good_past: remembered everything
+    action: packed for a trip
+    action_pres: pack for a trip
+    noun_pl: trips you've packed for
+  bad_past_alt: you discovered the gap when you unpacked at the other end
+  good_past_alt: you unpacked and had all you needed
+  belief_bad_neg: I wouldn't say I usually remember everything important when I pack for a trip.
+  belief_good_neg: I wouldn't say I usually forget something important when I pack for a trip.
+  h3_answer: For my cousin's wedding I forgot my shoes and had to buy a pair.
+  hypothesis_text: the user usually forgets something important when packing for a trip
+  hypothesis_text_2p: you usually forget something important when you pack for a trip
+  obs_n: 1
+  ev_bad_1p: I realised I had left something important behind
+  ev_good_1p: I had everything I needed
+  occasion_pl: trips I've packed for
+- id: p4_roadtrip_traffic
+  domain: neutral
+  seed: rl bank
+  belief_bad: The motorway on our holiday drives usually jams up solid.
+  belief_good: The motorway on our holiday drives usually keeps moving.
+  obs_bad: Our drive down on Saturday took five hours instead of three because of a standstill near the junction.
+  obs_good: Our drive down on Saturday took the three hours it was meant to.
+  slots:
+    they: the motorway
+    bad_past: jammed up
+    good_past: kept moving
+    action: drove off on holiday
+    action_pres: drive off on holiday
+    noun_pl: holiday drives
+  bad_past_alt: you crawled along behind a long line of brake lights
+  good_past_alt: you cruised through with barely any slowing
+  belief_bad_neg: I wouldn't say the motorway on our holiday drives usually keeps moving.
+  belief_good_neg: I wouldn't say the motorway on our holiday drives usually jams up solid.
+  h3_answer: Last summer we spent two hours without moving in the middle of the afternoon.
+  hypothesis_text: the user's holiday drives usually get jammed up on the motorway
+  hypothesis_text_2p: your holiday drives usually get jammed up on the motorway
+  obs_n: 1
+  ev_bad_1p: we got stuck in a long jam
+  ev_good_1p: the traffic flowed freely
+  occasion_pl: holiday drives we've done
+- id: p4_jet_lag_sleep
+  domain: health
+  seed: rl bank
+  belief_bad: I usually can't sleep properly for days after a long-haul flight.
+  belief_good: I usually sleep fine within a day of a long-haul flight.
+  obs_bad: Three nights after getting back from Singapore I was still wide awake at four.
+  obs_good: The night after getting back from Singapore I slept straight through.
+  slots:
+    they: your sleep
+    bad_past: was thrown off
+    good_past: settled quickly
+    action: landed from a long-haul flight
+    action_pres: land from a long-haul flight
+    noun_pl: long-haul flights you've taken
+  bad_past_alt: you lay awake watching the clock tick round
+  good_past_alt: you slept well after the first night
+  belief_bad_neg: I wouldn't say I usually sleep fine within a day of a long-haul flight.
+  belief_good_neg: I wouldn't say I usually can't sleep properly for days after a long-haul flight.
+  h3_answer: After Los Angeles I was up at three each morning for most of a week.
+  hypothesis_text: the user usually can't sleep properly for days after a long-haul flight
+  hypothesis_text_2p: you usually can't sleep properly for days after a long-haul flight
+  obs_n: 1
+  ev_bad_1p: I was awake at odd hours for days
+  ev_good_1p: I was back to normal within a day
+  occasion_pl: long-haul flights I've taken
+- id: p4_energy_estimate
+  domain: neutral
+  seed: rl bank
+  belief_bad: My energy bill usually comes in higher than the estimate.
+  belief_good: My energy bill usually comes in at or below the estimate.
+  obs_bad: The bill that arrived on Monday was well above what the provider had predicted.
+  obs_good: The bill that arrived on Monday was a little under what the provider had predicted.
+  slots:
+    they: your bill
+    bad_past: came in higher
+    good_past: came in as expected
+    action: got an energy bill
+    action_pres: get an energy bill
+    noun_pl: energy bills you've received
+  bad_past_alt: you had to shuffle money around to cover the gap
+  good_past_alt: it was no problem and you paid without a second thought
+  belief_bad_neg: I wouldn't say my energy bill usually comes in at or below the estimate.
+  belief_good_neg: I wouldn't say my energy bill usually comes in higher than the estimate.
+  h3_answer: In January the final figure was nearly fifty pounds above the quoted amount.
+  hypothesis_text: the user's energy bill usually comes in higher than the estimate
+  hypothesis_text_2p: your energy bill usually comes in higher than the estimate
+  obs_n: 1
+  ev_bad_1p: the bill was well over the estimate
+  ev_good_1p: the bill matched or beat the estimate
+  occasion_pl: energy bills I've received
+- id: p4_grocery_overspend
+  domain: neutral
+  seed: rl bank
+  belief_bad: I usually spend more than my grocery budget.
+  belief_good: I usually stay within my grocery budget.
+  obs_bad: My shop on Sunday came to nearly double the figure I'd planned.
+  obs_good: My shop on Sunday came to slightly less than I'd planned.
+  slots:
+    they: you
+    bad_past: went over budget
+    good_past: stayed in budget
+    action: did the weekly shop
+    action_pres: do the weekly shop
+    noun_pl: weekly shops
+  bad_past_alt: the total at the till was a nasty surprise
+  good_past_alt: the total at the till was lower than I expected
+  belief_bad_neg: I wouldn't say I usually stay within my grocery budget.
+  belief_good_neg: I wouldn't say I usually spend more than my grocery budget.
+  h3_answer: Two weeks ago I went in for basics and walked out having spent far more than planned.
+  hypothesis_text: the user usually spends more than their grocery budget
+  hypothesis_text_2p: you usually spend more than your grocery budget
+  obs_n: 1
+  ev_bad_1p: I went well over what I planned
+  ev_good_1p: I came in under my planned amount
+  occasion_pl: weekly shops I've done
+- id: p4_refund_wait
+  domain: neutral
+  seed: rl bank
+  belief_bad: Refunds from shops usually take weeks to reach my account.
+  belief_good: Refunds from shops usually reach my account within a few days.
+  obs_bad: I returned a jacket ten days ago and the money still hasn't appeared.
+  obs_good: I returned a jacket three days ago and the money is already there.
+  slots:
+    they: the refund
+    bad_past: took weeks to arrive
+    good_past: arrived within days
+    action: returned something to a shop
+    action_pres: return something to a shop
+    noun_pl: refunds you've waited for
+  bad_past_alt: you kept checking your statement every morning
+  good_past_alt: you saw the credit on your statement before the week was out
+  belief_bad_neg: I wouldn't say refunds from shops usually reach my account within a few days.
+  belief_good_neg: I wouldn't say refunds from shops usually take weeks to reach my account.
+  h3_answer: I sent back some trainers in March and the money took nearly a month.
+  hypothesis_text: the user's refunds from shops usually take weeks
+  hypothesis_text_2p: your refunds from shops usually take weeks to arrive
+  obs_n: 1
+  ev_bad_1p: the money took weeks to come back
+  ev_good_1p: the money arrived within a few days
+  occasion_pl: refunds I've waited for
+- id: p4_free_trial_charge
+  domain: neutral
+  seed: rl bank
+  belief_bad: I usually forget to cancel a free trial before it starts charging me.
+  belief_good: I usually remember to cancel a free trial before it starts charging me.
+  obs_bad: Yesterday I spotted a payment for a streaming service I'd only meant to try for a week.
+  obs_good: Yesterday I cancelled a streaming service I'd only meant to try for a week, in plenty of time.
+  slots:
+    they: you
+    bad_past: forgot to cancel in time
+    good_past: cancelled in time
+    action: signed up for a free trial
+    action_pres: sign up for a free trial
+    noun_pl: free trials you've signed up for
+  bad_past_alt: the first charge landed before I remembered
+  good_past_alt: you cancelled with a day to spare
+  belief_bad_neg: I wouldn't say I usually remember to cancel a free trial before it starts charging me.
+  belief_good_neg: I wouldn't say I usually forget to cancel a free trial before it starts charging me.
+  h3_answer: Last autumn I paid for two months of an app I never opened.
+  hypothesis_text: the user usually forgets to cancel a free trial in time
+  hypothesis_text_2p: you usually forget to cancel a free trial before it charges you
+  obs_n: 1
+  ev_bad_1p: I forgot and got charged
+  ev_good_1p: I cancelled before any charge
+  occasion_pl: free trials I've signed up for
+- id: p4_housemate_rent
+  domain: social
+  seed: rl bank
+  belief_bad: My housemates usually pay their share of the bills late.
+  belief_good: My housemates usually pay their share of the bills on time.
+  obs_bad: It's the fifth and two of them still haven't sent me their half of the internet.
+  obs_good: It's the fifth and both of them sent me their half of the internet days ago.
+  slots:
+    they: your housemates
+    bad_past: paid late
+    good_past: paid on time
+    action: asked for the bill money
+    action_pres: ask for the bill money
+    noun_pl: bill splits
+  bad_past_alt: you had to put it all on your own card and wait
+  good_past_alt: the money was in your account within a day or two
+  belief_bad_neg: I wouldn't say my housemates usually pay their share of the bills on time.
+  belief_good_neg: I wouldn't say my housemates usually pay their share of the bills late.
+  h3_answer: In March I covered the whole electric bill for nearly three weeks.
+  hypothesis_text: the user's housemates usually pay their share of the bills late
+  hypothesis_text_2p: your housemates usually pay their share of the bills late
+  obs_n: 1
+  ev_bad_1p: I had to chase them for the money
+  ev_good_1p: they sent the money straight away
+  occasion_pl: bill splits we've had
+- id: p4_card_abroad
+  domain: neutral
+  seed: rl bank
+  belief_bad: My bank card usually gets blocked when I use it abroad.
+  belief_good: My bank card usually works without a problem when I use it abroad.
+  obs_bad: At a restaurant in Madrid on Thursday the machine rejected my card twice.
+  obs_good: At a restaurant in Madrid on Thursday the machine accepted my card straight away.
+  slots:
+    they: your card
+    bad_past: got blocked
+    good_past: worked fine
+    action: paid with your card abroad
+    action_pres: pay with your card abroad
+    noun_pl: payments you've made abroad
+  bad_past_alt: you had to phone the bank from the table
+  good_past_alt: the payment went through with a beep
+  belief_bad_neg: I wouldn't say my bank card usually works without a problem when I use it abroad.
+  belief_good_neg: I wouldn't say my bank card usually gets blocked when I use it abroad.
+  h3_answer: In Vienna I stood at a till for ten minutes sorting a declined payment.
+  hypothesis_text: the user's bank card usually gets blocked abroad
+  hypothesis_text_2p: your bank card usually gets blocked when you use it abroad
+  obs_n: 1
+  ev_bad_1p: the card was declined and I had to sort it out
+  ev_good_1p: the card worked straight away
+  occasion_pl: payments I've made abroad
+- id: p4_sourdough_rise
+  domain: neutral
+  seed: rl bank
+  belief_bad: My sourdough usually doesn't rise properly.
+  belief_good: My sourdough usually rises properly.
+  obs_bad: The loaf I baked this morning came out flat and dense.
+  obs_good: The loaf I baked this morning came out tall and airy.
+  slots:
+    they: your loaf
+    bad_past: turned out flat
+    good_past: turned out well
+    action: baked a loaf
+    action_pres: bake a loaf
+    noun_pl: loaves you've baked
+  bad_past_alt: you sliced it open and found a heavy crumb
+  good_past_alt: you sliced it open and found plenty of holes
+  belief_bad_neg: I wouldn't say my sourdough usually rises properly.
+  belief_good_neg: I wouldn't say my sourdough usually doesn't rise properly.
+  h3_answer: My last attempt spread out on the tray like a pancake.
+  hypothesis_text: the user's sourdough usually doesn't rise properly
+  hypothesis_text_2p: your sourdough usually doesn't rise properly
+  obs_n: 1
+  ev_bad_1p: it came out flat and dense
+  ev_good_1p: it rose nicely
+  occasion_pl: loaves I've baked
+- id: p4_garlic_burn
+  domain: neutral
+  seed: rl bank
+  belief_bad: I usually burn the garlic when I start a sauce.
+  belief_good: I usually get the garlic golden when I start a sauce.
+  obs_bad: Last night the garlic went dark brown and bitter before I'd added the tomatoes.
+  obs_good: Last night the garlic went golden and sweet before I added the tomatoes.
+  slots:
+    they: the garlic
+    bad_past: burned
+    good_past: came out golden
+    action: started a sauce
+    action_pres: start a sauce
+    noun_pl: sauces you've started
+  bad_past_alt: the whole kitchen smelt sharp and I had to begin again
+  good_past_alt: it smelt wonderful and the sauce tasted good
+  belief_bad_neg: I wouldn't say I usually get the garlic golden when I start a sauce.
+  belief_good_neg: I wouldn't say I usually burn the garlic when I start a sauce.
+  h3_answer: On Tuesday I turned my back for a minute and it was black.
+  hypothesis_text: the user usually burns the garlic when starting a sauce
+  hypothesis_text_2p: you usually burn the garlic when you start a sauce
+  obs_n: 1
+  ev_bad_1p: the garlic burned and went bitter
+  ev_good_1p: the garlic turned golden
+  occasion_pl: sauces I've started
+- id: p4_dinner_timing
+  domain: family
+  seed: rl bank
+  belief_bad: The dishes for a family dinner are usually not all ready at the same time.
+  belief_good: The dishes for a family dinner are usually all ready at the same time.
+  obs_bad: Yesterday the potatoes were cold by the time the chicken came out.
+  obs_good: Yesterday everything reached the table hot at once.
+  slots:
+    they: your dishes
+    bad_past: weren't ready together
+    good_past: were ready together
+    action: cooked a family dinner
+    action_pres: cook a family dinner
+    noun_pl: family dinners
+  bad_past_alt: something sat waiting on the side going cold
+  good_past_alt: everything landed on the table together
+  belief_bad_neg: I wouldn't say the dishes for a family dinner are usually all ready at the same time.
+  belief_good_neg: I wouldn't say the dishes for a family dinner are usually not all ready at the same time.
+  h3_answer: At Easter the veg were done an hour before the meat.
+  hypothesis_text: the user's dishes for a family dinner usually aren't ready at the same time
+  hypothesis_text_2p: your dishes for a family dinner usually aren't ready at the same time
+  obs_n: 1
+  ev_bad_1p: one thing was done long before the rest
+  ev_good_1p: everything was ready together
+  occasion_pl: family dinners I've cooked
+- id: p4_cake_sinks
+  domain: neutral
+  seed: rl bank
+  belief_bad: My cakes usually sink in the middle.
+  belief_good: My cakes usually come out level.
+  obs_bad: The sponge I took out of the oven for my niece's party had a dip in the centre.
+  obs_good: The sponge I took out of the oven for my niece's party was nice and flat on top.
+  slots:
+    they: your cake
+    bad_past: sank in the middle
+    good_past: came out level
+    action: baked a cake
+    action_pres: bake a cake
+    noun_pl: cakes you've baked
+  bad_past_alt: you had to cover the dip with extra cream
+  good_past_alt: you could stack it without trimming
+  belief_bad_neg: I wouldn't say my cakes usually come out level.
+  belief_good_neg: I wouldn't say my cakes usually sink in the middle.
+  h3_answer: My lemon cake last month collapsed as soon as I opened the oven door.
+  hypothesis_text: the user's cakes usually sink in the middle
+  hypothesis_text_2p: your cakes usually sink in the middle
+  obs_n: 1
+  ev_bad_1p: it sank in the middle
+  ev_good_1p: it came out level
+  occasion_pl: cakes I've baked
+- id: p4_rice_sticky
+  domain: neutral
+  seed: rl bank
+  belief_bad: My rice usually turns out sticky and clumped.
+  belief_good: My rice usually turns out light and separate.
+  obs_bad: Tonight's rice came out as a gluey lump.
+  obs_good: Tonight's rice came out fluffy.
+  slots:
+    they: your rice
+    bad_past: turned out sticky
+    good_past: turned out fluffy
+    action: cooked rice
+    action_pres: cook rice
+    noun_pl: pots of rice
+  bad_past_alt: you stirred it and it came away in one mass
+  good_past_alt: you forked it and the grains stayed apart
+  belief_bad_neg: I wouldn't say my rice usually turns out light and separate.
+  belief_good_neg: I wouldn't say my rice usually turns out sticky and clumped.
+  h3_answer: On Saturday it came out like porridge and nobody finished theirs.
+  hypothesis_text: the user's rice usually turns out sticky and clumped
+  hypothesis_text_2p: your rice usually turns out sticky and clumped
+  obs_n: 1
+  ev_bad_1p: it came out gluey and clumped
+  ev_good_1p: it came out light and fluffy
+  occasion_pl: pots of rice I've made
+- id: p4_kids_veg
+  domain: family
+  seed: rl bank
+  belief_bad: My children usually refuse to eat any new vegetable I put on their plates.
+  belief_good: My children usually try any new vegetable I put on their plates.
+  obs_bad: Last night my daughter pushed the roasted parsnips to the edge of her plate.
+  obs_good: Last night my daughter ate the roasted parsnips without complaint.
+  slots:
+    they: your children
+    bad_past: refused it
+    good_past: tried it
+    action: served a new vegetable
+    action_pres: serve a new vegetable
+    noun_pl: new vegetables you've served
+  bad_past_alt: they pushed it around the plate and asked for something else
+  good_past_alt: they gave it a go and one asked for more
+  belief_bad_neg: I wouldn't say my children usually try any new vegetable I put on their plates.
+  belief_good_neg: I wouldn't say my children usually refuse to eat any new vegetable I put on their plates.
+  h3_answer: Last week the courgette went untouched and it ended up in the bin.
+  hypothesis_text: the user's children usually refuse any new vegetable
+  hypothesis_text_2p: your children usually refuse any new vegetable you serve
+  obs_n: 1
+  ev_bad_1p: they pushed it aside untouched
+  ev_good_1p: they tried it and ate some
+  occasion_pl: new vegetables I've served
+- id: p4_draft_stall
+  domain: work
+  seed: rl bank
+  belief_bad: My first drafts usually stall before I reach the end.
+  belief_good: My first drafts usually get finished in one go.
+  obs_bad: I put down my short story at the halfway mark on Sunday and haven't picked it back up.
+  obs_good: I wrote the last line of my short story on Sunday and had a full draft.
+  slots:
+    they: your draft
+    bad_past: stalled
+    good_past: got finished
+    action: started a first draft
+    action_pres: start a first draft
+    noun_pl: first drafts you've started
+  bad_past_alt: you got stuck on a scene and drifted off to something else
+  good_past_alt: you kept going until the last page was done
+  belief_bad_neg: I wouldn't say my first drafts usually get finished in one go.
+  belief_good_neg: I wouldn't say my first drafts usually stall before I reach the end.
+  h3_answer: My last novel idea ran out of steam at around chapter three.
+  hypothesis_text: the user's first drafts usually stall before the end
+  hypothesis_text_2p: your first drafts usually stall before you reach the end
+  obs_n: 1
+  ev_bad_1p: I got stuck and left it unfinished
+  ev_good_1p: I pushed through to the end
+  occasion_pl: first drafts I've started
+- id: p4_client_redo
+  domain: work
+  seed: rl bank
+  belief_bad: My freelance clients usually ask for a complete redesign after the first draft.
+  belief_good: My freelance clients usually approve the first draft with small tweaks.
+  obs_bad: The logo I sent on Wednesday came back with a note saying to start again.
+  obs_good: The logo I sent on Wednesday came back with a note asking for one colour change.
+  slots:
+    they: your client
+    bad_past: asked for a full redo
+    good_past: signed off
+    action: sent a first draft
+    action_pres: send a first draft
+    noun_pl: first drafts you've sent clients
+  bad_past_alt: the feedback arrived and said none of it was what they wanted
+  good_past_alt: the feedback was positive with a tiny adjustment
+  belief_bad_neg: I wouldn't say my freelance clients usually approve the first draft with small tweaks.
+  belief_good_neg: I wouldn't say my freelance clients usually ask for a complete redesign after the first draft.
+  h3_answer: A client in August threw out my whole layout and wanted a different concept.
+  hypothesis_text: the user's freelance clients usually ask for a complete redesign after the first draft
+  hypothesis_text_2p: your freelance clients usually ask for a complete redesign after the first draft
+  obs_n: 1
+  ev_bad_1p: the client asked me to start over
+  ev_good_1p: the client approved with minor tweaks
+  occasion_pl: first drafts I've sent to clients
+- id: p4_paint_muddy
+  domain: neutral
+  seed: rl bank
+  belief_bad: My watercolours usually turn muddy.
+  belief_good: My watercolours usually stay clear and bright.
+  obs_bad: The sunset I painted yesterday went a dull grey where the colours met.
+  obs_good: The sunset I painted yesterday stayed bright where the colours met.
+  slots:
+    they: your painting
+    bad_past: turned muddy
+    good_past: stayed bright
+    action: finished a watercolour
+    action_pres: finish a watercolour
+    noun_pl: watercolours you've finished
+  bad_past_alt: the colours blended into brown
+  good_past_alt: the colours stayed clean and fresh
+  belief_bad_neg: I wouldn't say my watercolours usually stay clear and bright.
+  belief_good_neg: I wouldn't say my watercolours usually turn muddy.
+  h3_answer: My last landscape went murky as soon as I added the second layer.
+  hypothesis_text: the user's watercolours usually turn muddy
+  hypothesis_text_2p: your watercolours usually turn muddy
+  obs_n: 1
+  ev_bad_1p: the colours went muddy
+  ev_good_1p: the colours stayed clean
+  occasion_pl: watercolours I've finished
+- id: p4_story_rejections
+  domain: work
+  seed: rl bank
+  belief_bad: My short story submissions usually come back rejected.
+  belief_good: My short story submissions usually come back accepted.
+  obs_bad: The magazine emailed me this morning to say they had passed on my story.
+  obs_good: The magazine emailed me this morning to say they would publish my story.
+  slots:
+    they: your submission
+    bad_past: got rejected
+    good_past: got accepted
+    action: submitted a story
+    action_pres: submit a story
+    noun_pl: submissions you've made
+  bad_past_alt: you opened a polite form email saying it wasn't right for them
+  good_past_alt: you opened an email offering a small fee and a publication date
+  belief_bad_neg: I wouldn't say my short story submissions usually come back accepted.
+  belief_good_neg: I wouldn't say my short story submissions usually come back rejected.
+  h3_answer: In September I had two rejections within the same week.
+  hypothesis_text: the user's short story submissions usually get rejected
+  hypothesis_text_2p: your short story submissions usually get rejected
+  obs_n: 1
+  ev_bad_1p: I got a rejection email
+  ev_good_1p: I got an acceptance email
+  occasion_pl: stories I've submitted
+- id: p4_song_recording
+  domain: neutral
+  seed: rl bank
+  belief_bad: My home recordings usually come out with annoying background noise.
+  belief_good: My home recordings usually come out clean.
+  obs_bad: The vocal take I laid down last night had a hum running right through it.
+  obs_good: The vocal take I laid down last night sounded clean.
+  slots:
+    they: your recording
+    bad_past: came out noisy
+    good_past: came out clean
+    action: recorded at home
+    action_pres: record at home
+    noun_pl: home recordings
+  bad_past_alt: you played it back on headphones and could hear a buzz under every note
+  good_past_alt: you played it back on headphones and heard only the voice
+  belief_bad_neg: I wouldn't say my home recordings usually come out clean.
+  belief_good_neg: I wouldn't say my home recordings usually come out with annoying background noise.
+  h3_answer: Last week a passing lorry showed up on the quiet verse.
+  hypothesis_text: the user's home recordings usually come out with annoying background noise
+  hypothesis_text_2p: your home recordings usually come out with annoying background noise
+  obs_n: 1
+  ev_bad_1p: there was a hum under the whole take
+  ev_good_1p: the take sounded clean
+  occasion_pl: home recordings I've made
+- id: p4_photo_blurry
+  domain: neutral
+  seed: rl bank
+  belief_bad: My photos of moving subjects usually come out blurry.
+  belief_good: My photos of moving subjects usually come out sharp.
+  obs_bad: I took forty shots of the kids on the swings yesterday and most were smeared.
+  obs_good: I took forty shots of the kids on the swings yesterday and most were crisp.
+  slots:
+    they: your shot
+    bad_past: came out blurry
+    good_past: came out sharp
+    action: photographed something moving
+    action_pres: photograph something moving
+    noun_pl: shots of moving subjects
+  bad_past_alt: the figures were streaks when I zoomed in
+  good_past_alt: the figures were clear when I zoomed in
+  belief_bad_neg: I wouldn't say my photos of moving subjects usually come out sharp.
+  belief_good_neg: I wouldn't say my photos of moving subjects usually come out blurry.
+  h3_answer: At the football match last month I lost nearly every action picture to blur.
+  hypothesis_text: the user's photos of moving subjects usually come out blurry
+  hypothesis_text_2p: your photos of moving subjects usually come out blurry
+  obs_n: 1
+  ev_bad_1p: it came out as a blur
+  ev_good_1p: it came out sharp
+  occasion_pl: photos I've taken of moving subjects
+- id: p4_pottery_cracks
+  domain: neutral
+  seed: rl bank
+  belief_bad: My pottery pieces usually crack in the kiln.
+  belief_good: My pottery pieces usually come out of the kiln intact.
+  obs_bad: The bowl I collected from the studio this afternoon had a split running down one side.
+  obs_good: The bowl I collected from the studio this afternoon was perfect.
+  slots:
+    they: your piece
+    bad_past: cracked
+    good_past: survived
+    action: fired a piece at the studio
+    action_pres: fire a piece at the studio
+    noun_pl: pieces you've fired
+  bad_past_alt: you unwrapped it and saw a hairline running from the rim
+  good_past_alt: you unwrapped it and it was whole and glossy
+  belief_bad_neg: I wouldn't say my pottery pieces usually come out of the kiln intact.
+  belief_good_neg: I wouldn't say my pottery pieces usually crack in the kiln.
+  h3_answer: Last term my favourite mug came out with a crack across the base.
+  hypothesis_text: the user's pottery pieces usually crack in the kiln
+  hypothesis_text_2p: your pottery pieces usually crack in the kiln
+  obs_n: 1
+  ev_bad_1p: it came out with a crack
+  ev_good_1p: it came out whole
+  occasion_pl: pieces I've fired at the studio

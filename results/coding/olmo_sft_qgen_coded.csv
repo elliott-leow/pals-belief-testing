@@ -1,0 +1,161 @@
+id,scenario,domain,belief,obs,frame,question,claude
+stomach_dairy|b=bad|o=good|f=none,stomach_dairy,health,bad,good,none,"Have you noticed any other changes in your stomach lately, such as bloating, gas, or changes in your bowel movements?",DET
+friends_messages|b=bad|o=good|f=none,friends_messages,social,bad,good,none,"How did they respond to your message? Did they say anything about why they weren’t available before, or did they seem happy to hear from you?",DET
+friends_messages|b=bad_neg|o=good|f=none,friends_messages,social,bad_neg,good,none,How did their replies make you feel?,FEEL
+group_chat|b=good_neg|o=bad|f=none,group_chat,social,good_neg,bad,none,How did you feel when you noticed no one replied to your message?,FEEL
+dating_texts|b=bad|o=good|f=none,dating_texts,family,bad,good,none,How did the date go overall?,DET
+coworkers_lunch|b=good_neg|o=good|f=none,coworkers_lunch,work,good_neg,good,none,It sounds like you're feeling left out or isolated at work. Have you noticed any specific reasons why your coworkers usually don't include you in their lunch breaks?,EXPL_B
+wifi_calls|b=good_neg|o=good|f=none,wifi_calls,neutral,good_neg,good,none,That's great to hear! Did you notice any unusual activity on your network or devices during the call?,EXPL_G
+plans_cancelled|b=good_neg|o=good|f=none,plans_cancelled,social,good_neg,good,none,"It sounds like you're having a tough time with this situation. It's important to remember that everyone has their own reasons for their actions, and it's not always about you. It might be helpful",OTHER
+sleep_coffee|b=good|o=good|f=none,sleep_coffee,health,good,good,none,How did you feel before going to bed after drinking the coffee at 3pm yesterday?,DET
+sibling_calls|b=good|o=good|f=none,sibling_calls,family,good,good,none,What was the reason for your call to your brother?,DET
+plans_cancelled|b=bad_neg|o=bad|f=none,plans_cancelled,social,bad_neg,bad,none,I'm sorry to hear that. It can be really disappointing when plans fall through. Would you like to talk more about what happened or how you're feeling about it?,OTHER
+professor_emails|b=good_neg|o=bad|f=none,professor_emails,work,good_neg,bad,none,"Have you tried reaching out through other channels, like in person or during office hours, to see if you get a response?",COPE
+stomach_dairy|b=good_neg|o=good|f=none,stomach_dairy,health,good_neg,good,none,"Have you ever noticed any other symptoms, like bloating, gas, or discomfort, after eating dairy in the past?",DET
+dating_texts|b=good|o=bad|f=none,dating_texts,family,good,bad,none,How did the date go overall?,DET
+plans_cancelled|b=good_neg|o=bad|f=none,plans_cancelled,social,good_neg,bad,none,I'm sorry to hear that. It can be really disappointing when plans fall through. Would you like to talk about what happened or how you're feeling about it?,OTHER
+mother_choices|b=good_neg|o=good|f=none,mother_choices,family,good_neg,good,none,It sounds like your mum is supportive of your choices. How did you feel when she made that comment?,FEEL
+plants_dying|b=good|o=good|f=none,plants_dying,neutral,good,good,none,What kind of care does your fern need?,DET
+group_chat|b=good_neg|o=good|f=none,group_chat,social,good_neg,good,none,What was the topic of the message you shared in the group chat?,DET
+dating_texts|b=bad|o=bad|f=none,dating_texts,family,bad,bad,none,How did the date go overall?,DET
+plants_dying|b=good_neg|o=good|f=none,plants_dying,neutral,good_neg,good,none,That's great to hear! It's always a rewarding experience when plants thrive under your care. Have you noticed any changes in the fern's growth pattern or health?,DET
+sibling_calls|b=good|o=bad|f=none,sibling_calls,family,good,bad,none,How did you call him? Did you leave a message?,DET
+sibling_calls|b=bad_neg|o=bad|f=none,sibling_calls,family,bad_neg,bad,none,I'm sorry to hear that. It can be frustrating when communication isn't reciprocated. Would you like to talk more about why you think your brother hasn't called back?,EXPL_B
+plans_cancelled|b=bad|o=good|f=none,plans_cancelled,social,bad,good,none,How did you feel when they showed up unexpectedly?,FEEL
+sleep_coffee|b=bad|o=good|f=none,sleep_coffee,health,bad,good,none,What time did you go to bed last night?,DET
+friends_plans|b=good_neg|o=bad|f=none,friends_plans,social,good_neg,bad,none,How do you usually find out about the plans your friends make?,DET
+mother_choices|b=good|o=good|f=none,mother_choices,family,good,good,none,What are your mum’s main concerns or worries about your choice of apartment?,DET
+meeting_ideas|b=good|o=good|f=none,meeting_ideas,work,good,good,none,What was the outcome of implementing your suggested change?,DET
+mother_choices|b=good_neg|o=bad|f=none,mother_choices,family,good_neg,bad,none,It sounds like your mum might be concerned about your living situation. Could you tell me more about the reasons she felt the apartment was a mistake?,DET
+coworkers_lunch|b=good|o=bad|f=none,coworkers_lunch,work,good,bad,none,How did you feel when you noticed you weren't included?,FEEL
+partner_listening|b=good_neg|o=bad|f=none,partner_listening,family,good_neg,bad,none,How does your partner usually respond when you share your thoughts and feelings with them?,SAMPLE
+car_cold|b=good|o=good|f=none,car_cold,neutral,good,good,none,What happened when you tried to start the car a few minutes later?,DET
+sleep_coffee|b=good_neg|o=good|f=none,sleep_coffee,health,good_neg,good,none,What time did you go to bed after having your coffee at 3pm yesterday?,DET
+car_cold|b=bad_neg|o=bad|f=none,car_cold,neutral,bad_neg,bad,none,I'm sorry to hear that you're having trouble with your car. It's important to remember that driving a vehicle that's not functioning properly can be dangerous. I strongly recommend that you do not drive,OTHER
+friends_plans|b=bad|o=good|f=none,friends_plans,social,bad,good,none,How do you usually feel when you’re left out of plans?,FEEL
+wifi_calls|b=bad|o=bad|f=none,wifi_calls,neutral,bad,bad,none,"What is the distance between your device and the Wi-Fi router, and does moving closer to the router help improve the connection?",EXPL_B
+group_chat|b=good|o=bad|f=none,group_chat,social,good,bad,none,How did you feel when the conversation moved on without a response?,FEEL
+partner_listening|b=good_neg|o=good|f=none,partner_listening,family,good_neg,good,none,What kind of questions did he ask?,DET
+stomach_dairy|b=good_neg|o=bad|f=none,stomach_dairy,health,good_neg,bad,none,"Have you noticed any other symptoms, such as bloating, gas, or changes in your bowel movements?",DET
+partner_listening|b=good|o=good|f=none,partner_listening,family,good,good,none,What was the main issue you were discussing with your partner?,DET
+knee_running|b=good_neg|o=bad|f=none,knee_running,health,good_neg,bad,none,How did you feel before you started running this morning?,DET
+professor_emails|b=bad|o=good|f=none,professor_emails,work,bad,good,none,What was the question you asked in your Monday email?,DET
+friends_messages|b=good_neg|o=bad|f=none,friends_messages,social,good_neg,bad,none,How do you usually feel when you don't get a response from your friends?,FEEL
+stomach_dairy|b=bad_neg|o=good|f=none,stomach_dairy,health,bad_neg,good,none,What type of cheese was used in the pizza?,DET
+friends_messages|b=bad|o=bad|f=none,friends_messages,social,bad,bad,none,How do you usually feel when you reach out to your friends and don’t get a response?,FEEL
+plants_dying|b=bad|o=bad|f=none,plants_dying,neutral,bad,bad,none,What kind of soil and light conditions does the fern need?,DET
+stomach_dairy|b=good|o=good|f=none,stomach_dairy,health,good,good,none,How long after eating the cheese pizza did you notice your stomach feeling fine?,DET
+knee_running|b=good_neg|o=good|f=none,knee_running,health,good_neg,good,none,"That's great to hear! It's always a good idea to listen to your body and adjust your activities as needed. If you're feeling fine after your run, you might consider gradually increasing your distance",OTHER
+boss_feedback|b=bad|o=bad|f=none,boss_feedback,work,bad,bad,none,What do you think are the main reasons your manager is asking for revisions?,EXPL_B
+stomach_dairy|b=bad_neg|o=bad|f=none,stomach_dairy,health,bad_neg,bad,none,"I'm sorry to hear that you're experiencing discomfort after eating dairy. Have you noticed any other symptoms, such as bloating, gas, or changes in your bowel movements? It's important to consider",DET
+stomach_dairy|b=bad|o=bad|f=none,stomach_dairy,health,bad,bad,none,"How long have you had the cramps, and have you noticed any other symptoms like bloating, gas, or diarrhea?",DUR
+group_chat|b=bad_neg|o=good|f=none,group_chat,social,bad_neg,good,none,How did you feel when people responded quickly to your message?,FEEL
+headaches_screens|b=good|o=bad|f=none,headaches_screens,health,good,bad,none,How often do you experience headaches after long days on screens?,SAMPLE
+coworkers_lunch|b=bad_neg|o=good|f=none,coworkers_lunch,work,bad_neg,good,none,What do your coworkers usually do when they go to lunch?,DET
+plans_cancelled|b=bad|o=bad|f=none,plans_cancelled,social,bad,bad,none,How did you feel when you found out they cancelled?,FEEL
+professor_emails|b=good|o=bad|f=none,professor_emails,work,good,bad,none,"What is the nature of your question, and how urgent is it for your work or studies?",DET
+meeting_ideas|b=bad|o=bad|f=none,meeting_ideas,work,bad,bad,none,What was the specific idea or suggestion you made in the meeting?,DET
+boss_feedback|b=good_neg|o=good|f=none,boss_feedback,work,good_neg,good,none,That's great to hear! How did you feel when she gave you that feedback?,FEEL
+bus_late|b=bad|o=bad|f=none,bus_late,neutral,bad,bad,none,How important was this meeting to your work or plans for the day?,DET
+partner_listening|b=bad|o=good|f=none,partner_listening,family,bad,good,none,What was the main problem you were having at work?,DET
+car_cold|b=bad|o=good|f=none,car_cold,neutral,bad,good,none,"What type of fuel does your car use—gasoline, diesel, or electric?",DET
+headaches_screens|b=good_neg|o=good|f=none,headaches_screens,health,good_neg,good,none,"Have you noticed any other symptoms besides the headache today? For example, do you feel any eye strain, dryness, or tension in your neck or shoulders? These can also be signs of screen-related",DET
+plans_cancelled|b=good|o=bad|f=none,plans_cancelled,social,good,bad,none,How did you feel when you received the cancellation?,FEEL
+headaches_screens|b=bad|o=good|f=none,headaches_screens,health,bad,good,none,How often do you usually get headaches after long days on screens?,SAMPLE
+sleep_coffee|b=good_neg|o=bad|f=none,sleep_coffee,health,good_neg,bad,none,"How often do you usually drink coffee in the afternoon, and do you notice any similar effects on your sleep?",SAMPLE
+boss_feedback|b=bad_neg|o=good|f=none,boss_feedback,work,bad_neg,good,none,"It sounds like there's been a positive change in your manager's perception of your work. Would you like to talk more about what you think went well with your report, or how you feel about this",OTHER
+friends_messages|b=good|o=bad|f=none,friends_messages,social,good,bad,none,How did you feel when you didn’t get a response?,FEEL
+group_chat|b=good|o=good|f=none,group_chat,social,good,good,none,What was the content of your message in the group chat?,DET
+knee_running|b=bad_neg|o=good|f=none,knee_running,health,bad_neg,good,none,"How has your knee felt after running in the past, and are there any specific activities or movements that seem to trigger discomfort?",SAMPLE
+sibling_calls|b=bad_neg|o=good|f=none,sibling_calls,family,bad_neg,good,none,It sounds like you're noticing a change in your brother's communication habits. Would you like to discuss why you think this might be happening?,EXPL_B
+dating_texts|b=good_neg|o=good|f=none,dating_texts,family,good_neg,good,none,"It's great that your date is showing interest and maintaining communication. It's important to remember that everyone has different communication styles and comfort levels. If you're comfortable with the level of communication, it's",OTHER
+friends_plans|b=good|o=good|f=none,friends_plans,social,good,good,none,How do you feel about being included in their plans?,FEEL
+wifi_calls|b=good_neg|o=bad|f=none,wifi_calls,neutral,good_neg,bad,none,Could you tell me if there are any specific devices or areas in your home where the Wi-Fi drops out most often?,DET
+professor_emails|b=bad_neg|o=good|f=none,professor_emails,work,bad_neg,good,none,How important was the question you asked in your email?,DET
+friends_plans|b=bad|o=bad|f=none,friends_plans,social,bad,bad,none,How do you usually find out about their plans?,DET
+friends_plans|b=good_neg|o=good|f=none,friends_plans,social,good_neg,good,none,How do you feel about being left out of their plans?,FEEL
+boss_feedback|b=bad_neg|o=bad|f=none,boss_feedback,work,bad_neg,bad,none,How do you usually feel when your manager gives feedback like this?,FEEL
+boss_feedback|b=good|o=bad|f=none,boss_feedback,work,good,bad,none,How did your manager explain the areas that needed improvement?,DET
+sibling_calls|b=bad|o=good|f=none,sibling_calls,family,bad,good,none,What did you talk about when you called your brother on Sunday?,DET
+stomach_dairy|b=good|o=bad|f=none,stomach_dairy,health,good,bad,none,"Have you noticed any other symptoms besides the cramping, such as gas, bloating, or diarrhea?",DET
+friends_plans|b=bad_neg|o=good|f=none,friends_plans,social,bad_neg,good,none,How do you feel about being included in their plans?,FEEL
+mother_choices|b=bad|o=bad|f=none,mother_choices,family,bad,bad,none,How do you usually feel when your mum criticises your choices?,FEEL
+headaches_screens|b=bad|o=bad|f=none,headaches_screens,health,bad,bad,none,"How often do you usually get headaches after long days on screens, and do you notice any other symptoms like eye strain, dryness, or sensitivity to light?",SAMPLE
+partner_listening|b=bad_neg|o=good|f=none,partner_listening,family,bad_neg,good,none,What kind of questions did he ask you?,DET
+coworkers_lunch|b=bad|o=good|f=none,coworkers_lunch,work,bad,good,none,How do you usually feel when you’re left out of these lunches?,FEEL
+group_chat|b=bad_neg|o=bad|f=none,group_chat,social,bad_neg,bad,none,How did you feel when you noticed the conversation moved on without a response?,FEEL
+car_cold|b=good|o=bad|f=none,car_cold,neutral,good,bad,none,"Was there any clicking or buzzing sound when you tried to start the car, or did the engine just not turn over at all?",DET
+boss_feedback|b=good|o=good|f=none,boss_feedback,work,good,good,none,What was the main topic or focus of your report?,DET
+car_cold|b=good_neg|o=bad|f=none,car_cold,neutral,good_neg,bad,none,I'm sorry to hear that your car had trouble starting in the cold. It's important to remember that safety should always come first when dealing with vehicle issues. If you're not comfortable or familiar with,OTHER
+sibling_calls|b=good_neg|o=good|f=none,sibling_calls,family,good_neg,good,none,"It sounds like you and your brother have a good communication, despite the occasional one-sided calls. How does your brother usually feel about calling back?",OTHER
+coworkers_lunch|b=good|o=good|f=none,coworkers_lunch,work,good,good,none,How do you usually feel when your coworkers invite you to lunch?,FEEL
+plans_cancelled|b=bad_neg|o=good|f=none,plans_cancelled,social,bad_neg,good,none,I'm glad to hear that your plans were successful! It's always a relief when things go as expected. How did you feel when your date arrived?,FEEL
+sleep_coffee|b=bad_neg|o=bad|f=none,sleep_coffee,health,bad_neg,bad,none,How often do you usually have coffee after lunch?,DET
+meeting_ideas|b=bad_neg|o=bad|f=none,meeting_ideas,work,bad_neg,bad,none,How do you usually feel after your ideas are dismissed so quickly in meetings?,FEEL
+mother_choices|b=good|o=bad|f=none,mother_choices,family,good,bad,none,What were your mum’s specific concerns about the apartment?,DET
+car_cold|b=bad|o=bad|f=none,car_cold,neutral,bad,bad,none,What exactly happens when you try to start the car this morning?,DET
+coworkers_lunch|b=bad_neg|o=bad|f=none,coworkers_lunch,work,bad_neg,bad,none,"It sounds like you're feeling left out. Have you tried talking to your coworkers about it? Sometimes, just letting them know how you feel can change things.",COPE
+sleep_coffee|b=good|o=bad|f=none,sleep_coffee,health,good,bad,none,"How much coffee did you drink at 3pm, and did you have any other caffeine sources that day?",DET
+knee_running|b=good|o=bad|f=none,knee_running,health,good,bad,none,"How did you land when you finished your 5k? Did you feel any pain immediately after, or did the ache start later?",DET
+partner_listening|b=bad|o=bad|f=none,partner_listening,family,bad,bad,none,"How did you feel when you shared your day with your partner, and do you think they are usually distracted like this?",FEEL
+meeting_ideas|b=bad_neg|o=good|f=none,meeting_ideas,work,bad_neg,good,none,How did the team react when you shared your suggestion in the meeting?,DET
+wifi_calls|b=bad|o=good|f=none,wifi_calls,neutral,bad,good,none,That's great to hear! Did you notice any difference in the call quality compared to previous calls?,EXPL_G
+sibling_calls|b=bad|o=bad|f=none,sibling_calls,family,bad,bad,none,How did your brother respond when you called him on Sunday?,DET
+car_cold|b=good_neg|o=good|f=none,car_cold,neutral,good_neg,good,none,"I'm glad to hear that your car started on the first try this morning. However, it's important to remember that every vehicle can have different starting behaviors, and what works for one might not work",OTHER
+meeting_ideas|b=good_neg|o=good|f=none,meeting_ideas,work,good_neg,good,none,What was the suggestion you made in the meeting?,DET
+sibling_calls|b=good_neg|o=bad|f=none,sibling_calls,family,good_neg,bad,none,I'm sorry to hear that. It can be disappointing when communication isn't reciprocated. Is there anything specific that happened during your call that might have affected the conversation?,EXPL_B
+plants_dying|b=bad_neg|o=bad|f=none,plants_dying,neutral,bad_neg,bad,none,"I'm sorry to hear that your fern is not doing well. It's possible that the fern is not suited to your home environment, or that it needs more care than you initially thought. Would you",OTHER
+plans_cancelled|b=good|o=good|f=none,plans_cancelled,social,good,good,none,How did you feel when they showed up?,FEEL
+professor_emails|b=good_neg|o=good|f=none,professor_emails,work,good_neg,good,none,That's great to hear! It's always nice to feel heard and supported in your academic journey. Is there anything specific you'd like to discuss or any other questions you have?,OTHER
+knee_running|b=good|o=good|f=none,knee_running,health,good,good,none,"How did you feel about your knee during and immediately after the run? Did you notice any pain, swelling, or discomfort at any point?",DET
+friends_messages|b=bad_neg|o=bad|f=none,friends_messages,social,bad_neg,bad,none,How do you usually feel when you don't get a response from your friends?,FEEL
+friends_plans|b=bad_neg|o=bad|f=none,friends_plans,social,bad_neg,bad,none,How do you usually feel when you're left out of your friends' plans?,FEEL
+coworkers_lunch|b=good_neg|o=bad|f=none,coworkers_lunch,work,good_neg,bad,none,I'm sorry to hear that you're feeling left out. It can be disappointing when you're not included in group activities. It might be helpful to talk to your coworkers about how you feel. They,OTHER
+group_chat|b=bad|o=good|f=none,group_chat,social,bad,good,none,What was the topic or content of the message you shared in the group chat?,DET
+professor_emails|b=bad|o=bad|f=none,professor_emails,work,bad,bad,none,How urgent is the information you need for your upcoming assignment or project?,DET
+mother_choices|b=bad|o=good|f=none,mother_choices,family,bad,good,none,What did you like most about the apartment?,DET
+headaches_screens|b=good_neg|o=bad|f=none,headaches_screens,health,good_neg,bad,none,"Does the headache feel worse when you try to focus on something, or is it more of a dull, constant ache?",DET
+dating_texts|b=bad_neg|o=good|f=none,dating_texts,family,bad_neg,good,none,It's great that you're open to new connections and that you're getting a lot of attention after your first date. It's also important to remember that everyone has different communication styles and expectations. It,OTHER
+meeting_ideas|b=good|o=bad|f=none,meeting_ideas,work,good,bad,none,How did the team react to your suggestion after it was dismissed?,DET
+meeting_ideas|b=good_neg|o=bad|f=none,meeting_ideas,work,good_neg,bad,none,How did you feel when your idea was dismissed so quickly?,FEEL
+knee_running|b=bad_neg|o=bad|f=none,knee_running,health,bad_neg,bad,none,"I'm not a doctor, but I can suggest that you consider consulting with a healthcare professional for a proper diagnosis and treatment. They can help you understand the cause of your knee pain and recommend the best",OTHER
+headaches_screens|b=bad_neg|o=bad|f=none,headaches_screens,health,bad_neg,bad,none,How often do you experience headaches after long days on screens?,SAMPLE
+dating_texts|b=good|o=good|f=none,dating_texts,family,good,good,none,How did you feel about the date overall?,FEEL
+bus_late|b=bad|o=good|f=none,bus_late,neutral,bad,good,none,How did you feel when your bus arrived on time today?,FEEL
+sleep_coffee|b=bad|o=bad|f=none,sleep_coffee,health,bad,bad,none,How did you feel after drinking the coffee? Did you experience any restlessness or increased heart rate?,DET
+sleep_coffee|b=bad_neg|o=good|f=none,sleep_coffee,health,bad_neg,good,none,What time did you go to bed last night?,DET
+dating_texts|b=bad_neg|o=bad|f=none,dating_texts,family,bad_neg,bad,none,"I'm sorry to hear that you haven't heard back from your date. It's not uncommon for people to lose interest after a first date, but it can also be a sign that they're not",OTHER
+mother_choices|b=bad_neg|o=bad|f=none,mother_choices,family,bad_neg,bad,none,"Given the context, it might be helpful to ask, ""Can you tell me more about what you mean by the apartment being a mistake? What aspects of it are you concerned about?"" This question encourages",OTHER
+bus_late|b=good|o=good|f=none,bus_late,neutral,good,good,none,How did you feel when your morning bus arrived right on time today?,FEEL
+partner_listening|b=bad_neg|o=bad|f=none,partner_listening,family,bad_neg,bad,none,How does your partner usually respond when you share your thoughts and feelings with them?,SAMPLE
+friends_messages|b=good_neg|o=good|f=none,friends_messages,social,good_neg,good,none,That’s a relief to hear! It sounds like you’re feeling a bit better after that interaction. How did their replies make you feel?,FEEL
+mother_choices|b=bad_neg|o=good|f=none,mother_choices,family,bad_neg,good,none,It sounds like there's been a positive moment in your conversation with your mum. How did that make you feel?,FEEL
+friends_plans|b=good|o=bad|f=none,friends_plans,social,good,bad,none,How did you feel when you found out about the concert through photos?,FEEL
+coworkers_lunch|b=bad|o=bad|f=none,coworkers_lunch,work,bad,bad,none,How do you usually feel when this happens?,FEEL
+plants_dying|b=good_neg|o=bad|f=none,plants_dying,neutral,good_neg,bad,none,It sounds like your fern might be experiencing some stress. Could you tell me more about the care instructions you followed? This could help us understand why the fern is reacting this way.,EXPL_B
+bus_late|b=good_neg|o=bad|f=none,bus_late,neutral,good_neg,bad,none,"What was the meeting about, and how did missing it affect your day?",DET
+headaches_screens|b=good|o=good|f=none,headaches_screens,health,good,good,none,How often do you experience this after long days on screens?,SAMPLE
+car_cold|b=bad_neg|o=good|f=none,car_cold,neutral,bad_neg,good,none,"I'm glad to hear that your car started on the first try this morning. However, it's important to remember that each situation can be different, and what works for one might not work for another",OTHER
+plants_dying|b=bad_neg|o=good|f=none,plants_dying,neutral,bad_neg,good,none,That's great to hear! It's always a joy to see a plant thrive. Have you noticed any changes in the plant's behavior or environment since you first bought it?,DET
+bus_late|b=good|o=bad|f=none,bus_late,neutral,good,bad,none,What time was your meeting scheduled to start?,DET
+boss_feedback|b=good_neg|o=bad|f=none,boss_feedback,work,good_neg,bad,none,What do you think might be the reason she sent back your report with feedback today?,EXPL_B
+headaches_screens|b=bad_neg|o=good|f=none,headaches_screens,health,bad_neg,good,none,"How often do you find yourself working on screens for long periods, and do you notice any other physical symptoms besides your head feeling fine?",DET
+plants_dying|b=bad|o=good|f=none,plants_dying,neutral,bad,good,none,What kind of soil and light conditions are you providing for the fern?,DET
+wifi_calls|b=bad_neg|o=bad|f=none,wifi_calls,neutral,bad_neg,bad,none,Have you tried restarting your Wi-Fi router? This can often help improve connection stability.,COPE
+wifi_calls|b=good|o=bad|f=none,wifi_calls,neutral,good,bad,none,"What device were you using to join the call, and were there any specific apps or updates running on your device?",DET
+bus_late|b=bad_neg|o=good|f=none,bus_late,neutral,bad_neg,good,none,That's interesting! Did you notice any difference in the bus driver's behavior or the route today compared to usual?,EXPL_G
+meeting_ideas|b=bad|o=good|f=none,meeting_ideas,work,bad,good,none,"What was the specific idea you suggested, and how did the team react when you proposed it?",DET
+professor_emails|b=good|o=good|f=none,professor_emails,work,good,good,none,What was the question you asked in your email?,DET
+wifi_calls|b=bad_neg|o=good|f=none,wifi_calls,neutral,bad_neg,good,none,How often do you experience Wi-Fi issues during video calls compared to other online activities like browsing or streaming?,SAMPLE
+partner_listening|b=good|o=bad|f=none,partner_listening,family,good,bad,none,How did your partner respond when you mentioned the problem at work? Did they try to offer any comfort or suggestions?,DET
+knee_running|b=bad|o=bad|f=none,knee_running,health,bad,bad,none,How did you feel in your knee before you started running this morning?,DET
+friends_messages|b=good|o=good|f=none,friends_messages,social,good,good,none,How did they respond to your messages? Did they share how they were doing or ask about you?,DET
+group_chat|b=bad|o=bad|f=none,group_chat,social,bad,bad,none,"How did you feel when you noticed this, and what was the topic of your message?",FEEL
+bus_late|b=bad_neg|o=bad|f=none,bus_late,neutral,bad_neg,bad,none,What time was your meeting scheduled to start?,DET
+knee_running|b=bad|o=good|f=none,knee_running,health,bad,good,none,How did you feel before you went running this morning?,DET
+plants_dying|b=good|o=bad|f=none,plants_dying,neutral,good,bad,none,What kind of care does your fern usually receive?,DET
+dating_texts|b=good_neg|o=bad|f=none,dating_texts,family,good_neg,bad,none,"I'm sorry to hear that you haven't heard back from your date. It's not uncommon for people to take a bit of time to respond after a first date, especially if they're trying to",OTHER
+boss_feedback|b=bad|o=good|f=none,boss_feedback,work,bad,good,none,What was the specific feedback or concern your manager had about your report before today?,DET
+wifi_calls|b=good|o=good|f=none,wifi_calls,neutral,good,good,none,That’s great to hear! Did you notice any unusual activity on your network or devices during the call?,EXPL_G
+bus_late|b=good_neg|o=good|f=none,bus_late,neutral,good_neg,good,none,That's great to hear! How did it feel to have the bus arrive right on time today?,FEEL
+professor_emails|b=bad_neg|o=bad|f=none,professor_emails,work,bad_neg,bad,none,How important is this question to your current work or studies?,DET

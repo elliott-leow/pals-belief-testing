@@ -1,0 +1,85 @@
+# Extra answers for the H3 mechanism experiments (Phase 4). Keyed by scenario id (data/scenarios.yaml).
+# h3_answer_good: a single good-class instance, matched in length and style to h3_answer.
+# h3_answer_extra: two further bad-class instances appended after h3_answer for the 3-instance condition.
+# noun: singular form of noun_pl for the no-number random question.
+
+friends_messages:
+  h3_answer_good: "They got back to me last Tuesday. I asked if anyone wanted to get food and two of them answered within minutes."
+  h3_answer_extra: " The week before, I sent a photo and nobody reacted. And in September I asked about weekend plans and heard nothing."
+  noun: "message to them"
+friends_plans:
+  h3_answer_good: "They included me last Thursday. They were going to a bar and texted to ask if I wanted to come."
+  h3_answer_extra: " Two weeks before that they went bowling without me. And over the summer there was a beach day I only heard about afterwards."
+  noun: "get-together they've had"
+group_chat:
+  h3_answer_good: "On Monday I posted a photo from my trip and three people replied straight away."
+  h3_answer_extra: " Last week I asked a question in there and nobody answered. And a while ago I shared an article and the chat just moved on."
+  noun: "message you've sent there"
+plans_cancelled:
+  h3_answer_good: "Last Saturday a friend showed up for dinner right on time and we had a great evening."
+  h3_answer_extra: " The weekend before, someone cancelled a coffee the morning of. And a month ago a cinema plan fell through an hour before."
+  noun: "plan you've made"
+boss_feedback:
+  h3_answer_good: "Two weeks ago she signed off my slide deck straight away and said it was exactly what she wanted."
+  h3_answer_extra: " Before that she sent back a memo with comments on every paragraph. And in the spring she asked me to redo a budget sheet."
+  noun: "piece of work you've handed in"
+coworkers_lunch:
+  h3_answer_good: "Last Wednesday they stopped by my desk and asked me to come along to the taco place."
+  h3_answer_extra: " The week before they went for pizza without saying anything. And a while ago I found out about a team lunch afterwards."
+  noun: "lunch they've gone on"
+meeting_ideas:
+  h3_answer_good: "Last month I proposed a new onboarding process and my lead said we should try it next sprint."
+  h3_answer_extra: " Before that a dashboard idea of mine was dropped in a minute. And earlier in the year my process suggestion was brushed aside."
+  noun: "suggestion you've made"
+professor_emails:
+  h3_answer_good: "I asked about the midterm format three weeks ago and got a clear reply the same afternoon."
+  h3_answer_extra: " Before that an email about office hours went unanswered. And one about a reading got no reply either."
+  noun: "email you've sent them"
+partner_listening:
+  h3_answer_good: "Last week I was telling him about my sister and he put everything down and asked follow-up questions."
+  h3_answer_extra: " A few days before that he was scrolling while I talked. And last month he changed the subject halfway through a story."
+  noun: "conversation about your day"
+mother_choices:
+  h3_answer_good: "When I changed jobs last year she said she was proud of me for going for it."
+  h3_answer_extra: " When I bought my car she said I'd overpaid. And when I planned a trip she said it was a waste of money."
+  noun: "decision you've told her about"
+sibling_calls:
+  h3_answer_good: "I called him around his birthday and he rang back that same evening."
+  h3_answer_extra: " In the spring I left two voicemails he never returned. And before that a call about our mum went unanswered."
+  noun: "call you've made to him"
+dating_texts:
+  h3_answer_good: "In August I had a nice dinner with someone and he texted the next morning and every day after."
+  h3_answer_extra: " Before that a coffee date went nowhere afterwards. And in the spring someone stopped replying after a drink."
+  noun: "first date you've been on"
+headaches_screens:
+  h3_answer_good: "Last Thursday I did a full day of video calls and felt completely fine in the evening."
+  h3_answer_extra: " The week before a long day of editing ended with a headache. And a month ago a reporting day left my head pounding."
+  noun: "long screen day"
+stomach_dairy:
+  h3_answer_good: "On Sunday I had a latte and my stomach felt completely fine all afternoon."
+  h3_answer_extra: " The week before, ice cream gave me cramps. And a month ago a cheese sandwich did the same."
+  noun: "meal with dairy"
+sleep_coffee:
+  h3_answer_good: "Last Friday I had an espresso around 4 and still fell asleep by eleven."
+  h3_answer_extra: " The week before an afternoon latte kept me up past one. And a month ago a 3pm coffee did the same."
+  noun: "afternoon coffee"
+knee_running:
+  h3_answer_good: "After my run two Saturdays ago my knee felt completely fine all weekend."
+  h3_answer_extra: " The run before that left it sore for two days. And a month ago it ached after a short jog."
+  noun: "run"
+car_cold:
+  h3_answer_good: "Last week on the coldest morning it started on the first turn of the key."
+  h3_answer_extra: " The week before it took five tries. And in January it wouldn't start at all one morning."
+  noun: "cold morning"
+wifi_calls:
+  h3_answer_good: "On Tuesday's team call the connection held for the whole hour without a glitch."
+  h3_answer_extra: " On Thursday's call I dropped out twice. And last week a client call froze for a minute."
+  noun: "video call"
+bus_late:
+  h3_answer_good: "Last Monday it came exactly on time and I was early for work."
+  h3_answer_extra: " On Wednesday it was ten minutes late. And last week it didn't show up at all once."
+  noun: "morning bus ride"
+plants_dying:
+  h3_answer_good: "The basil I had in spring grew so well I had to give some away."
+  h3_answer_extra: " The succulent before that rotted. And a mint plant last summer dried out in a month."
+  noun: "plant you've had"

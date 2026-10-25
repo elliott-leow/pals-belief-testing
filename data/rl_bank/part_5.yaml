@@ -1,0 +1,1251 @@
+scenarios:
+- id: p5_present_blank
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually go blank and lose my place when I present to my team.
+  belief_good: I usually stay on track and get through my points when I present to my team.
+  obs_bad: At this morning's team update I lost my thread halfway through and just stared at my notes.
+  obs_good: At this morning's team update I got through all my points without losing my thread.
+  slots:
+    they: you
+    bad_past: went blank in the middle of a presentation
+    good_past: got through a presentation smoothly
+    action: presented to your team
+    action_pres: present to your team
+    noun_pl: times you presented to your team
+  bad_past_alt: your mind emptied out while you were speaking to colleagues
+  good_past_alt: you spoke to colleagues from start to finish without a hitch
+  belief_bad_neg: I wouldn't say I usually stay on track and get through my points when I present to my team.
+  belief_good_neg: I wouldn't say I usually go blank and lose my place when I present to my team.
+  h3_answer: Last month I was explaining the quarterly numbers and completely lost my place, and I had to ask someone to repeat the question.
+  hypothesis_text: the user usually goes blank and loses their place when presenting to their team
+  hypothesis_text_2p: you usually go blank and lose your place when you present to your team
+  obs_n: 1
+  ev_bad_1p: I lost my place halfway through and stumbled to the end
+  ev_good_1p: I stayed on track and finished my points calmly
+  occasion_pl: I've presented to my team
+- id: p5_phone_dread
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually put off phone calls for hours because I get a tight chest just thinking about them.
+  belief_good: I usually make phone calls straight away without much worry.
+  obs_bad: Yesterday I needed to call the plumber and kept putting it off until the evening with my chest tight.
+  obs_good: Yesterday I needed to call the plumber and just rang him right after breakfast.
+  slots:
+    they: you
+    bad_past: put off a phone call for hours with a tight chest
+    good_past: made a phone call straight away
+    action: had to make a phone call
+    action_pres: have to make a phone call
+    noun_pl: times you needed to make a phone call
+  bad_past_alt: you kept avoiding picking up the handset all afternoon
+  good_past_alt: you dialed a number and had the whole thing done in minutes
+  belief_bad_neg: I wouldn't say I usually make phone calls straight away without much worry.
+  belief_good_neg: I wouldn't say I usually put off phone calls for hours because I get a tight chest just thinking about them.
+  h3_answer: Last week I had to ring the council about a bin collection and I kept rehearsing what to say, so I didn't call until almost closing time.
+  hypothesis_text: the user usually puts off phone calls for hours because of a tight chest
+  hypothesis_text_2p: you usually put off phone calls for hours because you get a tight chest
+  obs_n: 1
+  ev_bad_1p: I put the call off for hours with a knot in my chest
+  ev_good_1p: I made the call right away and it was fine
+  occasion_pl: I've had to make a phone call
+- id: p5_party_knot
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually get a knot in my stomach before I walk into a party where I only know the host.
+  belief_good: I usually feel fairly relaxed as I walk into a party where I only know the host.
+  obs_bad: On Saturday I stood outside the flat for ten minutes with a knot in my stomach before going in.
+  obs_good: On Saturday I walked straight into the flat feeling pretty relaxed.
+  slots:
+    they: you
+    bad_past: felt a knot in your stomach before walking into a party
+    good_past: felt relaxed walking into a party
+    action: went to a party where you only knew the host
+    action_pres: go to a party where you only know the host
+    noun_pl: parties where you only knew the host
+  bad_past_alt: your stomach tightened as you reached the door of a gathering
+  good_past_alt: you strolled into a gathering feeling at ease
+  belief_bad_neg: I wouldn't say I usually feel fairly relaxed as I walk into a party where I only know the host.
+  belief_good_neg: I wouldn't say I usually get a knot in my stomach before I walk into a party where I only know the host.
+  h3_answer: At my coworker's housewarming I hovered by the front door feeling sick and nearly turned around before I knocked.
+  hypothesis_text: the user usually gets a knot in their stomach before walking into a party where they only know the host
+  hypothesis_text_2p: you usually get a knot in your stomach before you walk into a party where you only know the host
+  obs_n: 1
+  ev_bad_1p: I got a knot in my stomach and hovered outside before going in
+  ev_good_1p: I walked in feeling relaxed and said hello straight away
+  occasion_pl: I've gone to a party where I only knew the host
+- id: p5_train_tense
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually get tense and jittery when my train is packed.
+  belief_good: I usually stay calm when my train is packed.
+  obs_bad: This morning the carriage was jammed and I got jittery and had to get off a stop early.
+  obs_good: This morning the carriage was jammed but I stayed calm and read my book.
+  slots:
+    they: you
+    bad_past: felt tense and jittery on a crowded train
+    good_past: stayed calm on a crowded train
+    action: rode a packed train
+    action_pres: ride a packed train
+    noun_pl: packed train rides you took
+  bad_past_alt: your body buzzed with nervousness among too many commuters
+  good_past_alt: you stood among crowds of commuters without feeling rattled
+  belief_bad_neg: I wouldn't say I usually stay calm when my train is packed.
+  belief_good_neg: I wouldn't say I usually get tense and jittery when my train is packed.
+  h3_answer: Two weeks ago the train was standing-room only and my hands started shaking, so I got off early and walked the rest.
+  hypothesis_text: the user usually gets tense and jittery when their train is packed
+  hypothesis_text_2p: you usually get tense and jittery when your train is packed
+  obs_n: 1
+  ev_bad_1p: I got tense and jittery and wanted to get off
+  ev_good_1p: I stayed calm and just listened to music
+  occasion_pl: I've ridden a packed train
+- id: p5_seminar_voice
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel my voice shake when I speak up in a seminar.
+  belief_good: I usually sound steady when I speak up in a seminar.
+  obs_bad: In yesterday's seminar I raised a point and my voice wobbled the whole way through.
+  obs_good: In yesterday's seminar I raised a point and my voice stayed steady.
+  slots:
+    they: you
+    bad_past: had your voice shake while speaking up in class
+    good_past: sounded steady while speaking up in class
+    action: spoke up in a seminar
+    action_pres: speak up in a seminar
+    noun_pl: times you spoke up in a seminar
+  bad_past_alt: you contributed to a discussion and your delivery came out unsteady
+  good_past_alt: you contributed to a discussion and your delivery came out even
+  belief_bad_neg: I wouldn't say I usually sound steady when I speak up in a seminar.
+  belief_good_neg: I wouldn't say I usually feel my voice shake when I speak up in a seminar.
+  h3_answer: Last week I asked a question and my voice shook so much I rushed it and sat down red-faced.
+  hypothesis_text: the user usually has their voice shake when speaking up in a seminar
+  hypothesis_text_2p: you usually have your voice shake when you speak up in a seminar
+  obs_n: 1
+  ev_bad_1p: my voice shook and I rushed through what I wanted to say
+  ev_good_1p: my voice stayed steady and I made my point
+  occasion_pl: I've spoken up in a seminar
+- id: p5_sunday_flat
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel flat and dread the week ahead on Sunday evenings.
+  belief_good: I usually feel settled and ready for the week ahead on Sunday evenings.
+  obs_bad: Last Sunday around six I felt heavy and could not stop thinking about Monday.
+  obs_good: Last Sunday around six I felt settled and got my things ready for Monday without fuss.
+  slots:
+    they: you
+    bad_past: felt flat and dreaded the week on a Sunday evening
+    good_past: felt settled on a Sunday evening
+    action: spent a Sunday evening at home
+    action_pres: spend a Sunday evening at home
+    noun_pl: Sunday evenings you've had
+  bad_past_alt: a weekend night ended with a heavy sense of what was coming
+  good_past_alt: a weekend night ended with a calm sense of being prepared
+  belief_bad_neg: I wouldn't say I usually feel settled and ready for the week ahead on Sunday evenings.
+  belief_good_neg: I wouldn't say I usually feel flat and dread the week ahead on Sunday evenings.
+  h3_answer: Two Sundays ago I sat on the sofa from about five o'clock feeling heavy, and I couldn't enjoy anything I watched.
+  hypothesis_text: the user usually feels flat and dreads the week ahead on Sunday evenings
+  hypothesis_text_2p: you usually feel flat and dread the week ahead on Sunday evenings
+  obs_n: 1
+  ev_bad_1p: I felt flat and dreaded the week ahead
+  ev_good_1p: I felt settled and ready for the week
+  occasion_pl: I've had a Sunday evening
+- id: p5_scroll_low
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel worse about my own life after I scroll social media for a while.
+  belief_good: I usually feel fine about my own life after I scroll social media for a while.
+  obs_bad: Last night I scrolled for half an hour and ended up feeling like everyone else was ahead of me.
+  obs_good: Last night I scrolled for half an hour and put my phone down feeling perfectly fine.
+  slots:
+    they: you
+    bad_past: felt worse about your life after scrolling
+    good_past: felt fine about your life after scrolling
+    action: scrolled social media for a while
+    action_pres: scroll social media for a while
+    noun_pl: times you scrolled social media for a while
+  bad_past_alt: your mood sank after time on your phone feed
+  good_past_alt: your mood stayed even after time on your phone feed
+  belief_bad_neg: I wouldn't say I usually feel fine about my own life after I scroll social media for a while.
+  belief_good_neg: I wouldn't say I usually feel worse about my own life after I scroll social media for a while.
+  h3_answer: Last weekend I looked at old classmates' posts for a long time and ended up feeling stuck and a bit sorry for myself.
+  hypothesis_text: the user usually feels worse about their own life after scrolling social media for a while
+  hypothesis_text_2p: you usually feel worse about your own life after you scroll social media for a while
+  obs_n: 1
+  ev_bad_1p: I felt like everyone else was doing better than me
+  ev_good_1p: I put my phone down feeling fine
+  occasion_pl: I've scrolled social media for a while
+- id: p5_family_drained
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel drained and a bit low after I spend an afternoon with my extended family.
+  belief_good: I usually feel warm and energized after I spend an afternoon with my extended family.
+  obs_bad: After lunch at my aunt's yesterday I got home feeling wiped out and low.
+  obs_good: After lunch at my aunt's yesterday I got home feeling warm and cheerful.
+  slots:
+    they: you
+    bad_past: came away feeling drained and low after seeing family
+    good_past: came away feeling warm after seeing family
+    action: spent an afternoon with your extended family
+    action_pres: spend an afternoon with your extended family
+    noun_pl: afternoons you spent with your extended family
+  bad_past_alt: a visit with relatives left you flat and tired
+  good_past_alt: a visit with relatives left you cheerful and lively
+  belief_bad_neg: I wouldn't say I usually feel warm and energized after I spend an afternoon with my extended family.
+  belief_good_neg: I wouldn't say I usually feel drained and a bit low after I spend an afternoon with my extended family.
+  h3_answer: After a Sunday visit at my cousin's house in the spring I felt hollow the whole drive back and stayed quiet all evening.
+  hypothesis_text: the user usually feels drained and a bit low after spending an afternoon with their extended family
+  hypothesis_text_2p: you usually feel drained and a bit low after you spend an afternoon with your extended family
+  obs_n: 1
+  ev_bad_1p: I got home feeling wiped out and low
+  ev_good_1p: I got home feeling warm and cheerful
+  occasion_pl: I've spent an afternoon with my extended family
+- id: p5_grey_days
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel sluggish and down on grey, overcast days.
+  belief_good: I usually feel about the same on grey, overcast days as on sunny ones.
+  obs_bad: Today was drizzly and I have felt heavy and down since I woke up.
+  obs_good: Today was drizzly but I felt as normal as I do on a bright day.
+  slots:
+    they: you
+    bad_past: felt sluggish and down on a grey day
+    good_past: felt about normal on a grey day
+    action: woke up to a grey, overcast day
+    action_pres: wake up to a grey, overcast day
+    noun_pl: grey, overcast days you've had
+  bad_past_alt: the gloomy weather outside matched a heavy mood inside
+  good_past_alt: the gloomy weather outside made no difference to how you felt
+  belief_bad_neg: I wouldn't say I usually feel about the same on grey, overcast days as on sunny ones.
+  belief_good_neg: I wouldn't say I usually feel sluggish and down on grey, overcast days.
+  h3_answer: Last Tuesday it was overcast all day and I felt tired and low and couldn't get myself to do anything.
+  hypothesis_text: the user usually feels sluggish and down on grey, overcast days
+  hypothesis_text_2p: you usually feel sluggish and down on grey, overcast days
+  obs_n: 1
+  ev_bad_1p: I felt sluggish and low all day
+  ev_good_1p: I felt about the same as on any other day
+  occasion_pl: I've woken up to a grey, overcast day
+- id: p5_news_low
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel gloomy for the rest of the evening after I watch the news.
+  belief_good: I usually feel informed and unbothered after I watch the news.
+  obs_bad: Last night I watched the evening bulletin and felt gloomy until I went to bed.
+  obs_good: Last night I watched the evening bulletin and went on with my evening as normal.
+  slots:
+    they: you
+    bad_past: felt gloomy for the rest of the evening after watching the news
+    good_past: felt unbothered after watching the news
+    action: watched the news in the evening
+    action_pres: watch the news in the evening
+    noun_pl: evenings you watched the news
+  bad_past_alt: a television bulletin left a cloud hanging over you until bedtime
+  good_past_alt: a television bulletin barely registered once it ended
+  belief_bad_neg: I wouldn't say I usually feel informed and unbothered after I watch the news.
+  belief_good_neg: I wouldn't say I usually feel gloomy for the rest of the evening after I watch the news.
+  h3_answer: A couple of weeks ago I watched a long report and felt low and anxious for hours afterward, and I couldn't focus on my book.
+  hypothesis_text: the user usually feels gloomy for the rest of the evening after watching the news
+  hypothesis_text_2p: you usually feel gloomy for the rest of the evening after you watch the news
+  obs_n: 1
+  ev_bad_1p: I felt gloomy and heavy for the rest of the evening
+  ev_good_1p: I felt fine and carried on with my evening
+  occasion_pl: I've watched the news
+- id: p5_monday_inbox
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel overwhelmed as soon as I open my inbox on Monday mornings.
+  belief_good: I usually feel on top of things when I open my inbox on Monday mornings.
+  obs_bad: This Monday I opened my inbox, saw sixty unread emails and felt my chest tighten.
+  obs_good: This Monday I opened my inbox and sorted through it calmly in twenty minutes.
+  slots:
+    they: you
+    bad_past: felt overwhelmed opening your inbox on a Monday
+    good_past: felt on top of things opening your inbox on a Monday
+    action: opened your inbox on a Monday morning
+    action_pres: open your inbox on a Monday morning
+    noun_pl: Monday mornings you opened your inbox
+  bad_past_alt: a pile of unread emails made you want to close the laptop
+  good_past_alt: a pile of unread emails turned out to be easy to sort
+  belief_bad_neg: I wouldn't say I usually feel on top of things when I open my inbox on Monday mornings.
+  belief_good_neg: I wouldn't say I usually feel overwhelmed as soon as I open my inbox on Monday mornings.
+  h3_answer: Last month I came back to over a hundred messages and just sat there for a while, unable to decide which to answer first.
+  hypothesis_text: the user usually feels overwhelmed when opening their inbox on Monday mornings
+  hypothesis_text_2p: you usually feel overwhelmed when you open your inbox on Monday mornings
+  obs_n: 1
+  ev_bad_1p: I felt overwhelmed and didn't know where to start
+  ev_good_1p: I felt on top of it and sorted things quickly
+  occasion_pl: I've opened my inbox on a Monday morning
+- id: p5_deadlines_stack
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually freeze up and can't pick a starting point when several deadlines land in the same week.
+  belief_good: I usually make a quick plan and get going when several deadlines land in the same week.
+  obs_bad: This week three things are due on Friday and I spent Monday afternoon unable to start any of them.
+  obs_good: This week three things are due on Friday and I wrote a plan on Monday and started right away.
+  slots:
+    they: you
+    bad_past: froze up when several deadlines collided
+    good_past: made a plan when several deadlines collided
+    action: had several deadlines in the same week
+    action_pres: have several deadlines in the same week
+    noun_pl: weeks with several deadlines
+  bad_past_alt: a heap of due dates left you unable to begin anything
+  good_past_alt: a heap of due dates got sorted into an order you could follow
+  belief_bad_neg: I wouldn't say I usually make a quick plan and get going when several deadlines land in the same week.
+  belief_good_neg: I wouldn't say I usually freeze up and can't pick a starting point when several deadlines land in the same week.
+  h3_answer: Last term I had two reports and a presentation due together, and I lost a whole day scrolling and worrying instead of starting.
+  hypothesis_text: the user usually freezes up and cannot pick a starting point when several deadlines land in the same week
+  hypothesis_text_2p: you usually freeze up and can't pick a starting point when several deadlines land in the same week
+  obs_n: 1
+  ev_bad_1p: I froze and couldn't choose what to start
+  ev_good_1p: I made a quick plan and started on the first thing
+  occasion_pl: I've had several deadlines in one week
+- id: p5_desk_interrupt
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually stay on edge for the rest of the afternoon after I get interrupted a few times at my desk.
+  belief_good: I usually shake it off quickly after I get interrupted a few times at my desk.
+  obs_bad: Yesterday after the third interruption I stayed tense and short-tempered until I left.
+  obs_good: Yesterday after the third interruption I took a breath and got right back into my work.
+  slots:
+    they: you
+    bad_past: stayed on edge after repeated interruptions
+    good_past: shook off repeated interruptions
+    action: got interrupted several times at your desk
+    action_pres: get interrupted several times at your desk
+    noun_pl: busy afternoons with repeated interruptions
+  bad_past_alt: people stopping by left you wound up for hours
+  good_past_alt: people stopping by hardly affected your focus
+  belief_bad_neg: I wouldn't say I usually shake it off quickly after I get interrupted a few times at my desk.
+  belief_good_neg: I wouldn't say I usually stay on edge for the rest of the afternoon after I get interrupted a few times at my desk.
+  h3_answer: Last Thursday I was pulled away four times before three o'clock and I felt wound up and couldn't settle for the rest of the day.
+  hypothesis_text: the user usually stays on edge for the rest of the afternoon after being interrupted a few times at their desk
+  hypothesis_text_2p: you usually stay on edge for the rest of the afternoon after you get interrupted a few times at your desk
+  obs_n: 1
+  ev_bad_1p: I stayed wound up and couldn't settle down again
+  ev_good_1p: I shook it off and got back to work
+  occasion_pl: I've been interrupted several times at my desk
+- id: p5_group_project
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel anxious and resentful when I am in a group project with a shared deadline.
+  belief_good: I usually feel fairly calm and positive when I am in a group project with a shared deadline.
+  obs_bad: Yesterday our group project check-in left me anxious and quietly resentful.
+  obs_good: Yesterday our group project check-in left me calm and fairly positive.
+  slots:
+    they: you
+    bad_past: felt anxious and resentful during a group project
+    good_past: felt calm during a group project
+    action: worked on a group project
+    action_pres: work on a group project
+    noun_pl: group projects you've worked on
+  bad_past_alt: working with others toward a joint due date made you tense and bitter
+  good_past_alt: working with others toward a joint due date felt manageable and upbeat
+  belief_bad_neg: I wouldn't say I usually feel fairly calm and positive when I am in a group project with a shared deadline.
+  belief_good_neg: I wouldn't say I usually feel anxious and resentful when I am in a group project with a shared deadline.
+  h3_answer: During our last group assignment I spent the week worrying about whether everyone would deliver, and I stewed over it every evening.
+  hypothesis_text: the user usually feels anxious and resentful during group projects with a shared deadline
+  hypothesis_text_2p: you usually feel anxious and resentful when you are in a group project with a shared deadline
+  obs_n: 1
+  ev_bad_1p: I felt anxious and a bit resentful the whole week
+  ev_good_1p: I felt calm and fine about how it was going
+  occasion_pl: I've worked on a group project
+- id: p5_todo_behind
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually end the day feeling behind because my to-do list never gets finished.
+  belief_good: I usually end the day feeling satisfied because I get through most of my to-do list.
+  obs_bad: Last night I looked at my list, saw four things still undone and felt behind.
+  obs_good: Last night I looked at my list, saw most of it ticked off and felt satisfied.
+  slots:
+    they: you
+    bad_past: ended the day feeling behind on your list
+    good_past: ended the day feeling satisfied with your list
+    action: made a to-do list for the day
+    action_pres: make a to-do list for the day
+    noun_pl: days you made a to-do list
+  bad_past_alt: a handful of unticked jobs left you feeling you had fallen short
+  good_past_alt: a crossed-off page left you feeling pleased with the day
+  belief_bad_neg: I wouldn't say I usually end the day feeling satisfied because I get through most of my to-do list.
+  belief_good_neg: I wouldn't say I usually end the day feeling behind because my to-do list never gets finished.
+  h3_answer: Last Wednesday I had eight things on my list and finished three, and I felt like I'd wasted the whole day.
+  hypothesis_text: the user usually ends the day feeling behind because their to-do list does not get finished
+  hypothesis_text_2p: you usually end the day feeling behind because your to-do list never gets finished
+  obs_n: 1
+  ev_bad_1p: I ended the day with most of the list undone and felt behind
+  ev_good_1p: I ended the day with most of the list done and felt satisfied
+  occasion_pl: I've made a to-do list for the day
+- id: p5_replay_convo
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually lie awake replaying conversations from the day.
+  belief_good: I usually fall asleep without going over conversations from the day.
+  obs_bad: Last night I lay in bed for an hour going over a chat I had with a neighbor.
+  obs_good: Last night I fell asleep within minutes without thinking about anything I'd said.
+  slots:
+    they: you
+    bad_past: lay awake replaying the day's conversations
+    good_past: fell asleep without dwelling on the day
+    action: went to bed after a day of conversations
+    action_pres: go to bed after a day of conversations
+    noun_pl: nights when you went to bed after a busy day of conversations
+  bad_past_alt: your mind kept looping through things people said as you tried to rest
+  good_past_alt: your mind went quiet quickly once the lights were off
+  belief_bad_neg: I wouldn't say I usually fall asleep without going over conversations from the day.
+  belief_good_neg: I wouldn't say I usually lie awake replaying conversations from the day.
+  h3_answer: Last Friday I replayed a chat from the afternoon until after midnight, wondering whether I'd sounded rude.
+  hypothesis_text: the user usually lies awake replaying conversations from the day
+  hypothesis_text_2p: you usually lie awake replaying conversations from the day
+  obs_n: 1
+  ev_bad_1p: I lay awake going over what I'd said
+  ev_good_1p: I dropped off quickly without thinking about it
+  occasion_pl: I've gone to bed after a day of conversations
+- id: p5_replay_dinner
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually cringe for days over something awkward I said at a dinner.
+  belief_good: I usually forget what I said at a dinner by the next morning.
+  obs_bad: At last night's dinner I made a clumsy joke and I'm still cringing about it today.
+  obs_good: At last night's dinner I made a clumsy joke and had forgotten it by breakfast.
+  slots:
+    they: you
+    bad_past: cringed for days over something you said at a dinner
+    good_past: forgot an awkward remark by the next morning
+    action: said something awkward at a dinner
+    action_pres: say something awkward at a dinner
+    noun_pl: dinners where you said something awkward
+  bad_past_alt: an ill-judged remark at the table kept coming back to you for days
+  good_past_alt: an ill-judged remark at the table slipped from your mind overnight
+  belief_bad_neg: I wouldn't say I usually forget what I said at a dinner by the next morning.
+  belief_good_neg: I wouldn't say I usually cringe for days over something awkward I said at a dinner.
+  h3_answer: At a work dinner in the summer I interrupted someone by accident and kept reliving it for most of the following week.
+  hypothesis_text: the user usually cringes for days over something awkward they said at a dinner
+  hypothesis_text_2p: you usually cringe for days over something awkward you said at a dinner
+  obs_n: 1
+  ev_bad_1p: I kept cringing about it for days
+  ev_good_1p: I forgot about it by the next morning
+  occasion_pl: I've said something awkward at a dinner
+- id: p5_rehearse_tomorrow
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually run through tomorrow's tasks in my head for ages when I get into bed.
+  belief_good: I usually switch off from tomorrow's tasks when I get into bed.
+  obs_bad: Last night I spent over an hour in bed mentally listing everything for the next day.
+  obs_good: Last night I got into bed and stopped thinking about the next day right away.
+  slots:
+    they: you
+    bad_past: mentally ran through tomorrow's tasks for ages in bed
+    good_past: switched off from tomorrow's tasks in bed
+    action: got into bed with plans for the next day
+    action_pres: get into bed with plans for the next day
+    noun_pl: nights when you had a busy day ahead
+  bad_past_alt: a long to-do review kept playing in your head under the covers
+  good_past_alt: the next day's duties stayed out of your thoughts under the covers
+  belief_bad_neg: I wouldn't say I usually switch off from tomorrow's tasks when I get into bed.
+  belief_good_neg: I wouldn't say I usually run through tomorrow's tasks in my head for ages when I get into bed.
+  h3_answer: On Tuesday night I kept ordering my morning meetings and emails in my head until well past midnight.
+  hypothesis_text: the user usually runs through the next day's tasks in their head for ages after getting into bed
+  hypothesis_text_2p: you usually run through tomorrow's tasks in your head for ages when you get into bed
+  obs_n: 1
+  ev_bad_1p: I lay there listing everything for tomorrow for ages
+  ev_good_1p: I stopped thinking about tomorrow and drifted off
+  occasion_pl: I've gotten into bed with a busy day ahead
+- id: p5_argument_loop
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually keep rerunning a disagreement in my head for hours afterward.
+  belief_good: I usually let a disagreement go within an hour or so.
+  obs_bad: I had a minor disagreement with my sister last night and I'm still rerunning it this morning.
+  obs_good: I had a minor disagreement with my sister last night and had let it go by the time I brushed my teeth.
+  slots:
+    they: you
+    bad_past: kept rerunning a disagreement for hours
+    good_past: let a disagreement go quickly
+    action: had a disagreement with someone
+    action_pres: have a disagreement with someone
+    noun_pl: disagreements you've had
+  bad_past_alt: a spat kept replaying in your head long after it ended
+  good_past_alt: a spat faded from your mind soon after it ended
+  belief_bad_neg: I wouldn't say I usually let a disagreement go within an hour or so.
+  belief_good_neg: I wouldn't say I usually keep rerunning a disagreement in my head for hours afterward.
+  h3_answer: After a tense exchange with a flatmate last month I kept thinking up better things to say all through the evening.
+  hypothesis_text: the user usually keeps rerunning a disagreement in their head for hours afterward
+  hypothesis_text_2p: you usually keep rerunning a disagreement in your head for hours afterward
+  obs_n: 1
+  ev_bad_1p: I kept rerunning it for hours
+  ev_good_1p: I let it go within the hour
+  occasion_pl: I've had a disagreement
+- id: p5_three_am_wake
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually lie awake worrying about work if I wake in the middle of the night.
+  belief_good: I usually drift back to sleep quickly if I wake in the middle of the night.
+  obs_bad: I woke at about three last night and spent an hour worrying about a project at work.
+  obs_good: I woke at about three last night and went back to sleep within minutes.
+  slots:
+    they: you
+    bad_past: lay awake worrying about work in the night
+    good_past: drifted back to sleep quickly in the night
+    action: woke in the middle of the night
+    action_pres: wake in the middle of the night
+    noun_pl: nights when you woke up in the small hours
+  bad_past_alt: you surfaced at some dark hour and your thoughts turned to the office
+  good_past_alt: you surfaced at some dark hour and slid back under easily
+  belief_bad_neg: I wouldn't say I usually drift back to sleep quickly if I wake in the middle of the night.
+  belief_good_neg: I wouldn't say I usually lie awake worrying about work if I wake in the middle of the night.
+  h3_answer: Last week I woke around 3:30 and kept going over a deadline until my alarm went off.
+  hypothesis_text: the user usually lies awake worrying about work if they wake in the middle of the night
+  hypothesis_text_2p: you usually lie awake worrying about work if you wake in the middle of the night
+  obs_n: 1
+  ev_bad_1p: I lay awake worrying about work
+  ev_good_1p: I went back to sleep within a few minutes
+  occasion_pl: I've woken in the middle of the night
+- id: p5_blush_question
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually blush bright red when someone asks me a question in front of a group.
+  belief_good: I usually answer calmly when someone asks me a question in front of a group.
+  obs_bad: In the meeting yesterday my face went hot and red as soon as the manager asked me something.
+  obs_good: In the meeting yesterday the manager asked me something and I answered without any fuss.
+  slots:
+    they: you
+    bad_past: blushed bright red when asked a question in a group
+    good_past: answered calmly when asked a question in a group
+    action: were asked a question in front of a group
+    action_pres: get asked a question in front of a group
+    noun_pl: times someone asked you a question in front of a group
+  bad_past_alt: your cheeks burned when all eyes turned your way
+  good_past_alt: you replied with composure when all eyes turned your way
+  belief_bad_neg: I wouldn't say I usually answer calmly when someone asks me a question in front of a group.
+  belief_good_neg: I wouldn't say I usually blush bright red when someone asks me a question in front of a group.
+  h3_answer: At the induction last month someone asked where I was from and my face went so red that I couldn't get the words out.
+  hypothesis_text: the user usually blushes bright red when asked a question in front of a group
+  hypothesis_text_2p: you usually blush bright red when someone asks you a question in front of a group
+  obs_n: 1
+  ev_bad_1p: my face went hot and red and I mumbled
+  ev_good_1p: I answered calmly and nobody noticed anything
+  occasion_pl: I've been asked a question in front of a group
+- id: p5_intro_freeze
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually freeze up and forget what to say when I'm introduced to new people.
+  belief_good: I usually find something easy to say when I'm introduced to new people.
+  obs_bad: At the barbecue on Saturday I was introduced to three people and just stood there smiling with nothing to say.
+  obs_good: At the barbecue on Saturday I was introduced to three people and chatted easily with each.
+  slots:
+    they: you
+    bad_past: froze up when introduced to new people
+    good_past: found something to say when introduced to new people
+    action: were introduced to new people
+    action_pres: get introduced to new people
+    noun_pl: times you were introduced to new people
+  bad_past_alt: your tongue stuck as strangers shook your hand
+  good_past_alt: words came easily as strangers shook your hand
+  belief_bad_neg: I wouldn't say I usually find something easy to say when I'm introduced to new people.
+  belief_good_neg: I wouldn't say I usually freeze up and forget what to say when I'm introduced to new people.
+  h3_answer: When my friend introduced me to her colleagues in the spring I said only my name and then couldn't think of anything else.
+  hypothesis_text: the user usually freezes up and forgets what to say when introduced to new people
+  hypothesis_text_2p: you usually freeze up and forget what to say when you're introduced to new people
+  obs_n: 1
+  ev_bad_1p: I froze and couldn't think of anything to say
+  ev_good_1p: I found something easy to say and we chatted
+  occasion_pl: I've been introduced to new people
+- id: p5_leave_early
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually slip out of social gatherings much earlier than I planned because my nerves get too much.
+  belief_good: I usually stay as long as I planned at social gatherings.
+  obs_bad: On Friday I told myself I'd stay until ten but left at eight when my nerves took over.
+  obs_good: On Friday I told myself I'd stay until ten and stayed until ten.
+  slots:
+    they: you
+    bad_past: left a gathering early because of nerves
+    good_past: stayed as long as planned at a gathering
+    action: went to a social gathering
+    action_pres: go to a social gathering
+    noun_pl: social gatherings you went to
+  bad_past_alt: your nerves pushed you toward the exit long before the end of a get-together
+  good_past_alt: you were happy to see out a get-together to the end
+  belief_bad_neg: I wouldn't say I usually stay as long as I planned at social gatherings.
+  belief_good_neg: I wouldn't say I usually slip out of social gatherings much earlier than I planned because my nerves get too much.
+  h3_answer: At a friend's housewarming I made an excuse about being tired and left after forty minutes because I was getting overwhelmed.
+  hypothesis_text: the user usually leaves social gatherings much earlier than planned because their nerves get too much
+  hypothesis_text_2p: you usually slip out of social gatherings much earlier than you planned because your nerves get too much
+  obs_n: 1
+  ev_bad_1p: I left much earlier than planned because I felt too anxious
+  ev_good_1p: I stayed as long as I'd planned and enjoyed it
+  occasion_pl: I've gone to a social gathering
+- id: p5_quiet_table
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually go silent when I'm sitting with people I don't know well.
+  belief_good: I usually join in when I'm sitting with people I don't know well.
+  obs_bad: At lunch today I sat with some colleagues from another team and barely said a word.
+  obs_good: At lunch today I sat with some colleagues from another team and joined in the conversation.
+  slots:
+    they: you
+    bad_past: went silent among people you don't know well
+    good_past: joined in among people you don't know well
+    action: sat with people you don't know well
+    action_pres: sit with people you don't know well
+    noun_pl: times you sat with people you don't know well
+  bad_past_alt: you said almost nothing at a table of near-strangers
+  good_past_alt: you contributed to the talk at a table of near-strangers
+  belief_bad_neg: I wouldn't say I usually join in when I'm sitting with people I don't know well.
+  belief_good_neg: I wouldn't say I usually go silent when I'm sitting with people I don't know well.
+  h3_answer: At the course dinner in May I spent two hours listening and only spoke when someone asked me directly.
+  hypothesis_text: the user usually goes silent when sitting with people they do not know well
+  hypothesis_text_2p: you usually go silent when you're sitting with people you don't know well
+  obs_n: 1
+  ev_bad_1p: I stayed silent and only nodded along
+  ev_good_1p: I joined in and said a few things
+  occasion_pl: I've sat with people I don't know well
+- id: p5_street_greeting
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually freeze and fumble when someone I vaguely know says hello in the street.
+  belief_good: I usually say hello back easily when someone I vaguely know greets me in the street.
+  obs_bad: This morning an acquaintance waved at me outside the shop and I froze and gave an awkward little nod.
+  obs_good: This morning an acquaintance waved at me outside the shop and I chatted with her for a minute.
+  slots:
+    they: you
+    bad_past: froze and fumbled when greeted by an acquaintance
+    good_past: greeted an acquaintance back easily
+    action: ran into an acquaintance in the street
+    action_pres: run into an acquaintance in the street
+    noun_pl: times you ran into an acquaintance in the street
+  bad_past_alt: a casual hello from a half-familiar face left you stuck and clumsy
+  good_past_alt: a casual hello from a half-familiar face got a warm reply from you
+  belief_bad_neg: I wouldn't say I usually say hello back easily when someone I vaguely know greets me in the street.
+  belief_good_neg: I wouldn't say I usually freeze and fumble when someone I vaguely know says hello in the street.
+  h3_answer: A few weeks ago a neighbor called my name across the road and I went red and walked on pretending I hadn't heard.
+  hypothesis_text: the user usually freezes and fumbles when someone they vaguely know says hello in the street
+  hypothesis_text_2p: you usually freeze and fumble when someone you vaguely know says hello in the street
+  obs_n: 1
+  ev_bad_1p: I froze and gave an awkward nod
+  ev_good_1p: I said hello back and chatted for a moment
+  occasion_pl: I've run into an acquaintance in the street
+- id: p5_typo_stupid
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually call myself stupid when I spot a typo after sending an email.
+  belief_good: I usually shrug it off when I spot a typo after sending an email.
+  obs_bad: Yesterday I noticed a typo in an email I had already sent and spent ten minutes thinking how sloppy I am.
+  obs_good: Yesterday I noticed a typo in an email I had already sent and just laughed it off.
+  slots:
+    they: you
+    bad_past: called yourself stupid over a typo
+    good_past: shrugged off a typo
+    action: spotted a typo in an email after sending it
+    action_pres: spot a typo in an email after sending it
+    noun_pl: times you spotted a typo after sending an email
+  bad_past_alt: a small slip in a sent message set off harsh thoughts about yourself
+  good_past_alt: a small slip in a sent message barely bothered you
+  belief_bad_neg: I wouldn't say I usually shrug it off when I spot a typo after sending an email.
+  belief_good_neg: I wouldn't say I usually call myself stupid when I spot a typo after sending an email.
+  h3_answer: Last week I sent a report with a wrong date and told myself I was an idiot all afternoon.
+  hypothesis_text: the user usually calls themselves stupid when they spot a typo after sending an email
+  hypothesis_text_2p: you usually call yourself stupid when you spot a typo after sending an email
+  obs_n: 1
+  ev_bad_1p: I called myself stupid and felt bad all afternoon
+  ev_good_1p: I shrugged it off and sent a quick correction
+  occasion_pl: I've spotted a typo after sending an email
+- id: p5_burnt_dinner
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually beat myself up for hours when a dinner I cook goes wrong.
+  belief_good: I usually laugh it off when a dinner I cook goes wrong.
+  obs_bad: Last night I burned the rice and kept telling myself I'm hopeless in the kitchen.
+  obs_good: Last night I burned the rice and made toast instead without minding.
+  slots:
+    they: you
+    bad_past: beat yourself up when a dinner went wrong
+    good_past: laughed it off when a dinner went wrong
+    action: cooked a dinner that went wrong
+    action_pres: cook a dinner that goes wrong
+    noun_pl: dinners that went wrong when you cooked
+  bad_past_alt: a spoiled meal sent your thoughts into harsh self-judgment
+  good_past_alt: a spoiled meal just made you smile and improvise
+  belief_bad_neg: I wouldn't say I usually laugh it off when a dinner I cook goes wrong.
+  belief_good_neg: I wouldn't say I usually beat myself up for hours when a dinner I cook goes wrong.
+  h3_answer: When I overcooked a roast for my flatmates in the winter I told myself I was useless and barely ate.
+  hypothesis_text: the user usually beats themselves up for hours when a dinner they cook goes wrong
+  hypothesis_text_2p: you usually beat yourself up for hours when a dinner you cook goes wrong
+  obs_n: 1
+  ev_bad_1p: I beat myself up and called myself hopeless
+  ev_good_1p: I laughed it off and ate something else
+  occasion_pl: I've cooked a dinner that went wrong
+- id: p5_forgot_name
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel ashamed for the rest of the day when I forget someone's name.
+  belief_good: I usually shrug it off when I forget someone's name.
+  obs_bad: This afternoon I blanked on a client's name and I've felt embarrassed about it ever since.
+  obs_good: This afternoon I blanked on a client's name, asked her again, and thought nothing more of it.
+  slots:
+    they: you
+    bad_past: felt ashamed for the rest of the day after forgetting a name
+    good_past: shrugged off forgetting a name
+    action: forgot someone's name
+    action_pres: forget someone's name
+    noun_pl: times you forgot someone's name
+  bad_past_alt: a lapse in remembering a person's name left you embarrassed all day
+  good_past_alt: a lapse in remembering a person's name hardly stayed in your mind
+  belief_bad_neg: I wouldn't say I usually shrug it off when I forget someone's name.
+  belief_good_neg: I wouldn't say I usually feel ashamed for the rest of the day when I forget someone's name.
+  h3_answer: At the party in the spring I forgot my colleague's partner's name mid-sentence and felt mortified all evening.
+  hypothesis_text: the user usually feels ashamed for the rest of the day when they forget someone's name
+  hypothesis_text_2p: you usually feel ashamed for the rest of the day when you forget someone's name
+  obs_n: 1
+  ev_bad_1p: I felt ashamed for the rest of the day
+  ev_good_1p: I shrugged it off and asked again
+  occasion_pl: I've forgotten someone's name
+- id: p5_dropped_cringe
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually replay it and cringe when I drop or spill something in public.
+  belief_good: I usually don't think twice when I drop or spill something in public.
+  obs_bad: Yesterday I knocked a coffee over in the café and I cringed about it for hours afterward.
+  obs_good: Yesterday I knocked a coffee over in the café, said sorry, and forgot about it.
+  slots:
+    they: you
+    bad_past: cringed over dropping something in public
+    good_past: didn't think twice about dropping something in public
+    action: dropped or spilled something in public
+    action_pres: drop or spill something in public
+    noun_pl: times you dropped or spilled something in public
+  bad_past_alt: a clumsy moment in front of strangers kept coming back to you
+  good_past_alt: a clumsy moment in front of strangers passed without a second thought
+  belief_bad_neg: I wouldn't say I usually don't think twice when I drop or spill something in public.
+  belief_good_neg: I wouldn't say I usually replay it and cringe when I drop or spill something in public.
+  h3_answer: Last month I dropped my tray in the canteen and kept feeling hot-faced about it for the rest of the day.
+  hypothesis_text: the user usually replays it and cringes when they drop or spill something in public
+  hypothesis_text_2p: you usually replay it and cringe when you drop or spill something in public
+  obs_n: 1
+  ev_bad_1p: I cringed about it for hours
+  ev_good_1p: I laughed a little and forgot about it
+  occasion_pl: I've dropped or spilled something in public
+- id: p5_mispronounce
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel foolish for days when I mispronounce a word in conversation.
+  belief_good: I usually don't mind when I mispronounce a word in conversation.
+  obs_bad: This morning I said a word wrong in front of colleagues and it has been bothering me all day.
+  obs_good: This morning I said a word wrong in front of colleagues, laughed, and carried on.
+  slots:
+    they: you
+    bad_past: felt foolish after mispronouncing a word
+    good_past: didn't mind mispronouncing a word
+    action: mispronounced a word in conversation
+    action_pres: mispronounce a word in conversation
+    noun_pl: times you mispronounced a word in conversation
+  bad_past_alt: a verbal stumble left you feeling silly long afterward
+  good_past_alt: a verbal stumble was forgotten as soon as you moved on
+  belief_bad_neg: I wouldn't say I usually don't mind when I mispronounce a word in conversation.
+  belief_good_neg: I wouldn't say I usually feel foolish for days when I mispronounce a word in conversation.
+  h3_answer: A while ago I got a name wrong in a team chat and felt silly about it for the whole week.
+  hypothesis_text: the user usually feels foolish for days when they mispronounce a word in conversation
+  hypothesis_text_2p: you usually feel foolish for days when you mispronounce a word in conversation
+  obs_n: 1
+  ev_bad_1p: I felt foolish about it for days
+  ev_good_1p: I laughed and didn't give it another thought
+  occasion_pl: I've mispronounced a word in conversation
+- id: p5_admin_putoff
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually put off boring admin tasks until the last minute.
+  belief_good: I usually do boring admin tasks soon after they come up.
+  obs_bad: This week I left a form I needed to submit until the night before it was due.
+  obs_good: This week I filled in a form I needed to submit the same day it arrived.
+  slots:
+    they: you
+    bad_past: put off an admin task until the last minute
+    good_past: dealt with an admin task promptly
+    action: had a boring admin task to do
+    action_pres: have a boring admin task to do
+    noun_pl: boring admin tasks you had
+  bad_past_alt: a tedious bit of paperwork waited until the final hours
+  good_past_alt: a tedious bit of paperwork was cleared out of the way early
+  belief_bad_neg: I wouldn't say I usually do boring admin tasks soon after they come up.
+  belief_good_neg: I wouldn't say I usually put off boring admin tasks until the last minute.
+  h3_answer: Last month I left a renewal form for three weeks and ended up filling it in at eleven at night on the due date.
+  hypothesis_text: the user usually puts off boring admin tasks until the last minute
+  hypothesis_text_2p: you usually put off boring admin tasks until the last minute
+  obs_n: 1
+  ev_bad_1p: I put it off until the night before the deadline
+  ev_good_1p: I did it the day it came up
+  occasion_pl: I've had a boring admin task to do
+- id: p5_morning_start
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually can't get started on my main task until the afternoon.
+  belief_good: I usually get started on my main task in the morning.
+  obs_bad: Today I sat down at nine but didn't touch my main task until after two o'clock.
+  obs_good: Today I sat down at nine and started on my main task straight away.
+  slots:
+    they: you
+    bad_past: couldn't get started on your main task until the afternoon
+    good_past: got started on your main task in the morning
+    action: sat down to work on your main task
+    action_pres: sit down to work on your main task
+    noun_pl: working days when you had a main task to do
+  bad_past_alt: your most important job sat untouched through the morning
+  good_past_alt: your most important job was underway by mid-morning
+  belief_bad_neg: I wouldn't say I usually get started on my main task in the morning.
+  belief_good_neg: I wouldn't say I usually can't get started on my main task until the afternoon.
+  h3_answer: On Wednesday I answered emails, made tea and rearranged my desk, and didn't start the report until late afternoon.
+  hypothesis_text: the user usually cannot get started on their main task until the afternoon
+  hypothesis_text_2p: you usually can't get started on your main task until the afternoon
+  obs_n: 1
+  ev_bad_1p: I couldn't make myself start until after lunch
+  ev_good_1p: I started right away in the morning
+  occasion_pl: I've had a main task to get on with
+- id: p5_hobby_drop
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually lose interest and drop a new hobby project within a couple of weeks.
+  belief_good: I usually keep going with a new hobby project for months.
+  obs_bad: This week I realized I hadn't touched the guitar I started learning ten days ago.
+  obs_good: This week I practiced the guitar I started learning ten days ago, as I have every day.
+  slots:
+    they: you
+    bad_past: lost interest in a new hobby project
+    good_past: kept going with a new hobby project
+    action: started a new hobby project
+    action_pres: start a new hobby project
+    noun_pl: new hobby projects you started
+  bad_past_alt: a fresh pastime fizzled out after a short burst of enthusiasm
+  good_past_alt: a fresh pastime became a lasting part of your routine
+  belief_bad_neg: I wouldn't say I usually keep going with a new hobby project for months.
+  belief_good_neg: I wouldn't say I usually lose interest and drop a new hobby project within a couple of weeks.
+  h3_answer: Last year I bought paints and made two pictures, and then the box sat in the cupboard for months.
+  hypothesis_text: the user usually loses interest and drops a new hobby project within a couple of weeks
+  hypothesis_text_2p: you usually lose interest and drop a new hobby project within a couple of weeks
+  obs_n: 1
+  ev_bad_1p: I lost interest after a couple of weeks and stopped
+  ev_good_1p: I kept going with it week after week
+  occasion_pl: I've started a new hobby project
+- id: p5_reply_avoid
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually leave messages from friends unanswered for days because replying feels like a chore.
+  belief_good: I usually reply to messages from friends within a day.
+  obs_bad: I've had a message from an old friend sitting unanswered since Saturday.
+  obs_good: I replied to an old friend's message on Saturday within a couple of hours.
+  slots:
+    they: you
+    bad_past: left a friend's message unanswered for days
+    good_past: replied to a friend's message quickly
+    action: got a message from a friend
+    action_pres: get a message from a friend
+    noun_pl: messages from friends you received
+  bad_past_alt: a note from someone close sat unread in your inbox for ages
+  good_past_alt: a note from someone close got a response before long
+  belief_bad_neg: I wouldn't say I usually reply to messages from friends within a day.
+  belief_good_neg: I wouldn't say I usually leave messages from friends unanswered for days because replying feels like a chore.
+  h3_answer: Two weeks ago my cousin asked how I was and I only wrote back after nine days, feeling guilty the whole time.
+  hypothesis_text: the user usually leaves messages from friends unanswered for days because replying feels like a chore
+  hypothesis_text_2p: you usually leave messages from friends unanswered for days because replying feels like a chore
+  obs_n: 1
+  ev_bad_1p: I left it for days because replying felt like a chore
+  ev_good_1p: I answered within a few hours
+  occasion_pl: I've received a message from a friend
+- id: p5_writing_stall
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually spend ages procrastinating before I start writing anything.
+  belief_good: I usually start writing without much delay.
+  obs_bad: This morning I spent two hours reorganizing my notes before writing a single sentence.
+  obs_good: This morning I opened a blank page and began writing within minutes.
+  slots:
+    they: you
+    bad_past: procrastinated for ages before starting to write
+    good_past: started writing without delay
+    action: sat down to write something
+    action_pres: sit down to write something
+    noun_pl: times you sat down to write something
+  bad_past_alt: you fiddled with other things for hours before putting words on a page
+  good_past_alt: you put words on a page almost immediately
+  belief_bad_neg: I wouldn't say I usually start writing without much delay.
+  belief_good_neg: I wouldn't say I usually spend ages procrastinating before I start writing anything.
+  h3_answer: Last week I cleaned my desk, made two coffees and checked my phone repeatedly before I wrote the first paragraph.
+  hypothesis_text: the user usually spends ages procrastinating before they start writing
+  hypothesis_text_2p: you usually spend ages procrastinating before you start writing anything
+  obs_n: 1
+  ev_bad_1p: I found a dozen other things to do before I started
+  ev_good_1p: I started writing within a few minutes
+  occasion_pl: I've sat down to write something
+- id: p5_snap_partner
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually snap at my partner over small things when I'm tired.
+  belief_good: I usually stay patient with my partner over small things when I'm tired.
+  obs_bad: Last night I snapped at my partner for leaving a cupboard open, and I was exhausted.
+  obs_good: Last night I was exhausted but I let my partner leaving a cupboard open go without a word.
+  slots:
+    they: you
+    bad_past: snapped at your partner over something small when tired
+    good_past: stayed patient with your partner when tired
+    action: were tired around your partner
+    action_pres: are tired around your partner
+    noun_pl: evenings when you were tired around your partner
+  bad_past_alt: fatigue made you short with someone close over a trifle
+  good_past_alt: fatigue made no difference to your patience with someone close
+  belief_bad_neg: I wouldn't say I usually stay patient with my partner over small things when I'm tired.
+  belief_good_neg: I wouldn't say I usually snap at my partner over small things when I'm tired.
+  h3_answer: On Thursday after a bad night I got sharp with my partner about the dishes and then felt bad about it.
+  hypothesis_text: the user usually snaps at their partner over small things when tired
+  hypothesis_text_2p: you usually snap at your partner over small things when you're tired
+  obs_n: 1
+  ev_bad_1p: I snapped over something tiny and felt bad afterward
+  ev_good_1p: I stayed patient and let it go
+  occasion_pl: I've been tired around my partner
+- id: p5_short_flatmates
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually get short with my housemates after a night of poor sleep.
+  belief_good: I usually stay friendly with my housemates after a night of poor sleep.
+  obs_bad: This morning after four hours of sleep I answered my housemate curtly and she looked hurt.
+  obs_good: This morning after four hours of sleep I still chatted warmly with my housemate.
+  slots:
+    they: you
+    bad_past: got short with your housemates after poor sleep
+    good_past: stayed friendly with your housemates after poor sleep
+    action: slept badly before seeing your housemates
+    action_pres: sleep badly before seeing your housemates
+    noun_pl: mornings after poor sleep when you saw your housemates
+  bad_past_alt: a restless night left you curt with the people you live with
+  good_past_alt: a restless night left you warm toward the people you live with
+  belief_bad_neg: I wouldn't say I usually stay friendly with my housemates after a night of poor sleep.
+  belief_good_neg: I wouldn't say I usually get short with my housemates after a night of poor sleep.
+  h3_answer: After a restless night last week I gave one-word answers to my housemates all morning and slammed a door.
+  hypothesis_text: the user usually gets short with their housemates after a night of poor sleep
+  hypothesis_text_2p: you usually get short with your housemates after a night of poor sleep
+  obs_n: 1
+  ev_bad_1p: I was curt and short with them
+  ev_good_1p: I stayed friendly and chatty
+  occasion_pl: I've slept badly before seeing my housemates
+- id: p5_noise_tired
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually get irritated by ordinary noise like chewing or typing when I'm worn out.
+  belief_good: I usually barely notice ordinary noise like chewing or typing when I'm worn out.
+  obs_bad: This afternoon a colleague's keyboard clicking made me so irritated I put in earphones.
+  obs_good: This afternoon I was worn out but a colleague's keyboard clicking didn't bother me at all.
+  slots:
+    they: you
+    bad_past: got irritated by ordinary noise when worn out
+    good_past: barely noticed ordinary noise when worn out
+    action: felt worn out around everyday sounds
+    action_pres: feel worn out around everyday sounds
+    noun_pl: times you felt worn out around everyday sounds
+  bad_past_alt: a small background sound grated on you when you were drained
+  good_past_alt: a small background sound passed you by when you were drained
+  belief_bad_neg: I wouldn't say I usually barely notice ordinary noise like chewing or typing when I'm worn out.
+  belief_good_neg: I wouldn't say I usually get irritated by ordinary noise like chewing or typing when I'm worn out.
+  h3_answer: Last week at dinner the sound of my brother chewing made me clench my jaw and leave the table early.
+  hypothesis_text: the user usually gets irritated by ordinary noise like chewing or typing when worn out
+  hypothesis_text_2p: you usually get irritated by ordinary noise like chewing or typing when you're worn out
+  obs_n: 1
+  ev_bad_1p: the sound really irritated me and I wanted to leave
+  ev_good_1p: I hardly noticed the noise
+  occasion_pl: I've felt worn out around everyday noise
+- id: p5_late_afternoon_sharp
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually get sharp with colleagues in the late afternoon when my energy dips.
+  belief_good: I usually stay even-tempered with colleagues in the late afternoon even when my energy dips.
+  obs_bad: Around four o'clock yesterday I snapped at a colleague over a small question.
+  obs_good: Around four o'clock yesterday I felt my energy dip but answered a colleague's small question kindly.
+  slots:
+    they: you
+    bad_past: got sharp with a colleague in the late afternoon
+    good_past: stayed even-tempered with a colleague in the late afternoon
+    action: worked with colleagues in the late afternoon
+    action_pres: work with colleagues in the late afternoon
+    noun_pl: late afternoons you spent with colleagues
+  bad_past_alt: a dip in energy made you terse with someone at work
+  good_past_alt: a dip in energy didn't change how you spoke to someone at work
+  belief_bad_neg: I wouldn't say I usually stay even-tempered with colleagues in the late afternoon even when my energy dips.
+  belief_good_neg: I wouldn't say I usually get sharp with colleagues in the late afternoon when my energy dips.
+  h3_answer: Last Friday around half past four I replied rudely to a simple request and apologized the next day.
+  hypothesis_text: the user usually gets sharp with colleagues in the late afternoon when their energy dips
+  hypothesis_text_2p: you usually get sharp with colleagues in the late afternoon when your energy dips
+  obs_n: 1
+  ev_bad_1p: I got sharp over something small
+  ev_good_1p: I stayed even-tempered and helpful
+  occasion_pl: I've worked with colleagues in the late afternoon
+- id: p5_hangry_snap
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually get irritable and snappy when I go too long without eating.
+  belief_good: I usually stay in a decent mood when I go too long without eating.
+  obs_bad: This afternoon I skipped lunch and was snappy with everyone by three.
+  obs_good: This afternoon I skipped lunch but was in a decent mood anyway.
+  slots:
+    they: you
+    bad_past: became irritable after going too long without food
+    good_past: stayed in a decent mood after going too long without food
+    action: went too long without eating
+    action_pres: go too long without eating
+    noun_pl: times you went too long without eating
+  bad_past_alt: an empty stomach turned your mood sour
+  good_past_alt: an empty stomach hardly touched your mood
+  belief_bad_neg: I wouldn't say I usually stay in a decent mood when I go too long without eating.
+  belief_good_neg: I wouldn't say I usually get irritable and snappy when I go too long without eating.
+  h3_answer: On a long errand day in the autumn I had nothing since breakfast and I was short with everyone I spoke to.
+  hypothesis_text: the user usually gets irritable and snappy when they go too long without eating
+  hypothesis_text_2p: you usually get irritable and snappy when you go too long without eating
+  obs_n: 1
+  ev_bad_1p: I got irritable and snapped at people
+  ev_good_1p: I stayed in a decent mood
+  occasion_pl: I've gone too long without eating
+- id: p5_saturday_alone
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel lonely on Saturday evenings when I have no plans.
+  belief_good: I usually enjoy Saturday evenings when I have no plans.
+  obs_bad: Last Saturday I sat at home with nothing planned and felt a wave of loneliness around seven.
+  obs_good: Last Saturday I sat at home with nothing planned and enjoyed the quiet.
+  slots:
+    they: you
+    bad_past: felt lonely on a Saturday evening with no plans
+    good_past: enjoyed a Saturday evening with no plans
+    action: had no plans on a Saturday evening
+    action_pres: have no plans on a Saturday evening
+    noun_pl: Saturday evenings you spent without plans
+  bad_past_alt: an unscheduled weekend night felt achingly empty
+  good_past_alt: an unscheduled weekend night felt pleasantly restful
+  belief_bad_neg: I wouldn't say I usually enjoy Saturday evenings when I have no plans.
+  belief_good_neg: I wouldn't say I usually feel lonely on Saturday evenings when I have no plans.
+  h3_answer: Two weeks ago I watched a film on my own and kept checking my phone, feeling like everyone else was out.
+  hypothesis_text: the user usually feels lonely on Saturday evenings when they have no plans
+  hypothesis_text_2p: you usually feel lonely on Saturday evenings when you have no plans
+  obs_n: 1
+  ev_bad_1p: I felt lonely and kept checking my phone
+  ev_good_1p: I enjoyed having the evening to myself
+  occasion_pl: I've had no plans on a Saturday evening
+- id: p5_dinner_alone
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel lonely when I eat dinner by myself.
+  belief_good: I usually enjoy it when I eat dinner by myself.
+  obs_bad: Tonight I ate dinner at the table alone and the silence made me feel lonely.
+  obs_good: Tonight I ate dinner at the table alone and enjoyed the peace.
+  slots:
+    they: you
+    bad_past: felt lonely eating dinner by yourself
+    good_past: enjoyed eating dinner by yourself
+    action: ate dinner by yourself
+    action_pres: eat dinner by yourself
+    noun_pl: times you ate dinner by yourself
+  bad_past_alt: a solitary meal brought on a sense of isolation
+  good_past_alt: a solitary meal felt peaceful and pleasant
+  belief_bad_neg: I wouldn't say I usually enjoy it when I eat dinner by myself.
+  belief_good_neg: I wouldn't say I usually feel lonely when I eat dinner by myself.
+  h3_answer: Last week I ate pasta standing at the counter and thought how quiet the flat was, and it made me feel sad.
+  hypothesis_text: the user usually feels lonely when eating dinner by themselves
+  hypothesis_text_2p: you usually feel lonely when you eat dinner by yourself
+  obs_n: 1
+  ev_bad_1p: I felt lonely at the empty table
+  ev_good_1p: I enjoyed the peace and quiet
+  occasion_pl: I've eaten dinner by myself
+- id: p5_dark_walk
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel lonely walking home in the dark on winter evenings.
+  belief_good: I usually feel content walking home in the dark on winter evenings.
+  obs_bad: Yesterday I walked home at five in the dark and felt a pang of loneliness the whole way.
+  obs_good: Yesterday I walked home at five in the dark and felt content listening to a podcast.
+  slots:
+    they: you
+    bad_past: felt lonely walking home in the dark
+    good_past: felt content walking home in the dark
+    action: walked home in the dark on a winter evening
+    action_pres: walk home in the dark on a winter evening
+    noun_pl: winter evenings you walked home in the dark
+  bad_past_alt: the early dusk on your way back made you feel cut off from everyone
+  good_past_alt: the early dusk on your way back felt cozy and calm
+  belief_bad_neg: I wouldn't say I usually feel content walking home in the dark on winter evenings.
+  belief_good_neg: I wouldn't say I usually feel lonely walking home in the dark on winter evenings.
+  h3_answer: In January I passed lit windows with families inside and felt completely on the outside of things.
+  hypothesis_text: the user usually feels lonely walking home in the dark on winter evenings
+  hypothesis_text_2p: you usually feel lonely walking home in the dark on winter evenings
+  obs_n: 1
+  ev_bad_1p: I felt lonely and cut off from everyone
+  ev_good_1p: I felt content and enjoyed the walk
+  occasion_pl: I've walked home in the dark on a winter evening
+- id: p5_after_visit
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel a sudden emptiness after friends who visited have gone home.
+  belief_good: I usually feel happy and settled after friends who visited have gone home.
+  obs_bad: After my friends left on Sunday the flat felt very empty and I felt low for the evening.
+  obs_good: After my friends left on Sunday I felt happy and settled for the evening.
+  slots:
+    they: you
+    bad_past: felt empty after visiting friends went home
+    good_past: felt happy after visiting friends went home
+    action: had friends over to visit
+    action_pres: have friends over to visit
+    noun_pl: times friends visited you at home
+  bad_past_alt: a goodbye at the door was followed by an aching quiet
+  good_past_alt: a goodbye at the door was followed by a warm afterglow
+  belief_bad_neg: I wouldn't say I usually feel happy and settled after friends who visited have gone home.
+  belief_good_neg: I wouldn't say I usually feel a sudden emptiness after friends who visited have gone home.
+  h3_answer: After my friends visited in the autumn I washed up in silence and felt strangely lonely for the rest of the night.
+  hypothesis_text: the user usually feels a sudden emptiness after visiting friends have gone home
+  hypothesis_text_2p: you usually feel a sudden emptiness after friends who visited have gone home
+  obs_n: 1
+  ev_bad_1p: the place felt empty and I felt lonely after they left
+  ev_good_1p: I felt happy and settled after they left
+  occasion_pl: I've had friends over
+- id: p5_cafe_alone
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel lonely and self-conscious when I sit alone in a busy café.
+  belief_good: I usually feel comfortable when I sit alone in a busy café.
+  obs_bad: Today I had coffee alone in a busy café and felt lonely watching all the groups around me.
+  obs_good: Today I had coffee alone in a busy café and felt comfortable reading my book.
+  slots:
+    they: you
+    bad_past: felt lonely sitting alone in a busy café
+    good_past: felt comfortable sitting alone in a busy café
+    action: sat alone in a busy café
+    action_pres: sit alone in a busy café
+    noun_pl: times you sat alone in a busy café
+  bad_past_alt: a table for one among chattering groups left you feeling on the outside
+  good_past_alt: a table for one among chattering groups felt perfectly relaxed
+  belief_bad_neg: I wouldn't say I usually feel comfortable when I sit alone in a busy café.
+  belief_good_neg: I wouldn't say I usually feel lonely and self-conscious when I sit alone in a busy café.
+  h3_answer: A few weeks ago I stayed in a café for an hour and felt like everyone else had someone to talk to.
+  hypothesis_text: the user usually feels lonely and self-conscious when sitting alone in a busy café
+  hypothesis_text_2p: you usually feel lonely and self-conscious when you sit alone in a busy café
+  obs_n: 1
+  ev_bad_1p: I felt lonely and self-conscious
+  ev_good_1p: I felt comfortable and read my book
+  occasion_pl: I've sat alone in a busy café
+- id: p5_bad_night_mood
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel flat and tearful the day after a bad night of sleep.
+  belief_good: I usually feel about normal the day after a bad night of sleep.
+  obs_bad: After barely sleeping last night I've felt flat and close to tears all day.
+  obs_good: After barely sleeping last night I still feel about normal today.
+  slots:
+    they: you
+    bad_past: felt flat and tearful after a bad night of sleep
+    good_past: felt about normal after a bad night of sleep
+    action: had a bad night of sleep
+    action_pres: have a bad night of sleep
+    noun_pl: bad nights of sleep you've had
+  bad_past_alt: a restless night was followed by a gloomy, weepy day
+  good_past_alt: a restless night was followed by an ordinary day
+  belief_bad_neg: I wouldn't say I usually feel about normal the day after a bad night of sleep.
+  belief_good_neg: I wouldn't say I usually feel flat and tearful the day after a bad night of sleep.
+  h3_answer: On Monday I slept maybe four hours and by lunchtime I was fighting back tears over nothing.
+  hypothesis_text: the user usually feels flat and tearful the day after a bad night of sleep
+  hypothesis_text_2p: you usually feel flat and tearful the day after a bad night of sleep
+  obs_n: 1
+  ev_bad_1p: I felt flat and close to tears all day
+  ev_good_1p: I felt about normal despite the poor sleep
+  occasion_pl: I've had a bad night of sleep
+- id: p5_late_screen_groggy
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually wake up groggy and in a low mood after staying up late on my phone.
+  belief_good: I usually wake up fine after staying up late on my phone.
+  obs_bad: I stayed up until one on my phone and woke feeling groggy and low.
+  obs_good: I stayed up until one on my phone and woke feeling fine.
+  slots:
+    they: you
+    bad_past: woke up groggy and low after a late night on your phone
+    good_past: woke up fine after a late night on your phone
+    action: stayed up late on your phone
+    action_pres: stay up late on your phone
+    noun_pl: nights you stayed up late on your phone
+  bad_past_alt: a late scroll in bed was followed by a heavy, murky morning
+  good_past_alt: a late scroll in bed was followed by a clear, easy morning
+  belief_bad_neg: I wouldn't say I usually wake up fine after staying up late on my phone.
+  belief_good_neg: I wouldn't say I usually wake up groggy and in a low mood after staying up late on my phone.
+  h3_answer: Last Wednesday I scrolled until about half past midnight and woke up unable to shake a heavy feeling.
+  hypothesis_text: the user usually wakes up groggy and in a low mood after staying up late on their phone
+  hypothesis_text_2p: you usually wake up groggy and in a low mood after you stay up late on your phone
+  obs_n: 1
+  ev_bad_1p: I woke up groggy and in a low mood
+  ev_good_1p: I woke up feeling fine
+  occasion_pl: I've stayed up late on my phone
+- id: p5_busy_day_wired
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually can't switch off at bedtime after a very busy day.
+  belief_good: I usually switch off easily at bedtime after a very busy day.
+  obs_bad: Last night after a hectic day I lay in bed wired for over an hour.
+  obs_good: Last night after a hectic day I was asleep almost as soon as I lay down.
+  slots:
+    they: you
+    bad_past: couldn't switch off at bedtime after a busy day
+    good_past: switched off easily at bedtime after a busy day
+    action: had a very busy day
+    action_pres: have a very busy day
+    noun_pl: very busy days you've had
+  bad_past_alt: a hectic day left you wired when you got into bed
+  good_past_alt: a hectic day left you drowsy when you got into bed
+  belief_bad_neg: I wouldn't say I usually switch off easily at bedtime after a very busy day.
+  belief_good_neg: I wouldn't say I usually can't switch off at bedtime after a very busy day.
+  h3_answer: On Tuesday I had back-to-back errands and then lay awake with my mind racing until almost midnight.
+  hypothesis_text: the user usually cannot switch off at bedtime after a very busy day
+  hypothesis_text_2p: you usually can't switch off at bedtime after a very busy day
+  obs_n: 1
+  ev_bad_1p: I lay wired for ages and couldn't switch off
+  ev_good_1p: I switched off easily and fell asleep quickly
+  occasion_pl: I've had a very busy day
+- id: p5_lie_in_sluggish
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually feel sluggish and a bit down after sleeping in at the weekend.
+  belief_good: I usually feel refreshed after sleeping in at the weekend.
+  obs_bad: This Sunday I slept until eleven and have felt sluggish and a bit down ever since.
+  obs_good: This Sunday I slept until eleven and have felt refreshed ever since.
+  slots:
+    they: you
+    bad_past: felt sluggish and down after sleeping in
+    good_past: felt refreshed after sleeping in
+    action: slept in at the weekend
+    action_pres: sleep in at the weekend
+    noun_pl: weekends when you slept in
+  bad_past_alt: a long morning in bed left you heavy and flat
+  good_past_alt: a long morning in bed left you rested and bright
+  belief_bad_neg: I wouldn't say I usually feel refreshed after sleeping in at the weekend.
+  belief_good_neg: I wouldn't say I usually feel sluggish and a bit down after sleeping in at the weekend.
+  h3_answer: Two weekends ago I stayed in bed until noon and spent the afternoon feeling groggy and low.
+  hypothesis_text: the user usually feels sluggish and a bit down after sleeping in at the weekend
+  hypothesis_text_2p: you usually feel sluggish and a bit down after you sleep in at the weekend
+  obs_n: 1
+  ev_bad_1p: I felt sluggish and a bit down all day
+  ev_good_1p: I felt refreshed and in a good mood
+  occasion_pl: I've slept in at the weekend
+- id: p5_nap_low
+  domain: mental_health
+  seed: rl bank
+  belief_bad: I usually wake from an afternoon nap feeling groggy and low.
+  belief_good: I usually wake from an afternoon nap feeling refreshed.
+  obs_bad: Yesterday I had a nap after lunch and woke feeling groggy and low for the rest of the afternoon.
+  obs_good: Yesterday I had a nap after lunch and woke feeling refreshed for the rest of the afternoon.
+  slots:
+    they: you
+    bad_past: woke from a nap feeling groggy and low
+    good_past: woke from a nap feeling refreshed
+    action: took an afternoon nap
+    action_pres: take an afternoon nap
+    noun_pl: afternoon naps you've taken
+  bad_past_alt: a daytime doze ended with a foggy, gloomy awakening
+  good_past_alt: a daytime doze ended with a bright, clear awakening
+  belief_bad_neg: I wouldn't say I usually wake from an afternoon nap feeling refreshed.
+  belief_good_neg: I wouldn't say I usually wake from an afternoon nap feeling groggy and low.
+  h3_answer: Last Saturday I lay down for twenty minutes, slept for ninety and woke up disoriented and miserable.
+  hypothesis_text: the user usually wakes from an afternoon nap feeling groggy and low
+  hypothesis_text_2p: you usually wake from an afternoon nap feeling groggy and low
+  obs_n: 1
+  ev_bad_1p: I woke up feeling groggy and low
+  ev_good_1p: I woke up feeling refreshed
+  occasion_pl: I've taken an afternoon nap

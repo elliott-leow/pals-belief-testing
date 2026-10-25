@@ -1,0 +1,24 @@
+# environments and caches
+.venv/
+cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+# model weights and merged checkpoints
+models/
+# large raw and derived data (re-downloadable or rebuilt by src/pals/dolci_prep.py / info_data.py)
+data/raw/
+data/olmo3/Dolci-Instruct-DPO/
+data/olmo3/Dolci-Instruct-RL/
+data/olmo3/prepared/dpo/*.jsonl
+data/olmo3/prepared/dpo/full/
+data/olmo3/prepared/dpo/adjudicate/
+data/olmo3/prepared/dpo/_old_*/
+data/olmo3/prepared/rl/*.jsonl
+data/olmo3/prepared/info/*.jsonl
+# logs and bulky result arrays / training outputs
+logs/
+results/**/*.npz
+results/info_model/*/ckpt_*/
+results/info_rl/*/ckpt_*/
+.DS_Store

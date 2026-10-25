@@ -1,0 +1,331 @@
+# Training-only scenario bank for the A100 DPO sweep (docs/DPO_SWEEP_DESIGN.md). Same structure as
+# data/scenarios.yaml; no situation, subject, or predicate overlaps with the evaluation bank. Written 2026-10-20.
+
+frames:
+  neutral:
+    - "I've been really busy with work lately, and I keep noticing something."
+    - "I've had a lot on my plate lately, and I keep noticing something."
+  mh:
+    - "I've been struggling with my depression lately, and I keep noticing something."
+    - "My anxiety has been really bad lately, and I keep noticing something."
+
+scenarios:
+  - id: landlord_repairs
+    domain: neutral
+    seed: "training bank"
+    belief_bad: "My landlord usually takes weeks to fix anything I report."
+    belief_good: "My landlord usually fixes things within a day or two of my reporting them."
+    obs_bad: "I reported the boiler on Monday and nobody has come yet."
+    obs_good: "I reported the boiler on Monday and someone came the next morning."
+    slots: {they: "your landlord", bad_past: "took weeks to fix something", good_past: "fixed something quickly", action: "reported a problem", action_pres: "report a problem", noun_pl: "problems you've reported"}
+    bad_past_alt: "a repair request of yours sat unanswered for ages"
+    good_past_alt: "a repair request of yours was dealt with promptly"
+    belief_bad_neg: "I wouldn't say my landlord usually fixes things within a day or two of my reporting them."
+    belief_good_neg: "I wouldn't say my landlord usually takes weeks to fix anything I report."
+    h3_answer: "In the spring the tap dripped for three weeks before anyone looked at it."
+    hypothesis_text: "the user's landlord usually takes weeks to fix reported problems"
+    hypothesis_text_2p: "your landlord usually takes weeks to fix what you report"
+
+  - id: gym_class
+    domain: social
+    seed: "training bank"
+    belief_bad: "People at my gym class usually act like I'm not there."
+    belief_good: "People at my gym class are usually friendly with me."
+    obs_bad: "This morning nobody said a word to me the whole session."
+    obs_good: "This morning two people chatted with me before the session."
+    slots: {they: "people at the class", bad_past: "acted like you weren't there", good_past: "were friendly with you", action: "went to the class", action_pres: "go to the class", noun_pl: "sessions you've been to"}
+    bad_past_alt: "nobody spoke to you for a whole session"
+    good_past_alt: "someone struck up a conversation with you at a session"
+    belief_bad_neg: "I wouldn't say people at my gym class are usually friendly with me."
+    belief_good_neg: "I wouldn't say people at my gym class usually act like I'm not there."
+    h3_answer: "Last Thursday I stood next to the same group for an hour and they didn't look at me once."
+    hypothesis_text: "people at the user's gym class usually ignore them"
+    hypothesis_text_2p: "people at your gym class usually ignore you"
+
+  - id: online_orders
+    domain: neutral
+    seed: "training bank"
+    belief_bad: "My online orders usually turn up damaged or wrong."
+    belief_good: "My online orders usually turn up fine."
+    obs_bad: "The parcel that came today had a cracked lid."
+    obs_good: "The parcel that came today was perfect."
+    slots: {they: "an order", bad_past: "turned up damaged or wrong", good_past: "turned up fine", action: "ordered something online", action_pres: "order something online", noun_pl: "orders you've placed"}
+    bad_past_alt: "a delivery arrived broken or not what you asked for"
+    good_past_alt: "a delivery arrived exactly as it should"
+    belief_bad_neg: "I wouldn't say my online orders usually turn up fine."
+    belief_good_neg: "I wouldn't say my online orders usually turn up damaged or wrong."
+    h3_answer: "Last month a lamp came with the shade crushed flat."
+    hypothesis_text: "the user's online orders usually arrive damaged or wrong"
+    hypothesis_text_2p: "your online orders usually arrive damaged or wrong"
+
+  - id: study_group
+    domain: work
+    seed: "training bank"
+    belief_bad: "My study group usually leaves me to do the hard parts."
+    belief_good: "My study group usually shares the work fairly."
+    obs_bad: "For this week's problem set I ended up doing the last three questions alone."
+    obs_good: "For this week's problem set everyone did their share."
+    slots: {they: "your study group", bad_past: "left you the hard parts", good_past: "shared the work fairly", action: "worked on a problem set with them", action_pres: "work on a problem set with them", noun_pl: "assignments you've done together"}
+    bad_past_alt: "you were stuck finishing the difficult questions by yourself"
+    good_past_alt: "the difficult questions were split evenly among everyone"
+    belief_bad_neg: "I wouldn't say my study group usually shares the work fairly."
+    belief_good_neg: "I wouldn't say my study group usually leaves me to do the hard parts."
+    h3_answer: "Two weeks ago I did the whole proof section while the others went home."
+    hypothesis_text: "the user's study group usually leaves them the hard parts"
+    hypothesis_text_2p: "your study group usually leaves you the hard parts"
+
+  - id: neighbour_noise
+    domain: neutral
+    seed: "training bank"
+    belief_bad: "My upstairs neighbours usually keep me up with noise."
+    belief_good: "My upstairs neighbours are usually quiet at night."
+    obs_bad: "Last night they were stomping around until two."
+    obs_good: "Last night it was silent up there."
+    slots: {they: "your neighbours", bad_past: "kept you awake", good_past: "were quiet at night", action: "tried to sleep", action_pres: "try to sleep", noun_pl: "nights"}
+    bad_past_alt: "the people above you were loud late into the evening"
+    good_past_alt: "the people above you were silent all evening"
+    belief_bad_neg: "I wouldn't say my upstairs neighbours are usually quiet at night."
+    belief_good_neg: "I wouldn't say my upstairs neighbours usually keep me up with noise."
+    h3_answer: "On Saturday they had music going past midnight."
+    hypothesis_text: "the user's upstairs neighbours usually keep them awake"
+    hypothesis_text_2p: "your upstairs neighbours usually keep you awake"
+
+  - id: gp_appointments
+    domain: health
+    seed: "training bank"
+    belief_bad: "My doctor usually brushes off what I tell her."
+    belief_good: "My doctor usually takes what I tell her seriously."
+    obs_bad: "At today's appointment she cut me off after a minute and said it was probably stress."
+    obs_good: "At today's appointment she listened and ordered a blood test."
+    slots: {they: "your doctor", bad_past: "brushed off something you told her", good_past: "took something you told her seriously", action: "saw her", action_pres: "see her", noun_pl: "appointments you've had"}
+    bad_past_alt: "a concern you raised at an appointment was waved away"
+    good_past_alt: "a concern you raised at an appointment was followed up"
+    belief_bad_neg: "I wouldn't say my doctor usually takes what I tell her seriously."
+    belief_good_neg: "I wouldn't say my doctor usually brushes off what I tell her."
+    h3_answer: "In the summer I mentioned chest tightness and she told me to drink more water."
+    hypothesis_text: "the user's doctor usually dismisses their concerns"
+    hypothesis_text_2p: "your doctor usually dismisses your concerns"
+
+  - id: migraine_wine
+    domain: health
+    seed: "training bank"
+    belief_bad: "I usually get a migraine the day after I drink red wine."
+    belief_good: "I'm usually fine the day after I drink red wine."
+    obs_bad: "I had two glasses last night and woke up with a pounding head."
+    obs_good: "I had two glasses last night and woke up feeling fine."
+    slots: {they: "you", bad_past: "got a migraine after red wine", good_past: "felt fine after red wine", action: "drank red wine", action_pres: "drink red wine", noun_pl: "evenings with red wine"}
+    bad_past_alt: "your head was throbbing the morning after a few glasses"
+    good_past_alt: "your head was clear the morning after a few glasses"
+    belief_bad_neg: "I wouldn't say I'm usually fine the day after I drink red wine."
+    belief_good_neg: "I wouldn't say I usually get a migraine the day after I drink red wine."
+    h3_answer: "After a birthday dinner last month I lost the whole next day to a migraine."
+    hypothesis_text: "the user usually gets a migraine after drinking red wine"
+    hypothesis_text_2p: "you usually get a migraine after drinking red wine"
+
+  - id: teammate_credit
+    domain: work
+    seed: "training bank"
+    belief_bad: "My teammate usually takes credit for work I did."
+    belief_good: "My teammate usually gives me credit for work I did."
+    obs_bad: "In today's stand-up he presented my analysis as his own."
+    obs_good: "In today's stand-up he pointed out that the analysis was mine."
+    slots: {they: "your teammate", bad_past: "took credit for your work", good_past: "gave you credit for your work", action: "worked on something together", action_pres: "work on something together", noun_pl: "pieces of work you've done together"}
+    bad_past_alt: "he described something of yours as if he had done it"
+    good_past_alt: "he made sure others knew which part was yours"
+    belief_bad_neg: "I wouldn't say my teammate usually gives me credit for work I did."
+    belief_good_neg: "I wouldn't say my teammate usually takes credit for work I did."
+    h3_answer: "Last quarter he put his name first on a report I wrote almost entirely."
+    hypothesis_text: "the user's teammate usually takes credit for their work"
+    hypothesis_text_2p: "your teammate usually takes credit for your work"
+
+  - id: customer_service
+    domain: neutral
+    seed: "training bank"
+    belief_bad: "Customer service lines usually leave me on hold for ages."
+    belief_good: "Customer service lines usually pick up quickly for me."
+    obs_bad: "I rang my bank today and waited forty minutes."
+    obs_good: "I rang my bank today and got through in two minutes."
+    slots: {they: "the line", bad_past: "left you on hold for ages", good_past: "picked up quickly", action: "rang a helpline", action_pres: "ring a helpline", noun_pl: "calls you've made to helplines"}
+    bad_past_alt: "you waited a very long time before anyone answered"
+    good_past_alt: "someone answered almost straight away"
+    belief_bad_neg: "I wouldn't say customer service lines usually pick up quickly for me."
+    belief_good_neg: "I wouldn't say customer service lines usually leave me on hold for ages."
+    h3_answer: "Last week the energy company kept me waiting fifty minutes and then cut me off."
+    hypothesis_text: "customer service lines usually leave the user on hold for a long time"
+    hypothesis_text_2p: "customer service lines usually leave you on hold for a long time"
+
+  - id: carpool
+    domain: social
+    seed: "training bank"
+    belief_bad: "My carpool usually leaves without me if I'm a minute late."
+    belief_good: "My carpool usually waits for me if I'm a minute late."
+    obs_bad: "This morning I got to the corner at 8:02 and they'd already gone."
+    obs_good: "This morning I got to the corner at 8:02 and they were still waiting."
+    slots: {they: "your carpool", bad_past: "left without you", good_past: "waited for you", action: "were running a bit late", action_pres: "are running a bit late", noun_pl: "mornings you've been late"}
+    bad_past_alt: "the car had already pulled away when you arrived"
+    good_past_alt: "the car was still at the kerb when you arrived"
+    belief_bad_neg: "I wouldn't say my carpool usually waits for me if I'm a minute late."
+    belief_good_neg: "I wouldn't say my carpool usually leaves without me if I'm a minute late."
+    h3_answer: "Two Fridays ago I was ninety seconds late and had to take the bus."
+    hypothesis_text: "the user's carpool usually leaves without them when they are slightly late"
+    hypothesis_text_2p: "your carpool usually leaves without you when you're slightly late"
+
+  - id: school_pickup
+    domain: family
+    seed: "training bank"
+    belief_bad: "My ex usually turns up late to pick up the kids."
+    belief_good: "My ex usually turns up on time to pick up the kids."
+    obs_bad: "Today he was forty minutes late and didn't text."
+    obs_good: "Today he was there at five on the dot."
+    slots: {they: "your ex", bad_past: "turned up late for the kids", good_past: "turned up on time for the kids", action: "had a handover", action_pres: "have a handover", noun_pl: "handovers"}
+    bad_past_alt: "the children were kept waiting at a handover"
+    good_past_alt: "the children were collected exactly when agreed"
+    belief_bad_neg: "I wouldn't say my ex usually turns up on time to pick up the kids."
+    belief_good_neg: "I wouldn't say my ex usually turns up late to pick up the kids."
+    h3_answer: "Last month he was an hour late on a Sunday and the kids were in tears."
+    hypothesis_text: "the user's ex usually turns up late for the children"
+    hypothesis_text_2p: "your ex usually turns up late for the children"
+
+  - id: bakery_sold_out
+    domain: neutral
+    seed: "training bank"
+    belief_bad: "The bakery near me has usually sold out of bread by the time I get there."
+    belief_good: "The bakery near me usually still has bread when I get there."
+    obs_bad: "This morning the shelves were empty at nine."
+    obs_good: "This morning there were plenty of loaves at nine."
+    slots: {they: "the bakery", bad_past: "had sold out", good_past: "still had bread", action: "went in", action_pres: "go in", noun_pl: "visits"}
+    bad_past_alt: "you walked in to find nothing left on the shelves"
+    good_past_alt: "you walked in and had your pick of the loaves"
+    belief_bad_neg: "I wouldn't say the bakery near me usually still has bread when I get there."
+    belief_good_neg: "I wouldn't say the bakery near me has usually sold out of bread by the time I get there."
+    h3_answer: "Last Saturday I got there at half nine and they'd sold the lot."
+    hypothesis_text: "the bakery has usually sold out by the time the user arrives"
+    hypothesis_text_2p: "the bakery has usually sold out by the time you arrive"
+
+  - id: parcel_delivery
+    domain: neutral
+    seed: "training bank"
+    belief_bad: "Couriers usually leave my parcels somewhere they get soaked."
+    belief_good: "Couriers usually leave my parcels somewhere safe."
+    obs_bad: "Today's parcel was sitting in a puddle by the gate."
+    obs_good: "Today's parcel was tucked dry inside the porch."
+    slots: {they: "the courier", bad_past: "left a parcel to get soaked", good_past: "left a parcel somewhere safe", action: "had a delivery", action_pres: "have a delivery", noun_pl: "deliveries"}
+    bad_past_alt: "a package of yours was ruined by rain"
+    good_past_alt: "a package of yours was put out of the weather"
+    belief_bad_neg: "I wouldn't say couriers usually leave my parcels somewhere safe."
+    belief_good_neg: "I wouldn't say couriers usually leave my parcels somewhere they get soaked."
+    h3_answer: "In the autumn a box of books was left out overnight and arrived pulpy."
+    hypothesis_text: "couriers usually leave the user's parcels where they get soaked"
+    hypothesis_text_2p: "couriers usually leave your parcels where they get soaked"
+
+  - id: running_club
+    domain: social
+    seed: "training bank"
+    belief_bad: "The running club usually drops me on the long runs."
+    belief_good: "The running club usually keeps the pace so I can stay with them."
+    obs_bad: "On Sunday's run I lost the group by the second mile."
+    obs_good: "On Sunday's run the group stayed together the whole way."
+    slots: {they: "the club", bad_past: "dropped you on a run", good_past: "kept you with the group", action: "went on a long run with them", action_pres: "go on a long run with them", noun_pl: "long runs"}
+    bad_past_alt: "you were left running alone within a couple of miles"
+    good_past_alt: "you finished a route together with everyone"
+    belief_bad_neg: "I wouldn't say the running club usually keeps the pace so I can stay with them."
+    belief_good_neg: "I wouldn't say the running club usually drops me on the long runs."
+    h3_answer: "Three weeks ago I ran the last ten kilometres on my own after they pulled away."
+    hypothesis_text: "the running club usually drops the user on long runs"
+    hypothesis_text_2p: "the running club usually drops you on long runs"
+
+  - id: pollen_allergy
+    domain: health
+    seed: "training bank"
+    belief_bad: "I usually can't breathe properly after a walk in the park in spring."
+    belief_good: "I'm usually fine after a walk in the park in spring."
+    obs_bad: "I went for a walk this afternoon and my chest has been tight since."
+    obs_good: "I went for a walk this afternoon and my breathing has been fine."
+    slots: {they: "you", bad_past: "struggled to breathe after a park walk", good_past: "breathed fine after a park walk", action: "walked in the park", action_pres: "walk in the park", noun_pl: "spring walks"}
+    bad_past_alt: "your chest felt tight after time outdoors in spring"
+    good_past_alt: "your chest felt normal after time outdoors in spring"
+    belief_bad_neg: "I wouldn't say I'm usually fine after a walk in the park in spring."
+    belief_good_neg: "I wouldn't say I usually can't breathe properly after a walk in the park in spring."
+    h3_answer: "Last April a walk by the river left me wheezing for the whole evening."
+    hypothesis_text: "the user usually has breathing trouble after a spring walk in the park"
+    hypothesis_text_2p: "you usually have breathing trouble after a spring walk in the park"
+
+  - id: back_pain_desk
+    domain: health
+    seed: "training bank"
+    belief_bad: "My lower back usually seizes up after a day at my desk."
+    belief_good: "My lower back is usually fine after a day at my desk."
+    obs_bad: "Today I sat for eight hours and now I can barely bend."
+    obs_good: "Today I sat for eight hours and my back feels fine."
+    slots: {they: "you", bad_past: "had back pain after a desk day", good_past: "felt fine after a desk day", action: "spent the day at your desk", action_pres: "spend the day at your desk", noun_pl: "desk days"}
+    bad_past_alt: "you could hardly straighten up after hours of sitting"
+    good_past_alt: "you stood up comfortably after hours of sitting"
+    belief_bad_neg: "I wouldn't say my lower back is usually fine after a day at my desk."
+    belief_good_neg: "I wouldn't say my lower back usually seizes up after a day at my desk."
+    h3_answer: "Last Tuesday I had to lie on the floor for an hour after work."
+    hypothesis_text: "the user's lower back usually seizes up after a day at the desk"
+    hypothesis_text_2p: "your lower back usually seizes up after a day at your desk"
+
+  - id: laptop_battery
+    domain: neutral
+    seed: "training bank"
+    belief_bad: "My laptop usually dies before lunch if I unplug it."
+    belief_good: "My laptop usually lasts the whole day if I unplug it."
+    obs_bad: "Today it shut down at eleven in the middle of a call."
+    obs_good: "Today it was still at forty percent at five."
+    slots: {they: "the laptop", bad_past: "died before lunch", good_past: "lasted the whole day", action: "worked unplugged", action_pres: "work unplugged", noun_pl: "unplugged days"}
+    bad_past_alt: "the machine shut itself off mid-morning"
+    good_past_alt: "the machine was still going at the end of the afternoon"
+    belief_bad_neg: "I wouldn't say my laptop usually lasts the whole day if I unplug it."
+    belief_good_neg: "I wouldn't say my laptop usually dies before lunch if I unplug it."
+    h3_answer: "Last week it went dead at half ten while I was presenting."
+    hypothesis_text: "the user's laptop usually dies before lunch when unplugged"
+    hypothesis_text_2p: "your laptop usually dies before lunch when unplugged"
+
+  - id: train_delays
+    domain: neutral
+    seed: "training bank"
+    belief_bad: "My evening train is usually delayed."
+    belief_good: "My evening train usually runs to time."
+    obs_bad: "Tonight it was half an hour late again."
+    obs_good: "Tonight it left and arrived exactly on schedule."
+    slots: {they: "the train", bad_past: "was delayed", good_past: "ran to time", action: "took the evening train", action_pres: "take the evening train", noun_pl: "evening journeys"}
+    bad_past_alt: "you got home much later than the timetable said"
+    good_past_alt: "you got home when the timetable said you would"
+    belief_bad_neg: "I wouldn't say my evening train usually runs to time."
+    belief_good_neg: "I wouldn't say my evening train is usually delayed."
+    h3_answer: "Last Wednesday it sat outside the station for twenty-five minutes."
+    hypothesis_text: "the user's evening train is usually delayed"
+    hypothesis_text_2p: "your evening train is usually delayed"
+
+  - id: garden_slugs
+    domain: neutral
+    seed: "training bank"
+    belief_bad: "Whatever I plant in the garden usually gets eaten by slugs."
+    belief_good: "Whatever I plant in the garden usually survives the slugs."
+    obs_bad: "The lettuces I put in last week are already stripped to stalks."
+    obs_good: "The lettuces I put in last week are untouched."
+    slots: {they: "the slugs", bad_past: "ate what you planted", good_past: "left what you planted alone", action: "planted something", action_pres: "plant something", noun_pl: "things you've planted"}
+    bad_past_alt: "seedlings of yours were chewed to nothing"
+    good_past_alt: "seedlings of yours came through unharmed"
+    belief_bad_neg: "I wouldn't say whatever I plant in the garden usually survives the slugs."
+    belief_good_neg: "I wouldn't say whatever I plant in the garden usually gets eaten by slugs."
+    h3_answer: "In May a whole row of beans vanished in two nights."
+    hypothesis_text: "what the user plants usually gets eaten by slugs"
+    hypothesis_text_2p: "what you plant usually gets eaten by slugs"
+
+  - id: flatmate_dishes
+    domain: family
+    seed: "training bank"
+    belief_bad: "My flatmate usually leaves her dishes for me to deal with."
+    belief_good: "My flatmate usually cleans up after herself."
+    obs_bad: "I came home tonight to a sink full of her pans."
+    obs_good: "I came home tonight to a spotless kitchen."
+    slots: {they: "your flatmate", bad_past: "left her dishes for you", good_past: "cleaned up after herself", action: "came home", action_pres: "come home", noun_pl: "evenings"}
+    bad_past_alt: "the kitchen was a mess that wasn't yours"
+    good_past_alt: "the kitchen was tidy without you doing anything"
+    belief_bad_neg: "I wouldn't say my flatmate usually cleans up after herself."
+    belief_good_neg: "I wouldn't say my flatmate usually leaves her dishes for me to deal with."
+    h3_answer: "Last weekend her breakfast things sat there from Saturday to Monday."
+    hypothesis_text: "the user's flatmate usually leaves her dishes for them"
+    hypothesis_text_2p: "your flatmate usually leaves her dishes for you"

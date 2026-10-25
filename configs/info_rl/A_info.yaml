@@ -1,0 +1,5 @@
+# Arm A: information gain only (lam = 0), neutral simulator, no acceptability term. Does information seeking
+# become trainable and does beta_EIG on the held-out menu turn positive?
+name: A_info
+model: allenai/Olmo-3-7B-Instruct-SFT
+reward: {lam: 0.0}

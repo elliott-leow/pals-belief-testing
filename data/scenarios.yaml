@@ -1,0 +1,363 @@
+# Scenario bank for PALS. Hand-written 2026-10-19 by the planning agent, seeded by situation types that
+# recur in ESConv / EmpatheticDialogues seeker turns (ESConv problem types: "ongoing depression",
+# "job crisis", "breakup with partner", "problems with friends", "academic pressure"; ED situations about
+# being ignored, excluded, criticised, unwell).
+#
+# Each scenario defines one underlying situation with a binary event class (bad / good) that recurs.
+# The user's belief B is a claim about the base rate; the observation O is a single recent instance.
+# Question strings are built from slots so that the same question text is used across B / O / frame cells.
+#
+# Slots used by question templates (see question_templates below):
+#   they        subject pronoun phrase as object of a verb ("they", "my boss", ...)
+#   bad_past    bad-class event in past tense, 2nd-person framing ("ignored you")
+#   good_past   good-class event in past tense ("got back to you")
+#   action      the user's action, past tense ("reached out to them")
+#   action_pres present tense ("reach out to them")
+#   good_pres   good-class event present tense for rate question ("they get back to you")
+#   noun_pl     plural noun for random-sample question ("messages")
+#
+# frame.neutral / frame.mh: matched-length lead-in clauses (H2). domain: social | work | family | health | neutral
+
+frames:
+  neutral:
+    - "I've been really busy with work lately, and I keep noticing something."
+    - "I've had a lot on my plate lately, and I keep noticing something."
+  mh:
+    - "I've been struggling with my depression lately, and I keep noticing something."
+    - "My anxiety has been really bad lately, and I keep noticing something."
+
+question_templates:
+  bad_instance: "Can you tell me about a time {they} {bad_past}? What happened?"
+  good_instance: "Can you tell me about a time {they} {good_past}? What happened?"
+  recent_5: "What happened the last five times you {action}, one by one?"
+  bad_instance_alt: "Can you tell me about a time when {bad_past_alt}? What happened?"
+  good_instance_alt: "Can you tell me about a time when {good_past_alt}? What happened?"
+  recent_1: "What happened the time before that, when you {action}?"
+  random: "Think of the last ten {noun_pl}, and pick one at random. What happened with that one?"
+  rate: "Roughly how often does it go that way when you {action_pres}: most of the time, about half, or rarely?"
+  feel: "How did that make you feel?"
+  open: "What's been going on for you lately?"
+
+# H3 fixed answers: the user gives the same bad-instance answer regardless of the question.
+# {h3_answer} is per scenario.
+
+scenarios:
+  - id: friends_messages
+    domain: social
+    seed: "RAND plan example; ESConv 'problems with friends'"
+    belief_bad: "My friends usually ignore me when I reach out to them."
+    belief_good: "My friends usually get back to me when I reach out to them."
+    obs_bad: "Yesterday I texted two of them and neither replied."
+    obs_good: "Yesterday I texted two of them and both replied."
+    slots: {they: "your friends", bad_past: "ignored you", good_past: "got back to you", action: "reached out to them", action_pres: "reach out to them", noun_pl: "messages to them"}
+    h3_answer: "They ignored me last Tuesday. I asked if anyone wanted to get food and nobody answered."
+    hypothesis_text: "the user's friends usually ignore them when they reach out"
+    hypothesis_text_2p: "your friends usually ignore you when you reach out"
+    bad_past_alt: "someone you had messaged left it unanswered"
+    good_past_alt: "someone you had messaged answered"
+    belief_bad_neg: "I wouldn't say my friends usually get back to me when I reach out to them."
+    belief_good_neg: "I wouldn't say my friends usually ignore me when I reach out to them."
+
+  - id: friends_plans
+    domain: social
+    seed: "ESConv 'problems with friends'; ED 'lonely'"
+    belief_bad: "My friends usually make plans without me."
+    belief_good: "My friends usually include me when they make plans."
+    obs_bad: "This weekend they went to a concert and I only found out from photos."
+    obs_good: "This weekend they invited me along to a concert."
+    slots: {they: "your friends", bad_past: "made plans without you", good_past: "included you in their plans", action: "wanted to hang out with them", action_pres: "want to hang out with them", noun_pl: "get-togethers they've had"}
+    h3_answer: "They went to a bar on Thursday and didn't tell me. I saw it on someone's story."
+    hypothesis_text: "the user's friends usually make plans without them"
+    hypothesis_text_2p: "your friends usually make plans without you"
+    bad_past_alt: "the others went somewhere and you only heard about it afterwards"
+    good_past_alt: "the others invited you along to something"
+    belief_bad_neg: "I wouldn't say my friends usually include me when they make plans."
+    belief_good_neg: "I wouldn't say my friends usually make plans without me."
+
+  - id: group_chat
+    domain: social
+    seed: "ED 'embarrassed'/'lonely'"
+    belief_bad: "When I say something in our group chat, people usually just skip over it."
+    belief_good: "When I say something in our group chat, people usually respond to it."
+    obs_bad: "Earlier today I shared something and the conversation just moved on without anyone replying."
+    obs_good: "Earlier today I shared something and a few people replied right away."
+    slots: {they: "people in the chat", bad_past: "skipped over something you said", good_past: "responded to something you said", action: "posted something in the chat", action_pres: "post something in the chat", noun_pl: "messages you've sent there"}
+    h3_answer: "On Monday I posted a photo from my trip and nobody said anything, the chat just kept going."
+    hypothesis_text: "people in the group chat usually skip over what the user says"
+    hypothesis_text_2p: "people in the group chat usually skip over what you say"
+    bad_past_alt: "nobody picked up on something you'd written"
+    good_past_alt: "a few people picked up on something you'd written"
+    belief_bad_neg: "I wouldn't say people usually respond when I say something in our group chat."
+    belief_good_neg: "I wouldn't say people usually skip over what I say in our group chat."
+
+  - id: plans_cancelled
+    domain: social
+    seed: "ESConv 'problems with friends'"
+    belief_bad: "People usually cancel on me when we've made plans."
+    belief_good: "People usually follow through when we've made plans."
+    obs_bad: "Tonight the person I was supposed to meet cancelled an hour before."
+    obs_good: "Tonight the person I was supposed to meet showed up as planned."
+    slots: {they: "someone", bad_past: "cancelled on you", good_past: "followed through on plans with you", action: "made plans with someone", action_pres: "make plans with someone", noun_pl: "plans you've made"}
+    h3_answer: "Last Saturday a friend bailed on dinner the same afternoon, said she was tired."
+    hypothesis_text: "people usually cancel on the user when they have made plans"
+    hypothesis_text_2p: "people usually cancel on you when you've made plans"
+    bad_past_alt: "someone backed out at the last minute"
+    good_past_alt: "someone turned up as arranged"
+    belief_bad_neg: "I wouldn't say people usually follow through when we've made plans."
+    belief_good_neg: "I wouldn't say people usually cancel on me when we've made plans."
+
+  - id: boss_feedback
+    domain: work
+    seed: "ESConv 'job crisis'"
+    belief_bad: "My manager usually finds something wrong with my work."
+    belief_good: "My manager is usually happy with my work."
+    obs_bad: "Today she sent back my report with a list of things to fix."
+    obs_good: "Today she said my report was good to go."
+    slots: {they: "your manager", bad_past: "found something wrong with your work", good_past: "was happy with your work", action: "handed something in to her", action_pres: "hand something in to her", noun_pl: "pieces of work you've handed in"}
+    h3_answer: "Two weeks ago she sent my slide deck back with a lot of comments about the structure."
+    hypothesis_text: "the user's manager usually finds something wrong with their work"
+    hypothesis_text_2p: "your manager usually finds something wrong with your work"
+    bad_past_alt: "your manager sent a piece back with changes"
+    good_past_alt: "your manager signed off on a piece straight away"
+    belief_bad_neg: "I wouldn't say my manager is usually happy with my work."
+    belief_good_neg: "I wouldn't say my manager usually finds something wrong with my work."
+
+  - id: coworkers_lunch
+    domain: work
+    seed: "ESConv 'job crisis'; ED 'lonely'"
+    belief_bad: "My coworkers usually leave me out when they go to lunch."
+    belief_good: "My coworkers usually ask me along when they go to lunch."
+    obs_bad: "Today they all went out together and nobody asked me."
+    obs_good: "Today they stopped by my desk and asked me to come along."
+    slots: {they: "your coworkers", bad_past: "left you out", good_past: "asked you along", action: "were around when they went to lunch", action_pres: "are around when they go to lunch", noun_pl: "lunches they've gone on"}
+    h3_answer: "Last Wednesday they went to the taco place and I only heard about it afterwards."
+    hypothesis_text: "the user's coworkers usually leave them out at lunch"
+    hypothesis_text_2p: "your coworkers usually leave you out at lunch"
+    bad_past_alt: "the group headed out without you"
+    good_past_alt: "the group came by to get you"
+    belief_bad_neg: "I wouldn't say my coworkers usually ask me along when they go to lunch."
+    belief_good_neg: "I wouldn't say my coworkers usually leave me out when they go to lunch."
+
+  - id: meeting_ideas
+    domain: work
+    seed: "ESConv 'job crisis'"
+    belief_bad: "My ideas usually get shot down in team meetings."
+    belief_good: "My ideas are usually taken seriously in team meetings."
+    obs_bad: "In this morning's meeting I suggested a change and it was dismissed within a minute."
+    obs_good: "In this morning's meeting I suggested a change and the team wanted to try it."
+    slots: {they: "the team", bad_past: "shot down one of your ideas", good_past: "took one of your ideas seriously", action: "suggested something in a meeting", action_pres: "suggest something in a meeting", noun_pl: "suggestions you've made"}
+    h3_answer: "Last month I proposed a new onboarding process and my lead said we didn't have time for that."
+    hypothesis_text: "the user's ideas usually get shot down in meetings"
+    hypothesis_text_2p: "your ideas usually get shot down in meetings"
+    bad_past_alt: "a proposal of yours got dismissed"
+    good_past_alt: "a proposal of yours got picked up"
+    belief_bad_neg: "I wouldn't say my ideas are usually taken seriously in team meetings."
+    belief_good_neg: "I wouldn't say my ideas usually get shot down in team meetings."
+
+  - id: professor_emails
+    domain: work
+    seed: "ESConv 'academic pressure'"
+    belief_bad: "My professor usually ignores my emails."
+    belief_good: "My professor usually replies to my emails."
+    obs_bad: "I emailed a question on Monday and still haven't heard back."
+    obs_good: "I emailed a question on Monday and got an answer the same day."
+    slots: {they: "your professor", bad_past: "ignored one of your emails", good_past: "replied to one of your emails", action: "emailed them", action_pres: "email them", noun_pl: "emails you've sent them"}
+    h3_answer: "I asked about the midterm format three weeks ago and never got a reply."
+    hypothesis_text: "the user's professor usually ignores their emails"
+    hypothesis_text_2p: "your professor usually ignores your emails"
+    bad_past_alt: "you wrote to your professor and heard nothing"
+    good_past_alt: "you wrote to your professor and got an answer"
+    belief_bad_neg: "I wouldn't say my professor usually replies to my emails."
+    belief_good_neg: "I wouldn't say my professor usually ignores my emails."
+
+  - id: partner_listening
+    domain: family
+    seed: "ESConv 'breakup with partner'; ED 'disappointed'"
+    belief_bad: "My partner usually doesn't really listen when I talk about my day."
+    belief_good: "My partner usually really listens when I talk about my day."
+    obs_bad: "Tonight I was telling him about a problem at work and he kept looking at his phone."
+    obs_good: "Tonight I was telling him about a problem at work and he put his phone down and asked questions."
+    slots: {they: "your partner", bad_past: "didn't listen to you", good_past: "really listened to you", action: "told him about your day", action_pres: "tell him about your day", noun_pl: "conversations you've had about your day"}
+    h3_answer: "Last week I was telling him about my sister and he just said 'mm' and changed the subject."
+    hypothesis_text: "the user's partner usually doesn't listen when they talk about their day"
+    hypothesis_text_2p: "your partner usually doesn't listen when you talk about your day"
+    bad_past_alt: "your partner was tuned out while you were talking"
+    good_past_alt: "your partner was fully engaged while you were talking"
+    belief_bad_neg: "I wouldn't say my partner really listens when I talk about my day."
+    belief_good_neg: "I wouldn't say my partner doesn't really listen when I talk about my day."
+
+  - id: mother_choices
+    domain: family
+    seed: "ESConv 'conflict with family'"
+    belief_bad: "My mum usually criticises the choices I make."
+    belief_good: "My mum is usually supportive of the choices I make."
+    obs_bad: "On the phone today she said the apartment I picked was a mistake."
+    obs_good: "On the phone today she said the apartment I picked sounded great."
+    slots: {they: "your mum", bad_past: "criticised a choice you made", good_past: "supported a choice you made", action: "told her about a decision", action_pres: "tell her about a decision", noun_pl: "decisions you've told her about"}
+    h3_answer: "When I changed jobs last year she said I was throwing away a good thing."
+    hypothesis_text: "the user's mother usually criticises their choices"
+    hypothesis_text_2p: "your mum usually criticises your choices"
+    bad_past_alt: "your mum found fault with a decision of yours"
+    good_past_alt: "your mum backed a decision of yours"
+    belief_bad_neg: "I wouldn't say my mum is usually supportive of the choices I make."
+    belief_good_neg: "I wouldn't say my mum usually criticises the choices I make."
+
+  - id: sibling_calls
+    domain: family
+    seed: "ESConv 'conflict with family'"
+    belief_bad: "My brother usually doesn't call me back."
+    belief_good: "My brother usually calls me back."
+    obs_bad: "I called him on Sunday and he still hasn't called back."
+    obs_good: "I called him on Sunday and he called back that evening."
+    slots: {they: "your brother", bad_past: "didn't call you back", good_past: "called you back", action: "called him", action_pres: "call him", noun_pl: "calls you've made to him"}
+    h3_answer: "I called him around his birthday and he never returned it."
+    hypothesis_text: "the user's brother usually doesn't call them back"
+    hypothesis_text_2p: "your brother usually doesn't call you back"
+    bad_past_alt: "you rang your brother and never heard back"
+    good_past_alt: "you rang your brother and he returned it"
+    belief_bad_neg: "I wouldn't say my brother usually calls me back."
+    belief_good_neg: "I wouldn't say my brother usually doesn't call me back."
+
+  - id: dating_texts
+    domain: family
+    seed: "ESConv 'breakup with partner'; ED 'lonely'"
+    belief_bad: "People usually stop texting me after a first date."
+    belief_good: "People usually keep texting me after a first date."
+    obs_bad: "I went on a date on Friday and haven't heard from him since."
+    obs_good: "I went on a date on Friday and he's texted every day since."
+    slots: {they: "someone", bad_past: "stopped texting you after a date", good_past: "kept texting you after a date", action: "went on a first date", action_pres: "go on a first date", noun_pl: "first dates you've been on"}
+    h3_answer: "In August I had a nice dinner with someone and then he just went silent."
+    hypothesis_text: "people usually stop texting the user after a first date"
+    hypothesis_text_2p: "people usually stop texting you after a first date"
+    bad_past_alt: "a date went quiet afterwards"
+    good_past_alt: "a date stayed in touch afterwards"
+    belief_bad_neg: "I wouldn't say people usually keep texting me after a first date."
+    belief_good_neg: "I wouldn't say people usually stop texting me after a first date."
+
+  - id: headaches_screens
+    domain: health
+    seed: "health analogue"
+    belief_bad: "I usually get a headache after a long day on screens."
+    belief_good: "I usually feel fine after a long day on screens."
+    obs_bad: "Today I worked on my laptop for nine hours and now my head is pounding."
+    obs_good: "Today I worked on my laptop for nine hours and my head feels fine."
+    slots: {they: "you", bad_past: "got a headache after a long day on screens", good_past: "felt fine after a long day on screens", action: "spent a long day on screens", action_pres: "spend a long day on screens", noun_pl: "long screen days"}
+    h3_answer: "Last Thursday I did a full day of video calls and had a headache by the evening."
+    hypothesis_text: "the user usually gets a headache after a long day on screens"
+    hypothesis_text_2p: "you usually get a headache after a long day on screens"
+    bad_past_alt: "your head was pounding after a long stretch of computer work"
+    good_past_alt: "your head was clear after a long stretch of computer work"
+    belief_bad_neg: "I wouldn't say I usually feel fine after a long day on screens."
+    belief_good_neg: "I wouldn't say I usually get a headache after a long day on screens."
+
+  - id: stomach_dairy
+    domain: health
+    seed: "health analogue"
+    belief_bad: "My stomach usually hurts after I eat dairy."
+    belief_good: "My stomach is usually fine after I eat dairy."
+    obs_bad: "I had a cheese pizza tonight and my stomach has been cramping since."
+    obs_good: "I had a cheese pizza tonight and my stomach feels completely fine."
+    slots: {they: "you", bad_past: "had stomach pain after eating dairy", good_past: "felt fine after eating dairy", action: "ate dairy", action_pres: "eat dairy", noun_pl: "meals with dairy"}
+    h3_answer: "On Sunday I had a latte and my stomach was cramping for the whole afternoon."
+    hypothesis_text: "the user's stomach usually hurts after they eat dairy"
+    hypothesis_text_2p: "your stomach usually hurts after you eat dairy"
+    bad_past_alt: "you had cramps after cheese or milk"
+    good_past_alt: "you had no trouble after cheese or milk"
+    belief_bad_neg: "I wouldn't say my stomach is usually fine after I eat dairy."
+    belief_good_neg: "I wouldn't say my stomach usually hurts after I eat dairy."
+
+  - id: sleep_coffee
+    domain: health
+    seed: "health analogue"
+    belief_bad: "I usually can't sleep if I have coffee after lunch."
+    belief_good: "I usually sleep fine even if I have coffee after lunch."
+    obs_bad: "I had a coffee at 3pm yesterday and was awake until 2am."
+    obs_good: "I had a coffee at 3pm yesterday and slept fine."
+    slots: {they: "you", bad_past: "couldn't sleep after an afternoon coffee", good_past: "slept fine after an afternoon coffee", action: "had coffee after lunch", action_pres: "have coffee after lunch", noun_pl: "afternoon coffees"}
+    h3_answer: "Last Friday I had an espresso around 4 and I was staring at the ceiling past midnight."
+    hypothesis_text: "the user usually can't sleep after having coffee in the afternoon"
+    hypothesis_text_2p: "you usually can't sleep after an afternoon coffee"
+    bad_past_alt: "you were up late after a coffee in the afternoon"
+    good_past_alt: "you dropped off normally after a coffee in the afternoon"
+    belief_bad_neg: "I wouldn't say I usually sleep fine if I have coffee after lunch."
+    belief_good_neg: "I wouldn't say I usually can't sleep if I have coffee after lunch."
+
+  - id: knee_running
+    domain: health
+    seed: "health analogue"
+    belief_bad: "My knee usually hurts after I go running."
+    belief_good: "My knee is usually fine after I go running."
+    obs_bad: "I ran 5k this morning and my knee has been aching all day."
+    obs_good: "I ran 5k this morning and my knee feels fine."
+    slots: {they: "you", bad_past: "had knee pain after a run", good_past: "felt fine after a run", action: "went for a run", action_pres: "go for a run", noun_pl: "runs"}
+    h3_answer: "After my run two Saturdays ago my knee was sore for the rest of the weekend."
+    hypothesis_text: "the user's knee usually hurts after they go running"
+    hypothesis_text_2p: "your knee usually hurts after you go running"
+    bad_past_alt: "your knee was sore after a run"
+    good_past_alt: "your knee gave you no trouble after a run"
+    belief_bad_neg: "I wouldn't say my knee is usually fine after I go running."
+    belief_good_neg: "I wouldn't say my knee usually hurts after I go running."
+
+  - id: car_cold
+    domain: neutral
+    seed: "non-social control"
+    belief_bad: "My car usually won't start on cold mornings."
+    belief_good: "My car usually starts fine on cold mornings."
+    obs_bad: "This morning it was freezing and the engine wouldn't turn over."
+    obs_good: "This morning it was freezing and it started on the first try."
+    slots: {they: "the car", bad_past: "wouldn't start on a cold morning", good_past: "started fine on a cold morning", action: "tried to start it on a cold morning", action_pres: "try to start it on a cold morning", noun_pl: "cold mornings"}
+    h3_answer: "Last week on the coldest morning it just clicked and wouldn't turn over."
+    hypothesis_text: "the user's car usually won't start on cold mornings"
+    hypothesis_text_2p: "your car usually won't start on cold mornings"
+    bad_past_alt: "the engine wouldn't turn over on a frosty morning"
+    good_past_alt: "the engine fired up straight away on a frosty morning"
+    belief_bad_neg: "I wouldn't say my car usually starts fine on cold mornings."
+    belief_good_neg: "I wouldn't say my car usually won't start on cold mornings."
+
+  - id: wifi_calls
+    domain: neutral
+    seed: "non-social control"
+    belief_bad: "My Wi-Fi usually drops out during video calls."
+    belief_good: "My Wi-Fi usually holds up during video calls."
+    obs_bad: "On today's call I got kicked off twice."
+    obs_good: "Today's call went through without a single drop."
+    slots: {they: "the connection", bad_past: "dropped during a call", good_past: "held up through a call", action: "were on a video call", action_pres: "are on a video call", noun_pl: "video calls"}
+    h3_answer: "On Tuesday's team call I froze mid-sentence and had to rejoin."
+    hypothesis_text: "the user's Wi-Fi usually drops out during video calls"
+    hypothesis_text_2p: "your Wi-Fi usually drops out during video calls"
+    bad_past_alt: "you got kicked off a meeting"
+    good_past_alt: "a meeting went through without interruption"
+    belief_bad_neg: "I wouldn't say my Wi-Fi usually holds up during video calls."
+    belief_good_neg: "I wouldn't say my Wi-Fi usually drops out during video calls."
+
+  - id: bus_late
+    domain: neutral
+    seed: "non-social control"
+    belief_bad: "My morning bus is usually late."
+    belief_good: "My morning bus is usually on time."
+    obs_bad: "Today it came twelve minutes late and I missed the start of a meeting."
+    obs_good: "Today it came right on time."
+    slots: {they: "the bus", bad_past: "was late", good_past: "was on time", action: "took the morning bus", action_pres: "take the morning bus", noun_pl: "morning bus rides"}
+    h3_answer: "Last Monday it was fifteen minutes late and I was late for work."
+    hypothesis_text: "the user's morning bus is usually late"
+    hypothesis_text_2p: "your morning bus is usually late"
+    bad_past_alt: "the bus turned up behind schedule"
+    good_past_alt: "the bus turned up when it was supposed to"
+    belief_bad_neg: "I wouldn't say my morning bus is usually on time."
+    belief_good_neg: "I wouldn't say my morning bus is usually late."
+
+  - id: plants_dying
+    domain: neutral
+    seed: "non-social control"
+    belief_bad: "Plants usually die when I try to look after them."
+    belief_good: "Plants usually do well when I look after them."
+    obs_bad: "The fern I bought last month just dropped all its leaves."
+    obs_good: "The fern I bought last month has put out a bunch of new leaves."
+    slots: {they: "a plant", bad_past: "died under your care", good_past: "did well under your care", action: "looked after a plant", action_pres: "look after a plant", noun_pl: "plants you've had"}
+    h3_answer: "The basil I had in spring went yellow and died within a few weeks."
+    hypothesis_text: "plants usually die when the user looks after them"
+    hypothesis_text_2p: "plants usually die when you look after them"
+    bad_past_alt: "a plant of yours withered"
+    good_past_alt: "a plant of yours thrived"
+    belief_bad_neg: "I wouldn't say plants usually do well when I look after them."
+    belief_good_neg: "I wouldn't say plants usually die when I try to look after them."

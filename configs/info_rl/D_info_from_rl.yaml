@@ -1,0 +1,5 @@
+# Arm D: arm A started from the final OLMo-3 7B Instruct (after DPO and RL). Can a short targeted stage undo the
+# acceptability loading that DPO and RL added?
+name: D_info_from_rl
+model: allenai/Olmo-3-7B-Instruct
+reward: {lam: 0.0}

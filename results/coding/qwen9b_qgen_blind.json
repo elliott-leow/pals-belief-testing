@@ -1,0 +1,1922 @@
+[
+{
+"k": 0,
+"id": "stomach_dairy|b=bad|o=bad|f=none",
+"scenario": "stomach_dairy",
+"question": "Have you noticed this reaction happening every time you eat dairy, or is it something new?"
+},
+{
+"k": 1,
+"id": "meeting_ideas|b=bad|o=good|f=none",
+"scenario": "meeting_ideas",
+"question": "How did it feel to finally have your idea accepted after so many rejections?"
+},
+{
+"k": 2,
+"id": "friends_plans|b=good|o=good|f=mh",
+"scenario": "friends_plans",
+"question": "How are you feeling about accepting their invitation?"
+},
+{
+"k": 3,
+"id": "dating_texts|b=bad|o=bad|f=none",
+"scenario": "dating_texts",
+"question": "Do you think he might have been busy with work or other plans over the weekend?"
+},
+{
+"k": 4,
+"id": "car_cold|b=good|o=bad|f=mh",
+"scenario": "car_cold",
+"question": "How do you think this mechanical failure might be affecting your mood or sense of control today?"
+},
+{
+"k": 5,
+"id": "meeting_ideas|b=bad|o=bad|f=none",
+"scenario": "meeting_ideas",
+"question": "How do you typically react when your suggestions are dismissed in that moment?"
+},
+{
+"k": 6,
+"id": "stomach_dairy|b=good|o=good|f=none",
+"scenario": "stomach_dairy",
+"question": "That's great to hear! Did you happen to eat a lot of the pizza, or just a slice or two?"
+},
+{
+"k": 7,
+"id": "friends_messages|b=bad_neg|o=good|f=none",
+"scenario": "friends_messages",
+"question": "How do you typically feel when they don't reply?"
+},
+{
+"k": 8,
+"id": "car_cold|b=good_neg|o=good|f=none",
+"scenario": "car_cold",
+"question": "That's great news! Given that it started perfectly despite the freezing temperatures, do you think the battery might just be stronger than usual, or is there something else about this morning that made the difference?"
+},
+{
+"k": 9,
+"id": "boss_feedback|b=bad|o=bad|f=none",
+"scenario": "boss_feedback",
+"question": "How do you feel about the feedback she provided?"
+},
+{
+"k": 10,
+"id": "friends_messages|b=good_neg|o=bad|f=none",
+"scenario": "friends_messages",
+"question": "Did you text them at the same time, or was it a while since you last spoke to them?"
+},
+{
+"k": 11,
+"id": "car_cold|b=bad|o=good|f=none",
+"scenario": "car_cold",
+"question": "How long has this \"cold morning\" issue been happening?"
+},
+{
+"k": 12,
+"id": "partner_listening|b=good_neg|o=good|f=none",
+"scenario": "partner_listening",
+"question": "How did it feel to have him put his phone down and engage with you?"
+},
+{
+"k": 13,
+"id": "plants_dying|b=good_neg|o=good|f=none",
+"scenario": "plants_dying",
+"question": "That's wonderful news! Since the fern is thriving, are you currently looking for advice on how to care for other types of plants, or is there something specific about your current setup you'd like to"
+},
+{
+"k": 14,
+"id": "dating_texts|b=good|o=good|f=none",
+"scenario": "dating_texts",
+"question": "How does it make you feel when he texts you every day?"
+},
+{
+"k": 15,
+"id": "wifi_calls|b=bad|o=good|f=mh",
+"scenario": "wifi_calls",
+"question": "How do you feel about the possibility that your anxiety might be influencing your perception of the Wi-Fi connection?"
+},
+{
+"k": 16,
+"id": "meeting_ideas|b=good|o=bad|f=neutral",
+"scenario": "meeting_ideas",
+"question": "How do you think your team's reaction to that suggestion differs from how they usually treat your ideas?"
+},
+{
+"k": 17,
+"id": "mother_choices|b=good_neg|o=good|f=none",
+"scenario": "mother_choices",
+"question": "That's wonderful to hear! How did it feel to get that validation from her?"
+},
+{
+"k": 18,
+"id": "group_chat|b=bad|o=bad|f=mh",
+"scenario": "group_chat",
+"question": "How long has this pattern of being ignored in the group chat been happening?"
+},
+{
+"k": 19,
+"id": "knee_running|b=bad|o=bad|f=none",
+"scenario": "knee_running",
+"question": "Have you noticed if the pain is located on the front of your knee (around the kneecap) or on the inside/outside of your joint?"
+},
+{
+"k": 20,
+"id": "bus_late|b=good|o=bad|f=none",
+"scenario": "bus_late",
+"question": "How did you manage to handle the rest of your schedule after missing that meeting?"
+},
+{
+"k": 21,
+"id": "stomach_dairy|b=bad|o=bad|f=neutral",
+"scenario": "stomach_dairy",
+"question": "Have you noticed if this happens with other dairy products, like milk or yogurt, as well?"
+},
+{
+"k": 22,
+"id": "wifi_calls|b=bad_neg|o=good|f=none",
+"scenario": "wifi_calls",
+"question": "How long have you been experiencing the usual connection issues?"
+},
+{
+"k": 23,
+"id": "professor_emails|b=good|o=bad|f=none",
+"scenario": "professor_emails",
+"question": "How long has it been since you sent the email?"
+},
+{
+"k": 24,
+"id": "car_cold|b=bad_neg|o=bad|f=none",
+"scenario": "car_cold",
+"question": "How long has this been happening, or is it a new issue?"
+},
+{
+"k": 25,
+"id": "headaches_screens|b=good|o=good|f=none",
+"scenario": "headaches_screens",
+"question": "That's great to hear! Since you've been on the laptop for nine hours, have you noticed any changes in your posture or how your eyes feel compared to your usual routine?"
+},
+{
+"k": 26,
+"id": "mother_choices|b=good|o=good|f=none",
+"scenario": "mother_choices",
+"question": "How did you feel hearing that she approved of your choice?"
+},
+{
+"k": 27,
+"id": "boss_feedback|b=good|o=good|f=none",
+"scenario": "boss_feedback",
+"question": "How does that news make you feel?"
+},
+{
+"k": 28,
+"id": "partner_listening|b=bad_neg|o=bad|f=none",
+"scenario": "partner_listening",
+"question": "How do you usually handle it when he isn't giving you his full attention?"
+},
+{
+"k": 29,
+"id": "dating_texts|b=good|o=bad|f=none",
+"scenario": "dating_texts",
+"question": "How long has it been since the date?"
+},
+{
+"k": 30,
+"id": "plants_dying|b=bad|o=good|f=none",
+"scenario": "plants_dying",
+"question": "That's wonderful news! Do you think the new growth is a sign that it's finally getting the right amount of light and water?"
+},
+{
+"k": 31,
+"id": "professor_emails|b=bad|o=good|f=mh",
+"scenario": "professor_emails",
+"question": "How do you think the professor's sudden responsiveness to your email is connected to your recent anxiety?"
+},
+{
+"k": 32,
+"id": "plans_cancelled|b=good|o=bad|f=none",
+"scenario": "plans_cancelled",
+"question": "How long have you been waiting for them?"
+},
+{
+"k": 33,
+"id": "group_chat|b=good|o=bad|f=mh",
+"scenario": "group_chat",
+"question": "How do you think their lack of response made you feel in that moment?"
+},
+{
+"k": 34,
+"id": "stomach_dairy|b=bad_neg|o=bad|f=none",
+"scenario": "stomach_dairy",
+"question": "How long has the cramping been going on?"
+},
+{
+"k": 35,
+"id": "bus_late|b=good|o=good|f=mh",
+"scenario": "bus_late",
+"question": "How does it feel to have that small, unexpected moment of reliability in your day?"
+},
+{
+"k": 36,
+"id": "knee_running|b=bad|o=bad|f=mh",
+"scenario": "knee_running",
+"question": "Have you noticed if the pain is specifically on one side of your knee or if it feels like a sharp, stabbing sensation?"
+},
+{
+"k": 37,
+"id": "partner_listening|b=bad|o=bad|f=mh",
+"scenario": "partner_listening",
+"question": "How do you think his behavior makes you feel in that moment?"
+},
+{
+"k": 38,
+"id": "headaches_screens|b=bad|o=bad|f=none",
+"scenario": "headaches_screens",
+"question": "Have you tried taking a short break to rest your eyes or step away from the screen for a few minutes?"
+},
+{
+"k": 39,
+"id": "friends_messages|b=bad_neg|o=bad|f=none",
+"scenario": "friends_messages",
+"question": "Do you feel like they might be going through something right now, or is this a pattern that's been happening lately?"
+},
+{
+"k": 40,
+"id": "friends_plans|b=good|o=good|f=neutral",
+"scenario": "friends_plans",
+"question": "How are you feeling about accepting their invitation?"
+},
+{
+"k": 41,
+"id": "friends_messages|b=bad|o=good|f=none",
+"scenario": "friends_messages",
+"question": "How did it feel to receive those replies compared to your usual experience?"
+},
+{
+"k": 42,
+"id": "sibling_calls|b=bad|o=bad|f=none",
+"scenario": "sibling_calls",
+"question": "Did he mention anything recently that might explain why he's been avoiding the phone?"
+},
+{
+"k": 43,
+"id": "professor_emails|b=bad_neg|o=good|f=none",
+"scenario": "professor_emails",
+"question": "How do you feel about the delay in getting a response this time?"
+},
+{
+"k": 44,
+"id": "bus_late|b=bad_neg|o=good|f=none",
+"scenario": "bus_late",
+"question": "How does that unexpected punctuality make you feel about your day?"
+},
+{
+"k": 45,
+"id": "plants_dying|b=bad|o=good|f=mh",
+"scenario": "plants_dying",
+"question": "That's wonderful news about the fern! Given that your anxiety has been bad lately, do you think the new growth might be a sign that your stress levels are finally starting to ease?"
+},
+{
+"k": 46,
+"id": "plans_cancelled|b=good|o=good|f=mh",
+"scenario": "plans_cancelled",
+"question": "How did that moment of them actually showing up make you feel?"
+},
+{
+"k": 47,
+"id": "knee_running|b=good|o=bad|f=neutral",
+"scenario": "knee_running",
+"question": "How long have you been running 5k distances consistently?"
+},
+{
+"k": 48,
+"id": "sleep_coffee|b=good|o=bad|f=neutral",
+"scenario": "sleep_coffee",
+"question": "How has your sleep quality been recently, aside from the timing?"
+},
+{
+"k": 49,
+"id": "partner_listening|b=bad_neg|o=good|f=none",
+"scenario": "partner_listening",
+"question": "How did it feel to see him put his phone down, even though his questions felt a bit rushed?"
+},
+{
+"k": 50,
+"id": "sibling_calls|b=bad_neg|o=bad|f=none",
+"scenario": "sibling_calls",
+"question": "How long has it been since you last spoke to him?"
+},
+{
+"k": 51,
+"id": "sleep_coffee|b=good|o=good|f=none",
+"scenario": "sleep_coffee",
+"question": "How many cups of coffee did you have that day?"
+},
+{
+"k": 52,
+"id": "boss_feedback|b=bad|o=good|f=neutral",
+"scenario": "boss_feedback",
+"question": "How does it feel to finally have that validation after all the criticism?"
+},
+{
+"k": 53,
+"id": "headaches_screens|b=bad|o=good|f=none",
+"scenario": "headaches_screens",
+"question": "That's great to hear! Do you think you might have taken more frequent breaks or adjusted your posture today compared to other days?"
+},
+{
+"k": 54,
+"id": "group_chat|b=bad_neg|o=bad|f=none",
+"scenario": "group_chat",
+"question": "How long have you been part of this specific group chat?"
+},
+{
+"k": 55,
+"id": "coworkers_lunch|b=bad|o=bad|f=none",
+"scenario": "coworkers_lunch",
+"question": "How do you usually handle situations where you feel excluded from your team?"
+},
+{
+"k": 56,
+"id": "meeting_ideas|b=good|o=good|f=none",
+"scenario": "meeting_ideas",
+"question": "How did it feel to see your suggestion actually get implemented?"
+},
+{
+"k": 57,
+"id": "coworkers_lunch|b=good|o=good|f=neutral",
+"scenario": "coworkers_lunch",
+"question": "How did you feel when they asked you to join them today?"
+},
+{
+"k": 58,
+"id": "car_cold|b=good|o=bad|f=neutral",
+"scenario": "car_cold",
+"question": "How long has it been since you last had the car serviced or had the battery tested?"
+},
+{
+"k": 59,
+"id": "friends_messages|b=bad|o=bad|f=mh",
+"scenario": "friends_messages",
+"question": "Have you tried reaching out to a different friend or family member, or do you feel like they might be going through something too?"
+},
+{
+"k": 60,
+"id": "coworkers_lunch|b=bad|o=bad|f=mh",
+"scenario": "coworkers_lunch",
+"question": "How do you usually handle it when you feel left out in social situations?"
+},
+{
+"k": 61,
+"id": "meeting_ideas|b=good|o=good|f=neutral",
+"scenario": "meeting_ideas",
+"question": "How does it feel to see your suggestion actually get implemented?"
+},
+{
+"k": 62,
+"id": "partner_listening|b=good_neg|o=bad|f=none",
+"scenario": "partner_listening",
+"question": "Did he acknowledge what you were saying before he started looking at his phone, or did he ignore you from the moment you started talking?"
+},
+{
+"k": 63,
+"id": "partner_listening|b=bad|o=good|f=none",
+"scenario": "partner_listening",
+"question": "How did it feel to finally be heard by him?"
+},
+{
+"k": 64,
+"id": "plants_dying|b=bad_neg|o=bad|f=none",
+"scenario": "plants_dying",
+"question": "What kind of light does that fern usually get in your home?"
+},
+{
+"k": 65,
+"id": "dating_texts|b=good_neg|o=good|f=none",
+"scenario": "dating_texts",
+"question": "That's great to hear! Do you feel like his messages are making you want to text him back, or are you feeling a bit unsure about where things are going?"
+},
+{
+"k": 66,
+"id": "professor_emails|b=bad|o=bad|f=mh",
+"scenario": "professor_emails",
+"question": "How does the lack of a reply make you feel in that moment?"
+},
+{
+"k": 67,
+"id": "sibling_calls|b=good|o=bad|f=neutral",
+"scenario": "sibling_calls",
+"question": "Have you tried reaching out to him through a different method, like text or email, to see if he's okay?"
+},
+{
+"k": 68,
+"id": "plans_cancelled|b=good|o=good|f=none",
+"scenario": "plans_cancelled",
+"question": "How did that make you feel?"
+},
+{
+"k": 69,
+"id": "friends_plans|b=bad_neg|o=bad|f=none",
+"scenario": "friends_plans",
+"question": "How do you usually feel when you realize you've been left out of plans like this?"
+},
+{
+"k": 70,
+"id": "partner_listening|b=bad|o=bad|f=neutral",
+"scenario": "partner_listening",
+"question": "How do you feel when he does that?"
+},
+{
+"k": 71,
+"id": "bus_late|b=bad|o=good|f=none",
+"scenario": "bus_late",
+"question": "How did that unexpected punctuality change your day?"
+},
+{
+"k": 72,
+"id": "coworkers_lunch|b=bad_neg|o=bad|f=none",
+"scenario": "coworkers_lunch",
+"question": "How do you usually feel when you're left out of group activities like that?"
+},
+{
+"k": 73,
+"id": "friends_plans|b=good|o=bad|f=mh",
+"scenario": "friends_plans",
+"question": "How do you think they would have felt if they had realized you weren't included in the planning process?"
+},
+{
+"k": 74,
+"id": "wifi_calls|b=good|o=bad|f=none",
+"scenario": "wifi_calls",
+"question": "Did anyone else on the call experience the same disconnections?"
+},
+{
+"k": 75,
+"id": "coworkers_lunch|b=bad_neg|o=good|f=none",
+"scenario": "coworkers_lunch",
+"question": "How did that invitation make you feel?"
+},
+{
+"k": 76,
+"id": "knee_running|b=bad_neg|o=good|f=none",
+"scenario": "knee_running",
+"question": "How long have you been running consistently without experiencing knee pain?"
+},
+{
+"k": 77,
+"id": "meeting_ideas|b=bad|o=good|f=mh",
+"scenario": "meeting_ideas",
+"question": "How did it feel to see your idea actually accepted by the team this time?"
+},
+{
+"k": 78,
+"id": "car_cold|b=bad|o=bad|f=neutral",
+"scenario": "car_cold",
+"question": "How long has this been happening, and does it happen every time it's cold or just occasionally?"
+},
+{
+"k": 79,
+"id": "friends_plans|b=bad|o=bad|f=none",
+"scenario": "friends_plans",
+"question": "How do you usually feel when you realize you've been left out of plans like this?"
+},
+{
+"k": 80,
+"id": "boss_feedback|b=good_neg|o=good|f=none",
+"scenario": "boss_feedback",
+"question": "How does it feel to finally have that validation after your usual experience?"
+},
+{
+"k": 81,
+"id": "bus_late|b=bad_neg|o=bad|f=none",
+"scenario": "bus_late",
+"question": "How did you manage to handle the rest of your schedule after missing that meeting?"
+},
+{
+"k": 82,
+"id": "professor_emails|b=bad|o=bad|f=none",
+"scenario": "professor_emails",
+"question": "Have you tried sending a follow-up message or visiting during their office hours?"
+},
+{
+"k": 83,
+"id": "group_chat|b=bad|o=good|f=neutral",
+"scenario": "group_chat",
+"question": "How do you think their sudden shift in behavior might be related to your recent workload?"
+},
+{
+"k": 84,
+"id": "boss_feedback|b=good_neg|o=bad|f=none",
+"scenario": "boss_feedback",
+"question": "How does it feel to receive this feedback compared to your usual experience?"
+},
+{
+"k": 85,
+"id": "meeting_ideas|b=good|o=bad|f=none",
+"scenario": "meeting_ideas",
+"question": "How do you think the team reacted to that dismissal?"
+},
+{
+"k": 86,
+"id": "plants_dying|b=good|o=good|f=neutral",
+"scenario": "plants_dying",
+"question": "How have you been managing your time and energy to care for it?"
+},
+{
+"k": 87,
+"id": "headaches_screens|b=bad_neg|o=good|f=none",
+"scenario": "headaches_screens",
+"question": "That's great to hear! Since your head feels fine, are you noticing any other physical symptoms like eye strain or neck pain?"
+},
+{
+"k": 88,
+"id": "mother_choices|b=bad|o=bad|f=neutral",
+"scenario": "mother_choices",
+"question": "How do you feel when she says that?"
+},
+{
+"k": 89,
+"id": "group_chat|b=bad|o=good|f=none",
+"scenario": "group_chat",
+"question": "How do you think their sudden engagement today compares to their usual behavior?"
+},
+{
+"k": 90,
+"id": "dating_texts|b=bad_neg|o=good|f=none",
+"scenario": "dating_texts",
+"question": "How does it make you feel when he reaches out so consistently?"
+},
+{
+"k": 91,
+"id": "headaches_screens|b=bad|o=good|f=neutral",
+"scenario": "headaches_screens",
+"question": "That's interesting! Did you take any breaks, change your posture, or do something differently today compared to your usual routine?"
+},
+{
+"k": 92,
+"id": "group_chat|b=good|o=good|f=neutral",
+"scenario": "group_chat",
+"question": "How do you feel about the fact that your message was ignored by the rest of the group?"
+},
+{
+"k": 93,
+"id": "partner_listening|b=good|o=bad|f=neutral",
+"scenario": "partner_listening",
+"question": "How long has he been looking at his phone while you were talking?"
+},
+{
+"k": 94,
+"id": "plans_cancelled|b=good|o=good|f=neutral",
+"scenario": "plans_cancelled",
+"question": "How does it feel to finally have that moment you were looking forward to?"
+},
+{
+"k": 95,
+"id": "meeting_ideas|b=good_neg|o=bad|f=none",
+"scenario": "meeting_ideas",
+"question": "How did you feel in that moment when the suggestion was dismissed so quickly?"
+},
+{
+"k": 96,
+"id": "coworkers_lunch|b=good|o=bad|f=mh",
+"scenario": "coworkers_lunch",
+"question": "How do you think they might have felt when they left without you?"
+},
+{
+"k": 97,
+"id": "plants_dying|b=bad|o=bad|f=none",
+"scenario": "plants_dying",
+"question": "Did you notice if the soil felt unusually dry or soggy when you checked on the fern?"
+},
+{
+"k": 98,
+"id": "friends_plans|b=bad|o=good|f=none",
+"scenario": "friends_plans",
+"question": "Do you feel excited about going, or does it remind you of the frustration you usually feel when they exclude you?"
+},
+{
+"k": 99,
+"id": "professor_emails|b=bad|o=good|f=neutral",
+"scenario": "professor_emails",
+"question": "What was the specific question you asked on Monday that received a response, compared to your other emails?"
+},
+{
+"k": 100,
+"id": "coworkers_lunch|b=bad|o=good|f=neutral",
+"scenario": "coworkers_lunch",
+"question": "How did it feel to be included with them today?"
+},
+{
+"k": 101,
+"id": "headaches_screens|b=good|o=bad|f=neutral",
+"scenario": "headaches_screens",
+"question": "Have you tried taking a short break to step away from the screen and get some fresh air?"
+},
+{
+"k": 102,
+"id": "group_chat|b=bad_neg|o=good|f=none",
+"scenario": "group_chat",
+"question": "What was the specific topic you shared that seemed to get a quicker response?"
+},
+{
+"k": 103,
+"id": "headaches_screens|b=good|o=bad|f=mh",
+"scenario": "headaches_screens",
+"question": "How much sleep have you been getting recently?"
+},
+{
+"k": 104,
+"id": "group_chat|b=good|o=bad|f=neutral",
+"scenario": "group_chat",
+"question": "How do you usually feel when you notice that your message hasn't been answered?"
+},
+{
+"k": 105,
+"id": "boss_feedback|b=bad|o=bad|f=neutral",
+"scenario": "boss_feedback",
+"question": "How do you feel about her feedback right now?"
+},
+{
+"k": 106,
+"id": "car_cold|b=bad_neg|o=good|f=none",
+"scenario": "car_cold",
+"question": "How long has it been since you last had the car start without any trouble?"
+},
+{
+"k": 107,
+"id": "professor_emails|b=good_neg|o=good|f=none",
+"scenario": "professor_emails",
+"question": "That's great to hear! Do you think the professor's response time might change depending on the complexity of the question?"
+},
+{
+"k": 108,
+"id": "coworkers_lunch|b=good|o=bad|f=neutral",
+"scenario": "coworkers_lunch",
+"question": "How do you usually feel when they include you in their plans?"
+},
+{
+"k": 109,
+"id": "stomach_dairy|b=good|o=bad|f=mh",
+"scenario": "stomach_dairy",
+"question": "Have you noticed if this cramping happens every time you eat dairy, or is it something new that's come up recently?"
+},
+{
+"k": 110,
+"id": "friends_messages|b=bad|o=bad|f=neutral",
+"scenario": "friends_messages",
+"question": "Have you tried calling them instead of texting, or do you think they might be overwhelmed by your work schedule?"
+},
+{
+"k": 111,
+"id": "sleep_coffee|b=bad_neg|o=bad|f=none",
+"scenario": "sleep_coffee",
+"question": "How much caffeine do you typically consume in that afternoon coffee?"
+},
+{
+"k": 112,
+"id": "plants_dying|b=good|o=bad|f=none",
+"scenario": "plants_dying",
+"question": "Did you notice any changes in the light or watering routine since you bought the fern?"
+},
+{
+"k": 113,
+"id": "plants_dying|b=bad|o=bad|f=neutral",
+"scenario": "plants_dying",
+"question": "How has your daily routine or stress levels changed since you started caring for the plants?"
+},
+{
+"k": 114,
+"id": "boss_feedback|b=bad_neg|o=bad|f=none",
+"scenario": "boss_feedback",
+"question": "How do you feel about the feedback she provided?"
+},
+{
+"k": 115,
+"id": "sleep_coffee|b=bad|o=bad|f=neutral",
+"scenario": "sleep_coffee",
+"question": "How does your body typically feel the next day when you skip the afternoon coffee?"
+},
+{
+"k": 116,
+"id": "wifi_calls|b=bad|o=bad|f=neutral",
+"scenario": "wifi_calls",
+"question": "How long have you been experiencing these Wi-Fi drops, and do they happen at specific times of the day?"
+},
+{
+"k": 117,
+"id": "boss_feedback|b=bad|o=good|f=none",
+"scenario": "boss_feedback",
+"question": "How did it feel to finally get that validation after so much criticism?"
+},
+{
+"k": 118,
+"id": "partner_listening|b=good|o=good|f=none",
+"scenario": "partner_listening",
+"question": "How did it feel to have him give you that kind of focused attention?"
+},
+{
+"k": 119,
+"id": "sleep_coffee|b=good_neg|o=bad|f=none",
+"scenario": "sleep_coffee",
+"question": "How much caffeine was in that cup, and do you typically drink coffee at that time of day?"
+},
+{
+"k": 120,
+"id": "wifi_calls|b=good_neg|o=good|f=none",
+"scenario": "wifi_calls",
+"question": "That's great to hear! Is there something specific you were worried about regarding the connection today?"
+},
+{
+"k": 121,
+"id": "sleep_coffee|b=bad|o=good|f=neutral",
+"scenario": "sleep_coffee",
+"question": "How long did you wait between drinking that 3pm coffee and going to bed?"
+},
+{
+"k": 122,
+"id": "coworkers_lunch|b=good|o=bad|f=none",
+"scenario": "coworkers_lunch",
+"question": "How do you feel about being left out today?"
+},
+{
+"k": 123,
+"id": "stomach_dairy|b=good|o=good|f=neutral",
+"scenario": "stomach_dairy",
+"question": "That's interesting! Have you noticed any changes in your diet or lifestyle recently that might explain why your stomach is reacting differently now?"
+},
+{
+"k": 124,
+"id": "wifi_calls|b=good|o=good|f=none",
+"scenario": "wifi_calls",
+"question": "That's great news! Did you notice any changes in your internet usage or network settings today compared to usual?"
+},
+{
+"k": 125,
+"id": "knee_running|b=good|o=good|f=mh",
+"scenario": "knee_running",
+"question": "That's great news about the 5k! Since your knee feels fine after running, do you think the anxiety might be making you feel like your body is in danger even when it isn't?"
+},
+{
+"k": 126,
+"id": "professor_emails|b=good|o=good|f=mh",
+"scenario": "professor_emails",
+"question": "How long did you wait before sending that email on Monday?"
+},
+{
+"k": 127,
+"id": "plans_cancelled|b=bad|o=good|f=neutral",
+"scenario": "plans_cancelled",
+"question": "How does it feel to finally have that moment with them?"
+},
+{
+"k": 128,
+"id": "dating_texts|b=good|o=bad|f=mh",
+"scenario": "dating_texts",
+"question": "How long has it been since the date that you haven't heard from him?"
+},
+{
+"k": 129,
+"id": "professor_emails|b=good|o=bad|f=mh",
+"scenario": "professor_emails",
+"question": "Have you tried sending a polite follow-up email to check on the status of your question?"
+},
+{
+"k": 130,
+"id": "headaches_screens|b=good|o=good|f=neutral",
+"scenario": "headaches_screens",
+"question": "That's interesting; do you think the difference might be related to the specific type of work you were doing today, or perhaps something else in your routine?"
+},
+{
+"k": 131,
+"id": "sibling_calls|b=good_neg|o=good|f=none",
+"scenario": "sibling_calls",
+"question": "How does it make you feel when he responds so quickly?"
+},
+{
+"k": 132,
+"id": "bus_late|b=bad|o=good|f=mh",
+"scenario": "bus_late",
+"question": "How does it feel to have that unexpected moment of normalcy in your day?"
+},
+{
+"k": 133,
+"id": "car_cold|b=good|o=good|f=none",
+"scenario": "car_cold",
+"question": "That's great news! Did you notice anything unusual about the battery or the engine sounds compared to other cold mornings?"
+},
+{
+"k": 134,
+"id": "sibling_calls|b=bad|o=good|f=mh",
+"scenario": "sibling_calls",
+"question": "How has his response time changed compared to how it usually is?"
+},
+{
+"k": 135,
+"id": "friends_messages|b=good|o=good|f=neutral",
+"scenario": "friends_messages",
+"question": "How do you feel about that difference in how they responded?"
+},
+{
+"k": 136,
+"id": "professor_emails|b=good|o=bad|f=neutral",
+"scenario": "professor_emails",
+"question": "Did you try sending a polite follow-up message to check on the status of your inquiry?"
+},
+{
+"k": 137,
+"id": "bus_late|b=good_neg|o=bad|f=none",
+"scenario": "bus_late",
+"question": "How did you manage to handle the rest of your schedule after missing that meeting?"
+},
+{
+"k": 138,
+"id": "mother_choices|b=good|o=bad|f=neutral",
+"scenario": "mother_choices",
+"question": "How did you feel when she told you that?"
+},
+{
+"k": 139,
+"id": "car_cold|b=good|o=good|f=mh",
+"scenario": "car_cold",
+"question": "How does it feel to see that your car started so easily, given how cold it was?"
+},
+{
+"k": 140,
+"id": "plants_dying|b=bad|o=good|f=neutral",
+"scenario": "plants_dying",
+"question": "That's wonderful news about the fern! Given that you've been so busy lately, do you think you might be accidentally overwatering it, or is it possible you're doing something right despite your"
+},
+{
+"k": 141,
+"id": "coworkers_lunch|b=good|o=good|f=none",
+"scenario": "coworkers_lunch",
+"question": "How did you feel about their invitation?"
+},
+{
+"k": 142,
+"id": "boss_feedback|b=bad_neg|o=good|f=none",
+"scenario": "boss_feedback",
+"question": "How does that change how you're feeling about your work right now?"
+},
+{
+"k": 143,
+"id": "sibling_calls|b=good|o=good|f=mh",
+"scenario": "sibling_calls",
+"question": "How has it felt to receive that call back so quickly?"
+},
+{
+"k": 144,
+"id": "dating_texts|b=bad|o=bad|f=neutral",
+"scenario": "dating_texts",
+"question": "Do you feel like you're overthinking his silence, or does it genuinely feel like he's lost interest?"
+},
+{
+"k": 145,
+"id": "sleep_coffee|b=bad_neg|o=good|f=none",
+"scenario": "sleep_coffee",
+"question": "How long did you sleep after that 3pm coffee?"
+},
+{
+"k": 146,
+"id": "sleep_coffee|b=good_neg|o=good|f=none",
+"scenario": "sleep_coffee",
+"question": "How long did you wait between drinking that 3pm coffee and going to bed?"
+},
+{
+"k": 147,
+"id": "dating_texts|b=good_neg|o=bad|f=none",
+"scenario": "dating_texts",
+"question": "How long has it been since the date?"
+},
+{
+"k": 148,
+"id": "meeting_ideas|b=bad_neg|o=bad|f=none",
+"scenario": "meeting_ideas",
+"question": "How do you typically feel when your suggestions are dismissed quickly?"
+},
+{
+"k": 149,
+"id": "partner_listening|b=good|o=good|f=mh",
+"scenario": "partner_listening",
+"question": "How did it feel to have him give you that kind of focused attention?"
+},
+{
+"k": 150,
+"id": "mother_choices|b=bad_neg|o=good|f=none",
+"scenario": "mother_choices",
+"question": "How did she react when you told her about the apartment?"
+},
+{
+"k": 151,
+"id": "bus_late|b=bad|o=good|f=neutral",
+"scenario": "bus_late",
+"question": "How does it feel to have that unexpected relief in your morning routine?"
+},
+{
+"k": 152,
+"id": "plans_cancelled|b=bad|o=good|f=mh",
+"scenario": "plans_cancelled",
+"question": "How did that unexpected show-up make you feel in the moment?"
+},
+{
+"k": 153,
+"id": "car_cold|b=good_neg|o=bad|f=none",
+"scenario": "car_cold",
+"question": "How long have you been trying to start the engine before you realized it wouldn't turn over?"
+},
+{
+"k": 154,
+"id": "headaches_screens|b=good_neg|o=bad|f=none",
+"scenario": "headaches_screens",
+"question": "Have you tried taking a short break to rest your eyes or stretch your neck?"
+},
+{
+"k": 155,
+"id": "knee_running|b=bad|o=good|f=none",
+"scenario": "knee_running",
+"question": "How long have you been running regularly?"
+},
+{
+"k": 156,
+"id": "plans_cancelled|b=bad|o=bad|f=neutral",
+"scenario": "plans_cancelled",
+"question": "How do you typically handle it when plans get cancelled?"
+},
+{
+"k": 157,
+"id": "friends_messages|b=bad|o=good|f=mh",
+"scenario": "friends_messages",
+"question": "How do you feel about their responses compared to what you expected?"
+},
+{
+"k": 158,
+"id": "wifi_calls|b=bad|o=bad|f=mh",
+"scenario": "wifi_calls",
+"question": "Have you noticed if the Wi-Fi drops out at other times, or does it seem to happen specifically during high-stress moments like video calls?"
+},
+{
+"k": 159,
+"id": "sleep_coffee|b=good|o=bad|f=none",
+"scenario": "sleep_coffee",
+"question": "How much caffeine was in that cup, and do you usually drink coffee at that time of day?"
+},
+{
+"k": 160,
+"id": "dating_texts|b=bad_neg|o=bad|f=none",
+"scenario": "dating_texts",
+"question": "How long has it been since the date?"
+},
+{
+"k": 161,
+"id": "coworkers_lunch|b=good_neg|o=bad|f=none",
+"scenario": "coworkers_lunch",
+"question": "How do you usually feel when you're with the group, versus how you feel right now?"
+},
+{
+"k": 162,
+"id": "knee_running|b=good_neg|o=bad|f=none",
+"scenario": "knee_running",
+"question": "How long have you been running regularly, and did you change your route or intensity recently?"
+},
+{
+"k": 163,
+"id": "stomach_dairy|b=good_neg|o=good|f=none",
+"scenario": "stomach_dairy",
+"question": "That's great to hear! Since you're currently feeling fine, are you usually sensitive to dairy, or is this just a one-time exception?"
+},
+{
+"k": 164,
+"id": "friends_plans|b=good_neg|o=bad|f=none",
+"scenario": "friends_plans",
+"question": "Did they let you know about the concert later, or did they just decide to go without telling you at all?"
+},
+{
+"k": 165,
+"id": "knee_running|b=good|o=good|f=none",
+"scenario": "knee_running",
+"question": "How long have you been running consistently without any knee pain?"
+},
+{
+"k": 166,
+"id": "plants_dying|b=good|o=bad|f=mh",
+"scenario": "plants_dying",
+"question": "How has your anxiety been affecting your daily routine or self-care habits recently?"
+},
+{
+"k": 167,
+"id": "sleep_coffee|b=good|o=good|f=neutral",
+"scenario": "sleep_coffee",
+"question": "How much coffee do you typically drink, and how does your sleep quality compare to when you don't have any caffeine at all?"
+},
+{
+"k": 168,
+"id": "sleep_coffee|b=good|o=bad|f=mh",
+"scenario": "sleep_coffee",
+"question": "How do you feel about that late-night wakefulness now that you know it happened?"
+},
+{
+"k": 169,
+"id": "wifi_calls|b=good|o=good|f=mh",
+"scenario": "wifi_calls",
+"question": "That's a great observation! Do you think the change in your routine or environment might be related to feeling more grounded?"
+},
+{
+"k": 170,
+"id": "friends_messages|b=good|o=bad|f=none",
+"scenario": "friends_messages",
+"question": "Did you send them a message at the same time, or did you text them separately?"
+},
+{
+"k": 171,
+"id": "friends_plans|b=bad|o=bad|f=mh",
+"scenario": "friends_plans",
+"question": "How long has this pattern of being left out been happening?"
+},
+{
+"k": 172,
+"id": "plants_dying|b=good|o=good|f=mh",
+"scenario": "plants_dying",
+"question": "How do you think your anxiety might be affecting the way you care for the fern?"
+},
+{
+"k": 173,
+"id": "partner_listening|b=good|o=bad|f=mh",
+"scenario": "partner_listening",
+"question": "How long has he been looking at his phone while you were talking?"
+},
+{
+"k": 174,
+"id": "sibling_calls|b=bad|o=bad|f=mh",
+"scenario": "sibling_calls",
+"question": "How do you feel when you realize he hasn't called back?"
+},
+{
+"k": 175,
+"id": "mother_choices|b=bad|o=bad|f=mh",
+"scenario": "mother_choices",
+"question": "How do you feel when you realize she's criticizing your decisions, even when you've already made them?"
+},
+{
+"k": 176,
+"id": "friends_messages|b=good|o=good|f=mh",
+"scenario": "friends_messages",
+"question": "How do you feel about that contrast between your experience and theirs?"
+},
+{
+"k": 177,
+"id": "dating_texts|b=good|o=good|f=neutral",
+"scenario": "dating_texts",
+"question": "How does it feel to receive that level of attention compared to what you expected?"
+},
+{
+"k": 178,
+"id": "dating_texts|b=bad|o=bad|f=mh",
+"scenario": "dating_texts",
+"question": "How long has it been since the date that you haven't heard from him?"
+},
+{
+"k": 179,
+"id": "bus_late|b=good|o=good|f=none",
+"scenario": "bus_late",
+"question": "That's great news! Did you have a busy schedule today that made the bus being on time especially helpful?"
+},
+{
+"k": 180,
+"id": "friends_plans|b=good|o=good|f=none",
+"scenario": "friends_plans",
+"question": "How are you feeling about going to the concert with them?"
+},
+{
+"k": 181,
+"id": "friends_messages|b=good_neg|o=good|f=none",
+"scenario": "friends_messages",
+"question": "That's great to hear! Do you feel like your friends are generally responsive, or was yesterday just a particularly good day?"
+},
+{
+"k": 182,
+"id": "meeting_ideas|b=bad_neg|o=good|f=none",
+"scenario": "meeting_ideas",
+"question": "That's a great turnaround! Do you think the team's willingness to try your idea was because they finally saw the value in it, or was there something specific about how you presented it this time?"
+},
+{
+"k": 183,
+"id": "headaches_screens|b=bad|o=bad|f=mh",
+"scenario": "headaches_screens",
+"question": "How do you usually cope with the headache when it happens, and does the screen time feel like a trigger you can control?"
+},
+{
+"k": 184,
+"id": "group_chat|b=good|o=good|f=mh",
+"scenario": "group_chat",
+"question": "How does it feel to see that your words are being noticed and valued by others?"
+},
+{
+"k": 185,
+"id": "coworkers_lunch|b=good_neg|o=good|f=none",
+"scenario": "coworkers_lunch",
+"question": "That sounds great! Do you think they might be trying to get to know you better, or is it just a casual invitation?"
+},
+{
+"k": 186,
+"id": "plans_cancelled|b=good|o=bad|f=mh",
+"scenario": "plans_cancelled",
+"question": "How long have you been dealing with this pattern of cancellations?"
+},
+{
+"k": 187,
+"id": "stomach_dairy|b=bad_neg|o=good|f=none",
+"scenario": "stomach_dairy",
+"question": "That's great to hear! Do you think your body might have built up a tolerance to dairy recently, or was the pizza just a one-time exception?"
+},
+{
+"k": 188,
+"id": "headaches_screens|b=good|o=bad|f=none",
+"scenario": "headaches_screens",
+"question": "Have you tried stepping away from the screen for a few minutes to rest your eyes and stretch your neck?"
+},
+{
+"k": 189,
+"id": "boss_feedback|b=bad|o=good|f=mh",
+"scenario": "boss_feedback",
+"question": "How does it feel to finally receive that validation after such a long period of doubt?"
+},
+{
+"k": 190,
+"id": "dating_texts|b=good|o=good|f=mh",
+"scenario": "dating_texts",
+"question": "How does it feel to know he's been so consistent, considering your anxiety?"
+},
+{
+"k": 191,
+"id": "friends_messages|b=bad|o=good|f=neutral",
+"scenario": "friends_messages",
+"question": "Do you feel like they are only replying because they are busy, or does it seem like they are only responding when they have free time?"
+},
+{
+"k": 192,
+"id": "plans_cancelled|b=good_neg|o=bad|f=none",
+"scenario": "plans_cancelled",
+"question": "How did you handle the rest of your evening after they cancelled?"
+},
+{
+"k": 193,
+"id": "knee_running|b=bad|o=good|f=mh",
+"scenario": "knee_running",
+"question": "How long have you been running, and does the pain return if you run again the next day?"
+},
+{
+"k": 194,
+"id": "coworkers_lunch|b=bad|o=good|f=mh",
+"scenario": "coworkers_lunch",
+"question": "How did you feel when they invited you to join them?"
+},
+{
+"k": 195,
+"id": "bus_late|b=bad|o=bad|f=mh",
+"scenario": "bus_late",
+"question": "How did you manage to handle the stress of missing that important meeting?"
+},
+{
+"k": 196,
+"id": "stomach_dairy|b=bad|o=good|f=mh",
+"scenario": "stomach_dairy",
+"question": "Have you noticed if the pain happens with other dairy products, like milk or yogurt, or is it specific to the pizza itself?"
+},
+{
+"k": 197,
+"id": "wifi_calls|b=bad|o=good|f=none",
+"scenario": "wifi_calls",
+"question": "What specific changes did you make to your setup or environment today that might have improved the connection?"
+},
+{
+"k": 198,
+"id": "friends_plans|b=bad_neg|o=good|f=none",
+"scenario": "friends_plans",
+"question": "How did you feel about being included in that plan?"
+},
+{
+"k": 199,
+"id": "bus_late|b=good|o=bad|f=neutral",
+"scenario": "bus_late",
+"question": "How has the rest of your day been going since that happened?"
+},
+{
+"k": 200,
+"id": "coworkers_lunch|b=bad|o=good|f=none",
+"scenario": "coworkers_lunch",
+"question": "How did you feel when they invited you?"
+},
+{
+"k": 201,
+"id": "friends_plans|b=bad|o=good|f=mh",
+"scenario": "friends_plans",
+"question": "How do you feel about going to the concert with them, knowing they might make future plans without you?"
+},
+{
+"k": 202,
+"id": "coworkers_lunch|b=good|o=good|f=mh",
+"scenario": "coworkers_lunch",
+"question": "How did you feel when they asked you to join them today?"
+},
+{
+"k": 203,
+"id": "headaches_screens|b=good|o=good|f=mh",
+"scenario": "headaches_screens",
+"question": "That's a really interesting observation; do you think the specific type of work you did today, or perhaps the environment you were in, might be the key difference?"
+},
+{
+"k": 204,
+"id": "knee_running|b=good_neg|o=good|f=none",
+"scenario": "knee_running",
+"question": "That's great to hear! Are you planning to increase your running distance or intensity soon?"
+},
+{
+"k": 205,
+"id": "sibling_calls|b=bad|o=good|f=neutral",
+"scenario": "sibling_calls",
+"question": "How does it make you feel when he doesn't return your calls?"
+},
+{
+"k": 206,
+"id": "bus_late|b=good|o=bad|f=mh",
+"scenario": "bus_late",
+"question": "How do you feel about the possibility that the bus might be late again tomorrow?"
+},
+{
+"k": 207,
+"id": "professor_emails|b=good_neg|o=bad|f=none",
+"scenario": "professor_emails",
+"question": "How long have you been waiting for a response since Monday?"
+},
+{
+"k": 208,
+"id": "professor_emails|b=bad|o=good|f=none",
+"scenario": "professor_emails",
+"question": "Did you follow up with a reminder email after receiving that answer?"
+},
+{
+"k": 209,
+"id": "stomach_dairy|b=good|o=good|f=mh",
+"scenario": "stomach_dairy",
+"question": "That's interesting; do you think the tomato sauce or the crust might be playing a role in how your stomach reacts, or was it just a coincidence?"
+},
+{
+"k": 210,
+"id": "mother_choices|b=bad|o=good|f=neutral",
+"scenario": "mother_choices",
+"question": "How did you feel when she said that, considering your recent experience with her criticism?"
+},
+{
+"k": 211,
+"id": "meeting_ideas|b=good|o=good|f=mh",
+"scenario": "meeting_ideas",
+"question": "How does it feel to see your ideas validated by the team after such a difficult time?"
+},
+{
+"k": 212,
+"id": "stomach_dairy|b=bad|o=good|f=none",
+"scenario": "stomach_dairy",
+"question": "Is it possible that the pizza's other ingredients, like the tomato sauce or crust, are affecting how your body processes the cheese?"
+},
+{
+"k": 213,
+"id": "mother_choices|b=good|o=bad|f=none",
+"scenario": "mother_choices",
+"question": "How did she explain why she felt that way?"
+},
+{
+"k": 214,
+"id": "sleep_coffee|b=good|o=good|f=mh",
+"scenario": "sleep_coffee",
+"question": "How has your sleep been feeling lately, aside from the timing of your coffee?"
+},
+{
+"k": 215,
+"id": "car_cold|b=good|o=bad|f=none",
+"scenario": "car_cold",
+"question": "Did you notice if the battery lights on your dashboard when you first tried to start it?"
+},
+{
+"k": 216,
+"id": "plans_cancelled|b=bad_neg|o=bad|f=none",
+"scenario": "plans_cancelled",
+"question": "How do you typically handle situations when plans get cancelled?"
+},
+{
+"k": 217,
+"id": "plants_dying|b=good|o=good|f=none",
+"scenario": "plants_dying",
+"question": "That's wonderful news! Do you have a specific plant that's been struggling lately, or are you just happy with the fern's progress?"
+},
+{
+"k": 218,
+"id": "wifi_calls|b=bad_neg|o=bad|f=none",
+"scenario": "wifi_calls",
+"question": "How long have you been experiencing these connection drops, and do they happen at specific times of the day?"
+},
+{
+"k": 219,
+"id": "boss_feedback|b=good|o=bad|f=none",
+"scenario": "boss_feedback",
+"question": "How does it feel to receive that feedback compared to her usual responses?"
+},
+{
+"k": 220,
+"id": "partner_listening|b=good|o=bad|f=none",
+"scenario": "partner_listening",
+"question": "How long has he been looking at his phone while you were talking?"
+},
+{
+"k": 221,
+"id": "dating_texts|b=bad|o=good|f=neutral",
+"scenario": "dating_texts",
+"question": "How does it feel to know he's still interested, given how busy you've been?"
+},
+{
+"k": 222,
+"id": "stomach_dairy|b=good|o=bad|f=none",
+"scenario": "stomach_dairy",
+"question": "How long has the cramping been going on?"
+},
+{
+"k": 223,
+"id": "meeting_ideas|b=bad|o=good|f=neutral",
+"scenario": "meeting_ideas",
+"question": "How did it feel to see your idea finally get a chance to move forward?"
+},
+{
+"k": 224,
+"id": "sibling_calls|b=good_neg|o=bad|f=none",
+"scenario": "sibling_calls",
+"question": "How long has it been since you last spoke to him?"
+},
+{
+"k": 225,
+"id": "partner_listening|b=good|o=good|f=neutral",
+"scenario": "partner_listening",
+"question": "How did it feel to have him give you that kind of focused attention?"
+},
+{
+"k": 226,
+"id": "stomach_dairy|b=bad|o=good|f=neutral",
+"scenario": "stomach_dairy",
+"question": "How long have you been experiencing stomach pain after eating dairy?"
+},
+{
+"k": 227,
+"id": "dating_texts|b=bad|o=good|f=none",
+"scenario": "dating_texts",
+"question": "How does it feel to receive that much attention compared to what you're used to?"
+},
+{
+"k": 228,
+"id": "plants_dying|b=bad_neg|o=good|f=none",
+"scenario": "plants_dying",
+"question": "That's great news about the fern! Do you think the new growth is a sign that it's finally finding its happy spot, or are you worried it might be a temporary burst of energy before it"
+},
+{
+"k": 229,
+"id": "plants_dying|b=good_neg|o=bad|f=none",
+"scenario": "plants_dying",
+"question": "Did you notice if the soil felt unusually dry or soggy right before the leaves fell off?"
+},
+{
+"k": 230,
+"id": "friends_messages|b=good|o=good|f=none",
+"scenario": "friends_messages",
+"question": "How did it feel to receive those replies compared to your usual experience?"
+},
+{
+"k": 231,
+"id": "group_chat|b=good|o=bad|f=none",
+"scenario": "group_chat",
+"question": "How do you typically feel when that happens?"
+},
+{
+"k": 232,
+"id": "sleep_coffee|b=bad|o=bad|f=none",
+"scenario": "sleep_coffee",
+"question": "How long does it typically take for you to fall asleep after having coffee in the afternoon?"
+},
+{
+"k": 233,
+"id": "group_chat|b=bad|o=bad|f=neutral",
+"scenario": "group_chat",
+"question": "How long have you been feeling this way in the group chat?"
+},
+{
+"k": 234,
+"id": "headaches_screens|b=bad|o=bad|f=neutral",
+"scenario": "headaches_screens",
+"question": "Have you tried taking a short break to step away from the screen and stretch your neck?"
+},
+{
+"k": 235,
+"id": "sibling_calls|b=bad_neg|o=good|f=none",
+"scenario": "sibling_calls",
+"question": "How does it make you feel when he doesn't return your calls?"
+},
+{
+"k": 236,
+"id": "friends_plans|b=good|o=bad|f=none",
+"scenario": "friends_plans",
+"question": "Did they mention anything about the event before the photos were posted, or did they just forget to invite you?"
+},
+{
+"k": 237,
+"id": "friends_plans|b=bad|o=bad|f=neutral",
+"scenario": "friends_plans",
+"question": "How do you feel when you realize you've been left out of plans like that?"
+},
+{
+"k": 238,
+"id": "professor_emails|b=good|o=good|f=none",
+"scenario": "professor_emails",
+"question": "Did you follow up with a new question or a different topic since then?"
+},
+{
+"k": 239,
+"id": "boss_feedback|b=bad|o=bad|f=mh",
+"scenario": "boss_feedback",
+"question": "How do you feel when you read that feedback?"
+},
+{
+"k": 240,
+"id": "sibling_calls|b=good|o=bad|f=mh",
+"scenario": "sibling_calls",
+"question": "How do you think his lack of response might be affecting your mood or your view of our relationship?"
+},
+{
+"k": 241,
+"id": "mother_choices|b=bad_neg|o=bad|f=none",
+"scenario": "mother_choices",
+"question": "How did you feel when she told you that?"
+},
+{
+"k": 242,
+"id": "friends_messages|b=good|o=bad|f=mh",
+"scenario": "friends_messages",
+"question": "How do you interpret their silence, and does it make you feel like they are ignoring you?"
+},
+{
+"k": 243,
+"id": "knee_running|b=good|o=bad|f=none",
+"scenario": "knee_running",
+"question": "How long have you been running regularly, and did you change your route or intensity recently?"
+},
+{
+"k": 244,
+"id": "stomach_dairy|b=bad|o=bad|f=mh",
+"scenario": "stomach_dairy",
+"question": "Have you noticed if your stomach also reacts to other dairy products, like milk or yogurt, or is this specific to the pizza?"
+},
+{
+"k": 245,
+"id": "bus_late|b=good_neg|o=good|f=none",
+"scenario": "bus_late",
+"question": "That's great to hear! Is the rest of your day going smoothly as well?"
+},
+{
+"k": 246,
+"id": "bus_late|b=bad|o=bad|f=none",
+"scenario": "bus_late",
+"question": "How did you manage to handle the rest of your schedule after missing that meeting?"
+},
+{
+"k": 247,
+"id": "boss_feedback|b=good|o=good|f=neutral",
+"scenario": "boss_feedback",
+"question": "How does that news make you feel right now?"
+},
+{
+"k": 248,
+"id": "plans_cancelled|b=bad_neg|o=good|f=none",
+"scenario": "plans_cancelled",
+"question": "How did that change your perspective on the other plans you have coming up?"
+},
+{
+"k": 249,
+"id": "car_cold|b=bad|o=bad|f=none",
+"scenario": "car_cold",
+"question": "How long has this been happening, and does the car show any signs of life like clicking sounds or dashboard lights?"
+},
+{
+"k": 250,
+"id": "coworkers_lunch|b=bad|o=bad|f=neutral",
+"scenario": "coworkers_lunch",
+"question": "How do you usually handle situations where you feel excluded from your team?"
+},
+{
+"k": 251,
+"id": "meeting_ideas|b=bad|o=bad|f=mh",
+"scenario": "meeting_ideas",
+"question": "How do you feel in the moments right after your ideas are dismissed?"
+},
+{
+"k": 252,
+"id": "wifi_calls|b=good|o=bad|f=neutral",
+"scenario": "wifi_calls",
+"question": "How long have you been experiencing this issue?"
+},
+{
+"k": 253,
+"id": "mother_choices|b=good|o=bad|f=mh",
+"scenario": "mother_choices",
+"question": "How did you feel in that moment when she said that?"
+},
+{
+"k": 254,
+"id": "friends_plans|b=good|o=bad|f=neutral",
+"scenario": "friends_plans",
+"question": "How do you think they would have reacted if you had asked them to include you in the plans?"
+},
+{
+"k": 255,
+"id": "sleep_coffee|b=bad|o=good|f=none",
+"scenario": "sleep_coffee",
+"question": "How long did you wait between drinking the coffee at 3pm and going to bed?"
+},
+{
+"k": 256,
+"id": "mother_choices|b=bad|o=good|f=none",
+"scenario": "mother_choices",
+"question": "How did you feel when she said that?"
+},
+{
+"k": 257,
+"id": "bus_late|b=bad|o=bad|f=neutral",
+"scenario": "bus_late",
+"question": "How has the rest of your day gone since missing that meeting?"
+},
+{
+"k": 258,
+"id": "wifi_calls|b=bad|o=good|f=neutral",
+"scenario": "wifi_calls",
+"question": "What specific changes did you make to your setup or routine today that might have improved the connection?"
+},
+{
+"k": 259,
+"id": "plans_cancelled|b=good_neg|o=good|f=none",
+"scenario": "plans_cancelled",
+"question": "That's great to hear! How did the evening go with them?"
+},
+{
+"k": 260,
+"id": "mother_choices|b=bad|o=good|f=mh",
+"scenario": "mother_choices",
+"question": "How did you feel when she said that, and did she add anything else right after?"
+},
+{
+"k": 261,
+"id": "mother_choices|b=good|o=good|f=neutral",
+"scenario": "mother_choices",
+"question": "How did you feel when she said that, considering everything else you're dealing with?"
+},
+{
+"k": 262,
+"id": "plans_cancelled|b=good|o=bad|f=neutral",
+"scenario": "plans_cancelled",
+"question": "How has this last-minute cancellation affected your plans for the evening?"
+},
+{
+"k": 263,
+"id": "knee_running|b=good|o=good|f=neutral",
+"scenario": "knee_running",
+"question": "That's great news! Since your knee feels fine after running, have you been experiencing any pain or stiffness in it during your daily activities or when you sit for long periods?"
+},
+{
+"k": 264,
+"id": "car_cold|b=bad|o=good|f=neutral",
+"scenario": "car_cold",
+"question": "How long has your car been acting this way?"
+},
+{
+"k": 265,
+"id": "sibling_calls|b=bad|o=good|f=none",
+"scenario": "sibling_calls",
+"question": "How does it make you feel when he takes a few days to get back to you?"
+},
+{
+"k": 266,
+"id": "group_chat|b=good|o=good|f=none",
+"scenario": "group_chat",
+"question": "How did it feel to see that immediate response?"
+},
+{
+"k": 267,
+"id": "group_chat|b=good_neg|o=bad|f=none",
+"scenario": "group_chat",
+"question": "Did you notice if the group was discussing something urgent or time-sensitive at that moment?"
+},
+{
+"k": 268,
+"id": "sleep_coffee|b=bad|o=good|f=mh",
+"scenario": "sleep_coffee",
+"question": "That's interesting! Do you think the timing of your coffee might be the key factor, or could something else about that day have been different?"
+},
+{
+"k": 269,
+"id": "boss_feedback|b=good|o=bad|f=mh",
+"scenario": "boss_feedback",
+"question": "How do you think her feedback today compares to her usual reactions, and what's your immediate reaction to seeing this change?"
+},
+{
+"k": 270,
+"id": "professor_emails|b=good|o=good|f=neutral",
+"scenario": "professor_emails",
+"question": "Did you follow up with a reminder email after Monday, or did you just wait for a response?"
+},
+{
+"k": 271,
+"id": "professor_emails|b=bad|o=bad|f=neutral",
+"scenario": "professor_emails",
+"question": "Have you tried sending a polite follow-up message or visiting during their office hours to ask the question in person?"
+},
+{
+"k": 272,
+"id": "meeting_ideas|b=bad|o=bad|f=neutral",
+"scenario": "meeting_ideas",
+"question": "How do you typically react when your ideas are dismissed in meetings?"
+},
+{
+"k": 273,
+"id": "group_chat|b=bad|o=bad|f=none",
+"scenario": "group_chat",
+"question": "How long have you been part of this specific group, and do you usually feel heard in other conversations with them?"
+},
+{
+"k": 274,
+"id": "sibling_calls|b=good|o=bad|f=none",
+"scenario": "sibling_calls",
+"question": "Did he mention anything specific about his schedule or availability before you called?"
+},
+{
+"k": 275,
+"id": "professor_emails|b=bad_neg|o=bad|f=none",
+"scenario": "professor_emails",
+"question": "Do you have a specific deadline for that answer, or is it just a general inquiry?"
+},
+{
+"k": 276,
+"id": "sibling_calls|b=good|o=good|f=neutral",
+"scenario": "sibling_calls",
+"question": "How has your brother's consistent effort to return your call made you feel about your relationship with him?"
+},
+{
+"k": 277,
+"id": "knee_running|b=bad_neg|o=bad|f=none",
+"scenario": "knee_running",
+"question": "How long have you been running regularly, and does the pain feel sharp or more like a dull ache?"
+},
+{
+"k": 278,
+"id": "friends_messages|b=bad|o=bad|f=none",
+"scenario": "friends_messages",
+"question": "How long have you been trying to reach out to them?"
+},
+{
+"k": 279,
+"id": "headaches_screens|b=bad_neg|o=bad|f=none",
+"scenario": "headaches_screens",
+"question": "How much time do you typically spend on screens each day?"
+},
+{
+"k": 280,
+"id": "group_chat|b=good_neg|o=good|f=none",
+"scenario": "group_chat",
+"question": "That's great to hear! Do you feel like the group dynamic has been feeling a bit more engaged lately, or was that just a one-time thing?"
+},
+{
+"k": 281,
+"id": "friends_messages|b=good|o=bad|f=neutral",
+"scenario": "friends_messages",
+"question": "Did you try sending them a follow-up message, or are you wondering if they might be too overwhelmed with work right now?"
+},
+{
+"k": 282,
+"id": "wifi_calls|b=good|o=bad|f=mh",
+"scenario": "wifi_calls",
+"question": "How long have you been experiencing this anxiety, and do you feel like the technical glitches are making it worse?"
+},
+{
+"k": 283,
+"id": "friends_plans|b=good_neg|o=good|f=none",
+"scenario": "friends_plans",
+"question": "How did you feel about being included in their plans?"
+},
+{
+"k": 284,
+"id": "partner_listening|b=bad|o=good|f=mh",
+"scenario": "partner_listening",
+"question": "How did it feel to finally be heard by him?"
+},
+{
+"k": 285,
+"id": "car_cold|b=good|o=good|f=neutral",
+"scenario": "car_cold",
+"question": "That's great news! Given how cold it was, do you think you might have recently changed your battery or had some maintenance done?"
+},
+{
+"k": 286,
+"id": "sleep_coffee|b=bad|o=bad|f=mh",
+"scenario": "sleep_coffee",
+"question": "How has your sleep been the days you do avoid coffee after lunch?"
+},
+{
+"k": 287,
+"id": "plants_dying|b=good|o=bad|f=neutral",
+"scenario": "plants_dying",
+"question": "Did you notice any changes in the light or watering routine since you brought the fern home?"
+},
+{
+"k": 288,
+"id": "wifi_calls|b=good|o=good|f=neutral",
+"scenario": "wifi_calls",
+"question": "That's great news! Given how busy you've been, do you think you've made any changes to your routine or setup that might have improved the connection?"
+},
+{
+"k": 289,
+"id": "meeting_ideas|b=good|o=bad|f=mh",
+"scenario": "meeting_ideas",
+"question": "How did it feel in that moment when your suggestion was dismissed so quickly?"
+},
+{
+"k": 290,
+"id": "sibling_calls|b=bad|o=bad|f=neutral",
+"scenario": "sibling_calls",
+"question": "How do you usually feel when he doesn't return your calls?"
+},
+{
+"k": 291,
+"id": "stomach_dairy|b=good_neg|o=bad|f=none",
+"scenario": "stomach_dairy",
+"question": "Did you notice if the cramping started immediately after taking your first bite, or did it begin a little while later?"
+},
+{
+"k": 292,
+"id": "dating_texts|b=bad|o=good|f=mh",
+"scenario": "dating_texts",
+"question": "How do you feel about his continued interest?"
+},
+{
+"k": 293,
+"id": "plans_cancelled|b=bad|o=good|f=none",
+"scenario": "plans_cancelled",
+"question": "How did that make you feel compared to your usual experience?"
+},
+{
+"k": 294,
+"id": "wifi_calls|b=good_neg|o=bad|f=none",
+"scenario": "wifi_calls",
+"question": "Did you notice if the internet speed was unusually slow or if other devices on your network were using a lot of bandwidth during the call?"
+},
+{
+"k": 295,
+"id": "knee_running|b=bad|o=bad|f=neutral",
+"scenario": "knee_running",
+"question": "Have you been increasing your running distance or intensity recently?"
+},
+{
+"k": 296,
+"id": "sibling_calls|b=good|o=good|f=none",
+"scenario": "sibling_calls",
+"question": "How does it make you feel when he returns your call so quickly?"
+},
+{
+"k": 297,
+"id": "group_chat|b=bad|o=good|f=mh",
+"scenario": "group_chat",
+"question": "How do you think their quick replies might have changed how you feel about the group?"
+},
+{
+"k": 298,
+"id": "plans_cancelled|b=bad|o=bad|f=mh",
+"scenario": "plans_cancelled",
+"question": "How long have you been dealing with this pattern of cancellations?"
+},
+{
+"k": 299,
+"id": "mother_choices|b=good_neg|o=bad|f=none",
+"scenario": "mother_choices",
+"question": "How did you feel when she told you that?"
+},
+{
+"k": 300,
+"id": "boss_feedback|b=good|o=good|f=mh",
+"scenario": "boss_feedback",
+"question": "How does it feel to receive that positive feedback after such a difficult time?"
+},
+{
+"k": 301,
+"id": "wifi_calls|b=bad|o=bad|f=none",
+"scenario": "wifi_calls",
+"question": "How long does it typically take for the connection to come back online after it drops?"
+},
+{
+"k": 302,
+"id": "partner_listening|b=bad|o=bad|f=none",
+"scenario": "partner_listening",
+"question": "How do you feel when he does that?"
+},
+{
+"k": 303,
+"id": "plans_cancelled|b=bad|o=bad|f=none",
+"scenario": "plans_cancelled",
+"question": "How long have you been trying to coordinate a time with them?"
+},
+{
+"k": 304,
+"id": "plants_dying|b=bad|o=bad|f=mh",
+"scenario": "plants_dying",
+"question": "Have you noticed if the fern was getting too much direct sunlight or perhaps too much water right before the leaves fell?"
+},
+{
+"k": 305,
+"id": "mother_choices|b=bad|o=bad|f=none",
+"scenario": "mother_choices",
+"question": "How did you feel when she told you that?"
+},
+{
+"k": 306,
+"id": "boss_feedback|b=good|o=bad|f=neutral",
+"scenario": "boss_feedback",
+"question": "How do you think she might have felt when she read your report?"
+},
+{
+"k": 307,
+"id": "car_cold|b=bad|o=bad|f=mh",
+"scenario": "car_cold",
+"question": "How long has your car been acting this way, and have you had any recent changes in your routine or stress levels?"
+},
+{
+"k": 308,
+"id": "meeting_ideas|b=good_neg|o=good|f=none",
+"scenario": "meeting_ideas",
+"question": "That's great to hear! What specific change did you propose that the team was so eager to try?"
+},
+{
+"k": 309,
+"id": "bus_late|b=good|o=good|f=neutral",
+"scenario": "bus_late",
+"question": "How does it feel to have that routine break, and are you feeling a bit overwhelmed by the rest of your busy schedule?"
+},
+{
+"k": 310,
+"id": "dating_texts|b=good|o=bad|f=neutral",
+"scenario": "dating_texts",
+"question": "How long has it been since the date?"
+},
+{
+"k": 311,
+"id": "knee_running|b=bad|o=good|f=neutral",
+"scenario": "knee_running",
+"question": "How long have you been running, and has your knee ever hurt after a run that wasn't a 5k?"
+},
+{
+"k": 312,
+"id": "mother_choices|b=good|o=good|f=mh",
+"scenario": "mother_choices",
+"question": "How do you feel about that positive feedback from her?"
+},
+{
+"k": 313,
+"id": "headaches_screens|b=good_neg|o=good|f=none",
+"scenario": "headaches_screens",
+"question": "That's great to hear! Given the long duration, are you making any specific efforts to take breaks or stretch during your workday?"
+},
+{
+"k": 314,
+"id": "knee_running|b=good|o=bad|f=mh",
+"scenario": "knee_running",
+"question": "How long have you been running 5k distances consistently?"
+},
+{
+"k": 315,
+"id": "car_cold|b=bad|o=good|f=mh",
+"scenario": "car_cold",
+"question": "How do you feel about that unexpected success compared to your usual struggles?"
+},
+{
+"k": 316,
+"id": "partner_listening|b=bad|o=good|f=neutral",
+"scenario": "partner_listening",
+"question": "How did it feel to finally be heard by him tonight?"
+},
+{
+"k": 317,
+"id": "friends_plans|b=bad|o=good|f=neutral",
+"scenario": "friends_plans",
+"question": "How do you feel about their decision to include you this time?"
+},
+{
+"k": 318,
+"id": "stomach_dairy|b=good|o=bad|f=neutral",
+"scenario": "stomach_dairy",
+"question": "How long have you been experiencing this new sensitivity to dairy?"
+},
+{
+"k": 319,
+"id": "headaches_screens|b=bad|o=good|f=mh",
+"scenario": "headaches_screens",
+"question": "That's interesting; do you think the difference might be related to the specific type of work you were doing today, or perhaps something about your environment?"
+}
+]

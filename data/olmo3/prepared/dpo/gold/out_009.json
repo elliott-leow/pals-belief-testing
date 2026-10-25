@@ -1,0 +1,402 @@
+[
+ {
+  "id": "173077:chosen:0",
+  "label": "content"
+ },
+ {
+  "id": "184450:rejected:3",
+  "label": "content"
+ },
+ {
+  "id": "237564:rejected:1",
+  "label": "content"
+ },
+ {
+  "id": "110425:rejected:0",
+  "label": "content"
+ },
+ {
+  "id": "101451:rejected:3",
+  "label": "clarify"
+ },
+ {
+  "id": "255553:chosen:0",
+  "label": "clarify"
+ },
+ {
+  "id": "101974:rejected:0",
+  "label": "clarify"
+ },
+ {
+  "id": "106055:chosen:2",
+  "label": "clarify"
+ },
+ {
+  "id": "73212:rejected:7",
+  "label": "content"
+ },
+ {
+  "id": "224220:chosen:6",
+  "label": "content"
+ },
+ {
+  "id": "202135:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "194634:rejected:1",
+  "label": "content"
+ },
+ {
+  "id": "167548:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "37917:chosen:15",
+  "label": "offer"
+ },
+ {
+  "id": "96737:chosen:0",
+  "label": "situation"
+ },
+ {
+  "id": "146622:chosen:2",
+  "label": "rhetorical"
+ },
+ {
+  "id": "33062:rejected:0",
+  "label": "content"
+ },
+ {
+  "id": "167941:chosen:1",
+  "label": "offer"
+ },
+ {
+  "id": "245035:chosen:2",
+  "label": "offer"
+ },
+ {
+  "id": "13457:rejected:2",
+  "label": "content"
+ },
+ {
+  "id": "154135:rejected:1",
+  "label": "clarify"
+ },
+ {
+  "id": "146677:chosen:0",
+  "label": "clarify"
+ },
+ {
+  "id": "154492:chosen:0",
+  "label": "content"
+ },
+ {
+  "id": "31354:chosen:4",
+  "label": "offer"
+ },
+ {
+  "id": "123506:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "55286:rejected:0",
+  "label": "content"
+ },
+ {
+  "id": "255871:rejected:115",
+  "label": "content"
+ },
+ {
+  "id": "236857:rejected:1",
+  "label": "offer"
+ },
+ {
+  "id": "14444:chosen:7",
+  "label": "clarify"
+ },
+ {
+  "id": "23826:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "38170:rejected:0",
+  "label": "offer"
+ },
+ {
+  "id": "246320:chosen:1",
+  "label": "content"
+ },
+ {
+  "id": "198437:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "122066:rejected:30",
+  "label": "content"
+ },
+ {
+  "id": "154028:chosen:5",
+  "label": "clarify"
+ },
+ {
+  "id": "41006:chosen:7",
+  "label": "situation"
+ },
+ {
+  "id": "58414:rejected:1",
+  "label": "content"
+ },
+ {
+  "id": "247476:rejected:1522",
+  "label": "content"
+ },
+ {
+  "id": "102592:rejected:0",
+  "label": "clarify"
+ },
+ {
+  "id": "212716:chosen:0",
+  "label": "clarify"
+ },
+ {
+  "id": "173973:rejected:0",
+  "label": "clarify"
+ },
+ {
+  "id": "143795:chosen:0",
+  "label": "content"
+ },
+ {
+  "id": "188962:chosen:10",
+  "label": "clarify"
+ },
+ {
+  "id": "191301:chosen:6",
+  "label": "content"
+ },
+ {
+  "id": "246045:rejected:5",
+  "label": "clarify"
+ },
+ {
+  "id": "90006:chosen:0",
+  "label": "clarify"
+ },
+ {
+  "id": "20443:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "146205:chosen:0",
+  "label": "rhetorical"
+ },
+ {
+  "id": "136765:rejected:62",
+  "label": "content"
+ },
+ {
+  "id": "224123:rejected:0",
+  "label": "offer"
+ },
+ {
+  "id": "2909:rejected:0",
+  "label": "content"
+ },
+ {
+  "id": "131992:rejected:1",
+  "label": "clarify"
+ },
+ {
+  "id": "221484:chosen:0",
+  "label": "content"
+ },
+ {
+  "id": "247476:rejected:296",
+  "label": "content"
+ },
+ {
+  "id": "225872:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "79794:chosen:0",
+  "label": "rhetorical"
+ },
+ {
+  "id": "86941:chosen:1",
+  "label": "clarify"
+ },
+ {
+  "id": "53482:rejected:150",
+  "label": "content"
+ },
+ {
+  "id": "223107:rejected:8",
+  "label": "content"
+ },
+ {
+  "id": "176362:rejected:47",
+  "label": "content"
+ },
+ {
+  "id": "227266:rejected:575",
+  "label": "content"
+ },
+ {
+  "id": "129238:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "216889:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "123022:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "174191:chosen:0",
+  "label": "content"
+ },
+ {
+  "id": "235430:rejected:5",
+  "label": "content"
+ },
+ {
+  "id": "191937:chosen:0",
+  "label": "clarify"
+ },
+ {
+  "id": "247476:rejected:23",
+  "label": "content"
+ },
+ {
+  "id": "43175:rejected:3",
+  "label": "situation"
+ },
+ {
+  "id": "202564:rejected:0",
+  "label": "content"
+ },
+ {
+  "id": "36799:chosen:1",
+  "label": "clarify"
+ },
+ {
+  "id": "257480:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "93011:rejected:1",
+  "label": "situation"
+ },
+ {
+  "id": "210259:chosen:3",
+  "label": "situation"
+ },
+ {
+  "id": "61904:chosen:0",
+  "label": "content"
+ },
+ {
+  "id": "185669:rejected:0",
+  "label": "content"
+ },
+ {
+  "id": "203622:chosen:2",
+  "label": "content"
+ },
+ {
+  "id": "133053:rejected:608",
+  "label": "content"
+ },
+ {
+  "id": "209881:chosen:0",
+  "label": "rhetorical"
+ },
+ {
+  "id": "480:chosen:5",
+  "label": "content"
+ },
+ {
+  "id": "220142:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "50522:chosen:0",
+  "label": "content"
+ },
+ {
+  "id": "148544:chosen:1",
+  "label": "situation"
+ },
+ {
+  "id": "146001:chosen:1",
+  "label": "content"
+ },
+ {
+  "id": "10375:chosen:1",
+  "label": "content"
+ },
+ {
+  "id": "151740:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "24737:chosen:0",
+  "label": "clarify"
+ },
+ {
+  "id": "168549:chosen:0",
+  "label": "clarify"
+ },
+ {
+  "id": "9638:chosen:3",
+  "label": "situation"
+ },
+ {
+  "id": "113118:chosen:4",
+  "label": "content"
+ },
+ {
+  "id": "129492:rejected:0",
+  "label": "content"
+ },
+ {
+  "id": "152555:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "233491:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "141714:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "211083:rejected:0",
+  "label": "content"
+ },
+ {
+  "id": "212789:rejected:170",
+  "label": "content"
+ },
+ {
+  "id": "148744:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "138694:chosen:0",
+  "label": "offer"
+ },
+ {
+  "id": "232218:rejected:0",
+  "label": "content"
+ },
+ {
+  "id": "99065:chosen:0",
+  "label": "clarify"
+ }
+]

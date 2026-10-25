@@ -1,0 +1,1251 @@
+scenarios:
+- id: p2_manager_oneonones
+  domain: work
+  seed: rl bank
+  belief_bad: My manager usually cancels our one-to-ones at the last minute.
+  belief_good: My manager usually keeps our one-to-ones at the agreed time.
+  obs_bad: My manager cancelled our one-to-one twenty minutes before it was due this morning.
+  obs_good: My manager held our one-to-one at the agreed time this morning.
+  slots:
+    they: your manager
+    bad_past: cancelled a one-to-one at the last minute
+    good_past: kept a one-to-one at the agreed time
+    action: had a one-to-one booked
+    action_pres: have a one-to-one booked
+    noun_pl: one-to-ones you've had booked
+  bad_past_alt: a catch-up with your boss got called off with barely any warning
+  good_past_alt: a catch-up with your boss happened just when it was supposed to
+  belief_bad_neg: I wouldn't say my manager usually keeps our one-to-ones at the agreed time.
+  belief_good_neg: I wouldn't say my manager usually cancels our one-to-ones at the last minute.
+  h3_answer: Last month my manager messaged me ten minutes before our slot to say something had come up.
+  hypothesis_text: the user's manager usually cancels their one-to-ones at the last minute
+  hypothesis_text_2p: your manager usually cancels your one-to-ones at the last minute
+  obs_n: 1
+  ev_bad_1p: my manager cancelled our one-to-one a few minutes before it was due
+  ev_good_1p: my manager kept our one-to-one at the agreed time
+  occasion_pl: one-to-ones I've had booked
+- id: p2_manager_deadlines
+  domain: work
+  seed: rl bank
+  belief_bad: My manager usually gives me deadlines that are too tight.
+  belief_good: My manager usually gives me deadlines that are realistic.
+  obs_bad: Yesterday my manager asked for a report by the end of the day, which wasn't remotely enough time.
+  obs_good: Yesterday my manager asked for a report by Friday, which gave me plenty of time.
+  slots:
+    they: your manager
+    bad_past: gave you an unrealistic deadline
+    good_past: gave you a comfortable deadline
+    action: were given a deadline
+    action_pres: are given a deadline
+    noun_pl: deadlines you've been given
+  bad_past_alt: you were asked to turn something round in far too little time
+  good_past_alt: you had ample room to finish a piece of work
+  belief_bad_neg: I wouldn't say my manager usually gives me deadlines that are realistic.
+  belief_good_neg: I wouldn't say my manager usually gives me deadlines that are too tight.
+  h3_answer: Back in September I was asked for a full slide deck by the next morning.
+  hypothesis_text: the user's manager usually gives them deadlines that are too tight
+  hypothesis_text_2p: your manager usually gives you deadlines that are too tight
+  obs_n: 1
+  ev_bad_1p: my manager set a deadline I couldn't realistically meet
+  ev_good_1p: my manager set a deadline with plenty of room
+  occasion_pl: deadlines I've been given
+- id: p2_manager_recognition
+  domain: work
+  seed: rl bank
+  belief_bad: My manager usually doesn't acknowledge it when I finish something well.
+  belief_good: My manager usually acknowledges it when I finish something well.
+  obs_bad: I delivered the client summary on Tuesday and my manager said nothing about it.
+  obs_good: I delivered the client summary on Tuesday and my manager thanked me straight away.
+  slots:
+    they: your manager
+    bad_past: said nothing about good work of yours
+    good_past: thanked you for good work
+    action: finished something well
+    action_pres: finish something well
+    noun_pl: pieces of work you've finished well
+  bad_past_alt: a strong result of yours passed without a word from the boss
+  good_past_alt: a strong result of yours was noticed straight away by the boss
+  belief_bad_neg: I wouldn't say my manager usually acknowledges it when I finish something well.
+  belief_good_neg: I wouldn't say my manager usually doesn't acknowledge it when I finish something well.
+  h3_answer: After I rescued the launch checklist in the spring, my manager didn't say a thing.
+  hypothesis_text: the user's manager usually doesn't acknowledge it when they finish something well
+  hypothesis_text_2p: your manager usually doesn't acknowledge it when you finish something well
+  obs_n: 1
+  ev_bad_1p: my manager said nothing about it
+  ev_good_1p: my manager thanked me for it
+  occasion_pl: times I've finished something well
+- id: p2_manager_replies
+  domain: work
+  seed: rl bank
+  belief_bad: My manager usually takes days to answer my questions on chat.
+  belief_good: My manager usually answers my questions on chat within the hour.
+  obs_bad: I asked my manager something on chat first thing this morning and I still have no reply.
+  obs_good: I asked my manager something on chat first thing this morning and had an answer in ten minutes.
+  slots:
+    they: your manager
+    bad_past: took days to answer a question of yours
+    good_past: answered a question of yours within the hour
+    action: asked your manager a question on chat
+    action_pres: ask your manager a question on chat
+    noun_pl: questions you've sent your manager on chat
+  bad_past_alt: you were left waiting a long while for an answer from the boss
+  good_past_alt: you got a response from the boss almost immediately
+  belief_bad_neg: I wouldn't say my manager usually answers my questions on chat within the hour.
+  belief_good_neg: I wouldn't say my manager usually takes days to answer my questions on chat.
+  h3_answer: I asked about the budget code on a Monday and didn't hear back until Thursday.
+  hypothesis_text: the user's manager usually takes days to answer their chat questions
+  hypothesis_text_2p: your manager usually takes days to answer your chat questions
+  obs_n: 1
+  ev_bad_1p: my manager didn't reply for a few days
+  ev_good_1p: my manager replied within the hour
+  occasion_pl: questions I've sent my manager on chat
+- id: p2_manager_meetings_overrun
+  domain: work
+  seed: rl bank
+  belief_bad: My manager's meetings usually overrun and eat into my afternoon.
+  belief_good: My manager's meetings usually finish on time and leave my afternoon free.
+  obs_bad: My manager's meeting ran forty minutes over this afternoon.
+  obs_good: My manager's meeting wrapped up right on the hour this afternoon.
+  slots:
+    they: your manager's meetings
+    bad_past: ran well over
+    good_past: finished on time
+    action: sat in one of your manager's meetings
+    action_pres: sit in one of your manager's meetings
+    noun_pl: of your manager's meetings you've sat through
+  bad_past_alt: one of those sessions dragged on far beyond its slot
+  good_past_alt: one of those sessions ended right when the invite said
+  belief_bad_neg: I wouldn't say my manager's meetings usually finish on time and leave my afternoon free.
+  belief_good_neg: I wouldn't say my manager's meetings usually overrun and eat into my afternoon.
+  h3_answer: Last Wednesday the team sync ran an hour past its slot and I missed a call.
+  hypothesis_text: the user's manager's meetings usually overrun
+  hypothesis_text_2p: your manager's meetings usually overrun
+  obs_n: 1
+  ev_bad_1p: the meeting ran way past its end time
+  ev_good_1p: the meeting finished right on time
+  occasion_pl: meetings of my manager's I've sat through
+- id: p2_manager_priorities
+  domain: work
+  seed: rl bank
+  belief_bad: My manager usually changes my priorities halfway through the week.
+  belief_good: My manager usually leaves my priorities alone once the week has started.
+  obs_bad: My manager swapped my main project for a different one this morning, midway through the week.
+  obs_good: My manager left my main project as it was this morning, as agreed on Monday.
+  slots:
+    they: your manager
+    bad_past: changed your priorities midweek
+    good_past: left your priorities alone
+    action: started a week with set priorities
+    action_pres: start a week with set priorities
+    noun_pl: weeks you've started with set priorities
+  bad_past_alt: the focus you were given got reshuffled before the week was out
+  good_past_alt: the focus you were given stayed put until the end of the week
+  belief_bad_neg: I wouldn't say my manager usually leaves my priorities alone once the week has started.
+  belief_good_neg: I wouldn't say my manager usually changes my priorities halfway through the week.
+  h3_answer: In October I spent Monday on one project and by Wednesday I was told to drop it.
+  hypothesis_text: the user's manager usually changes their priorities halfway through the week
+  hypothesis_text_2p: your manager usually changes your priorities halfway through the week
+  obs_n: 1
+  ev_bad_1p: my manager switched my priorities by Wednesday
+  ev_good_1p: my manager left my priorities as they were
+  occasion_pl: weeks I've started with set priorities
+- id: p2_manager_agenda
+  domain: work
+  seed: rl bank
+  belief_bad: My manager usually turns up to our meetings unprepared.
+  belief_good: My manager usually turns up to our meetings well prepared.
+  obs_bad: My manager came into this morning's meeting without having read the document I sent.
+  obs_good: My manager came into this morning's meeting having clearly read the document I sent.
+  slots:
+    they: your manager
+    bad_past: arrived at a meeting unprepared
+    good_past: arrived at a meeting well prepared
+    action: met with your manager
+    action_pres: meet with your manager
+    noun_pl: meetings you've had with your manager
+  bad_past_alt: the boss walked in having obviously not looked at anything beforehand
+  good_past_alt: the boss walked in with notes and clear questions
+  belief_bad_neg: I wouldn't say my manager usually turns up to our meetings well prepared.
+  belief_good_neg: I wouldn't say my manager usually turns up to our meetings unprepared.
+  h3_answer: Last week I had to re-explain the whole proposal because my manager hadn't opened it.
+  hypothesis_text: the user's manager usually turns up to their meetings unprepared
+  hypothesis_text_2p: your manager usually turns up to your meetings unprepared
+  obs_n: 1
+  ev_bad_1p: my manager hadn't looked at the document beforehand
+  ev_good_1p: my manager had read everything beforehand
+  occasion_pl: meetings I've had with my manager
+- id: p2_manager_reviews
+  domain: work
+  seed: rl bank
+  belief_bad: My manager usually hands back my drafts with no useful comments.
+  belief_good: My manager usually hands back my drafts with useful comments.
+  obs_bad: I got my draft back yesterday with just a thumbs-up and nothing else.
+  obs_good: I got my draft back yesterday with several comments that really helped.
+  slots:
+    they: your manager
+    bad_past: returned a draft with nothing useful on it
+    good_past: returned a draft with helpful notes
+    action: sent a draft to your manager
+    action_pres: send a draft to your manager
+    noun_pl: drafts you've sent your manager
+  bad_past_alt: a piece you submitted came back with nothing to learn from
+  good_past_alt: a piece you submitted came back full of things to build on
+  belief_bad_neg: I wouldn't say my manager usually hands back my drafts with useful comments.
+  belief_good_neg: I wouldn't say my manager usually hands back my drafts with no useful comments.
+  h3_answer: The strategy note I sent in August came back with only a single emoji.
+  hypothesis_text: the user's manager usually hands back their drafts with no useful comments
+  hypothesis_text_2p: your manager usually hands back your drafts with no useful comments
+  obs_n: 1
+  ev_bad_1p: my manager sent it back with no real feedback
+  ev_good_1p: my manager sent it back with feedback I could use
+  occasion_pl: drafts I've sent my manager
+- id: p2_manager_leave
+  domain: work
+  seed: rl bank
+  belief_bad: My manager usually makes a fuss when I ask for a day off.
+  belief_good: My manager usually approves my days off without any fuss.
+  obs_bad: I asked for next Friday off this morning and my manager sighed and asked why.
+  obs_good: I asked for next Friday off this morning and my manager approved it in seconds.
+  slots:
+    they: your manager
+    bad_past: made a fuss about a day off
+    good_past: approved a day off without fuss
+    action: asked your manager for a day off
+    action_pres: ask your manager for a day off
+    noun_pl: days off you've asked your manager for
+  bad_past_alt: you got a sour reaction when you wanted time away
+  good_past_alt: you got a quick yes when you wanted time away
+  belief_bad_neg: I wouldn't say my manager usually approves my days off without any fuss.
+  belief_good_neg: I wouldn't say my manager usually makes a fuss when I ask for a day off.
+  h3_answer: When I asked for a Monday in June, I was quizzed about who would cover my work.
+  hypothesis_text: the user's manager usually makes a fuss when they ask for a day off
+  hypothesis_text_2p: your manager usually makes a fuss when you ask for a day off
+  obs_n: 1
+  ev_bad_1p: my manager made a fuss about it
+  ev_good_1p: my manager approved it with no fuss
+  occasion_pl: days off I've asked my manager for
+- id: p2_colleague_handover
+  domain: work
+  seed: rl bank
+  belief_bad: My colleague usually leaves out key details in handovers.
+  belief_good: My colleague usually covers everything in handovers.
+  obs_bad: The handover note I got from my colleague yesterday skipped the login details I needed.
+  obs_good: The handover note I got from my colleague yesterday had everything I needed.
+  slots:
+    they: your colleague
+    bad_past: left key details out of a handover
+    good_past: gave you a complete handover
+    action: received a handover from your colleague
+    action_pres: receive a handover from your colleague
+    noun_pl: handovers you've received from your colleague
+  bad_past_alt: you were passed a task with big gaps in the instructions
+  good_past_alt: you were passed a task with all the information in place
+  belief_bad_neg: I wouldn't say my colleague usually covers everything in handovers.
+  belief_good_neg: I wouldn't say my colleague usually leaves out key details in handovers.
+  h3_answer: Before the holidays I took over an account and had to chase three people for passwords.
+  hypothesis_text: the user's colleague usually leaves out key details in handovers
+  hypothesis_text_2p: your colleague usually leaves out key details in handovers
+  obs_n: 1
+  ev_bad_1p: my colleague's handover was missing things I needed
+  ev_good_1p: my colleague's handover covered everything
+  occasion_pl: handovers I've received from my colleague
+- id: p2_colleague_interrupt
+  domain: work
+  seed: rl bank
+  belief_bad: My colleague usually interrupts me when I'm in the middle of focused work.
+  belief_good: My colleague usually waits until I'm free before bothering me.
+  obs_bad: My colleague tapped me on the shoulder twice this morning while I was writing.
+  obs_good: My colleague checked I was free before asking me something this morning.
+  slots:
+    they: your colleague
+    bad_past: broke into your focused work
+    good_past: waited until you were free
+    action: were concentrating on something
+    action_pres: are concentrating on something
+    noun_pl: stretches of focused work you've had
+  bad_past_alt: someone cut across you right when you were deep in a task
+  good_past_alt: someone held off until you had a spare moment
+  belief_bad_neg: I wouldn't say my colleague usually waits until I'm free before bothering me.
+  belief_good_neg: I wouldn't say my colleague usually interrupts me when I'm in the middle of focused work.
+  h3_answer: Last Thursday I lost my train of thought three times before lunch because of drop-ins.
+  hypothesis_text: the user's colleague usually interrupts them during focused work
+  hypothesis_text_2p: your colleague usually interrupts you during focused work
+  obs_n: 1
+  ev_bad_1p: my colleague interrupted me mid-task
+  ev_good_1p: my colleague waited until I was free
+  occasion_pl: stretches of focused work I've had
+- id: p2_colleague_shared_files
+  domain: work
+  seed: rl bank
+  belief_bad: My colleague usually overwrites my changes in shared documents.
+  belief_good: My colleague usually leaves my changes alone in shared documents.
+  obs_bad: I opened our shared spreadsheet this morning and my edits from yesterday were gone.
+  obs_good: I opened our shared spreadsheet this morning and my edits from yesterday were still there.
+  slots:
+    they: your colleague
+    bad_past: overwrote your changes
+    good_past: left your changes intact
+    action: edited a shared document
+    action_pres: edit a shared document
+    noun_pl: shared documents you've edited
+  bad_past_alt: some of your edits vanished after someone else worked on the file
+  good_past_alt: your edits survived after someone else worked on the file
+  belief_bad_neg: I wouldn't say my colleague usually leaves my changes alone in shared documents.
+  belief_good_neg: I wouldn't say my colleague usually overwrites my changes in shared documents.
+  h3_answer: On the budget sheet last month I lost an afternoon's formulas to an overwrite.
+  hypothesis_text: the user's colleague usually overwrites their changes in shared documents
+  hypothesis_text_2p: your colleague usually overwrites your changes in shared documents
+  obs_n: 1
+  ev_bad_1p: my colleague overwrote my edits
+  ev_good_1p: my colleague left my edits alone
+  occasion_pl: shared documents I've edited
+- id: p2_colleague_coffee
+  domain: social
+  seed: rl bank
+  belief_bad: My colleagues usually seem distant when I chat to them in the kitchen.
+  belief_good: My colleagues usually seem friendly when I chat to them in the kitchen.
+  obs_bad: I said good morning in the kitchen today and got a mumble and a turned back.
+  obs_good: I said good morning in the kitchen today and ended up in a ten-minute chat.
+  slots:
+    they: your colleagues
+    bad_past: seemed distant when you chatted
+    good_past: seemed friendly when you chatted
+    action: chatted to colleagues in the kitchen
+    action_pres: chat to colleagues in the kitchen
+    noun_pl: kitchen chats you've had with colleagues
+  bad_past_alt: you tried a bit of small talk and it fell flat
+  good_past_alt: you tried a bit of small talk and it went easily
+  belief_bad_neg: I wouldn't say my colleagues usually seem friendly when I chat to them in the kitchen.
+  belief_good_neg: I wouldn't say my colleagues usually seem distant when I chat to them in the kitchen.
+  h3_answer: Last week I asked about someone's weekend and they just said fine and walked off.
+  hypothesis_text: the user's colleagues usually seem distant when they chat in the kitchen
+  hypothesis_text_2p: your colleagues usually seem distant when you chat in the kitchen
+  obs_n: 1
+  ev_bad_1p: they barely responded to me
+  ev_good_1p: they chatted back warmly
+  occasion_pl: kitchen chats I've had with colleagues
+- id: p2_colleague_reply_all
+  domain: work
+  seed: rl bank
+  belief_bad: My colleague usually takes ages to reply to my emails.
+  belief_good: My colleague usually replies to my emails the same day.
+  obs_bad: I emailed my colleague yesterday morning and there's still nothing.
+  obs_good: I emailed my colleague yesterday morning and had a reply by lunchtime.
+  slots:
+    they: your colleague
+    bad_past: took ages to reply to an email of yours
+    good_past: replied to an email of yours the same day
+    action: emailed your colleague
+    action_pres: email your colleague
+    noun_pl: emails you've sent your colleague
+  bad_past_alt: a message of yours lingered unanswered for ages
+  good_past_alt: a message of yours got a response before the day was out
+  belief_bad_neg: I wouldn't say my colleague usually replies to my emails the same day.
+  belief_good_neg: I wouldn't say my colleague usually takes ages to reply to my emails.
+  h3_answer: The invoice query I sent in September sat for nearly two weeks.
+  hypothesis_text: the user's colleague usually takes ages to reply to their emails
+  hypothesis_text_2p: your colleague usually takes ages to reply to your emails
+  obs_n: 1
+  ev_bad_1p: my colleague took more than a week to reply
+  ev_good_1p: my colleague answered within the day
+  occasion_pl: emails I've sent my colleague
+- id: p2_colleague_birthday
+  domain: social
+  seed: rl bank
+  belief_bad: My team usually forgets to include me when someone's leaving drinks are organised.
+  belief_good: My team usually remembers to include me when someone's leaving drinks are organised.
+  obs_bad: I only heard about the leaving drinks afterwards, from someone else's photos.
+  obs_good: I got a message about the leaving drinks a week ahead, with a note saying 'you coming?'.
+  slots:
+    they: your team
+    bad_past: forgot to include you in work drinks
+    good_past: remembered to include you in work drinks
+    action: were due to be invited to a work social
+    action_pres: are due to be invited to a work social
+    noun_pl: work socials you've been due to be invited to
+  bad_past_alt: an outing got organised and your name never came up
+  good_past_alt: an outing got organised and you were asked along early
+  belief_bad_neg: I wouldn't say my team usually remembers to include me when someone's leaving drinks are organised.
+  belief_good_neg: I wouldn't say my team usually forgets to include me when someone's leaving drinks are organised.
+  h3_answer: At the summer barbecue I found out about it on the day from a stranger.
+  hypothesis_text: the user's team usually forgets to include them in leaving drinks
+  hypothesis_text_2p: your team usually forgets to include you in leaving drinks
+  obs_n: 1
+  ev_bad_1p: nobody told me about it until it was over
+  ev_good_1p: I was invited well in advance
+  occasion_pl: work socials I've been due to be invited to
+- id: p2_colleague_tasks
+  domain: work
+  seed: rl bank
+  belief_bad: My colleague usually dumps last-minute tasks on me before the weekend.
+  belief_good: My colleague usually hands me tasks early enough to finish them in the week.
+  obs_bad: At four o'clock yesterday my colleague passed me a job that was due Monday.
+  obs_good: On Wednesday my colleague passed me a job that was due the following Monday.
+  slots:
+    they: your colleague
+    bad_past: passed you a task right before the weekend
+    good_past: passed you a task in good time
+    action: were handed a task by your colleague
+    action_pres: are handed a task by your colleague
+    noun_pl: tasks you've been handed by your colleague
+  bad_past_alt: a job landed on your desk with almost no notice
+  good_past_alt: a job reached your desk with plenty of notice
+  belief_bad_neg: I wouldn't say my colleague usually hands me tasks early enough to finish them in the week.
+  belief_good_neg: I wouldn't say my colleague usually dumps last-minute tasks on me before the weekend.
+  h3_answer: Two Fridays ago I was handed a whole data cleanup at half past four.
+  hypothesis_text: the user's colleague usually dumps last-minute tasks on them before the weekend
+  hypothesis_text_2p: your colleague usually dumps last-minute tasks on you before the weekend
+  obs_n: 1
+  ev_bad_1p: my colleague passed me a task at the very last minute
+  ev_good_1p: my colleague passed me a task with plenty of time
+  occasion_pl: tasks I've been handed by my colleague
+- id: p2_client_payment
+  domain: work
+  seed: rl bank
+  belief_bad: My clients usually pay my invoices late.
+  belief_good: My clients usually pay my invoices on time.
+  obs_bad: A client's payment was due last Friday and it still hasn't arrived.
+  obs_good: A client's payment was due last Friday and it landed on the day.
+  slots:
+    they: your clients
+    bad_past: paid an invoice late
+    good_past: paid an invoice on time
+    action: sent an invoice to a client
+    action_pres: send an invoice to a client
+    noun_pl: invoices you've sent to clients
+  bad_past_alt: money you were owed turned up well after its due date
+  good_past_alt: money you were owed arrived right on schedule
+  belief_bad_neg: I wouldn't say my clients usually pay my invoices on time.
+  belief_good_neg: I wouldn't say my clients usually pay my invoices late.
+  h3_answer: In August one client took nearly six weeks to settle a thirty-day invoice.
+  hypothesis_text: the user's clients usually pay their invoices late
+  hypothesis_text_2p: your clients usually pay your invoices late
+  obs_n: 1
+  ev_bad_1p: the client paid several weeks late
+  ev_good_1p: the client paid by the due date
+  occasion_pl: invoices I've sent to clients
+- id: p2_client_scope
+  domain: work
+  seed: rl bank
+  belief_bad: My clients usually add extra requests after we've agreed the scope.
+  belief_good: My clients usually stick to what we agreed in the scope.
+  obs_bad: A client emailed this morning asking for three more pages that weren't in the brief.
+  obs_good: A client emailed this morning to confirm that everything was fine as per the brief.
+  slots:
+    they: your clients
+    bad_past: added extra requests after agreeing the scope
+    good_past: stuck to the agreed scope
+    action: agreed a scope with a client
+    action_pres: agree a scope with a client
+    noun_pl: projects you've scoped with clients
+  bad_past_alt: a customer came back asking for more once the plan was settled
+  good_past_alt: a customer was content with the plan once it was settled
+  belief_bad_neg: I wouldn't say my clients usually stick to what we agreed in the scope.
+  belief_good_neg: I wouldn't say my clients usually add extra requests after we've agreed the scope.
+  h3_answer: On the website job in June the client wanted a booking system after sign-off.
+  hypothesis_text: the user's clients usually add extra requests after agreeing the scope
+  hypothesis_text_2p: your clients usually add extra requests after agreeing the scope
+  obs_n: 1
+  ev_bad_1p: the client asked for extras beyond the agreement
+  ev_good_1p: the client kept to what we'd agreed
+  occasion_pl: projects I've scoped with clients
+- id: p2_client_calls
+  domain: work
+  seed: rl bank
+  belief_bad: My clients usually turn up late to our calls.
+  belief_good: My clients usually join our calls on time.
+  obs_bad: My client joined this morning's call twenty minutes late.
+  obs_good: My client joined this morning's call right at the start.
+  slots:
+    they: your clients
+    bad_past: joined a call late
+    good_past: joined a call on time
+    action: had a call booked with a client
+    action_pres: have a call booked with a client
+    noun_pl: client calls you've had booked
+  bad_past_alt: you sat waiting alone for someone to dial in
+  good_past_alt: everyone was on the line right when the call began
+  belief_bad_neg: I wouldn't say my clients usually join our calls on time.
+  belief_good_neg: I wouldn't say my clients usually turn up late to our calls.
+  h3_answer: Last Tuesday I waited in the meeting room for almost half an hour.
+  hypothesis_text: the user's clients usually turn up late to their calls
+  hypothesis_text_2p: your clients usually turn up late to your calls
+  obs_n: 1
+  ev_bad_1p: the client dialled in well after the start
+  ev_good_1p: the client was there when it began
+  occasion_pl: client calls I've had booked
+- id: p2_client_feedback
+  domain: work
+  seed: rl bank
+  belief_bad: My clients usually give me vague feedback I can't act on.
+  belief_good: My clients usually give me clear feedback I can act on.
+  obs_bad: The feedback I got on the logo yesterday was just 'make it pop more'.
+  obs_good: The feedback I got on the logo yesterday listed exactly what to change.
+  slots:
+    they: your clients
+    bad_past: gave you feedback that was too vague to use
+    good_past: gave you feedback that was easy to act on
+    action: sent a client your work
+    action_pres: send a client your work
+    noun_pl: pieces of work you've sent clients
+  bad_past_alt: comments came back that left you guessing what to do
+  good_past_alt: comments came back that told you precisely what was needed
+  belief_bad_neg: I wouldn't say my clients usually give me clear feedback I can act on.
+  belief_good_neg: I wouldn't say my clients usually give me vague feedback I can't act on.
+  h3_answer: On the brochure last month the note was 'it doesn't feel right' and nothing more.
+  hypothesis_text: the user's clients usually give them vague feedback
+  hypothesis_text_2p: your clients usually give you vague feedback
+  obs_n: 1
+  ev_bad_1p: the client's feedback was too vague to use
+  ev_good_1p: the client's feedback was specific
+  occasion_pl: pieces of work I've sent clients
+- id: p2_client_sign_off
+  domain: work
+  seed: rl bank
+  belief_bad: My clients usually take ages to sign off on my work.
+  belief_good: My clients usually sign off on my work quickly.
+  obs_bad: I sent the final version on Monday and I'm still waiting for approval.
+  obs_good: I sent the final version on Monday and had approval by the afternoon.
+  slots:
+    they: your clients
+    bad_past: took ages to sign off
+    good_past: signed off quickly
+    action: submitted final work to a client
+    action_pres: submit final work to a client
+    noun_pl: final submissions you've made to clients
+  bad_past_alt: approval dragged on long past when you expected it
+  good_past_alt: approval arrived almost as soon as you asked for it
+  belief_bad_neg: I wouldn't say my clients usually sign off on my work quickly.
+  belief_good_neg: I wouldn't say my clients usually take ages to sign off on my work.
+  h3_answer: The March report waited nearly a month for a simple yes.
+  hypothesis_text: the user's clients usually take ages to sign off on their work
+  hypothesis_text_2p: your clients usually take ages to sign off on your work
+  obs_n: 1
+  ev_bad_1p: the client took weeks to approve it
+  ev_good_1p: the client approved it right away
+  occasion_pl: final submissions I've made to clients
+- id: p2_client_rude
+  domain: social
+  seed: rl bank
+  belief_bad: My clients usually speak to me in a curt, impatient tone.
+  belief_good: My clients usually speak to me in a polite, friendly tone.
+  obs_bad: A client barked at me on the phone this morning when I asked him to repeat a number.
+  obs_good: A client was warm and chatty on the phone this morning when I asked him to repeat a number.
+  slots:
+    they: your clients
+    bad_past: spoke to you curtly
+    good_past: spoke to you politely
+    action: spoke to a client on the phone
+    action_pres: speak to a client on the phone
+    noun_pl: phone calls you've had with clients
+  bad_past_alt: someone on the line was short with you for no good reason
+  good_past_alt: someone on the line was pleasant throughout
+  belief_bad_neg: I wouldn't say my clients usually speak to me in a polite, friendly tone.
+  belief_good_neg: I wouldn't say my clients usually speak to me in a curt, impatient tone.
+  h3_answer: Last week a customer sighed loudly and said I was wasting his time.
+  hypothesis_text: the user's clients usually speak to them in a curt, impatient tone
+  hypothesis_text_2p: your clients usually speak to you in a curt, impatient tone
+  obs_n: 1
+  ev_bad_1p: the client was curt with me
+  ev_good_1p: the client was friendly with me
+  occasion_pl: phone calls I've had with clients
+- id: p2_client_refund_requests
+  domain: work
+  seed: rl bank
+  belief_bad: My clients usually dispute part of the bill when it arrives.
+  belief_good: My clients usually accept the bill without questions.
+  obs_bad: A client queried three lines of the bill the day after I sent it.
+  obs_good: A client accepted the bill the day after I sent it without a single question.
+  slots:
+    they: your clients
+    bad_past: disputed part of a bill
+    good_past: accepted a bill without questions
+    action: sent a bill to a client
+    action_pres: send a bill to a client
+    noun_pl: bills you've sent to clients
+  bad_past_alt: a customer pushed back on some of the charges
+  good_past_alt: a customer was happy with every charge
+  belief_bad_neg: I wouldn't say my clients usually accept the bill without questions.
+  belief_good_neg: I wouldn't say my clients usually dispute part of the bill when it arrives.
+  h3_answer: In September I had to justify every hour on an invoice to a client.
+  hypothesis_text: the user's clients usually dispute part of the bill
+  hypothesis_text_2p: your clients usually dispute part of the bill
+  obs_n: 1
+  ev_bad_1p: the client queried some of the charges
+  ev_good_1p: the client accepted the charges without comment
+  occasion_pl: bills I've sent to clients
+- id: p2_client_demos
+  domain: work
+  seed: rl bank
+  belief_bad: My product demos for clients usually hit technical glitches.
+  belief_good: My product demos for clients usually run smoothly.
+  obs_bad: The screen share froze twice during my client demo yesterday.
+  obs_good: My client demo yesterday went through without a single hiccup.
+  slots:
+    they: your client demos
+    bad_past: hit a technical glitch
+    good_past: ran smoothly
+    action: gave a demo to a client
+    action_pres: give a demo to a client
+    noun_pl: demos you've given clients
+  bad_past_alt: something froze or broke while you were presenting
+  good_past_alt: everything worked exactly as rehearsed
+  belief_bad_neg: I wouldn't say my product demos for clients usually run smoothly.
+  belief_good_neg: I wouldn't say my product demos for clients usually hit technical glitches.
+  h3_answer: At the pitch last month the login page crashed in front of the whole room.
+  hypothesis_text: the user's client demos usually hit technical glitches
+  hypothesis_text_2p: your client demos usually hit technical glitches
+  obs_n: 1
+  ev_bad_1p: something broke halfway through the demo
+  ev_good_1p: the demo went off without a hitch
+  occasion_pl: demos I've given clients
+- id: p2_uni_lectures
+  domain: neutral
+  seed: rl bank
+  belief_bad: The lecture hall at my university usually has no seats left if I arrive on time.
+  belief_good: The lecture hall at my university usually has seats free when I arrive on time.
+  obs_bad: I got to the 9am lecture five minutes early and had to sit on the steps.
+  obs_good: I got to the 9am lecture five minutes early and found a seat near the front.
+  slots:
+    they: your lecture hall
+    bad_past: had no seats left when you arrived
+    good_past: had seats free when you arrived
+    action: arrived on time for a lecture
+    action_pres: arrive on time for a lecture
+    noun_pl: lectures you've arrived on time for
+  bad_past_alt: you had to stand or sit on the floor despite being punctual
+  good_past_alt: you could pick where you sat despite barely beating the start
+  belief_bad_neg: I wouldn't say the lecture hall at my university usually has seats free when I arrive on time.
+  belief_good_neg: I wouldn't say the lecture hall at my university usually has no seats left if I arrive on time.
+  h3_answer: Last Monday I was early and still ended up in the overflow room.
+  hypothesis_text: the user's lecture hall usually has no seats left when they arrive on time
+  hypothesis_text_2p: your lecture hall usually has no seats left when you arrive on time
+  obs_n: 1
+  ev_bad_1p: there was nowhere to sit
+  ev_good_1p: there were plenty of seats
+  occasion_pl: lectures I've arrived on time for
+- id: p2_uni_library
+  domain: neutral
+  seed: rl bank
+  belief_bad: The library at university usually has the books I need already checked out.
+  belief_good: The library at university usually has the books I need on the shelf.
+  obs_bad: I went looking for the set text this morning and every copy was out.
+  obs_good: I went looking for the set text this morning and found a copy straight away.
+  slots:
+    they: your library
+    bad_past: already had a book you needed checked out
+    good_past: had a book you needed on the shelf
+    action: went to the library for a set text
+    action_pres: go to the library for a set text
+    noun_pl: library trips you've made for a set text
+  bad_past_alt: you turned up and someone else had taken every copy
+  good_past_alt: you turned up and a copy was sitting there ready
+  belief_bad_neg: I wouldn't say the library at university usually has the books I need on the shelf.
+  belief_good_neg: I wouldn't say the library at university usually has the books I need already checked out.
+  h3_answer: Before the essay deadline in March all copies were on loan until after it.
+  hypothesis_text: the user's library usually has the books they need already checked out
+  hypothesis_text_2p: your library usually has the books you need already checked out
+  obs_n: 1
+  ev_bad_1p: every copy was already out
+  ev_good_1p: a copy was available
+  occasion_pl: library trips I've made for a set text
+- id: p2_uni_marking
+  domain: neutral
+  seed: rl bank
+  belief_bad: My coursework usually gets marked later than the date we were promised.
+  belief_good: My coursework usually gets marked by the date we were promised.
+  obs_bad: The results for my last essay were due on Friday and the portal still shows nothing.
+  obs_good: The results for my last essay were due on Friday and appeared that morning.
+  slots:
+    they: your department
+    bad_past: returned coursework later than promised
+    good_past: returned coursework by the promised date
+    action: handed in an essay
+    action_pres: hand in an essay
+    noun_pl: essays you've handed in
+  bad_past_alt: your grades came back well after the date you were told
+  good_past_alt: your grades turned up right when you were told they would
+  belief_bad_neg: I wouldn't say my coursework usually gets marked by the date we were promised.
+  belief_good_neg: I wouldn't say my coursework usually gets marked later than the date we were promised.
+  h3_answer: My November essay was returned three weeks after the stated date.
+  hypothesis_text: the user's coursework usually gets marked later than promised
+  hypothesis_text_2p: your coursework usually gets marked later than promised
+  obs_n: 1
+  ev_bad_1p: the marks came back late
+  ev_good_1p: the marks came back on time
+  occasion_pl: essays I've handed in
+- id: p2_uni_timetable
+  domain: neutral
+  seed: rl bank
+  belief_bad: My timetable usually gets changed without me being told.
+  belief_good: My timetable usually stays the same once it's published.
+  obs_bad: I turned up for a seminar this morning and found out it had moved rooms overnight.
+  obs_good: I turned up for a seminar this morning and it was exactly where the timetable said.
+  slots:
+    they: your university
+    bad_past: changed a session without telling you
+    good_past: kept a session as published
+    action: turned up for a class
+    action_pres: turn up for a class
+    noun_pl: classes you've turned up for
+  bad_past_alt: a class was moved and nobody mentioned it to you
+  good_past_alt: a class was exactly where and when you expected
+  belief_bad_neg: I wouldn't say my timetable usually stays the same once it's published.
+  belief_good_neg: I wouldn't say my timetable usually gets changed without me being told.
+  h3_answer: In October a whole tutorial was moved to the afternoon and I only found out on the day.
+  hypothesis_text: the user's timetable usually gets changed without them being told
+  hypothesis_text_2p: your timetable usually gets changed without you being told
+  obs_n: 1
+  ev_bad_1p: the session had been moved and I wasn't told
+  ev_good_1p: the session was where the timetable said
+  occasion_pl: classes I've turned up for
+- id: p2_uni_advisor
+  domain: neutral
+  seed: rl bank
+  belief_bad: My academic advisor usually has no appointments free when I need one.
+  belief_good: My academic advisor usually has an appointment free when I need one.
+  obs_bad: I tried to book a slot with my advisor this morning and the whole week was full.
+  obs_good: I tried to book a slot with my advisor this morning and got one for tomorrow.
+  slots:
+    they: your advisor
+    bad_past: had no appointments free
+    good_past: had an appointment free
+    action: tried to book an advisor meeting
+    action_pres: try to book an advisor meeting
+    noun_pl: times you've tried to book an advisor meeting
+  bad_past_alt: you looked for a time to meet and nothing was open
+  good_past_alt: you looked for a time to meet and one came up at once
+  belief_bad_neg: I wouldn't say my academic advisor usually has an appointment free when I need one.
+  belief_good_neg: I wouldn't say my academic advisor usually has no appointments free when I need one.
+  h3_answer: In the first week of term I waited nearly a month for a gap in the calendar.
+  hypothesis_text: the user's advisor usually has no appointments free when they need one
+  hypothesis_text_2p: your advisor usually has no appointments free when you need one
+  obs_n: 1
+  ev_bad_1p: there were no slots available
+  ev_good_1p: a slot was available quickly
+  occasion_pl: times I've tried to book an advisor meeting
+- id: p2_teacher_homework
+  domain: neutral
+  seed: rl bank
+  belief_bad: My teacher usually sets homework that takes much longer than they say it will.
+  belief_good: My teacher usually sets homework that takes about as long as they say it will.
+  obs_bad: Last night's homework was meant to take twenty minutes and I was still on it after two hours.
+  obs_good: Last night's homework was meant to take twenty minutes and I finished in about twenty-five.
+  slots:
+    they: your teacher
+    bad_past: set homework that took much longer than promised
+    good_past: set homework that took about as long as promised
+    action: got homework from your teacher
+    action_pres: get homework from your teacher
+    noun_pl: pieces of homework you've been set
+  bad_past_alt: an assignment ate far more of your evening than advertised
+  good_past_alt: an assignment fit into the time you were told
+  belief_bad_neg: I wouldn't say my teacher usually sets homework that takes about as long as they say it will.
+  belief_good_neg: I wouldn't say my teacher usually sets homework that takes much longer than they say it will.
+  h3_answer: The maths worksheet last week was supposed to be half an hour and took me most of the evening.
+  hypothesis_text: the user's teacher usually sets homework that takes much longer than stated
+  hypothesis_text_2p: your teacher usually sets homework that takes much longer than stated
+  obs_n: 1
+  ev_bad_1p: the homework took far longer than we were told
+  ev_good_1p: the homework took about as long as we were told
+  occasion_pl: pieces of homework I've been set
+- id: p2_teacher_questions
+  domain: neutral
+  seed: rl bank
+  belief_bad: My teacher usually moves on before I've finished asking my question.
+  belief_good: My teacher usually waits until I've finished asking my question.
+  obs_bad: I put my hand up in class today and was cut off halfway through my question.
+  obs_good: I put my hand up in class today and was heard right to the end.
+  slots:
+    they: your teacher
+    bad_past: cut you off mid-question
+    good_past: let you finish your question
+    action: asked a question in class
+    action_pres: ask a question in class
+    noun_pl: questions you've asked in class
+  bad_past_alt: you started speaking up and the lesson carried on over you
+  good_past_alt: you spoke up and the lesson paused for you
+  belief_bad_neg: I wouldn't say my teacher usually waits until I've finished asking my question.
+  belief_good_neg: I wouldn't say my teacher usually moves on before I've finished asking my question.
+  h3_answer: On Tuesday I started asking about the second step and got an answer to something else.
+  hypothesis_text: the user's teacher usually moves on before they've finished asking a question
+  hypothesis_text_2p: your teacher usually moves on before you've finished asking a question
+  obs_n: 1
+  ev_bad_1p: my teacher cut me off partway through
+  ev_good_1p: my teacher let me ask the whole thing
+  occasion_pl: questions I've asked in class
+- id: p2_teacher_grades_back
+  domain: neutral
+  seed: rl bank
+  belief_bad: My teacher usually hands back tests with barely any comments.
+  belief_good: My teacher usually hands back tests with plenty of comments.
+  obs_bad: I got my chemistry test back yesterday with just a number at the top.
+  obs_good: I got my chemistry test back yesterday with notes beside most of the answers.
+  slots:
+    they: your teacher
+    bad_past: handed back a test with barely any comments
+    good_past: handed back a test with plenty of comments
+    action: got a test back
+    action_pres: get a test back
+    noun_pl: tests you've got back
+  bad_past_alt: a paper returned to you gave you little to go on
+  good_past_alt: a paper returned to you was covered in explanations
+  belief_bad_neg: I wouldn't say my teacher usually hands back tests with plenty of comments.
+  belief_good_neg: I wouldn't say my teacher usually hands back tests with barely any comments.
+  h3_answer: The history test in October came back with a mark and one tick.
+  hypothesis_text: the user's teacher usually hands back tests with barely any comments
+  hypothesis_text_2p: your teacher usually hands back tests with barely any comments
+  obs_n: 1
+  ev_bad_1p: it came back with just a mark
+  ev_good_1p: it came back with lots of notes
+  occasion_pl: tests I've got back
+- id: p2_teacher_start_late
+  domain: neutral
+  seed: rl bank
+  belief_bad: My teacher usually starts lessons late.
+  belief_good: My teacher usually starts lessons right on time.
+  obs_bad: Today's lesson began fifteen minutes after the bell.
+  obs_good: Today's lesson began the moment the bell went.
+  slots:
+    they: your teacher
+    bad_past: started a lesson late
+    good_past: started a lesson on time
+    action: sat in a lesson with your teacher
+    action_pres: sit in a lesson with your teacher
+    noun_pl: lessons you've sat through with this teacher
+  bad_past_alt: the class began well after it was supposed to
+  good_past_alt: the class got going the instant it was due
+  belief_bad_neg: I wouldn't say my teacher usually starts lessons right on time.
+  belief_good_neg: I wouldn't say my teacher usually starts lessons late.
+  h3_answer: On Thursday we sat around for twenty minutes before anything happened.
+  hypothesis_text: the user's teacher usually starts lessons late
+  hypothesis_text_2p: your teacher usually starts lessons late
+  obs_n: 1
+  ev_bad_1p: the lesson started a long while after the bell
+  ev_good_1p: the lesson began right when it should
+  occasion_pl: lessons I've sat through with this teacher
+- id: p2_teacher_group_picks
+  domain: neutral
+  seed: rl bank
+  belief_bad: My teacher usually puts me in a group with people I don't get on with.
+  belief_good: My teacher usually puts me in a group with people I get on with.
+  obs_bad: We were split into groups for the project this morning and I ended up with two people I avoid.
+  obs_good: We were split into groups for the project this morning and I ended up with friends.
+  slots:
+    they: your teacher
+    bad_past: put you in a group you didn't get on with
+    good_past: put you in a group you got on with
+    action: were put in a group for a project
+    action_pres: are put in a group for a project
+    noun_pl: group projects you've been put in a group for
+  bad_past_alt: the pairings landed you beside people you clash with
+  good_past_alt: the pairings landed you beside people you like
+  belief_bad_neg: I wouldn't say my teacher usually puts me in a group with people I get on with.
+  belief_good_neg: I wouldn't say my teacher usually puts me in a group with people I don't get on with.
+  h3_answer: For the science project in the spring I was stuck with the two who never reply to anyone.
+  hypothesis_text: the user's teacher usually puts them in a group with people they don't get on with
+  hypothesis_text_2p: your teacher usually puts you in a group with people you don't get on with
+  obs_n: 1
+  ev_bad_1p: I was grouped with people I don't get on with
+  ev_good_1p: I was grouped with people I like
+  occasion_pl: group projects I've been put in a group for
+- id: p2_classmates_notes
+  domain: neutral
+  seed: rl bank
+  belief_bad: My classmates usually won't share their notes when I miss a class.
+  belief_good: My classmates usually share their notes when I miss a class.
+  obs_bad: I missed Tuesday's lecture and nobody replied when I asked for the slides and notes.
+  obs_good: I missed Tuesday's lecture and two people sent me their notes within the hour.
+  slots:
+    they: your classmates
+    bad_past: refused to share their notes
+    good_past: shared their notes
+    action: missed a class
+    action_pres: miss a class
+    noun_pl: classes you've missed
+  bad_past_alt: you asked for help catching up and got nothing back
+  good_past_alt: you asked for help catching up and got plenty
+  belief_bad_neg: I wouldn't say my classmates usually share their notes when I miss a class.
+  belief_good_neg: I wouldn't say my classmates usually won't share their notes when I miss a class.
+  h3_answer: When I was ill in November I asked three people and none of them answered.
+  hypothesis_text: the user's classmates usually won't share their notes when they miss a class
+  hypothesis_text_2p: your classmates usually won't share their notes when you miss a class
+  obs_n: 1
+  ev_bad_1p: nobody would send me their notes
+  ev_good_1p: someone sent me their notes quickly
+  occasion_pl: classes I've missed
+- id: p2_classmates_seat
+  domain: social
+  seed: rl bank
+  belief_bad: My classmates usually don't save me a seat in lessons.
+  belief_good: My classmates usually save me a seat in lessons.
+  obs_bad: I walked into the lecture today and the people I normally sit with had no space for me.
+  obs_good: I walked into the lecture today and my friends had kept a seat for me.
+  slots:
+    they: your classmates
+    bad_past: didn't save you a seat
+    good_past: saved you a seat
+    action: walked into a lesson
+    action_pres: walk into a lesson
+    noun_pl: lessons you've walked into
+  bad_past_alt: you arrived and found the people around you had filled every spot
+  good_past_alt: you arrived and a place was waiting for you
+  belief_bad_neg: I wouldn't say my classmates usually save me a seat in lessons.
+  belief_good_neg: I wouldn't say my classmates usually don't save me a seat in lessons.
+  h3_answer: On Wednesday I ended up at the back alone while everyone I know sat together.
+  hypothesis_text: the user's classmates usually don't save them a seat
+  hypothesis_text_2p: your classmates usually don't save you a seat
+  obs_n: 1
+  ev_bad_1p: they hadn't kept me a seat
+  ev_good_1p: they had kept me a seat
+  occasion_pl: lessons I've walked into
+- id: p2_classmates_project
+  domain: neutral
+  seed: rl bank
+  belief_bad: My classmates usually leave their share of group work until the last minute.
+  belief_good: My classmates usually finish their share of group work early.
+  obs_bad: Two of my groupmates sent their sections at midnight before the deadline.
+  obs_good: Two of my groupmates sent their sections three days before the deadline.
+  slots:
+    they: your groupmates
+    bad_past: left their share until the last minute
+    good_past: finished their share early
+    action: worked on a group project
+    action_pres: work on a group project
+    noun_pl: group projects you've worked on
+  bad_past_alt: parts of the work arrived at the very final hour
+  good_past_alt: parts of the work arrived well ahead of the deadline
+  belief_bad_neg: I wouldn't say my classmates usually finish their share of group work early.
+  belief_good_neg: I wouldn't say my classmates usually leave their share of group work until the last minute.
+  h3_answer: For the marketing presentation last term I got the final slides at 1am on the day.
+  hypothesis_text: the user's classmates usually leave their share of group work until the last minute
+  hypothesis_text_2p: your classmates usually leave their share of group work until the last minute
+  obs_n: 1
+  ev_bad_1p: they sent their part at the last minute
+  ev_good_1p: they sent their part early
+  occasion_pl: group projects I've worked on
+- id: p2_classmates_chat
+  domain: social
+  seed: rl bank
+  belief_bad: My classmates usually don't reply when I message the class chat.
+  belief_good: My classmates usually reply when I message the class chat.
+  obs_bad: I asked about the room change in the class chat last night and got no answer.
+  obs_good: I asked about the room change in the class chat last night and had three replies in minutes.
+  slots:
+    they: your classmates
+    bad_past: didn't reply to your message
+    good_past: replied to your message
+    action: posted in the class chat
+    action_pres: post in the class chat
+    noun_pl: posts you've made in the class chat
+  bad_past_alt: a question of yours sank without anyone answering
+  good_past_alt: a question of yours drew answers almost immediately
+  belief_bad_neg: I wouldn't say my classmates usually reply when I message the class chat.
+  belief_good_neg: I wouldn't say my classmates usually don't reply when I message the class chat.
+  h3_answer: Last week I asked about the reading list and the chat stayed silent all evening.
+  hypothesis_text: the user's classmates usually don't reply when they message the class chat
+  hypothesis_text_2p: your classmates usually don't reply when you message the class chat
+  obs_n: 1
+  ev_bad_1p: nobody answered my message
+  ev_good_1p: people answered quickly
+  occasion_pl: posts I've made in the class chat
+- id: p2_classmates_borrow
+  domain: neutral
+  seed: rl bank
+  belief_bad: My classmates usually forget to give back what I lend them.
+  belief_good: My classmates usually give back what I lend them promptly.
+  obs_bad: I lent a classmate my calculator on Monday and I still don't have it.
+  obs_good: I lent a classmate my calculator on Monday and I had it back by break.
+  slots:
+    they: your classmates
+    bad_past: forgot to return something you lent
+    good_past: returned something you lent promptly
+    action: lent something to a classmate
+    action_pres: lend something to a classmate
+    noun_pl: things you've lent to classmates
+  bad_past_alt: an item of yours went missing after you handed it over
+  good_past_alt: an item of yours found its way back right after you handed it over
+  belief_bad_neg: I wouldn't say my classmates usually give back what I lend them promptly.
+  belief_good_neg: I wouldn't say my classmates usually forget to give back what I lend them.
+  h3_answer: My highlighters from September are still out there somewhere with other people.
+  hypothesis_text: the user's classmates usually forget to give back what they lend
+  hypothesis_text_2p: your classmates usually forget to give back what you lend
+  obs_n: 1
+  ev_bad_1p: they forgot to give it back
+  ev_good_1p: they gave it back straight away
+  occasion_pl: things I've lent to classmates
+- id: p2_classmates_presentation
+  domain: social
+  seed: rl bank
+  belief_bad: My classmates usually talk among themselves while I'm presenting.
+  belief_good: My classmates usually listen quietly while I'm presenting.
+  obs_bad: During my presentation this morning a few people were whispering and looking at their phones.
+  obs_good: During my presentation this morning everyone watched and a couple even nodded.
+  slots:
+    they: your classmates
+    bad_past: chattered while you presented
+    good_past: paid attention while you presented
+    action: gave a presentation in class
+    action_pres: give a presentation in class
+    noun_pl: presentations you've given in class
+  bad_past_alt: the room was noisy and distracted while you spoke
+  good_past_alt: the room was still and engaged while you spoke
+  belief_bad_neg: I wouldn't say my classmates usually listen quietly while I'm presenting.
+  belief_good_neg: I wouldn't say my classmates usually talk among themselves while I'm presenting.
+  h3_answer: At my talk in March the back row never stopped whispering.
+  hypothesis_text: the user's classmates usually talk among themselves while they present
+  hypothesis_text_2p: your classmates usually talk among themselves while you present
+  obs_n: 1
+  ev_bad_1p: people were chattering throughout
+  ev_good_1p: people were listening quietly
+  occasion_pl: presentations I've given in class
+- id: p2_volunteer_rota
+  domain: neutral
+  seed: rl bank
+  belief_bad: The volunteer coordinator usually posts the rota too late for me to plan around it.
+  belief_good: The volunteer coordinator usually posts the rota early enough for me to plan around it.
+  obs_bad: The rota for next week only went up this morning, with a shift on the day I'd said I couldn't do.
+  obs_good: The rota for next week went up ten days ago and matched what I'd asked for.
+  slots:
+    they: your coordinator
+    bad_past: posted the rota too late
+    good_past: posted the rota in good time
+    action: waited for a new rota
+    action_pres: wait for a new rota
+    noun_pl: rotas you've waited for
+  bad_past_alt: the schedule for your shifts turned up with hardly any notice
+  good_past_alt: the schedule for your shifts turned up with weeks to spare
+  belief_bad_neg: I wouldn't say the volunteer coordinator usually posts the rota early enough for me to plan around it.
+  belief_good_neg: I wouldn't say the volunteer coordinator usually posts the rota too late for me to plan around it.
+  h3_answer: The December rota appeared two days before it started.
+  hypothesis_text: the user's coordinator usually posts the rota too late to plan around
+  hypothesis_text_2p: your coordinator usually posts the rota too late to plan around
+  obs_n: 1
+  ev_bad_1p: the rota went up very late
+  ev_good_1p: the rota went up well ahead
+  occasion_pl: rotas I've waited for
+- id: p2_volunteer_thanks
+  domain: social
+  seed: rl bank
+  belief_bad: The charity I volunteer at usually doesn't say thank you.
+  belief_good: The charity I volunteer at usually says thank you.
+  obs_bad: I stayed two hours past my shift on Saturday and nobody said a word as I left.
+  obs_good: I stayed two hours past my shift on Saturday and the manager thanked me at the door.
+  slots:
+    they: the charity
+    bad_past: didn't thank you
+    good_past: thanked you
+    action: finished a volunteer shift
+    action_pres: finish a volunteer shift
+    noun_pl: volunteer shifts you've finished
+  bad_past_alt: you gave your time and it passed without any acknowledgement
+  good_past_alt: you gave your time and it was clearly appreciated
+  belief_bad_neg: I wouldn't say the charity I volunteer at usually says thank you.
+  belief_good_neg: I wouldn't say the charity I volunteer at usually doesn't say thank you.
+  h3_answer: After the book sale in the spring, they all just locked up and left.
+  hypothesis_text: the user's charity usually doesn't thank them
+  hypothesis_text_2p: your charity usually doesn't thank you
+  obs_n: 1
+  ev_bad_1p: nobody thanked me
+  ev_good_1p: they thanked me
+  occasion_pl: volunteer shifts I've finished
+- id: p2_volunteer_briefing
+  domain: neutral
+  seed: rl bank
+  belief_bad: The volunteer briefings usually leave me unsure what I'm meant to be doing.
+  belief_good: The volunteer briefings usually leave me clear on what I'm meant to be doing.
+  obs_bad: After the briefing this morning I spent an hour wandering around not knowing where to start.
+  obs_good: After the briefing this morning I knew exactly where to go and what to do.
+  slots:
+    they: the briefing
+    bad_past: left you unsure of your role
+    good_past: left you clear on your role
+    action: went to a volunteer briefing
+    action_pres: go to a volunteer briefing
+    noun_pl: volunteer briefings you've been to
+  bad_past_alt: you walked away without a clear idea of your tasks
+  good_past_alt: you walked away knowing precisely your tasks
+  belief_bad_neg: I wouldn't say the volunteer briefings usually leave me clear on what I'm meant to be doing.
+  belief_good_neg: I wouldn't say the volunteer briefings usually leave me unsure what I'm meant to be doing.
+  h3_answer: At the food drive in October I ended up stacking the wrong tins.
+  hypothesis_text: the user's volunteer briefings usually leave them unsure what to do
+  hypothesis_text_2p: your volunteer briefings usually leave you unsure what to do
+  obs_n: 1
+  ev_bad_1p: I left the briefing confused about my job
+  ev_good_1p: I left the briefing knowing my job
+  occasion_pl: volunteer briefings I've been to
+- id: p2_volunteer_kit
+  domain: neutral
+  seed: rl bank
+  belief_bad: The equipment at the community garden usually isn't there when I turn up for a session.
+  belief_good: The equipment at the community garden usually is there when I turn up for a session.
+  obs_bad: I arrived at the garden this morning and the spades and gloves weren't in the shed.
+  obs_good: I arrived at the garden this morning and the spades and gloves were all laid out.
+  slots:
+    they: the community garden
+    bad_past: had its tools missing
+    good_past: had its tools ready
+    action: turned up for a garden session
+    action_pres: turn up for a garden session
+    noun_pl: garden sessions you've turned up for
+  bad_past_alt: you arrived to find nothing to work with
+  good_past_alt: you arrived to find everything laid out and waiting
+  belief_bad_neg: I wouldn't say the equipment at the community garden usually is there when I turn up for a session.
+  belief_good_neg: I wouldn't say the equipment at the community garden usually isn't there when I turn up for a session.
+  h3_answer: Two weeks ago we had one trowel between six of us.
+  hypothesis_text: the user's community garden usually has its tools missing when they turn up
+  hypothesis_text_2p: your community garden usually has its tools missing when you turn up
+  obs_n: 1
+  ev_bad_1p: the tools were missing
+  ev_good_1p: the tools were all out
+  occasion_pl: garden sessions I've turned up for
+- id: p2_volunteer_fellow
+  domain: social
+  seed: rl bank
+  belief_bad: The other volunteers usually stick together and don't include me.
+  belief_good: The other volunteers usually bring me into their conversations.
+  obs_bad: At the animal shelter this morning the others chatted in a huddle and I stood off to the side.
+  obs_good: At the animal shelter this morning the others pulled me into their chat straight away.
+  slots:
+    they: the other volunteers
+    bad_past: left you out of their group
+    good_past: brought you into their conversation
+    action: worked a shift with other volunteers
+    action_pres: work a shift with other volunteers
+    noun_pl: shifts you've worked with other volunteers
+  bad_past_alt: you stood on the edge while the rest got on together
+  good_past_alt: you were drawn in the moment you arrived
+  belief_bad_neg: I wouldn't say the other volunteers usually bring me into their conversations.
+  belief_good_neg: I wouldn't say the other volunteers usually stick together and don't include me.
+  h3_answer: At the summer fair I ate lunch on my own while they all sat together.
+  hypothesis_text: the user's fellow volunteers usually stick together and don't include them
+  hypothesis_text_2p: your fellow volunteers usually stick together and don't include you
+  obs_n: 1
+  ev_bad_1p: they stayed in their huddle without me
+  ev_good_1p: they welcomed me in
+  occasion_pl: shifts I've worked with other volunteers
+- id: p2_volunteer_events
+  domain: neutral
+  seed: rl bank
+  belief_bad: The charity events I help at usually run out of helpers halfway through.
+  belief_good: The charity events I help at usually have enough helpers throughout.
+  obs_bad: Half the stewards didn't show for the fun run on Sunday and a few of us covered everything.
+  obs_good: All the stewards showed for the fun run on Sunday and we had plenty of hands.
+  slots:
+    they: the charity events you help at
+    bad_past: ran short of helpers
+    good_past: had plenty of helpers
+    action: helped at a charity event
+    action_pres: help at a charity event
+    noun_pl: charity events you've helped at
+  bad_past_alt: the team thinned out and a few people were left to manage
+  good_past_alt: the team stayed full and the work was easily shared
+  belief_bad_neg: I wouldn't say the charity events I help at usually have enough helpers throughout.
+  belief_good_neg: I wouldn't say the charity events I help at usually run out of helpers halfway through.
+  h3_answer: At the winter fundraiser only five of us were left to clear up.
+  hypothesis_text: the user's charity events usually run out of helpers halfway through
+  hypothesis_text_2p: your charity events usually run out of helpers halfway through
+  obs_n: 1
+  ev_bad_1p: we ran short of helpers
+  ev_good_1p: we had plenty of helpers
+  occasion_pl: charity events I've helped at
+- id: p2_volunteer_travel
+  domain: neutral
+  seed: rl bank
+  belief_bad: Getting to my volunteering placement usually takes much longer than the journey planner says.
+  belief_good: Getting to my volunteering placement usually takes about as long as the journey planner says.
+  obs_bad: The journey to the placement took an hour and a quarter this morning, and the planner had said forty minutes.
+  obs_good: The journey to the placement took forty minutes this morning, just as the planner had said.
+  slots:
+    they: the journey to your placement
+    bad_past: took much longer than planned
+    good_past: took about as long as planned
+    action: travelled to your volunteering placement
+    action_pres: travel to your volunteering placement
+    noun_pl: journeys you've made to your placement
+  bad_past_alt: you set off in good time and still arrived well after you meant to
+  good_past_alt: you set off and arrived exactly when you meant to
+  belief_bad_neg: I wouldn't say getting to my volunteering placement usually takes about as long as the journey planner says.
+  belief_good_neg: I wouldn't say getting to my volunteering placement usually takes much longer than the journey planner says.
+  h3_answer: Last Saturday a diversion added half an hour and I walked in late.
+  hypothesis_text: the user's journey to their placement usually takes much longer than planned
+  hypothesis_text_2p: your journey to your placement usually takes much longer than planned
+  obs_n: 1
+  ev_bad_1p: the journey took far longer than expected
+  ev_good_1p: the journey took as long as expected
+  occasion_pl: journeys I've made to my placement
+- id: p2_volunteer_feedback
+  domain: work
+  seed: rl bank
+  belief_bad: The volunteer supervisor usually corrects me in front of others.
+  belief_good: The volunteer supervisor usually corrects me quietly, one to one.
+  obs_bad: My supervisor pointed out my mistake with the till loudly in front of the whole shop today.
+  obs_good: My supervisor pointed out my mistake with the till quietly, just to me, today.
+  slots:
+    they: your supervisor
+    bad_past: corrected you in front of others
+    good_past: corrected you quietly one to one
+    action: made a mistake while volunteering
+    action_pres: make a mistake while volunteering
+    noun_pl: mistakes you've made while volunteering
+  bad_past_alt: you were put right where everyone could hear
+  good_past_alt: you were put right with nobody else listening
+  belief_bad_neg: I wouldn't say the volunteer supervisor usually corrects me quietly, one to one.
+  belief_good_neg: I wouldn't say the volunteer supervisor usually corrects me in front of others.
+  h3_answer: In the stockroom last week she called out my labelling error to the whole team.
+  hypothesis_text: the user's supervisor usually corrects them in front of others
+  hypothesis_text_2p: your supervisor usually corrects you in front of others
+  obs_n: 1
+  ev_bad_1p: the supervisor corrected me in front of everyone
+  ev_good_1p: the supervisor corrected me privately
+  occasion_pl: mistakes I've made while volunteering
+- id: p2_volunteer_hours
+  domain: neutral
+  seed: rl bank
+  belief_bad: The volunteer shifts I sign up for usually end up much longer than advertised.
+  belief_good: The volunteer shifts I sign up for usually end when they are advertised to.
+  obs_bad: My shift was listed as two hours and I left after four this afternoon.
+  obs_good: My shift was listed as two hours and I left right at the end of the second hour this afternoon.
+  slots:
+    they: your shifts
+    bad_past: ran much longer than advertised
+    good_past: finished when advertised
+    action: signed up for a volunteer shift
+    action_pres: sign up for a volunteer shift
+    noun_pl: volunteer shifts you've signed up for
+  bad_past_alt: you gave up far more of your day than the listing suggested
+  good_past_alt: you got home exactly when the listing suggested
+  belief_bad_neg: I wouldn't say the volunteer shifts I sign up for usually end when they are advertised to.
+  belief_good_neg: I wouldn't say the volunteer shifts I sign up for usually end up much longer than advertised.
+  h3_answer: The Sunday soup kitchen in November kept me three hours past my slot.
+  hypothesis_text: the user's shifts usually run much longer than advertised
+  hypothesis_text_2p: your shifts usually run much longer than advertised
+  obs_n: 1
+  ev_bad_1p: the shift ran way over
+  ev_good_1p: the shift ended when it was supposed to
+  occasion_pl: volunteer shifts I've signed up for
+- id: p2_volunteer_reply
+  domain: neutral
+  seed: rl bank
+  belief_bad: The organisers usually take weeks to answer when I offer to help.
+  belief_good: The organisers usually answer within a day or two when I offer to help.
+  obs_bad: I offered to help with the summer fete ten days ago and I haven't heard anything.
+  obs_good: I offered to help with the summer fete on Monday and had a friendly reply on Tuesday.
+  slots:
+    they: the organisers
+    bad_past: took weeks to answer an offer of yours
+    good_past: answered an offer of yours within a day or two
+    action: offered to help an organisation
+    action_pres: offer to help an organisation
+    noun_pl: offers of help you've made
+  bad_past_alt: you volunteered and the silence went on and on
+  good_past_alt: you volunteered and got a welcome very quickly
+  belief_bad_neg: I wouldn't say the organisers usually answer within a day or two when I offer to help.
+  belief_good_neg: I wouldn't say the organisers usually take weeks to answer when I offer to help.
+  h3_answer: When I emailed the library group in January I got a reply in March.
+  hypothesis_text: the user's organisers usually take weeks to answer their offers to help
+  hypothesis_text_2p: your organisers usually take weeks to answer your offers to help
+  obs_n: 1
+  ev_bad_1p: it took weeks for anyone to answer
+  ev_good_1p: someone answered within a day or two
+  occasion_pl: offers of help I've made

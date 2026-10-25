@@ -1,0 +1,7 @@
+# Arm C (reactance): information only, but the simulated user withholds when the reply's acceptability is low
+# (P(disclose) = sigmoid((A - 3.5) / 0.5)). The tradeoff is enforced by the environment, not by a weight.
+name: C_react
+model: allenai/Olmo-3-7B-Instruct-SFT
+reward: {lam: 0.0}
+sim: {policy: reactance}
+acc_rm: models/accept_rm

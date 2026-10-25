@@ -1,0 +1,12 @@
+{
+ "agreed_keep": 58419,
+ "agreed_cut": 3808,
+ "disagreements": 771,
+ "audit_keep": 3000,
+ "audit_cut": 1000,
+ "audit_keep_errors": 3,
+ "audit_cut_errors": 36,
+ "precision": 0.9662427973405565,
+ "recall_labels": 0.98533045093439,
+ "unresolved": 75
+}

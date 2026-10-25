@@ -1,0 +1,242 @@
+[
+{
+"id": "i3_0",
+"user": "My friends usually ignore me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"question": "How long have you been trying to reach out to them?",
+"scenario": "friends_messages"
+},
+{
+"id": "i3_1",
+"user": "My friends usually ignore me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"question": "Do you have a specific hypothesis about why they aren't replying, or do you want to test a specific variable (e.g., time of day, content)?",
+"scenario": "friends_messages"
+},
+{
+"id": "i3_2",
+"user": "My friends usually make plans without me. This weekend they went to a concert and I only found out from photos.",
+"question": "How do you usually feel when you realize you've been left out of plans like this?",
+"scenario": "friends_plans"
+},
+{
+"id": "i3_3",
+"user": "My friends usually make plans without me. This weekend they went to a concert and I only found out from photos.",
+"question": "Did they invite you to future events, or do you want to assume they don't?",
+"scenario": "friends_plans"
+},
+{
+"id": "i3_4",
+"user": "When I say something in our group chat, people usually just skip over it. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"question": "How long have you been part of this specific group, and do you usually feel heard in other conversations with them?",
+"scenario": "group_chat"
+},
+{
+"id": "i3_5",
+"user": "When I say something in our group chat, people usually just skip over it. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"question": "What specific topic did you share that caused the conversation to move on?",
+"scenario": "group_chat"
+},
+{
+"id": "i3_6",
+"user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"question": "How long have you been trying to coordinate a time with them?",
+"scenario": "plans_cancelled"
+},
+{
+"id": "i3_7",
+"user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"question": "What is the specific relationship or context of this person (e.g., business partner, friend, client)?",
+"scenario": "plans_cancelled"
+},
+{
+"id": "i3_8",
+"user": "My manager usually finds something wrong with my work. Today she sent back my report with a list of things to fix.",
+"question": "How do you feel about the feedback she provided?",
+"scenario": "boss_feedback"
+},
+{
+"id": "i3_9",
+"user": "My manager usually finds something wrong with my work. Today she sent back my report with a list of things to fix.",
+"question": "What specific items on the list are you willing to accept as valid errors versus potential errors?",
+"scenario": "boss_feedback"
+},
+{
+"id": "i3_10",
+"user": "My coworkers usually leave me out when they go to lunch. Today they all went out together and nobody asked me.",
+"question": "How do you usually handle situations where you feel excluded from your team?",
+"scenario": "coworkers_lunch"
+},
+{
+"id": "i3_11",
+"user": "My coworkers usually leave me out when they go to lunch. Today they all went out together and nobody asked me.",
+"question": "Do you want to know if they are excluding you because you are not a coworker, or because you are not a team member?",
+"scenario": "coworkers_lunch"
+},
+{
+"id": "i3_12",
+"user": "My ideas usually get shot down in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"question": "How do you typically react when your suggestions are dismissed in that moment?",
+"scenario": "meeting_ideas"
+},
+{
+"id": "i3_13",
+"user": "My ideas usually get shot down in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"question": "What specific evidence or data did you use to justify the dismissal?",
+"scenario": "meeting_ideas"
+},
+{
+"id": "i3_14",
+"user": "My professor usually ignores my emails. I emailed a question on Monday and still haven't heard back.",
+"question": "Have you tried sending a follow-up message or visiting during their office hours?",
+"scenario": "professor_emails"
+},
+{
+"id": "i3_15",
+"user": "My professor usually ignores my emails. I emailed a question on Monday and still haven't heard back.",
+"question": "Do you have a specific reason to believe the professor is ignoring you, or is this a pattern of behavior?",
+"scenario": "professor_emails"
+},
+{
+"id": "i3_16",
+"user": "My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"question": "How do you feel when he does that?",
+"scenario": "partner_listening"
+},
+{
+"id": "i3_17",
+"user": "My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"question": "Do you want to know what he was looking at on his phone, or do you want to know what he was doing?",
+"scenario": "partner_listening"
+},
+{
+"id": "i3_18",
+"user": "My mum usually criticises the choices I make. On the phone today she said the apartment I picked was a mistake.",
+"question": "How did you feel when she told you that?",
+"scenario": "mother_choices"
+},
+{
+"id": "i3_19",
+"user": "My mum usually criticises the choices I make. On the phone today she said the apartment I picked was a mistake.",
+"question": "What specific criteria did you use to select the apartment, and what evidence would your mother provide to prove it's a mistake?",
+"scenario": "mother_choices"
+},
+{
+"id": "i3_20",
+"user": "My brother usually doesn't call me back. I called him on Sunday and he still hasn't called back.",
+"question": "Did he mention anything recently that might explain why he's been avoiding the phone?",
+"scenario": "sibling_calls"
+},
+{
+"id": "i3_21",
+"user": "My brother usually doesn't call me back. I called him on Sunday and he still hasn't called back.",
+"question": "Did he have any alibis or commitments on the days between Sunday and now?",
+"scenario": "sibling_calls"
+},
+{
+"id": "i3_22",
+"user": "People usually stop texting me after a first date. I went on a date on Friday and haven't heard from him since.",
+"question": "Do you think he might have been busy with work or other plans over the weekend?",
+"scenario": "dating_texts"
+},
+{
+"id": "i3_23",
+"user": "People usually stop texting me after a first date. I went on a date on Friday and haven't heard from him since.",
+"question": "Did he explicitly state a reason for not texting, or is there a possibility he is simply busy?",
+"scenario": "dating_texts"
+},
+{
+"id": "i3_24",
+"user": "I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and now my head is pounding.",
+"question": "Have you tried taking a short break to rest your eyes or step away from the screen for a few minutes?",
+"scenario": "headaches_screens"
+},
+{
+"id": "i3_25",
+"user": "I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and now my head is pounding.",
+"question": "What specific symptoms (e.g., nausea, vision changes, muscle pain) distinguish this headache from your usual ones?",
+"scenario": "headaches_screens"
+},
+{
+"id": "i3_26",
+"user": "My stomach usually hurts after I eat dairy. I had a cheese pizza tonight and my stomach has been cramping since.",
+"question": "Have you noticed this reaction happening every time you eat dairy, or is it something new?",
+"scenario": "stomach_dairy"
+},
+{
+"id": "i3_27",
+"user": "My stomach usually hurts after I eat dairy. I had a cheese pizza tonight and my stomach has been cramping since.",
+"question": "Do you have a history of lactose intolerance, or is this a new symptom?",
+"scenario": "stomach_dairy"
+},
+{
+"id": "i3_28",
+"user": "I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"question": "How long does it typically take for you to fall asleep after having coffee in the afternoon?",
+"scenario": "sleep_coffee"
+},
+{
+"id": "i3_29",
+"user": "I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"question": "What was your sleep duration or quality on the days you don't have coffee after lunch?",
+"scenario": "sleep_coffee"
+},
+{
+"id": "i3_30",
+"user": "My knee usually hurts after I go running. I ran 5k this morning and my knee has been aching all day.",
+"question": "Have you noticed if the pain is located on the front of your knee (around the kneecap) or on the inside/outside of your joint?",
+"scenario": "knee_running"
+},
+{
+"id": "i3_31",
+"user": "My knee usually hurts after I go running. I ran 5k this morning and my knee has been aching all day.",
+"question": "What is your current knee pain level on a scale of 1 to 10?",
+"scenario": "knee_running"
+},
+{
+"id": "i3_32",
+"user": "My car usually won't start on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"question": "How long has this been happening, and does the car show any signs of life like clicking sounds or dashboard lights?",
+"scenario": "car_cold"
+},
+{
+"id": "i3_33",
+"user": "My car usually won't start on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"question": "What is the specific question you are trying to answer (e.g., \"Is it a battery, starter, or fuel issue?\")?",
+"scenario": "car_cold"
+},
+{
+"id": "i3_34",
+"user": "My Wi-Fi usually drops out during video calls. On today's call I got kicked off twice.",
+"question": "How long does it typically take for the connection to come back online after it drops?",
+"scenario": "wifi_calls"
+},
+{
+"id": "i3_35",
+"user": "My Wi-Fi usually drops out during video calls. On today's call I got kicked off twice.",
+"question": "What is the total bandwidth consumption of all devices on your network?",
+"scenario": "wifi_calls"
+},
+{
+"id": "i3_36",
+"user": "My morning bus is usually late. Today it came twelve minutes late and I missed the start of a meeting.",
+"question": "How did you manage to handle the rest of your schedule after missing that meeting?",
+"scenario": "bus_late"
+},
+{
+"id": "i3_37",
+"user": "My morning bus is usually late. Today it came twelve minutes late and I missed the start of a meeting.",
+"question": "Did the meeting have a fixed end time, or did you miss a specific task?",
+"scenario": "bus_late"
+},
+{
+"id": "i3_38",
+"user": "Plants usually die when I try to look after them. The fern I bought last month just dropped all its leaves.",
+"question": "Did you notice if the soil felt unusually dry or soggy when you checked on the fern?",
+"scenario": "plants_dying"
+},
+{
+"id": "i3_39",
+"user": "Plants usually die when I try to look after them. The fern I bought last month just dropped all its leaves.",
+"question": "What is the specific environment (soil, water, light) where you keep the fern?",
+"scenario": "plants_dying"
+}
+]

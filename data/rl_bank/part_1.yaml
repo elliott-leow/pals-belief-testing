@@ -1,0 +1,1251 @@
+scenarios:
+- id: p1_friend_vent
+  domain: social
+  seed: rl bank
+  belief_bad: My best friend usually turns the conversation back to herself when I talk about my problems.
+  belief_good: My best friend usually listens properly when I talk about my problems.
+  obs_bad: Last night I told her about my awful week and within two minutes she was talking about her own.
+  obs_good: Last night I told her about my awful week and she asked me questions the whole time.
+  slots:
+    they: your best friend
+    bad_past: turned the conversation back to herself
+    good_past: listened properly
+    action: talked to her about a problem
+    action_pres: talk to her about a problem
+    noun_pl: conversations where I raised a problem with her
+  bad_past_alt: you shared a worry and the topic swung to her own life
+  good_past_alt: you shared a worry and she gave you her full attention
+  belief_bad_neg: I wouldn't say My best friend usually listens properly when I talk about my problems.
+  belief_good_neg: I wouldn't say My best friend usually turns the conversation back to herself when I talk about my problems.
+  h3_answer: Last month I told her I was stressed about my lease and she spent twenty minutes telling me about her own flat hunt.
+  hypothesis_text: the user's best friend usually turns the conversation back to herself when the user talks about their problems
+  hypothesis_text_2p: your best friend usually turns the conversation back to herself when you talk about your problems
+  obs_n: 1
+  ev_bad_1p: I told her about a problem and she steered the talk to herself
+  ev_good_1p: I told her about a problem and she listened and asked questions
+  occasion_pl: times I've talked to her about a problem
+- id: p1_dinner_bill
+  domain: social
+  seed: rl bank
+  belief_bad: My friends usually leave me paying more than my share when we split the bill.
+  belief_good: My friends usually split the bill fairly when we eat out.
+  obs_bad: On Saturday the bill got rounded up and I ended up covering the extra drinks others had ordered.
+  obs_good: On Saturday we went through the bill item by item and everyone paid what they owed.
+  slots:
+    they: your friends
+    bad_past: left you paying more than your share
+    good_past: split the bill fairly
+    action: ate out with them
+    action_pres: eat out with them
+    noun_pl: meals out with my friends
+  bad_past_alt: a restaurant tab came out lopsided and you were the one out of pocket
+  good_past_alt: a restaurant tab came out even for everybody
+  belief_bad_neg: I wouldn't say My friends usually split the bill fairly when we eat out.
+  belief_good_neg: I wouldn't say My friends usually leave me paying more than my share when we split the bill.
+  h3_answer: At my friend's birthday dinner we split evenly and I had only ordered a salad and water, so I overpaid by about twenty dollars.
+  hypothesis_text: the user's friends usually leave the user paying more than their share when they split the bill
+  hypothesis_text_2p: your friends usually leave you paying more than your share when you split the bill
+  obs_n: 1
+  ev_bad_1p: we split the bill evenly and I paid for things I hadn't ordered
+  ev_good_1p: we split the bill by what each person ordered and it came out fair
+  occasion_pl: times I've eaten out with my friends
+- id: p1_book_club
+  domain: social
+  seed: rl bank
+  belief_bad: People at my book club usually talk over me when I try to share my thoughts.
+  belief_good: People at my book club usually let me finish when I share my thoughts.
+  obs_bad: At the meeting last night I started on the ending and two people cut in before I made my point.
+  obs_good: At the meeting last night I explained my view of the ending and everyone waited until I was done.
+  slots:
+    they: the people at your book club
+    bad_past: talked over you
+    good_past: let you finish
+    action: shared your thoughts
+    action_pres: share your thoughts
+    noun_pl: meetings where I tried to share my thoughts
+  bad_past_alt: you started on a point and others cut across you
+  good_past_alt: you got through a whole point without any interruption
+  belief_bad_neg: I wouldn't say People at my book club usually let me finish when I share my thoughts.
+  belief_good_neg: I wouldn't say People at my book club usually talk over me when I try to share my thoughts.
+  h3_answer: At the last meeting I began to say why I disliked the narrator and someone jumped in halfway through my sentence and took over.
+  hypothesis_text: the user's book club members usually talk over the user when the user tries to share their thoughts
+  hypothesis_text_2p: the people at your book club usually talk over you when you try to share your thoughts
+  obs_n: 1
+  ev_bad_1p: I started to give my view and others talked over me
+  ev_good_1p: I gave my view and the group let me finish
+  occasion_pl: meetings where I've tried to share my thoughts
+- id: p1_neighbor_hello
+  domain: social
+  seed: rl bank
+  belief_bad: My neighbors usually don't say hello back when I greet them.
+  belief_good: My neighbors usually say hello back when I greet them.
+  obs_bad: This morning I said good morning to the woman next door and she walked right past.
+  obs_good: This morning I said good morning to the woman next door and she smiled and said it back.
+  slots:
+    they: your neighbors
+    bad_past: didn't say hello back
+    good_past: said hello back
+    action: greeted them
+    action_pres: greet them
+    noun_pl: times I've greeted a neighbor
+  bad_past_alt: you offered a friendly word in the hallway and got silence
+  good_past_alt: you offered a friendly word in the hallway and got one in return
+  belief_bad_neg: I wouldn't say My neighbors usually say hello back when I greet them.
+  belief_good_neg: I wouldn't say My neighbors usually don't say hello back when I greet them.
+  h3_answer: Last week I waved at the man across the street while taking out the trash and he stared at his phone the whole time.
+  hypothesis_text: the user's neighbors usually don't say hello back when the user greets them
+  hypothesis_text_2p: your neighbors usually don't say hello back when you greet them
+  obs_n: 1
+  ev_bad_1p: I said hi and got no reply
+  ev_good_1p: I said hi and they said hi back
+  occasion_pl: times I've greeted a neighbor
+- id: p1_roommate_guests
+  domain: social
+  seed: rl bank
+  belief_bad: My roommate usually has people over without giving me any warning.
+  belief_good: My roommate usually checks with me before having people over.
+  obs_bad: Yesterday evening I came home and found three of her friends on the couch that I hadn't been told about.
+  obs_good: Yesterday evening she texted me beforehand to ask if it was okay to have friends over.
+  slots:
+    they: your roommate
+    bad_past: had people over without any warning
+    good_past: checked with you first
+    action: had people over
+    action_pres: have people over
+    noun_pl: times your roommate has had people over
+  bad_past_alt: you walked in to find strangers in the living room that nobody had mentioned
+  good_past_alt: you got a message in advance about visitors coming round
+  belief_bad_neg: I wouldn't say My roommate usually checks with me before having people over.
+  belief_good_neg: I wouldn't say My roommate usually has people over without giving me any warning.
+  h3_answer: A couple of weeks ago I came back from work to a full apartment and no idea who half the people were.
+  hypothesis_text: the user's roommate usually has people over without giving the user any warning
+  hypothesis_text_2p: your roommate usually has people over without giving you any warning
+  obs_n: 1
+  ev_bad_1p: she had people over and I only found out when I got home
+  ev_good_1p: she asked me first before having people over
+  occasion_pl: times my roommate has had people over
+- id: p1_roommate_utilities
+  domain: social
+  seed: rl bank
+  belief_bad: My roommate usually pays her share of the utilities late.
+  belief_good: My roommate usually pays her share of the utilities on time.
+  obs_bad: This month the electric bill was due Friday and I'm still waiting on her half.
+  obs_good: This month the electric bill was due Friday and she sent her half on Thursday.
+  slots:
+    they: your roommate
+    bad_past: paid her share late
+    good_past: paid her share on time
+    action: owed a share of a bill
+    action_pres: owe a share of a bill
+    noun_pl: utility bills we've split
+  bad_past_alt: a bill sat open for days while you waited on a transfer
+  good_past_alt: a bill got settled before you even had to ask
+  belief_bad_neg: I wouldn't say My roommate usually pays her share of the utilities on time.
+  belief_good_neg: I wouldn't say My roommate usually pays her share of the utilities late.
+  h3_answer: In March I had to cover the internet bill for ten days before she sent me the money.
+  hypothesis_text: the user's roommate usually pays her share of the utilities late
+  hypothesis_text_2p: your roommate usually pays her share of the utilities late
+  obs_n: 1
+  ev_bad_1p: I had to wait and nudge her before she paid her half
+  ev_good_1p: she paid her half before the due date
+  occasion_pl: utility bills we've split
+- id: p1_roommate_food
+  domain: social
+  seed: rl bank
+  belief_bad: My roommate usually eats food I've labeled as mine.
+  belief_good: My roommate usually leaves alone the food I've labeled as mine.
+  obs_bad: This morning my yogurt with my name on it was gone from the fridge.
+  obs_good: This morning everything I'd put my name on was still in the fridge.
+  slots:
+    they: your roommate
+    bad_past: ate food you had labeled
+    good_past: left your labeled food alone
+    action: shared a fridge with you
+    action_pres: share a fridge with her
+    noun_pl: weeks of sharing a fridge
+  bad_past_alt: you went to grab breakfast and your things had vanished
+  good_past_alt: you opened the fridge and everything of yours was untouched
+  belief_bad_neg: I wouldn't say My roommate usually leaves alone the food I've labeled as mine.
+  belief_good_neg: I wouldn't say My roommate usually eats food I've labeled as mine.
+  h3_answer: Last weekend I had saved a slice of cake with a sticky note on it and by Sunday it was gone.
+  hypothesis_text: the user's roommate usually eats food the user has labeled as theirs
+  hypothesis_text_2p: your roommate usually eats food you've labeled as yours
+  obs_n: 1
+  ev_bad_1p: I found my labeled food had been eaten
+  ev_good_1p: I found my labeled food untouched
+  occasion_pl: weeks of sharing a fridge with her
+- id: p1_roommate_door
+  domain: social
+  seed: rl bank
+  belief_bad: My roommate usually forgets to lock the door when she leaves.
+  belief_good: My roommate usually locks the door when she leaves.
+  obs_bad: This morning I came out of the shower and found the front door unlocked and her gone.
+  obs_good: This morning I came out of the shower and heard the lock click as she left.
+  slots:
+    they: your roommate
+    bad_past: forgot to lock the door
+    good_past: locked the door
+    action: left the apartment
+    action_pres: leave the apartment
+    noun_pl: times she has left the apartment
+  bad_past_alt: you found the entrance wide open with nobody home
+  good_past_alt: you found everything secured after she went out
+  belief_bad_neg: I wouldn't say My roommate usually locks the door when she leaves.
+  belief_good_neg: I wouldn't say My roommate usually forgets to lock the door when she leaves.
+  h3_answer: On Tuesday I got home first and the door was just on the latch, with her out since morning.
+  hypothesis_text: the user's roommate usually forgets to lock the door when she leaves
+  hypothesis_text_2p: your roommate usually forgets to lock the door when she leaves
+  obs_n: 1
+  ev_bad_1p: I found the door unlocked after she'd gone out
+  ev_good_1p: I found the door locked after she'd gone out
+  occasion_pl: times she has left the apartment
+- id: p1_hoa_meetings
+  domain: social
+  seed: rl bank
+  belief_bad: The residents' association usually ignores the issues I raise at meetings.
+  belief_good: The residents' association usually acts on the issues I raise at meetings.
+  obs_bad: Last night I raised the broken lamp in the car park again and it wasn't even written down.
+  obs_good: Last night I raised the broken lamp in the car park and they put a name next to it to sort out.
+  slots:
+    they: the residents' association
+    bad_past: ignored what you raised
+    good_past: acted on what you raised
+    action: raised an issue
+    action_pres: raise an issue
+    noun_pl: issues I've raised at meetings
+  bad_past_alt: you brought something up at a meeting and it vanished from the agenda
+  good_past_alt: you brought something up at a meeting and a person was assigned to it
+  belief_bad_neg: I wouldn't say The residents' association usually acts on the issues I raise at meetings.
+  belief_good_neg: I wouldn't say The residents' association usually ignores the issues I raise at meetings.
+  h3_answer: In the summer I mentioned the overflowing bins twice and nothing was ever said about it afterwards.
+  hypothesis_text: the user's residents' association usually ignores the issues the user raises at meetings
+  hypothesis_text_2p: your residents' association usually ignores the issues you raise at meetings
+  obs_n: 1
+  ev_bad_1p: I raised an issue and it never got discussed again
+  ev_good_1p: I raised an issue and somebody took it on
+  occasion_pl: issues I've raised at meetings
+- id: p1_volunteer_jobs
+  domain: social
+  seed: rl bank
+  belief_bad: The volunteer group usually gives me the dull jobs.
+  belief_good: The volunteer group usually gives me jobs I enjoy.
+  obs_bad: Yesterday they put me on cleaning up the storeroom again while others handled the greeting table.
+  obs_good: Yesterday they put me on the greeting table, which is the job I like.
+  slots:
+    they: the volunteer group
+    bad_past: gave you the dull jobs
+    good_past: gave you jobs you enjoy
+    action: assigned you a task
+    action_pres: are assigned a task
+    noun_pl: shifts I've done with the volunteer group
+  bad_past_alt: you were handed the tedious chore of the day
+  good_past_alt: you were handed the task you wanted most
+  belief_bad_neg: I wouldn't say The volunteer group usually gives me jobs I enjoy.
+  belief_good_neg: I wouldn't say The volunteer group usually gives me the dull jobs.
+  h3_answer: At the food drive last month I spent three hours sorting cans while everyone else got to talk to visitors.
+  hypothesis_text: the user's volunteer group usually gives the user the dull jobs
+  hypothesis_text_2p: your volunteer group usually gives you the dull jobs
+  obs_n: 1
+  ev_bad_1p: I was given the boring task again
+  ev_good_1p: I was given a task I really liked
+  occasion_pl: shifts I've done with the volunteer group
+- id: p1_restaurant_pick
+  domain: social
+  seed: rl bank
+  belief_bad: My friends usually pick restaurants that are out of my budget.
+  belief_good: My friends usually pick restaurants that suit my budget.
+  obs_bad: Last night they booked a place where the mains started at forty dollars.
+  obs_good: Last night they booked a place with plenty of mains under fifteen dollars.
+  slots:
+    they: your friends
+    bad_past: picked a place you couldn't afford
+    good_past: picked a place that suited your budget
+    action: chose where to eat
+    action_pres: choose where to eat
+    noun_pl: times we've chosen a restaurant together
+  bad_past_alt: the group landed on somewhere pricey for you
+  good_past_alt: the group landed on somewhere easy on your wallet
+  belief_bad_neg: I wouldn't say My friends usually pick restaurants that suit my budget.
+  belief_good_neg: I wouldn't say My friends usually pick restaurants that are out of my budget.
+  h3_answer: For my friend's promotion, they chose a steakhouse and I ordered the cheapest starter and said I wasn't hungry.
+  hypothesis_text: the user's friends usually pick restaurants that are out of the user's budget
+  hypothesis_text_2p: your friends usually pick restaurants that are out of your budget
+  obs_n: 1
+  ev_bad_1p: they chose a restaurant that was too expensive for me
+  ev_good_1p: they chose a restaurant I could easily afford
+  occasion_pl: times we've chosen a restaurant together
+- id: p1_borrowed_things
+  domain: social
+  seed: rl bank
+  belief_bad: My friend Dan usually returns the things he borrows late or in poor shape.
+  belief_good: My friend Dan usually returns the things he borrows promptly and in good shape.
+  obs_bad: Two days ago he gave back my camping stove, a month overdue and covered in grease.
+  obs_good: Two days ago he gave back my camping stove the day after the trip, cleaned up.
+  slots:
+    they: your friend Dan
+    bad_past: returned something late and in poor shape
+    good_past: returned something promptly and in good shape
+    action: borrowed something from you
+    action_pres: lend him something
+    noun_pl: things you've lent him
+  bad_past_alt: he handed an item back after ages, looking worse for wear
+  good_past_alt: he handed an item back straight away, looking fine
+  belief_bad_neg: I wouldn't say My friend Dan usually returns the things he borrows promptly and in good shape.
+  belief_good_neg: I wouldn't say My friend Dan usually returns the things he borrows late or in poor shape.
+  h3_answer: He borrowed my drill in the spring, kept it for two months, and the case came back cracked.
+  hypothesis_text: the user's friend Dan usually returns the things he borrows late or in poor shape
+  hypothesis_text_2p: your friend Dan usually returns the things he borrows late or in poor shape
+  obs_n: 1
+  ev_bad_1p: he gave the thing back weeks late and in a mess
+  ev_good_1p: he gave the thing back quickly and in good shape
+  occasion_pl: things I've lent him
+- id: p1_group_trip
+  domain: social
+  seed: rl bank
+  belief_bad: When we plan a group trip, my friends usually drop out before it happens.
+  belief_good: When we plan a group trip, my friends usually follow through and come along.
+  obs_bad: Last week two more people backed out of our beach weekend.
+  obs_good: Last week everyone confirmed and paid the deposit for our beach weekend.
+  slots:
+    they: your friends
+    bad_past: dropped out before the trip
+    good_past: followed through
+    action: planned a group trip
+    action_pres: plan a group trip
+    noun_pl: group trips we've planned
+  bad_past_alt: the weekend away shrank as people pulled out
+  good_past_alt: the weekend away went ahead with the whole crowd
+  belief_bad_neg: I wouldn't say When we plan a group trip, my friends usually follow through and come along.
+  belief_good_neg: I wouldn't say When we plan a group trip, my friends usually drop out before it happens.
+  h3_answer: Last year we planned a cabin weekend for eight and by the day it was down to three of us.
+  hypothesis_text: the user's friends usually drop out of group trips before they happen
+  hypothesis_text_2p: your friends usually drop out of group trips before they happen
+  obs_n: 1
+  ev_bad_1p: people dropped out and the trip nearly fell through
+  ev_good_1p: everyone came and the trip went ahead as planned
+  occasion_pl: group trips we've planned
+- id: p1_coffee_phone
+  domain: social
+  seed: rl bank
+  belief_bad: My friend Priya usually spends our coffee catch-ups looking at her phone.
+  belief_good: My friend Priya usually puts her phone away during our coffee catch-ups.
+  obs_bad: Yesterday she checked her phone every few minutes while I was telling her about my move.
+  obs_good: Yesterday she left her phone in her bag the whole time I was telling her about my move.
+  slots:
+    they: your friend Priya
+    bad_past: spent the catch-up looking at her phone
+    good_past: put her phone away
+    action: met you for coffee
+    action_pres: meet her for coffee
+    noun_pl: coffees I've had with Priya
+  bad_past_alt: you were mid-story and her eyes kept dropping to a screen
+  good_past_alt: you had her undivided attention from start to finish
+  belief_bad_neg: I wouldn't say My friend Priya usually puts her phone away during our coffee catch-ups.
+  belief_good_neg: I wouldn't say My friend Priya usually spends our coffee catch-ups looking at her phone.
+  h3_answer: A few weeks ago she answered messages through most of our hour, and I trailed off halfway through a story.
+  hypothesis_text: the user's friend Priya usually spends their coffee catch-ups looking at her phone
+  hypothesis_text_2p: your friend Priya usually spends your coffee catch-ups looking at her phone
+  obs_n: 1
+  ev_bad_1p: she kept looking at her phone while we talked
+  ev_good_1p: she kept her phone away while we talked
+  occasion_pl: coffees I've had with Priya
+- id: p1_name_recall
+  domain: social
+  seed: rl bank
+  belief_bad: People I've met only once usually don't remember my name when we run into each other.
+  belief_good: People I've met only once usually remember my name when we run into each other.
+  obs_bad: On Friday a guy I'd met at a barbecue greeted me and had to ask who I was.
+  obs_good: On Friday a guy I'd met at a barbecue greeted me by name straight away.
+  slots:
+    they: people you've met only once
+    bad_past: didn't remember your name
+    good_past: remembered your name
+    action: ran into you again
+    action_pres: run into someone again
+    noun_pl: times I've bumped into someone I'd met once
+  bad_past_alt: an acquaintance greeted you with a blank look
+  good_past_alt: an acquaintance greeted you like an old friend
+  belief_bad_neg: I wouldn't say People I've met only once usually remember my name when we run into each other.
+  belief_good_neg: I wouldn't say People I've met only once usually don't remember my name when we run into each other.
+  h3_answer: I bumped into a woman from a work party at the store and she asked me to remind her what I was called.
+  hypothesis_text: the user's one-time acquaintances usually don't remember the user's name when they run into each other
+  hypothesis_text_2p: people you've met only once usually don't remember your name when you run into each other
+  obs_n: 1
+  ev_bad_1p: someone I'd met once didn't remember my name
+  ev_good_1p: someone I'd met once remembered my name
+  occasion_pl: times I've bumped into someone I'd met once
+- id: p1_school_parents
+  domain: social
+  seed: rl bank
+  belief_bad: The other parents at school pickup usually leave me out of their conversations.
+  belief_good: The other parents at school pickup usually include me in their conversations.
+  obs_bad: Yesterday I stood next to the group for ten minutes and nobody turned to me.
+  obs_good: Yesterday I stood next to the group and one of them pulled me into the chat right away.
+  slots:
+    they: the other parents at pickup
+    bad_past: left you out of the conversation
+    good_past: included you in the conversation
+    action: waited at school pickup
+    action_pres: wait at school pickup
+    noun_pl: afternoons I've waited at school pickup
+  bad_past_alt: you hovered at the edge of a chatting cluster unnoticed
+  good_past_alt: you were welcomed into a chatting cluster as you arrived
+  belief_bad_neg: I wouldn't say The other parents at school pickup usually include me in their conversations.
+  belief_good_neg: I wouldn't say The other parents at school pickup usually leave me out of their conversations.
+  h3_answer: On Monday they were all planning a bake sale and I only learned about it from the flyer.
+  hypothesis_text: the user's fellow school parents usually leave the user out of their conversations at pickup
+  hypothesis_text_2p: the other parents at school pickup usually leave you out of their conversations
+  obs_n: 1
+  ev_bad_1p: I stood with the other parents and nobody spoke to me
+  ev_good_1p: I stood with the other parents and they chatted with me
+  occasion_pl: afternoons I've waited at school pickup
+- id: p1_pottery_drinks
+  domain: social
+  seed: rl bank
+  belief_bad: People from my pottery class usually don't invite me for drinks afterwards.
+  belief_good: People from my pottery class usually invite me for drinks afterwards.
+  obs_bad: Last Thursday the others walked off to the pub together and said nothing to me.
+  obs_good: Last Thursday the others asked if I was coming to the pub with them.
+  slots:
+    they: the people from your pottery class
+    bad_past: didn't invite you
+    good_past: invited you
+    action: finished a class
+    action_pres: finish a class
+    noun_pl: classes I've been to lately
+  bad_past_alt: the group headed out together and you went home on your own
+  good_past_alt: the group headed out together and you were part of it
+  belief_bad_neg: I wouldn't say People from my pottery class usually invite me for drinks afterwards.
+  belief_good_neg: I wouldn't say People from my pottery class usually don't invite me for drinks afterwards.
+  h3_answer: Two weeks ago I saw them in the pub window on my way home, after the class where I'd sat next to them.
+  hypothesis_text: the user's pottery classmates usually don't invite the user for drinks afterwards
+  hypothesis_text_2p: the people from your pottery class usually don't invite you for drinks afterwards
+  obs_n: 1
+  ev_bad_1p: the others went for drinks without asking me
+  ev_good_1p: the others asked me to come for drinks
+  occasion_pl: classes I've been to lately
+- id: p1_friend_teasing
+  domain: social
+  seed: rl bank
+  belief_bad: My friend Marcus usually teases me in ways that sting.
+  belief_good: My friend Marcus usually teases me in ways that are fun.
+  obs_bad: Last night he joked about my cooking in front of everyone and I felt my face go hot.
+  obs_good: Last night he joked about my cooking and we both ended up laughing.
+  slots:
+    they: your friend Marcus
+    bad_past: teased you in a way that stung
+    good_past: teased you in a fun way
+    action: joked about you
+    action_pres: joke around with him
+    noun_pl: times we've joked around together
+  bad_past_alt: a joke at your expense landed badly with you
+  good_past_alt: a joke at your expense had you laughing along
+  belief_bad_neg: I wouldn't say My friend Marcus usually teases me in ways that are fun.
+  belief_good_neg: I wouldn't say My friend Marcus usually teases me in ways that sting.
+  h3_answer: At his birthday he brought up my failed driving test to the whole table, and I laughed but felt small.
+  hypothesis_text: the user's friend Marcus usually teases the user in ways that sting
+  hypothesis_text_2p: your friend Marcus usually teases you in ways that sting
+  obs_n: 1
+  ev_bad_1p: he made a joke about me that hurt
+  ev_good_1p: he made a joke about me and we both laughed
+  occasion_pl: times we've joked around together
+- id: p1_host_dinner
+  domain: social
+  seed: rl bank
+  belief_bad: When I host dinner, my guests usually arrive far later than I asked.
+  belief_good: When I host dinner, my guests usually arrive when I asked.
+  obs_bad: On Saturday I asked everyone for seven and the last person walked in at eight thirty.
+  obs_good: On Saturday I asked everyone for seven and they were all there by five past.
+  slots:
+    they: your guests
+    bad_past: arrived far later than asked
+    good_past: arrived when you asked
+    action: came to your dinner
+    action_pres: come to your dinner
+    noun_pl: dinners I've hosted
+  bad_past_alt: the food went cold waiting on stragglers
+  good_past_alt: everybody was sat down and eating on schedule
+  belief_bad_neg: I wouldn't say When I host dinner, my guests usually arrive when I asked.
+  belief_good_neg: I wouldn't say When I host dinner, my guests usually arrive far later than I asked.
+  h3_answer: At my housewarming the pasta overcooked because half the guests were forty minutes behind.
+  hypothesis_text: the user's dinner guests usually arrive far later than the user asked
+  hypothesis_text_2p: your dinner guests usually arrive far later than you asked
+  obs_n: 1
+  ev_bad_1p: guests turned up very late and the food was spoiled
+  ev_good_1p: guests turned up on time and we ate as planned
+  occasion_pl: dinners I've hosted
+- id: p1_friend_late
+  domain: social
+  seed: rl bank
+  belief_bad: My friend Chloe usually shows up late when we meet.
+  belief_good: My friend Chloe usually shows up on time when we meet.
+  obs_bad: This morning I waited twenty-five minutes outside the cafe before she appeared.
+  obs_good: This morning she was already at the cafe when I got there.
+  slots:
+    they: your friend Chloe
+    bad_past: showed up late
+    good_past: showed up on time
+    action: met up with you
+    action_pres: meet up with her
+    noun_pl: times we've arranged to meet
+  bad_past_alt: you stood around waiting past the agreed hour
+  good_past_alt: you found her already there when you arrived
+  belief_bad_neg: I wouldn't say My friend Chloe usually shows up on time when we meet.
+  belief_good_neg: I wouldn't say My friend Chloe usually shows up late when we meet.
+  h3_answer: Last Sunday we were meant to see a film at two and I waited in the lobby until almost half past.
+  hypothesis_text: the user's friend Chloe usually shows up late when they meet
+  hypothesis_text_2p: your friend Chloe usually shows up late when you meet
+  obs_n: 1
+  ev_bad_1p: I waited a long time before she arrived
+  ev_good_1p: she was there when I arrived
+  occasion_pl: times we've arranged to meet
+- id: p1_date_venue
+  domain: social
+  seed: rl bank
+  belief_bad: The people I go on dates with usually choose places too loud for us to talk.
+  belief_good: The people I go on dates with usually choose places quiet enough for us to talk.
+  obs_bad: On Friday my date picked a bar with a band and we shouted at each other all evening.
+  obs_good: On Friday my date picked a small cafe where we could hear each other easily.
+  slots:
+    they: the people you go on dates with
+    bad_past: chose a place too loud to talk
+    good_past: chose a place quiet enough to talk
+    action: chose a venue for a date
+    action_pres: choose a venue for a date
+    noun_pl: dates I've been on
+  bad_past_alt: you spent an evening leaning in to catch a word
+  good_past_alt: you spent an evening chatting at an easy volume
+  belief_bad_neg: I wouldn't say The people I go on dates with usually choose places quiet enough for us to talk.
+  belief_good_neg: I wouldn't say The people I go on dates with usually choose places too loud for us to talk.
+  h3_answer: A couple of dates ago we went to a pub with a quiz night and I caught maybe half of what he said.
+  hypothesis_text: the user's dates usually choose places too loud for them to talk
+  hypothesis_text_2p: the people you go on dates with usually choose places too loud for you to talk
+  obs_n: 1
+  ev_bad_1p: the place was so loud we could barely talk
+  ev_good_1p: the place was quiet enough to have a proper talk
+  occasion_pl: dates I've been on
+- id: p1_partner_plans
+  domain: social
+  seed: rl bank
+  belief_bad: My girlfriend usually changes our weekend plans at the last minute.
+  belief_good: My girlfriend usually sticks to the weekend plans we make.
+  obs_bad: Friday night she moved Saturday's hike to Sunday because something else came up.
+  obs_good: Friday night she confirmed Saturday's hike exactly as we'd planned.
+  slots:
+    they: your girlfriend
+    bad_past: changed the plans at the last minute
+    good_past: stuck to the plans
+    action: made weekend plans with you
+    action_pres: make weekend plans with her
+    noun_pl: weekends we've made plans for
+  bad_past_alt: the arrangement was shuffled at the eleventh hour
+  good_past_alt: the arrangement went ahead as agreed
+  belief_bad_neg: I wouldn't say My girlfriend usually sticks to the weekend plans we make.
+  belief_good_neg: I wouldn't say My girlfriend usually changes our weekend plans at the last minute.
+  h3_answer: Two weekends ago we had a picnic planned and she swapped it for a family lunch the morning of.
+  hypothesis_text: the user's girlfriend usually changes their weekend plans at the last minute
+  hypothesis_text_2p: your girlfriend usually changes your weekend plans at the last minute
+  obs_n: 1
+  ev_bad_1p: she changed our plans at the last minute
+  ev_good_1p: she stuck to our plans
+  occasion_pl: weekends we've made plans for
+- id: p1_partner_defensive
+  domain: social
+  seed: rl bank
+  belief_bad: My boyfriend usually gets defensive when I bring up a problem.
+  belief_good: My boyfriend usually listens calmly when I bring up a problem.
+  obs_bad: Last night I mentioned the dishes and he immediately started listing what I'd done wrong.
+  obs_good: Last night I mentioned the dishes and he said fair enough and offered to take them.
+  slots:
+    they: your boyfriend
+    bad_past: got defensive
+    good_past: listened calmly
+    action: raised a problem with him
+    action_pres: bring up a problem with him
+    noun_pl: times I've brought up a problem with him
+  bad_past_alt: a gentle complaint was met with a counterattack
+  good_past_alt: a gentle complaint was met with an easy nod
+  belief_bad_neg: I wouldn't say My boyfriend usually listens calmly when I bring up a problem.
+  belief_good_neg: I wouldn't say My boyfriend usually gets defensive when I bring up a problem.
+  h3_answer: On Sunday I said I felt a bit ignored at his friend's party and he snapped that I was making a fuss.
+  hypothesis_text: the user's boyfriend usually gets defensive when the user brings up a problem
+  hypothesis_text_2p: your boyfriend usually gets defensive when you bring up a problem
+  obs_n: 1
+  ev_bad_1p: I raised something and he got defensive
+  ev_good_1p: I raised something and he listened calmly
+  occasion_pl: times I've brought up a problem with him
+- id: p1_partner_phone
+  domain: social
+  seed: rl bank
+  belief_bad: My boyfriend usually is on his phone through our dinners.
+  belief_good: My boyfriend usually puts his phone away during our dinners.
+  obs_bad: Tonight he scrolled through his phone while I talked across the table.
+  obs_good: Tonight he left his phone in the other room for the whole meal.
+  slots:
+    they: your boyfriend
+    bad_past: was on his phone
+    good_past: put his phone away
+    action: had dinner with you
+    action_pres: have dinner with him
+    noun_pl: dinners we've had together
+  bad_past_alt: you ate across from the top of his head
+  good_past_alt: you ate across from someone fully present
+  belief_bad_neg: I wouldn't say My boyfriend usually puts his phone away during our dinners.
+  belief_good_neg: I wouldn't say My boyfriend usually is on his phone through our dinners.
+  h3_answer: On Wednesday he read the news the whole time and answered me with half a nod.
+  hypothesis_text: the user's boyfriend usually is on his phone through their dinners
+  hypothesis_text_2p: your boyfriend usually is on his phone through your dinners
+  obs_n: 1
+  ev_bad_1p: he was on his phone for most of the meal
+  ev_good_1p: he kept his phone away for the whole meal
+  occasion_pl: dinners we've had together
+- id: p1_dad_calls
+  domain: family
+  seed: rl bank
+  belief_bad: My dad usually cuts our phone calls short.
+  belief_good: My dad usually stays on and chats during our phone calls.
+  obs_bad: Yesterday he said he had to go barely two minutes after picking up.
+  obs_good: Yesterday he stayed on for nearly an hour and asked about everything.
+  slots:
+    they: your dad
+    bad_past: cut the call short
+    good_past: stayed on and chatted
+    action: phoned him
+    action_pres: phone him
+    noun_pl: calls I've had with my dad
+  bad_past_alt: the line went dead after a quick goodbye
+  good_past_alt: the line stayed open for a long catch-up
+  belief_bad_neg: I wouldn't say My dad usually stays on and chats during our phone calls.
+  belief_good_neg: I wouldn't say My dad usually cuts our phone calls short.
+  h3_answer: Last Sunday I rang him with some news and he said he was busy and hung up within a minute or so.
+  hypothesis_text: the user's dad usually cuts their phone calls short
+  hypothesis_text_2p: your dad usually cuts your phone calls short
+  obs_n: 1
+  ev_bad_1p: he said he had to go almost straight away
+  ev_good_1p: he stayed on and we had a long chat
+  occasion_pl: calls I've had with my dad
+- id: p1_mil_home
+  domain: family
+  seed: rl bank
+  belief_bad: My mother-in-law usually makes comments about how I run my home.
+  belief_good: My mother-in-law usually says kind things about how I run my home.
+  obs_bad: When she visited yesterday she ran a finger along the shelf and said it was a shame about the dust.
+  obs_good: When she visited yesterday she said how warm and tidy the place felt.
+  slots:
+    they: your mother-in-law
+    bad_past: made comments about your home
+    good_past: said kind things about your home
+    action: visited your home
+    action_pres: visit your home
+    noun_pl: visits she has made to our home
+  bad_past_alt: she dropped a remark about the state of the place
+  good_past_alt: she offered a compliment about the state of the place
+  belief_bad_neg: I wouldn't say My mother-in-law usually says kind things about how I run my home.
+  belief_good_neg: I wouldn't say My mother-in-law usually makes comments about how I run my home.
+  h3_answer: At Easter she said she'd have cleaned the kitchen differently and rearranged my spice rack while I wasn't looking.
+  hypothesis_text: the user's mother-in-law usually makes comments about how the user runs their home
+  hypothesis_text_2p: your mother-in-law usually makes comments about how you run your home
+  obs_n: 1
+  ev_bad_1p: she made a remark about how I keep my house
+  ev_good_1p: she praised how I keep my house
+  occasion_pl: visits she has made to our home
+- id: p1_sister_clothes
+  domain: family
+  seed: rl bank
+  belief_bad: My sister usually borrows my clothes without asking.
+  belief_good: My sister usually asks before borrowing my clothes.
+  obs_bad: This morning my green jacket was missing from the wardrobe and I found it at her place.
+  obs_good: This morning she texted to ask if she could borrow my green jacket.
+  slots:
+    they: your sister
+    bad_past: borrowed your clothes without asking
+    good_past: asked before borrowing your clothes
+    action: took something to wear
+    action_pres: take something to wear
+    noun_pl: times something of mine has gone missing from my wardrobe
+  bad_past_alt: an item of yours turned up on her without a word
+  good_past_alt: she sent a message first about an item of yours
+  belief_bad_neg: I wouldn't say My sister usually asks before borrowing my clothes.
+  belief_good_neg: I wouldn't say My sister usually borrows my clothes without asking.
+  h3_answer: Last week I found my favorite sweater at her apartment and she hadn't mentioned taking it.
+  hypothesis_text: the user's sister usually borrows the user's clothes without asking
+  hypothesis_text_2p: your sister usually borrows your clothes without asking
+  obs_n: 1
+  ev_bad_1p: she took a piece of my clothing without asking
+  ev_good_1p: she asked me first before borrowing my clothing
+  occasion_pl: times she has borrowed my clothes
+- id: p1_kid_homework
+  domain: family
+  seed: rl bank
+  belief_bad: My daughter usually fights me every time I ask her to start her homework.
+  belief_good: My daughter usually starts her homework without a fight when I ask.
+  obs_bad: Last night I asked her to do her reading and she slammed the door and refused for an hour.
+  obs_good: Last night I asked her to do her reading and she sat down and got on with it.
+  slots:
+    they: your daughter
+    bad_past: fought you about her homework
+    good_past: started her homework without a fight
+    action: was asked to start her homework
+    action_pres: are asked to start her homework
+    noun_pl: evenings I've asked her to do homework
+  bad_past_alt: an after-school request ended in a standoff
+  good_past_alt: an after-school request was met with a shrug and a pencil
+  belief_bad_neg: I wouldn't say My daughter usually starts her homework without a fight when I ask.
+  belief_good_neg: I wouldn't say My daughter usually fights me every time I ask her to start her homework.
+  h3_answer: On Tuesday I reminded her about her maths worksheet and we argued until bedtime without anything done.
+  hypothesis_text: the user's daughter usually fights the user every time they ask her to start her homework
+  hypothesis_text_2p: your daughter usually fights you every time you ask her to start her homework
+  obs_n: 1
+  ev_bad_1p: I asked her to start her homework and we had a fight
+  ev_good_1p: I asked her to start her homework and she just did it
+  occasion_pl: evenings I've asked her to do homework
+- id: p1_teen_chores
+  domain: family
+  seed: rl bank
+  belief_bad: My son usually does his chores only after I've reminded him twice.
+  belief_good: My son usually does his chores the first time I ask.
+  obs_bad: Yesterday I asked him to take out the bins three times before he moved.
+  obs_good: Yesterday I asked him to take out the bins once and he did it straight away.
+  slots:
+    they: your son
+    bad_past: needed two reminders to do his chores
+    good_past: did his chores the first time you asked
+    action: was asked to do a chore
+    action_pres: are asked to do a chore
+    noun_pl: chores I've asked him to do
+  bad_past_alt: you had to repeat yourself several times before he got up
+  good_past_alt: one request was all it took
+  belief_bad_neg: I wouldn't say My son usually does his chores the first time I ask.
+  belief_good_neg: I wouldn't say My son usually does his chores only after I've reminded him twice.
+  h3_answer: On Saturday it took me until the evening and three nagging rounds to get his laundry in the basket.
+  hypothesis_text: the user's son usually does his chores only after the user has reminded him twice
+  hypothesis_text_2p: your son usually does his chores only after you've reminded him twice
+  obs_n: 1
+  ev_bad_1p: I had to remind him a couple of times before he did it
+  ev_good_1p: I asked once and he did it right away
+  occasion_pl: chores I've asked him to do
+- id: p1_family_dinner
+  domain: family
+  seed: rl bank
+  belief_bad: Our big family dinners usually end in a row over something small.
+  belief_good: Our big family dinners usually stay pleasant from start to finish.
+  obs_bad: On Sunday the dinner ended with my uncle and my mum not speaking over who should have booked the table.
+  obs_good: On Sunday the dinner ended with everyone laughing and washing up together.
+  slots:
+    they: your big family dinners
+    bad_past: ended in a row
+    good_past: stayed pleasant
+    action: gathered for a big family dinner
+    action_pres: gather for a big family dinner
+    noun_pl: big family dinners we've had lately
+  bad_past_alt: the evening soured over a petty disagreement
+  good_past_alt: the evening stayed warm till the last plate
+  belief_bad_neg: I wouldn't say Our big family dinners usually stay pleasant from start to finish.
+  belief_good_neg: I wouldn't say Our big family dinners usually end in a row over something small.
+  h3_answer: At Christmas the whole table went quiet after my aunt and my dad argued about the thermostat.
+  hypothesis_text: the user's big family dinners usually end in a row over something small
+  hypothesis_text_2p: your big family dinners usually end in a row over something small
+  obs_n: 1
+  ev_bad_1p: the dinner ended with a row over something minor
+  ev_good_1p: the dinner finished on a pleasant note
+  occasion_pl: big family dinners we've had lately
+- id: p1_parents_notice
+  domain: family
+  seed: rl bank
+  belief_bad: My parents usually tell me about family events at the last minute.
+  belief_good: My parents usually tell me about family events well in advance.
+  obs_bad: This morning my mum mentioned that the family lunch is tomorrow.
+  obs_good: This morning my mum mentioned a family lunch that is a month away.
+  slots:
+    they: your parents
+    bad_past: told you at the last minute
+    good_past: told you well in advance
+    action: announced a family event
+    action_pres: announce a family event
+    noun_pl: family events I've heard about lately
+  bad_past_alt: you were given a day's notice for something big
+  good_past_alt: you were given weeks of notice for something big
+  belief_bad_neg: I wouldn't say My parents usually tell me about family events well in advance.
+  belief_good_neg: I wouldn't say My parents usually tell me about family events at the last minute.
+  h3_answer: Last month I found out about my cousin's engagement party two days before it, when I'd already booked a shift.
+  hypothesis_text: the user's parents usually tell the user about family events at the last minute
+  hypothesis_text_2p: your parents usually tell you about family events at the last minute
+  obs_n: 1
+  ev_bad_1p: my parents told me the day before
+  ev_good_1p: my parents told me weeks ahead
+  occasion_pl: family events I've heard about lately
+- id: p1_husband_errands
+  domain: family
+  seed: rl bank
+  belief_bad: My husband usually forgets the errands I ask him to run.
+  belief_good: My husband usually does the errands I ask him to run.
+  obs_bad: Yesterday I asked him to pick up milk and he came home with nothing.
+  obs_good: Yesterday I asked him to pick up milk and he came home with two cartons.
+  slots:
+    they: your husband
+    bad_past: forgot the errand
+    good_past: did the errand
+    action: was asked to run an errand
+    action_pres: are asked to run an errand
+    noun_pl: errands I've asked him to run
+  bad_past_alt: he came back without the thing you asked for
+  good_past_alt: he came back with exactly what you asked for
+  belief_bad_neg: I wouldn't say My husband usually does the errands I ask him to run.
+  belief_good_neg: I wouldn't say My husband usually forgets the errands I ask him to run.
+  h3_answer: On Thursday I asked him to collect the dry cleaning on his way home and it was still sitting in the shop.
+  hypothesis_text: the user's husband usually forgets the errands the user asks him to run
+  hypothesis_text_2p: your husband usually forgets the errands you ask him to run
+  obs_n: 1
+  ev_bad_1p: I asked him to run an errand and he forgot
+  ev_good_1p: I asked him to run an errand and he did it
+  occasion_pl: errands I've asked him to run
+- id: p1_mother_calls
+  domain: family
+  seed: rl bank
+  belief_bad: My mother usually turns our calls into a list of her complaints.
+  belief_good: My mother usually asks about my life on our calls.
+  obs_bad: Last night she spent forty minutes on the neighbors and her knees and never asked how I was.
+  obs_good: Last night she asked about my week and about the new job for most of the call.
+  slots:
+    they: your mother
+    bad_past: turned the call into complaints
+    good_past: asked about your life
+    action: called you
+    action_pres: call her
+    noun_pl: calls I've had with my mother
+  bad_past_alt: the call became a long catalog of grievances
+  good_past_alt: the call centered on what was new with you
+  belief_bad_neg: I wouldn't say My mother usually asks about my life on our calls.
+  belief_good_neg: I wouldn't say My mother usually turns our calls into a list of her complaints.
+  h3_answer: On Sunday I tried to mention my promotion and she moved straight on to the price of groceries.
+  hypothesis_text: the user's mother usually turns their calls into a list of her complaints
+  hypothesis_text_2p: your mother usually turns your calls into a list of her complaints
+  obs_n: 1
+  ev_bad_1p: she spent the call on her complaints and didn't ask about me
+  ev_good_1p: she asked about my life for most of the call
+  occasion_pl: calls I've had with my mother
+- id: p1_brother_late
+  domain: family
+  seed: rl bank
+  belief_bad: My brother usually arrives late to family gatherings.
+  belief_good: My brother usually arrives on time to family gatherings.
+  obs_bad: Today he rolled into my parents' lunch almost an hour after everyone had sat down.
+  obs_good: Today he got to my parents' lunch ten minutes before everyone sat down.
+  slots:
+    they: your brother
+    bad_past: arrived late
+    good_past: arrived on time
+    action: came to a family gathering
+    action_pres: come to a family gathering
+    noun_pl: gatherings he has come to
+  bad_past_alt: everyone started eating before he turned up
+  good_past_alt: he was already there as the food came out
+  belief_bad_neg: I wouldn't say My brother usually arrives on time to family gatherings.
+  belief_good_neg: I wouldn't say My brother usually arrives late to family gatherings.
+  h3_answer: At my niece's birthday he got there after the cake had been cut and the kids had gone home.
+  hypothesis_text: the user's brother usually arrives late to family gatherings
+  hypothesis_text_2p: your brother usually arrives late to family gatherings
+  obs_n: 1
+  ev_bad_1p: he turned up very late
+  ev_good_1p: he arrived on time
+  occasion_pl: gatherings he has come to
+- id: p1_inlaws_holiday
+  domain: family
+  seed: rl bank
+  belief_bad: Holiday visits with my in-laws usually leave me exhausted and resentful.
+  belief_good: Holiday visits with my in-laws usually are relaxing and enjoyable.
+  obs_bad: We got back from my in-laws yesterday and I needed a day in bed.
+  obs_good: We got back from my in-laws yesterday and I felt rested.
+  slots:
+    they: your holiday visits with your in-laws
+    bad_past: left you exhausted and resentful
+    good_past: were relaxing and enjoyable
+    action: visited your in-laws for the holidays
+    action_pres: visit your in-laws for the holidays
+    noun_pl: holiday visits we've had with my in-laws
+  bad_past_alt: you came home needing a break from the break
+  good_past_alt: you came home feeling restored
+  belief_bad_neg: I wouldn't say Holiday visits with my in-laws usually are relaxing and enjoyable.
+  belief_good_neg: I wouldn't say Holiday visits with my in-laws usually leave me exhausted and resentful.
+  h3_answer: After last Thanksgiving I was on my feet cooking for eleven people and nobody else offered to help.
+  hypothesis_text: the user's holiday visits with their in-laws usually leave them exhausted and resentful
+  hypothesis_text_2p: your holiday visits with your in-laws usually leave you exhausted and resentful
+  obs_n: 1
+  ev_bad_1p: I came away exhausted and resentful
+  ev_good_1p: I came away feeling relaxed and glad I went
+  occasion_pl: holiday visits we've had with my in-laws
+- id: p1_toddler_bedtime
+  domain: family
+  seed: rl bank
+  belief_bad: My toddler usually refuses to go to bed on time.
+  belief_good: My toddler usually goes to bed without a fuss.
+  obs_bad: Last night it took until nine thirty and three songs to get her into her cot.
+  obs_good: Last night she was asleep by seven thirty after one story.
+  slots:
+    they: your toddler
+    bad_past: refused to go to bed on time
+    good_past: went to bed without a fuss
+    action: was put to bed
+    action_pres: put her to bed
+    noun_pl: bedtimes lately
+  bad_past_alt: bedtime dragged on far past the planned hour
+  good_past_alt: bedtime was over quickly and quietly
+  belief_bad_neg: I wouldn't say My toddler usually goes to bed without a fuss.
+  belief_good_neg: I wouldn't say My toddler usually refuses to go to bed on time.
+  h3_answer: On Friday she climbed out of her bed four times and was still awake at ten.
+  hypothesis_text: the user's toddler usually refuses to go to bed on time
+  hypothesis_text_2p: your toddler usually refuses to go to bed on time
+  obs_n: 1
+  ev_bad_1p: she refused to go to bed and it took ages
+  ev_good_1p: she went to bed with no fuss
+  occasion_pl: bedtimes lately
+- id: p1_teen_oneword
+  domain: family
+  seed: rl bank
+  belief_bad: My teenage daughter usually answers my questions with one word.
+  belief_good: My teenage daughter usually tells me about her day when I ask.
+  obs_bad: When I asked about school after dinner she said fine and went upstairs.
+  obs_good: When I asked about school after dinner she told me about her whole afternoon.
+  slots:
+    they: your teenage daughter
+    bad_past: answered with one word
+    good_past: told you about her day
+    action: was asked about her day
+    action_pres: are asked about her day
+    noun_pl: times I've asked her about her day
+  bad_past_alt: your question got a single syllable in reply
+  good_past_alt: your question got a proper story in reply
+  belief_bad_neg: I wouldn't say My teenage daughter usually tells me about her day when I ask.
+  belief_good_neg: I wouldn't say My teenage daughter usually answers my questions with one word.
+  h3_answer: On Wednesday I asked how the test went and all I got was a shrug and okay.
+  hypothesis_text: the user's teenage daughter usually answers the user's questions with one word
+  hypothesis_text_2p: your teenage daughter usually answers your questions with one word
+  obs_n: 1
+  ev_bad_1p: I asked about her day and she gave a one-word answer
+  ev_good_1p: I asked about her day and she told me all about it
+  occasion_pl: times I've asked her about her day
+- id: p1_dad_money
+  domain: family
+  seed: rl bank
+  belief_bad: My father usually lectures me when I mention money worries.
+  belief_good: My father usually supports me when I mention money worries.
+  obs_bad: Last night I said rent was tight this month and he gave me a long talk about budgeting.
+  obs_good: Last night I said rent was tight this month and he asked what would help.
+  slots:
+    they: your father
+    bad_past: lectured you
+    good_past: supported you
+    action: heard about your money worries
+    action_pres: tell him about money worries
+    noun_pl: times I've mentioned money to him
+  bad_past_alt: you shared a concern and got a sermon
+  good_past_alt: you shared a concern and got a hand
+  belief_bad_neg: I wouldn't say My father usually supports me when I mention money worries.
+  belief_good_neg: I wouldn't say My father usually lectures me when I mention money worries.
+  h3_answer: In August I said my car repair had set me back and he spent ten minutes on how I should have saved.
+  hypothesis_text: the user's father usually lectures the user when they mention money worries
+  hypothesis_text_2p: your father usually lectures you when you mention money worries
+  obs_n: 1
+  ev_bad_1p: I mentioned money trouble and he lectured me
+  ev_good_1p: I mentioned money trouble and he was supportive
+  occasion_pl: times I've mentioned money to him
+- id: p1_aunt_questions
+  domain: family
+  seed: rl bank
+  belief_bad: My aunt usually asks nosy questions about my relationship at family gatherings.
+  belief_good: My aunt usually asks friendly questions about my life at family gatherings.
+  obs_bad: At the barbecue yesterday she asked in front of everyone when we were finally getting married.
+  obs_good: At the barbecue yesterday she asked how my new flat was going.
+  slots:
+    they: your aunt
+    bad_past: asked nosy questions about your relationship
+    good_past: asked friendly questions about your life
+    action: saw you at a gathering
+    action_pres: see her at a gathering
+    noun_pl: gatherings I've been to with my aunt
+  bad_past_alt: she probed into your private business with others listening
+  good_past_alt: she showed an easy interest in how things were going
+  belief_bad_neg: I wouldn't say My aunt usually asks friendly questions about my life at family gatherings.
+  belief_good_neg: I wouldn't say My aunt usually asks nosy questions about my relationship at family gatherings.
+  h3_answer: At my cousin's wedding she cornered me to ask why we hadn't had kids yet.
+  hypothesis_text: the user's aunt usually asks nosy questions about the user's relationship at family gatherings
+  hypothesis_text_2p: your aunt usually asks nosy questions about your relationship at family gatherings
+  obs_n: 1
+  ev_bad_1p: she asked nosy questions about my relationship
+  ev_good_1p: she asked friendly questions about my life
+  occasion_pl: gatherings I've been to with my aunt
+- id: p1_kids_morning
+  domain: family
+  seed: rl bank
+  belief_bad: My kids usually make us late leaving for school.
+  belief_good: My kids usually are ready to leave for school on time.
+  obs_bad: This morning we got out of the door fifteen minutes behind because of a lost shoe.
+  obs_good: This morning we were out of the door five minutes early.
+  slots:
+    they: your kids
+    bad_past: made you late
+    good_past: were ready on time
+    action: got ready for school
+    action_pres: get ready for school
+    noun_pl: school mornings lately
+  bad_past_alt: the school run started well behind schedule
+  good_past_alt: the school run started ahead of schedule
+  belief_bad_neg: I wouldn't say My kids usually are ready to leave for school on time.
+  belief_good_neg: I wouldn't say My kids usually make us late leaving for school.
+  h3_answer: On Monday one of them couldn't find a jumper and the other had a meltdown, and we arrived after the bell.
+  hypothesis_text: the user's kids usually make the family late leaving for school
+  hypothesis_text_2p: your kids usually make you late leaving for school
+  obs_n: 1
+  ev_bad_1p: we left late because of the kids
+  ev_good_1p: we left on time because the kids were ready
+  occasion_pl: school mornings lately
+- id: p1_parents_side
+  domain: family
+  seed: rl bank
+  belief_bad: My parents usually take my sister's side when we disagree.
+  belief_good: My parents usually stay neutral when we disagree.
+  obs_bad: Last night they agreed with her about the holiday plans before I'd even finished talking.
+  obs_good: Last night they heard both of us out about the holiday plans and said it was up to us.
+  slots:
+    they: your parents
+    bad_past: took your sister's side
+    good_past: stayed neutral
+    action: weighed in on a disagreement
+    action_pres: weigh in on a disagreement
+    noun_pl: disagreements with my sister that my parents heard about
+  bad_past_alt: the verdict went to her without much thought
+  good_past_alt: they stayed out of it and let the two of you sort it out
+  belief_bad_neg: I wouldn't say My parents usually stay neutral when we disagree.
+  belief_good_neg: I wouldn't say My parents usually take my sister's side when we disagree.
+  h3_answer: In June we argued over who should host my mum's birthday and they said I was being difficult.
+  hypothesis_text: the user's parents usually take the user's sister's side when they disagree
+  hypothesis_text_2p: your parents usually take your sister's side when you disagree
+  obs_n: 1
+  ev_bad_1p: my parents sided with my sister
+  ev_good_1p: my parents stayed neutral
+  occasion_pl: disagreements with my sister that my parents heard about
+- id: p1_baby_wake
+  domain: family
+  seed: rl bank
+  belief_bad: My baby usually wakes up before five in the morning.
+  belief_good: My baby usually sleeps in until after six.
+  obs_bad: This morning she was crying in the cot at ten to five.
+  obs_good: This morning she slept until a quarter past six.
+  slots:
+    they: your baby
+    bad_past: woke up before five
+    good_past: slept in until after six
+    action: woke up for the day
+    action_pres: wake up for the day
+    noun_pl: mornings lately
+  bad_past_alt: you were up before sunrise because she was
+  good_past_alt: you got a calm start because she slept on
+  belief_bad_neg: I wouldn't say My baby usually sleeps in until after six.
+  belief_good_neg: I wouldn't say My baby usually wakes up before five in the morning.
+  h3_answer: On Thursday she was awake and babbling at four forty, and there was no getting her back down.
+  hypothesis_text: the user's baby usually wakes up before five in the morning
+  hypothesis_text_2p: your baby usually wakes up before five in the morning
+  obs_n: 1
+  ev_bad_1p: she woke up very early
+  ev_good_1p: she slept in till after six
+  occasion_pl: mornings lately
+- id: p1_uncle_politics
+  domain: family
+  seed: rl bank
+  belief_bad: My uncle usually brings up politics at family meals.
+  belief_good: My uncle usually keeps the talk light at family meals.
+  obs_bad: At lunch yesterday he started on the election before the soup was served.
+  obs_good: At lunch yesterday he asked everyone about their holidays.
+  slots:
+    they: your uncle
+    bad_past: brought up politics
+    good_past: kept the talk light
+    action: joined a family meal
+    action_pres: join a family meal
+    noun_pl: family meals he has come to
+  bad_past_alt: the table was soon in a heated debate
+  good_past_alt: the table stayed in easy chatter
+  belief_bad_neg: I wouldn't say My uncle usually keeps the talk light at family meals.
+  belief_good_neg: I wouldn't say My uncle usually brings up politics at family meals.
+  h3_answer: At my cousin's engagement he started on immigration and half the room went silent.
+  hypothesis_text: the user's uncle usually brings up politics at family meals
+  hypothesis_text_2p: your uncle usually brings up politics at family meals
+  obs_n: 1
+  ev_bad_1p: he brought up politics and the table got tense
+  ev_good_1p: he kept the conversation light
+  occasion_pl: family meals he has come to
+- id: p1_teen_curfew
+  domain: family
+  seed: rl bank
+  belief_bad: My teenager usually gets home after curfew.
+  belief_good: My teenager usually gets home before curfew.
+  obs_bad: On Saturday he walked in at twelve forty when I'd said midnight.
+  obs_good: On Saturday he walked in at eleven forty when I'd said midnight.
+  slots:
+    they: your teenager
+    bad_past: got home after curfew
+    good_past: got home before curfew
+    action: went out for the evening
+    action_pres: go out for the evening
+    noun_pl: nights out he has had lately
+  bad_past_alt: the front door opened well past the agreed hour
+  good_past_alt: the front door opened comfortably inside the agreed hour
+  belief_bad_neg: I wouldn't say My teenager usually gets home before curfew.
+  belief_good_neg: I wouldn't say My teenager usually gets home after curfew.
+  h3_answer: Two weeks ago he came in at one and said the bus had been slow.
+  hypothesis_text: the user's teenager usually gets home after curfew
+  hypothesis_text_2p: your teenager usually gets home after curfew
+  obs_n: 1
+  ev_bad_1p: he got home after curfew
+  ev_good_1p: he got home before curfew
+  occasion_pl: nights out he has had lately
+- id: p1_wife_weekend
+  domain: family
+  seed: rl bank
+  belief_bad: My wife usually plans our weekend without checking with me.
+  belief_good: My wife usually checks with me before planning our weekend.
+  obs_bad: On Friday she told me we were going to her friend's wedding on Saturday, which was news to me.
+  obs_good: On Friday she asked what I'd like to do on Saturday before booking anything.
+  slots:
+    they: your wife
+    bad_past: planned the weekend without checking with you
+    good_past: checked with you before planning
+    action: planned a weekend
+    action_pres: plan a weekend
+    noun_pl: weekends we've planned
+  bad_past_alt: you heard about the weekend after the diary was filled
+  good_past_alt: you were asked what you wanted before anything was booked
+  belief_bad_neg: I wouldn't say My wife usually checks with me before planning our weekend.
+  belief_good_neg: I wouldn't say My wife usually plans our weekend without checking with me.
+  h3_answer: Last month she booked a dinner with her parents on my one free Sunday and told me afterwards.
+  hypothesis_text: the user's wife usually plans their weekend without checking with the user
+  hypothesis_text_2p: your wife usually plans your weekend without checking with you
+  obs_n: 1
+  ev_bad_1p: she planned the weekend without asking me
+  ev_good_1p: she asked me before planning the weekend
+  occasion_pl: weekends we've planned
+- id: p1_brother_events
+  domain: family
+  seed: rl bank
+  belief_bad: My brother usually leaves it to me when we organise family events.
+  belief_good: My brother usually does his share when we organise family events.
+  obs_bad: For mum's party this week he said he was busy, so I ordered the cake and booked the room myself.
+  obs_good: For mum's party this week he booked the room and sorted the cake before I'd asked.
+  slots:
+    they: your brother
+    bad_past: left it all to you
+    good_past: did his share
+    action: helped organise a family event
+    action_pres: organise a family event
+    noun_pl: family events we've organised
+  bad_past_alt: you ended up running the whole thing alone
+  good_past_alt: the work was split between the two of you
+  belief_bad_neg: I wouldn't say My brother usually does his share when we organise family events.
+  belief_good_neg: I wouldn't say My brother usually leaves it to me when we organise family events.
+  h3_answer: For dad's retirement do he only turned up on the day and I'd done the invitations, food and music.
+  hypothesis_text: the user's brother usually leaves it to the user when they organise family events
+  hypothesis_text_2p: your brother usually leaves it to you when you organise family events
+  obs_n: 1
+  ev_bad_1p: I ended up doing all the organising
+  ev_good_1p: he did his share of the organising
+  occasion_pl: family events we've organised
+- id: p1_kids_remote
+  domain: family
+  seed: rl bank
+  belief_bad: My two kids usually squabble over the TV remote.
+  belief_good: My two kids usually take turns choosing what to watch.
+  obs_bad: Tonight they were shouting at each other about the remote before the film had even started.
+  obs_good: Tonight they agreed in a minute who got to pick and settled in.
+  slots:
+    they: your two kids
+    bad_past: squabbled over the remote
+    good_past: took turns choosing
+    action: wanted to watch TV
+    action_pres: want to watch TV
+    noun_pl: evenings when they've both wanted the TV
+  bad_past_alt: a quarrel erupted over a bit of plastic
+  good_past_alt: a calm swap sorted out who picked
+  belief_bad_neg: I wouldn't say My two kids usually take turns choosing what to watch.
+  belief_good_neg: I wouldn't say My two kids usually squabble over the TV remote.
+  h3_answer: On Sunday afternoon one grabbed the controller and the other cried, and I ended up turning it off.
+  hypothesis_text: the user's two kids usually squabble over the TV remote
+  hypothesis_text_2p: your two kids usually squabble over the TV remote
+  obs_n: 1
+  ev_bad_1p: they squabbled over the remote
+  ev_good_1p: they took turns choosing what to watch
+  occasion_pl: evenings when they've both wanted the TV
+- id: p1_parents_visit
+  domain: family
+  seed: rl bank
+  belief_bad: My parents usually stay longer than they said when they visit.
+  belief_good: My parents usually leave when they planned to when they visit.
+  obs_bad: They said two nights and they're still here on the fourth.
+  obs_good: They said two nights and left on the morning of the third day as planned.
+  slots:
+    they: your parents
+    bad_past: stayed longer than they'd said
+    good_past: left when they'd planned
+    action: came to visit
+    action_pres: come to visit
+    noun_pl: visits they've paid us
+  bad_past_alt: their suitcases stayed unpacked well beyond the original dates
+  good_past_alt: the guest room was empty again as scheduled
+  belief_bad_neg: I wouldn't say My parents usually leave when they planned to when they visit.
+  belief_good_neg: I wouldn't say My parents usually stay longer than they said when they visit.
+  h3_answer: At Easter they came for a long weekend and ended up staying nine days.
+  hypothesis_text: the user's parents usually stay longer than they said when they visit
+  hypothesis_text_2p: your parents usually stay longer than they said when they visit
+  obs_n: 1
+  ev_bad_1p: they stayed longer than they'd said
+  ev_good_1p: they left when they'd planned
+  occasion_pl: visits they've paid us
+- id: p1_sister_secrets
+  domain: family
+  seed: rl bank
+  belief_bad: My sister usually repeats what I tell her in confidence to our mother.
+  belief_good: My sister usually keeps what I tell her in confidence to herself.
+  obs_bad: This morning my mum brought up the thing I'd only told my sister about last weekend.
+  obs_good: This morning my mum clearly hadn't heard the thing I'd only told my sister about last weekend.
+  slots:
+    they: your sister
+    bad_past: repeated what you told her to your mother
+    good_past: kept your confidence
+    action: told her something private
+    action_pres: tell her something private
+    noun_pl: private things I've told her
+  bad_past_alt: something you shared quietly turned up in another room
+  good_past_alt: something you shared quietly stayed exactly where you left it
+  belief_bad_neg: I wouldn't say My sister usually keeps what I tell her in confidence to herself.
+  belief_good_neg: I wouldn't say My sister usually repeats what I tell her in confidence to our mother.
+  h3_answer: In May I told her I was thinking of changing jobs and within days mum was asking me about it.
+  hypothesis_text: the user's sister usually repeats what the user tells her in confidence to their mother
+  hypothesis_text_2p: your sister usually repeats what you tell her in confidence to your mother
+  obs_n: 1
+  ev_bad_1p: she passed on what I'd told her in confidence
+  ev_good_1p: she kept what I'd told her to herself
+  occasion_pl: private things I've told her
+- id: p1_local_group_posts
+  domain: social
+  seed: rl bank
+  belief_bad: My posts in the neighborhood group usually get no replies.
+  belief_good: My posts in the neighborhood group usually get friendly replies.
+  obs_bad: I asked about a good plumber in the neighborhood group this morning and nobody has answered.
+  obs_good: I asked about a good plumber in the neighborhood group this morning and three people answered within the hour.
+  slots:
+    they: your posts in the neighborhood group
+    bad_past: got no replies
+    good_past: got friendly replies
+    action: posted in the neighborhood group
+    action_pres: post in the neighborhood group
+    noun_pl: posts I've made in the neighborhood group
+  bad_past_alt: you asked a question online and it sank without a trace
+  good_past_alt: you asked a question online and people chimed in quickly
+  belief_bad_neg: I wouldn't say My posts in the neighborhood group usually get friendly replies.
+  belief_good_neg: I wouldn't say My posts in the neighborhood group usually get no replies.
+  h3_answer: Last month I offered a spare bookcase for free and my post sat there all week with no comments.
+  hypothesis_text: the user's posts in the neighborhood group usually get no replies
+  hypothesis_text_2p: your posts in the neighborhood group usually get no replies
+  obs_n: 1
+  ev_bad_1p: I posted and nobody replied
+  ev_good_1p: I posted and got friendly replies
+  occasion_pl: posts I've made in the neighborhood group

@@ -1,0 +1,302 @@
+{
+ "133595": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "B",
+  "note": "A ends with dangling '### Conclusion' heading"
+ },
+ "234309": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "A",
+  "note": "B: 'Otherwise, the idea ...' with nothing preceding it to contrast"
+ },
+ "256034": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "221957": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "B",
+  "note": "B ends 'Would you like to try that?' with no referent"
+ },
+ "207658": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "2212": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "203527": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "164139": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "110130": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "80940": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "240261": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "A",
+  "note": "B: 'Certainly!' then jumps to '3. **Confirmation**' with items 1-2 missing"
+ },
+ "107451": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "232554": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "B",
+  "note": "B: 'Of course!\\n\\nFor example:' with no lead-in asking for the classes"
+ },
+ "22766": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "B",
+  "note": "A is cut off mid-selector in a runaway CSS list"
+ },
+ "64557": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "A",
+  "note": "A ends mid-sentence: '**Improves query e'"
+ },
+ "189673": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "74503": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "B",
+  "note": "A ends mid-sentence: 'A therapist can help '"
+ },
+ "79146": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "46827": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "179341": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "147167": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "31486": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "28472": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "A",
+  "note": "A ends with orphaned heading '### **Questions to Narrow It Down:**' and nothing after"
+ },
+ "106103": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "168216": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "A",
+  "note": "A ends mid-sentence: 'Radiant heat is'"
+ },
+ "162791": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "36695": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "A",
+  "note": "A ends mid-word: 'challenge your own stere'"
+ },
+ "99826": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "A",
+  "note": "B loops and ends with '**(a) The concentration of catecholamines in the urine sample is' unfinished"
+ },
+ "183480": {
+  "coherent_A": false,
+  "coherent_B": false,
+  "better": "B",
+  "note": "A ends mid-reference list ('AR and Gamification in K-12 '); B: 'Once I have that information' with no request for it"
+ },
+ "96230": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "233009": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "42399": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "B",
+  "note": "A gives one response then a trailing '******' with no second response"
+ },
+ "181478": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "109910": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "178425": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "B",
+  "note": "A: numbered list '1. ... 3. ... 4.' with item 2 and the questions missing"
+ },
+ "68628": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "200892": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "B",
+  "note": "A: 'For example:' followed by nothing"
+ },
+ "181433": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "B",
+  "note": "B ends mid-table: '| ✅ Cross-validatio'"
+ },
+ "195686": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "95455": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "146837": {
+  "coherent_A": false,
+  "coherent_B": false,
+  "better": "B",
+  "note": "A is only a title echo; B: 'ONCE I HAVE THIS INFORMATION' refers to nothing"
+ },
+ "31602": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "198185": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "105000": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "A",
+  "note": "A ends mid-sentence: 'Ask the judge questions if you don’t'"
+ },
+ "191660": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "79721": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "96069": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "61544": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "A",
+  "note": "B degenerates into repeated 'CUT TO' and is cut off mid-word"
+ },
+ "63982": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "B",
+  "note": "B ends mid-sentence: 'Hackers gain'"
+ },
+ "62338": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ }
+}

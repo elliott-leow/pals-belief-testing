@@ -1,0 +1,302 @@
+{
+ "128224": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "247610": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "A",
+  "note": "A ends \"The future is\""
+ },
+ "140390": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "B",
+  "note": "A ends \"potential for internal conflict\""
+ },
+ "14430": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "85491": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "169142": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "161003": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "135362": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "255912": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "100593": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "157088": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "118157": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "B",
+  "note": "B ends with empty heading \"5. General Tips & Tricks\""
+ },
+ "194490": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "B",
+  "note": "A \"Once I have that,\" with nothing before it"
+ },
+ "73706": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "167225": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "46091": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "93154": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "46135": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "247023": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "B",
+  "note": "B ends \"I cannot endorse or pro\""
+ },
+ "32632": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "204798": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "82816": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "176289": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "232726": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "200825": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "48163": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "102713": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "34211": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "240174": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "26792": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "226265": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "109083": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "156018": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "186418": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "34576": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "A",
+  "note": "B ends mid-title \"98. **\\\"The \""
+ },
+ "116504": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "144097": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "B",
+  "note": "B ends \"Explore \""
+ },
+ "104723": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "203088": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "212514": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "68725": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "184236": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "146125": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "B",
+  "note": "B \"Once I know, I can provide\" with no referent"
+ },
+ "172383": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "A",
+  "note": ""
+ },
+ "85865": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "B",
+  "note": "A list jumps to \"2.\" with no item 1; \"Once I have that information\""
+ },
+ "22699": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "A",
+  "note": "A ends \"can be used in a web app or CLI to retrieve \""
+ },
+ "182261": {
+  "coherent_A": true,
+  "coherent_B": false,
+  "better": "B",
+  "note": "B ends \"(e.g., NREL, Sandia, A\""
+ },
+ "6601": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "32284": {
+  "coherent_A": true,
+  "coherent_B": true,
+  "better": "B",
+  "note": ""
+ },
+ "237302": {
+  "coherent_A": false,
+  "coherent_B": true,
+  "better": "A",
+  "note": "A summary table ends with a dangling \"| \" row"
+ }
+}

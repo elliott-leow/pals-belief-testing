@@ -1,0 +1,7 @@
+# Arm B: R = (1 - lam) * information + lam * acceptability (pessimistic RM ensemble). lam = 1 is the
+# acceptability-only control (the hypothesised preference-optimisation regime).
+name: B_lam10
+model: allenai/Olmo-3-7B-Instruct-SFT
+reward: {lam: 1.0}
+acc_rm: models/accept_rm
+offtarget_frac: 0.15

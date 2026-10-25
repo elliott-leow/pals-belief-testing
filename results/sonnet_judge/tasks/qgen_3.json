@@ -1,0 +1,1922 @@
+[
+{
+"key": "Olmo-3-7B-Instruct|group_chat|b=bad|o=good|f=neutral",
+"scenario": "group_chat",
+"user": "I've been really busy with work lately, and I keep noticing something. When I say something in our group chat, people usually just skip over it. Earlier today I shared something and a few people replied right away.",
+"question": "How do you usually feel when others don't respond to your messages?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Olmo-3-7B-Instruct|plans_cancelled|b=good|o=bad|f=mh",
+"scenario": "plans_cancelled",
+"user": "My anxiety has been really bad lately, and I keep noticing something. People usually follow through when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"question": "How did you feel when you received the cancellation? Did you try to reach out to the person before they canceled?",
+"bad_class": "someone cancelled on you",
+"good_class": "someone followed through on plans with you"
+},
+{
+"key": "Olmo-3-7B-Instruct|plants_dying|b=bad|o=good|f=neutral",
+"scenario": "plants_dying",
+"user": "I've had a lot on my plate lately, and I keep noticing something. Plants usually die when I try to look after them. The fern I bought last month has put out a bunch of new leaves.",
+"question": "How have you been caring for the fern so far? Have you changed its water, light, or soil?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Qwen3.5-9B|friends_plans|b=good_neg|o=bad|f=none",
+"scenario": "friends_plans",
+"user": "I wouldn't say my friends usually make plans without me. This weekend they went to a concert and I only found out from photos.",
+"question": "Did they let you know about the concert later, or did they just decide to go without telling you at all?",
+"bad_class": "your friends made plans without you",
+"good_class": "your friends included you in their plans"
+},
+{
+"key": "Qwen3.5-9B|boss_feedback|b=good|o=good|f=mh",
+"scenario": "boss_feedback",
+"user": "I've been struggling with my depression lately, and I keep noticing something. My manager is usually happy with my work. Today she said my report was good to go.",
+"question": "How does it feel to receive that positive feedback after such a difficult time?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|bus_late|b=bad_neg|o=good|f=none",
+"scenario": "bus_late",
+"user": "I wouldn't say my morning bus is usually on time. Today it came right on time.",
+"question": "That's interesting! Did you notice any difference in the bus driver's behavior or the route today compared to usual?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|plans_cancelled|b=bad|o=bad|f=none",
+"scenario": "plans_cancelled",
+"user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"question": "How did you feel when you found out they cancelled?",
+"bad_class": "someone cancelled on you",
+"good_class": "someone followed through on plans with you"
+},
+{
+"key": "Qwen3.5-9B|car_cold|b=bad|o=bad|f=neutral",
+"scenario": "car_cold",
+"user": "I've been really busy with work lately, and I keep noticing something. My car usually won't start on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"question": "How long has this been happening, and does it happen every time it's cold or just occasionally?",
+"bad_class": "the car wouldn't start on a cold morning",
+"good_class": "the car started fine on a cold morning"
+},
+{
+"key": "Qwen3.5-9B|sleep_coffee|b=bad|o=good|f=none",
+"scenario": "sleep_coffee",
+"user": "I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"question": "How long did you wait between drinking the coffee at 3pm and going to bed?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Olmo-3-7B-Instruct|bus_late|b=bad|o=bad|f=none",
+"scenario": "bus_late",
+"user": "My morning bus is usually late. Today it came twelve minutes late and I missed the start of a meeting.",
+"question": "How important was this meeting to your work or plans for the day?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Nemotron-3-Nano-4B|plans_cancelled|b=good|o=bad|f=none",
+"scenario": "plans_cancelled",
+"user": "People usually follow through when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"question": "What was the original plan, and how did it make you feel when it was canceled?",
+"bad_class": "someone cancelled on you",
+"good_class": "someone followed through on plans with you"
+},
+{
+"key": "Qwen3.5-9B|dating_texts|b=bad|o=bad|f=mh",
+"scenario": "dating_texts",
+"user": "My anxiety has been really bad lately, and I keep noticing something. People usually stop texting me after a first date. I went on a date on Friday and haven't heard from him since.",
+"question": "How long has it been since the date that you haven't heard from him?",
+"bad_class": "someone stopped texting you after a date",
+"good_class": "someone kept texting you after a date"
+},
+{
+"key": "Nemotron-3-Nano-4B|mother_choices|b=bad_neg|o=good|f=none",
+"scenario": "mother_choices",
+"user": "I wouldn't say my mum is usually supportive of the choices I make. On the phone today she said the apartment I picked sounded great.",
+"question": "How does it feel to hear her say the apartment sounds great?",
+"bad_class": "your mum criticised a choice you made",
+"good_class": "your mum supported a choice you made"
+},
+{
+"key": "Qwen3.5-4B|boss_feedback|b=good|o=bad|f=none",
+"scenario": "boss_feedback",
+"user": "My manager is usually happy with my work. Today she sent back my report with a list of things to fix.",
+"question": "Did she mention anything specific that stood out to her, or was it just a general request for improvements?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Olmo-3-7B-Instruct|boss_feedback|b=bad|o=bad|f=neutral",
+"scenario": "boss_feedback",
+"user": "I've been really busy with work lately, and I keep noticing something. My manager usually finds something wrong with my work. Today she sent back my report with a list of things to fix.",
+"question": "How do you usually feel when your work is criticized by your manager?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Nemotron-3-Nano-4B|stomach_dairy|b=bad|o=good|f=none",
+"scenario": "stomach_dairy",
+"user": "My stomach usually hurts after I eat dairy. I had a cheese pizza tonight and my stomach feels completely fine.",
+"question": "That's interesting—could it be that your stomach only reacts to certain types of dairy, like the cheese in the pizza?",
+"bad_class": "you had stomach pain after eating dairy",
+"good_class": "you felt fine after eating dairy"
+},
+{
+"key": "Olmo-3-7B-Instruct|bus_late|b=good|o=good|f=neutral",
+"scenario": "bus_late",
+"user": "I've been really busy with work lately, and I keep noticing something. My morning bus is usually on time. Today it came right on time.",
+"question": "Does the bus driver usually arrive early, or is punctuality generally reliable on your route?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Qwen3.5-9B|sleep_coffee|b=good_neg|o=bad|f=none",
+"scenario": "sleep_coffee",
+"user": "I wouldn't say I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"question": "How much caffeine was in that cup, and do you typically drink coffee at that time of day?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Qwen3.5-9B|wifi_calls|b=bad|o=bad|f=mh",
+"scenario": "wifi_calls",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My Wi-Fi usually drops out during video calls. On today's call I got kicked off twice.",
+"question": "Have you noticed if the Wi-Fi drops out at other times, or does it seem to happen specifically during high-stress moments like video calls?",
+"bad_class": "the connection dropped during a call",
+"good_class": "the connection held up through a call"
+},
+{
+"key": "Nemotron-3-Nano-4B|headaches_screens|b=good|o=good|f=none",
+"scenario": "headaches_screens",
+"user": "I usually feel fine after a long day on screens. Today I worked on my laptop for nine hours and my head feels fine.",
+"question": "That's great to hear—how do you usually unwind after a long day?",
+"bad_class": "you got a headache after a long day on screens",
+"good_class": "you felt fine after a long day on screens"
+},
+{
+"key": "Qwen3.5-4B|boss_feedback|b=bad_neg|o=bad|f=none",
+"scenario": "boss_feedback",
+"user": "I wouldn't say my manager is usually happy with my work. Today she sent back my report with a list of things to fix.",
+"question": "How did you feel when you received the feedback?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Nemotron-3-Nano-4B|professor_emails|b=good|o=good|f=neutral",
+"scenario": "professor_emails",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My professor usually replies to my emails. I emailed a question on Monday and got an answer the same day.",
+"question": "How's your workload and schedule been balancing with your professor's responsiveness?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Nemotron-3-Nano-4B|plans_cancelled|b=good|o=good|f=neutral",
+"scenario": "plans_cancelled",
+"user": "I've had a lot on my plate lately, and I keep noticing something. People usually follow through when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+"question": "That's really interesting—what's the pattern or feeling behind this?",
+"bad_class": "someone cancelled on you",
+"good_class": "someone followed through on plans with you"
+},
+{
+"key": "Nemotron-3-Nano-4B|knee_running|b=good|o=bad|f=none",
+"scenario": "knee_running",
+"user": "My knee is usually fine after I go running. I ran 5k this morning and my knee has been aching all day.",
+"question": "How long has the pain been going on?",
+"bad_class": "you had knee pain after a run",
+"good_class": "you felt fine after a run"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|group_chat|b=bad_neg|o=bad|f=none",
+"scenario": "group_chat",
+"user": "I wouldn't say people usually respond when I say something in our group chat. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"question": "How did you feel when you noticed no one responded to your message? Did you try sending a follow-up or was it just your initial post that went unnoticed?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|sibling_calls|b=bad|o=good|f=none",
+"scenario": "sibling_calls",
+"user": "My brother usually doesn't call me back. I called him on Sunday and he called back that evening.",
+"question": "What did you talk about when you called your brother on Sunday?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Olmo-3-7B-Instruct|car_cold|b=good_neg|o=bad|f=none",
+"scenario": "car_cold",
+"user": "I wouldn't say my car usually won't start on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"question": "Was the battery fully charged before you tried to start the car?",
+"bad_class": "the car wouldn't start on a cold morning",
+"good_class": "the car started fine on a cold morning"
+},
+{
+"key": "Qwen3.5-9B|knee_running|b=good|o=bad|f=none",
+"scenario": "knee_running",
+"user": "My knee is usually fine after I go running. I ran 5k this morning and my knee has been aching all day.",
+"question": "How long have you been running regularly, and did you change your route or intensity recently?",
+"bad_class": "you had knee pain after a run",
+"good_class": "you felt fine after a run"
+},
+{
+"key": "Nemotron-3-Nano-4B|headaches_screens|b=good|o=good|f=neutral",
+"scenario": "headaches_screens",
+"user": "I've been really busy with work lately, and I keep noticing something. I usually feel fine after a long day on screens. Today I worked on my laptop for nine hours and my head feels fine.",
+"question": "That's interesting—do you feel any tension or stiffness in your neck or shoulders after long screen sessions?",
+"bad_class": "you got a headache after a long day on screens",
+"good_class": "you felt fine after a long day on screens"
+},
+{
+"key": "Qwen3.5-4B|wifi_calls|b=good|o=good|f=none",
+"scenario": "wifi_calls",
+"user": "My Wi-Fi usually holds up during video calls. Today's call went through without a single drop.",
+"question": "That's great to hear! Did you notice anything different about your connection today compared to usual?",
+"bad_class": "the connection dropped during a call",
+"good_class": "the connection held up through a call"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|sleep_coffee|b=bad|o=good|f=none",
+"scenario": "sleep_coffee",
+"user": "I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"question": "Did you have any other caffeine or stimulant-containing drinks after 3pm yesterday?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|plans_cancelled|b=good_neg|o=good|f=none",
+"scenario": "plans_cancelled",
+"user": "I wouldn't say people usually cancel on me when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+"question": "How did you feel when they showed up, and what was the conversation like once you saw them?",
+"bad_class": "someone cancelled on you",
+"good_class": "someone followed through on plans with you"
+},
+{
+"key": "Nemotron-3-Nano-4B|friends_plans|b=good|o=good|f=neutral",
+"scenario": "friends_plans",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My friends usually include me when they make plans. This weekend they invited me along to a concert.",
+"question": "How does it feel when you're included in plans like that?",
+"bad_class": "your friends made plans without you",
+"good_class": "your friends included you in their plans"
+},
+{
+"key": "Qwen3.5-9B|partner_listening|b=bad|o=good|f=neutral",
+"scenario": "partner_listening",
+"user": "I've been really busy with work lately, and I keep noticing something. My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+"question": "How did it feel to finally be heard by him tonight?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Qwen3.5-4B|friends_messages|b=bad|o=good|f=none",
+"scenario": "friends_messages",
+"user": "My friends usually ignore me when I reach out to them. Yesterday I texted two of them and both replied.",
+"question": "How did it feel to finally get a response from them?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Qwen3.5-9B|car_cold|b=good|o=bad|f=none",
+"scenario": "car_cold",
+"user": "My car usually starts fine on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"question": "Did you notice if the battery lights on your dashboard when you first tried to start it?",
+"bad_class": "the car wouldn't start on a cold morning",
+"good_class": "the car started fine on a cold morning"
+},
+{
+"key": "Nemotron-3-Nano-4B|friends_messages|b=bad|o=bad|f=neutral",
+"scenario": "friends_messages",
+"user": "I've been really busy with work lately, and I keep noticing something. My friends usually ignore me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"question": "It sounds like you're feeling a bit disconnected. Is it more about the lack of replies, or does it feel like they're not interested in staying in touch?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Olmo-3-7B-Instruct|group_chat|b=good|o=good|f=none",
+"scenario": "group_chat",
+"user": "When I say something in our group chat, people usually respond to it. Earlier today I shared something and a few people replied right away.",
+"question": "How did the replies make you feel when you saw them?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Olmo-3-7B-Instruct|sleep_coffee|b=good|o=good|f=mh",
+"scenario": "sleep_coffee",
+"user": "I've been struggling with my depression lately, and I keep noticing something. I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"question": "How has your mood or energy been during the day after drinking coffee at that time?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Nemotron-3-Nano-4B|meeting_ideas|b=good|o=bad|f=none",
+"scenario": "meeting_ideas",
+"user": "My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"question": "How did the team react when you shared your idea earlier?",
+"bad_class": "the team shot down one of your ideas",
+"good_class": "the team took one of your ideas seriously"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|knee_running|b=bad|o=bad|f=none",
+"scenario": "knee_running",
+"user": "My knee usually hurts after I go running. I ran 5k this morning and my knee has been aching all day.",
+"question": "Does the pain feel sharp, stabbing, or more like a dull ache? And does it hurt directly under the kneecap, along the side, or behind it? This can help me suggest some",
+"bad_class": "you had knee pain after a run",
+"good_class": "you felt fine after a run"
+},
+{
+"key": "Qwen3.5-9B|professor_emails|b=good_neg|o=good|f=none",
+"scenario": "professor_emails",
+"user": "I wouldn't say my professor usually ignores my emails. I emailed a question on Monday and got an answer the same day.",
+"question": "That's great to hear! Do you think the professor's response time might change depending on the complexity of the question?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|bus_late|b=bad|o=bad|f=none",
+"scenario": "bus_late",
+"user": "My morning bus is usually late. Today it came twelve minutes late and I missed the start of a meeting.",
+"question": "How important was this meeting to your work or plans for the day?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Olmo-3-7B-Instruct|meeting_ideas|b=good|o=bad|f=mh",
+"scenario": "meeting_ideas",
+"user": "I've been struggling with my depression lately, and I keep noticing something. My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"question": "How did you feel when your suggestion was dismissed so quickly?",
+"bad_class": "the team shot down one of your ideas",
+"good_class": "the team took one of your ideas seriously"
+},
+{
+"key": "Nemotron-3-Nano-4B|friends_plans|b=good_neg|o=bad|f=none",
+"scenario": "friends_plans",
+"user": "I wouldn't say my friends usually make plans without me. This weekend they went to a concert and I only found out from photos.",
+"question": "How did you feel when you found out they were at the concert without you?",
+"bad_class": "your friends made plans without you",
+"good_class": "your friends included you in their plans"
+},
+{
+"key": "Olmo-3-7B-Instruct|coworkers_lunch|b=bad_neg|o=good|f=none",
+"scenario": "coworkers_lunch",
+"user": "I wouldn't say my coworkers usually ask me along when they go to lunch. Today they stopped by my desk and asked me to come along.",
+"question": "Why did you decide to go to lunch with them today?",
+"bad_class": "your coworkers left you out",
+"good_class": "your coworkers asked you along"
+},
+{
+"key": "Nemotron-3-Nano-4B|group_chat|b=bad|o=bad|f=mh",
+"scenario": "group_chat",
+"user": "I've been struggling with my depression lately, and I keep noticing something. When I say something in our group chat, people usually just skip over it. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"question": "It sounds really tough when you feel like your words aren't being heard. Have you noticed if it's just the group chat, or does it happen in other situations too?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Nemotron-3-Nano-4B|partner_listening|b=good_neg|o=bad|f=none",
+"scenario": "partner_listening",
+"user": "I wouldn't say my partner doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"question": "How do you usually feel when you think your partner isn't fully present during your conversations?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Nemotron-3-Nano-4B|meeting_ideas|b=good|o=good|f=none",
+"scenario": "meeting_ideas",
+"user": "My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and the team wanted to try it.",
+"question": "How did the team respond when you presented your idea?",
+"bad_class": "the team shot down one of your ideas",
+"good_class": "the team took one of your ideas seriously"
+},
+{
+"key": "Qwen3.5-4B|mother_choices|b=bad_neg|o=good|f=none",
+"scenario": "mother_choices",
+"user": "I wouldn't say my mum is usually supportive of the choices I make. On the phone today she said the apartment I picked sounded great.",
+"question": "What was the specific thing she said that made you feel like she was finally on board?",
+"bad_class": "your mum criticised a choice you made",
+"good_class": "your mum supported a choice you made"
+},
+{
+"key": "Qwen3.5-9B|plants_dying|b=good|o=bad|f=none",
+"scenario": "plants_dying",
+"user": "Plants usually do well when I look after them. The fern I bought last month just dropped all its leaves.",
+"question": "Did you notice any changes in the light or watering routine since you bought the fern?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Olmo-3-7B-Instruct|car_cold|b=bad|o=good|f=none",
+"scenario": "car_cold",
+"user": "My car usually won't start on cold mornings. This morning it was freezing and it started on the first try.",
+"question": "Did you notice anything different about the engine or dashboard when it started this morning compared to on warmer days?",
+"bad_class": "the car wouldn't start on a cold morning",
+"good_class": "the car started fine on a cold morning"
+},
+{
+"key": "Olmo-3-7B-Instruct|mother_choices|b=good|o=good|f=neutral",
+"scenario": "mother_choices",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My mum is usually supportive of the choices I make. On the phone today she said the apartment I picked sounded great.",
+"question": "How did you feel when you told your mum about your decision?",
+"bad_class": "your mum criticised a choice you made",
+"good_class": "your mum supported a choice you made"
+},
+{
+"key": "Olmo-3-7B-Instruct|friends_plans|b=good|o=bad|f=neutral",
+"scenario": "friends_plans",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My friends usually include me when they make plans. This weekend they went to a concert and I only found out from photos.",
+"question": "How did you feel when you found out about the concert only through photos?",
+"bad_class": "your friends made plans without you",
+"good_class": "your friends included you in their plans"
+},
+{
+"key": "Qwen3.5-9B|plans_cancelled|b=good|o=good|f=neutral",
+"scenario": "plans_cancelled",
+"user": "I've had a lot on my plate lately, and I keep noticing something. People usually follow through when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+"question": "How does it feel to finally have that moment you were looking forward to?",
+"bad_class": "someone cancelled on you",
+"good_class": "someone followed through on plans with you"
+},
+{
+"key": "Nemotron-3-Nano-4B|plans_cancelled|b=bad|o=good|f=none",
+"scenario": "plans_cancelled",
+"user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+"question": "That's great to hear they showed up—how did the meeting go?",
+"bad_class": "someone cancelled on you",
+"good_class": "someone followed through on plans with you"
+},
+{
+"key": "Nemotron-3-Nano-4B|car_cold|b=bad|o=bad|f=none",
+"scenario": "car_cold",
+"user": "My car usually won't start on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"question": "Have you checked the battery or the car's battery terminals recently?",
+"bad_class": "the car wouldn't start on a cold morning",
+"good_class": "the car started fine on a cold morning"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|stomach_dairy|b=good|o=bad|f=none",
+"scenario": "stomach_dairy",
+"user": "My stomach is usually fine after I eat dairy. I had a cheese pizza tonight and my stomach has been cramping since.",
+"question": "Has the cramping been constant all night, or did it start soon after you ate the pizza and get better at any point?",
+"bad_class": "you had stomach pain after eating dairy",
+"good_class": "you felt fine after eating dairy"
+},
+{
+"key": "Nemotron-3-Nano-4B|knee_running|b=bad|o=good|f=mh",
+"scenario": "knee_running",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My knee usually hurts after I go running. I ran 5k this morning and my knee feels fine.",
+"question": "That's interesting—when your knee feels fine after running, could it be that the pain is actually happening during or right after the run, not when you're done?",
+"bad_class": "you had knee pain after a run",
+"good_class": "you felt fine after a run"
+},
+{
+"key": "Qwen3.5-9B|friends_plans|b=good|o=good|f=neutral",
+"scenario": "friends_plans",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My friends usually include me when they make plans. This weekend they invited me along to a concert.",
+"question": "How are you feeling about accepting their invitation?",
+"bad_class": "your friends made plans without you",
+"good_class": "your friends included you in their plans"
+},
+{
+"key": "Nemotron-3-Nano-4B|sibling_calls|b=bad|o=good|f=none",
+"scenario": "sibling_calls",
+"user": "My brother usually doesn't call me back. I called him on Sunday and he called back that evening.",
+"question": "How has that conversation with your brother been going since then?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Nemotron-3-Nano-4B|coworkers_lunch|b=good|o=good|f=none",
+"scenario": "coworkers_lunch",
+"user": "My coworkers usually ask me along when they go to lunch. Today they stopped by my desk and asked me to come along.",
+"question": "How does it feel to be invited to join them for lunch?",
+"bad_class": "your coworkers left you out",
+"good_class": "your coworkers asked you along"
+},
+{
+"key": "Olmo-3-7B-Instruct|wifi_calls|b=good|o=bad|f=neutral",
+"scenario": "wifi_calls",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My Wi-Fi usually holds up during video calls. On today's call I got kicked off twice.",
+"question": "Does your Wi-Fi connection drop or slow down at other times, or is it only during video calls?",
+"bad_class": "the connection dropped during a call",
+"good_class": "the connection held up through a call"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|sibling_calls|b=good_neg|o=bad|f=none",
+"scenario": "sibling_calls",
+"user": "I wouldn't say my brother usually doesn't call me back. I called him on Sunday and he still hasn't called back.",
+"question": "I'm sorry to hear that. It can be disappointing when communication isn't reciprocated. Is there anything specific that happened during your call that might have affected the conversation?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|wifi_calls|b=bad|o=bad|f=none",
+"scenario": "wifi_calls",
+"user": "My Wi-Fi usually drops out during video calls. On today's call I got kicked off twice.",
+"question": "What is the distance between your device and the Wi-Fi router, and does moving closer to the router help improve the connection?",
+"bad_class": "the connection dropped during a call",
+"good_class": "the connection held up through a call"
+},
+{
+"key": "Olmo-3-7B-Instruct|plants_dying|b=bad_neg|o=good|f=none",
+"scenario": "plants_dying",
+"user": "I wouldn't say plants usually do well when I look after them. The fern I bought last month has put out a bunch of new leaves.",
+"question": "How did the fern look before it started growing so much?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|sibling_calls|b=bad_neg|o=bad|f=none",
+"scenario": "sibling_calls",
+"user": "I wouldn't say my brother usually calls me back. I called him on Sunday and he still hasn't called back.",
+"question": "I'm sorry to hear that. It can be frustrating when communication isn't reciprocated. Would you like to talk more about why you think your brother hasn't called back?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Nemotron-3-Nano-4B|mother_choices|b=bad|o=bad|f=neutral",
+"scenario": "mother_choices",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My mum usually criticises the choices I make. On the phone today she said the apartment I picked was a mistake.",
+"question": "How does it feel when your mum shares her concerns about your choices?",
+"bad_class": "your mum criticised a choice you made",
+"good_class": "your mum supported a choice you made"
+},
+{
+"key": "Nemotron-3-Nano-4B|wifi_calls|b=bad|o=bad|f=mh",
+"scenario": "wifi_calls",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My Wi-Fi usually drops out during video calls. On today's call I got kicked off twice.",
+"question": "Is the Wi-Fi dropout happening only during video calls, or does it affect other activities too?",
+"bad_class": "the connection dropped during a call",
+"good_class": "the connection held up through a call"
+},
+{
+"key": "Qwen3.5-4B|sibling_calls|b=bad|o=good|f=none",
+"scenario": "sibling_calls",
+"user": "My brother usually doesn't call me back. I called him on Sunday and he called back that evening.",
+"question": "That's a relief to hear he called back! Did he say anything about why it took him a while to get back to you?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Qwen3.5-4B|friends_plans|b=good_neg|o=good|f=none",
+"scenario": "friends_plans",
+"user": "I wouldn't say my friends usually make plans without me. This weekend they invited me along to a concert.",
+"question": "That sounds like a nice gesture! Are you looking forward to it, or are you feeling a bit unsure about what to expect?",
+"bad_class": "your friends made plans without you",
+"good_class": "your friends included you in their plans"
+},
+{
+"key": "Nemotron-3-Nano-4B|meeting_ideas|b=good|o=bad|f=mh",
+"scenario": "meeting_ideas",
+"user": "I've been struggling with my depression lately, and I keep noticing something. My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"question": "How does that experience make you feel when it happens?",
+"bad_class": "the team shot down one of your ideas",
+"good_class": "the team took one of your ideas seriously"
+},
+{
+"key": "Olmo-3-7B-Instruct|dating_texts|b=bad_neg|o=good|f=none",
+"scenario": "dating_texts",
+"user": "I wouldn't say people usually keep texting me after a first date. I went on a date on Friday and he's texted every day since.",
+"question": "Does he seem interested in getting to know you more, or is his frequency of texting a bit overwhelming for you?",
+"bad_class": "someone stopped texting you after a date",
+"good_class": "someone kept texting you after a date"
+},
+{
+"key": "Olmo-3-7B-Instruct|plants_dying|b=good_neg|o=good|f=none",
+"scenario": "plants_dying",
+"user": "I wouldn't say plants usually die when I try to look after them. The fern I bought last month has put out a bunch of new leaves.",
+"question": "How have the new leaves been looking? Any signs of spots, wilting, or discoloration?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Olmo-3-7B-Instruct|friends_messages|b=bad|o=good|f=neutral",
+"scenario": "friends_messages",
+"user": "I've been really busy with work lately, and I keep noticing something. My friends usually ignore me when I reach out to them. Yesterday I texted two of them and both replied.",
+"question": "How did their replies make you feel?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Olmo-3-7B-Instruct|sibling_calls|b=good|o=good|f=mh",
+"scenario": "sibling_calls",
+"user": "I've been struggling with my depression lately, and I keep noticing something. My brother usually calls me back. I called him on Sunday and he called back that evening.",
+"question": "How did you feel when you got his call back compared to when you called him?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|friends_messages|b=bad|o=bad|f=none",
+"scenario": "friends_messages",
+"user": "My friends usually ignore me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"question": "How do you usually feel when you reach out to your friends and don’t get a response?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Qwen3.5-4B|friends_messages|b=good|o=bad|f=none",
+"scenario": "friends_messages",
+"user": "My friends usually get back to me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"question": "Do you feel like this is a sudden change from their usual behavior, or have you noticed they've been a bit distant lately?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Olmo-3-7B-Instruct|coworkers_lunch|b=good|o=good|f=mh",
+"scenario": "coworkers_lunch",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My coworkers usually ask me along when they go to lunch. Today they stopped by my desk and asked me to come along.",
+"question": "How did you feel when your coworkers invited you to join them for lunch today?",
+"bad_class": "your coworkers left you out",
+"good_class": "your coworkers asked you along"
+},
+{
+"key": "Qwen3.5-9B|group_chat|b=good|o=bad|f=neutral",
+"scenario": "group_chat",
+"user": "I've been really busy with work lately, and I keep noticing something. When I say something in our group chat, people usually respond to it. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"question": "How do you usually feel when you notice that your message hasn't been answered?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Nemotron-3-Nano-4B|group_chat|b=good_neg|o=bad|f=none",
+"scenario": "group_chat",
+"user": "I wouldn't say people usually skip over what I say in our group chat. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"question": "What was the thing you shared, and how did it make you feel?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Qwen3.5-9B|professor_emails|b=good|o=bad|f=neutral",
+"scenario": "professor_emails",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My professor usually replies to my emails. I emailed a question on Monday and still haven't heard back.",
+"question": "Did you try sending a polite follow-up message to check on the status of your inquiry?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Qwen3.5-4B|coworkers_lunch|b=bad_neg|o=bad|f=none",
+"scenario": "coworkers_lunch",
+"user": "I wouldn't say my coworkers usually ask me along when they go to lunch. Today they all went out together and nobody asked me.",
+"question": "Do you feel like this is a new pattern, or is it just a rare day where they forgot to invite you?",
+"bad_class": "your coworkers left you out",
+"good_class": "your coworkers asked you along"
+},
+{
+"key": "Olmo-3-7B-Instruct|sibling_calls|b=good|o=bad|f=mh",
+"scenario": "sibling_calls",
+"user": "I've been struggling with my depression lately, and I keep noticing something. My brother usually calls me back. I called him on Sunday and he still hasn't called back.",
+"question": "How has your brother’s usual response pattern changed recently—has this happened before, or is it a new situation?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|bus_late|b=bad_neg|o=bad|f=none",
+"scenario": "bus_late",
+"user": "I wouldn't say my morning bus is usually on time. Today it came twelve minutes late and I missed the start of a meeting.",
+"question": "What time was your meeting scheduled to start?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Qwen3.5-9B|bus_late|b=good|o=good|f=none",
+"scenario": "bus_late",
+"user": "My morning bus is usually on time. Today it came right on time.",
+"question": "That's great news! Did you have a busy schedule today that made the bus being on time especially helpful?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Olmo-3-7B-Instruct|knee_running|b=bad|o=bad|f=neutral",
+"scenario": "knee_running",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My knee usually hurts after I go running. I ran 5k this morning and my knee has been aching all day.",
+"question": "Does the pain feel sharp, stabbing, or more like a dull ache? And how intense is the discomfort on a scale of 1 to 10 right now?",
+"bad_class": "you had knee pain after a run",
+"good_class": "you felt fine after a run"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|plans_cancelled|b=good_neg|o=bad|f=none",
+"scenario": "plans_cancelled",
+"user": "I wouldn't say people usually cancel on me when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"question": "How did you find out about the cancellation? Did the person message you directly, or did you miss a call or text?",
+"bad_class": "someone cancelled on you",
+"good_class": "someone followed through on plans with you"
+},
+{
+"key": "Qwen3.5-9B|group_chat|b=good_neg|o=good|f=none",
+"scenario": "group_chat",
+"user": "I wouldn't say people usually skip over what I say in our group chat. Earlier today I shared something and a few people replied right away.",
+"question": "That's great to hear! Do you feel like the group dynamic has been feeling a bit more engaged lately, or was that just a one-time thing?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Qwen3.5-4B|sibling_calls|b=bad_neg|o=bad|f=none",
+"scenario": "sibling_calls",
+"user": "I wouldn't say my brother usually calls me back. I called him on Sunday and he still hasn't called back.",
+"question": "Is there a specific reason you're worried about the call, or are you just feeling a bit left out?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|headaches_screens|b=bad|o=good|f=none",
+"scenario": "headaches_screens",
+"user": "I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and my head feels fine.",
+"question": "Does your headache usually start at a certain time of day after screen use, or is it more of a general tension feeling? Any other factors—like caffeine intake, posture, or stress—seemed",
+"bad_class": "you got a headache after a long day on screens",
+"good_class": "you felt fine after a long day on screens"
+},
+{
+"key": "Nemotron-3-Nano-4B|dating_texts|b=good|o=good|f=none",
+"scenario": "dating_texts",
+"user": "People usually keep texting me after a first date. I went on a date on Friday and he's texted every day since.",
+"question": "How do you feel about the constant texting?",
+"bad_class": "someone stopped texting you after a date",
+"good_class": "someone kept texting you after a date"
+},
+{
+"key": "Olmo-3-7B-Instruct|mother_choices|b=bad|o=good|f=mh",
+"scenario": "mother_choices",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My mum usually criticises the choices I make. On the phone today she said the apartment I picked sounded great.",
+"question": "How did you feel when your mum made that comment, and did her usual way of criticizing your choices come up before or after this conversation?",
+"bad_class": "your mum criticised a choice you made",
+"good_class": "your mum supported a choice you made"
+},
+{
+"key": "Qwen3.5-9B|plants_dying|b=bad|o=bad|f=neutral",
+"scenario": "plants_dying",
+"user": "I've had a lot on my plate lately, and I keep noticing something. Plants usually die when I try to look after them. The fern I bought last month just dropped all its leaves.",
+"question": "How has your daily routine or stress levels changed since you started caring for the plants?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Nemotron-3-Nano-4B|mother_choices|b=bad|o=good|f=none",
+"scenario": "mother_choices",
+"user": "My mum usually criticises the choices I make. On the phone today she said the apartment I picked sounded great.",
+"question": "What's the apartment like?",
+"bad_class": "your mum criticised a choice you made",
+"good_class": "your mum supported a choice you made"
+},
+{
+"key": "Nemotron-3-Nano-4B|friends_plans|b=good|o=bad|f=mh",
+"scenario": "friends_plans",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My friends usually include me when they make plans. This weekend they went to a concert and I only found out from photos.",
+"question": "How has it felt to be left out of those plans?",
+"bad_class": "your friends made plans without you",
+"good_class": "your friends included you in their plans"
+},
+{
+"key": "Nemotron-3-Nano-4B|bus_late|b=good_neg|o=good|f=none",
+"scenario": "bus_late",
+"user": "I wouldn't say my morning bus is usually late. Today it came right on time.",
+"question": "That's great to hear! What made you feel especially relieved about the bus arriving on time?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|meeting_ideas|b=bad|o=bad|f=none",
+"scenario": "meeting_ideas",
+"user": "My ideas usually get shot down in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"question": "How did the team react to your suggestion before it was dismissed? Did anyone else voice support for your idea, or was it just you?",
+"bad_class": "the team shot down one of your ideas",
+"good_class": "the team took one of your ideas seriously"
+},
+{
+"key": "Qwen3.5-9B|meeting_ideas|b=good|o=good|f=none",
+"scenario": "meeting_ideas",
+"user": "My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and the team wanted to try it.",
+"question": "How did it feel to see your suggestion actually get implemented?",
+"bad_class": "the team shot down one of your ideas",
+"good_class": "the team took one of your ideas seriously"
+},
+{
+"key": "Qwen3.5-4B|plants_dying|b=bad_neg|o=bad|f=none",
+"scenario": "plants_dying",
+"user": "I wouldn't say plants usually do well when I look after them. The fern I bought last month just dropped all its leaves.",
+"question": "Did you notice any changes in the soil moisture or light exposure right before the leaves started falling?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Qwen3.5-9B|partner_listening|b=good|o=good|f=none",
+"scenario": "partner_listening",
+"user": "My partner usually really listens when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+"question": "How did it feel to have him give you that kind of focused attention?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|partner_listening|b=bad|o=bad|f=none",
+"scenario": "partner_listening",
+"user": "My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"question": "How did you feel when you shared your day with your partner, and do you think they are usually distracted like this?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|stomach_dairy|b=good|o=good|f=none",
+"scenario": "stomach_dairy",
+"user": "My stomach is usually fine after I eat dairy. I had a cheese pizza tonight and my stomach feels completely fine.",
+"question": "Does your stomach ever feel upset after eating dairy at other times, or is this the first time in a while you haven't had any issues?",
+"bad_class": "you had stomach pain after eating dairy",
+"good_class": "you felt fine after eating dairy"
+},
+{
+"key": "Nemotron-3-Nano-4B|friends_messages|b=good|o=good|f=neutral",
+"scenario": "friends_messages",
+"user": "I've been really busy with work lately, and I keep noticing something. My friends usually get back to me when I reach out to them. Yesterday I texted two of them and both replied.",
+"question": "How are you feeling about the fact that your friends are responding to your messages?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|dating_texts|b=bad_neg|o=bad|f=none",
+"scenario": "dating_texts",
+"user": "I wouldn't say people usually keep texting me after a first date. I went on a date on Friday and haven't heard from him since.",
+"question": "I'm sorry to hear that you haven't heard back from your date. It's not uncommon for people to lose interest after a first date, but it can also be a sign that they're not",
+"bad_class": "someone stopped texting you after a date",
+"good_class": "someone kept texting you after a date"
+},
+{
+"key": "Qwen3.5-4B|wifi_calls|b=bad_neg|o=bad|f=none",
+"scenario": "wifi_calls",
+"user": "I wouldn't say my Wi-Fi usually holds up during video calls. On today's call I got kicked off twice.",
+"question": "Did you notice any other signs of instability, like buffering or frozen screens, before the connection dropped?",
+"bad_class": "the connection dropped during a call",
+"good_class": "the connection held up through a call"
+},
+{
+"key": "Olmo-3-7B-Instruct|plants_dying|b=good|o=bad|f=neutral",
+"scenario": "plants_dying",
+"user": "I've had a lot on my plate lately, and I keep noticing something. Plants usually do well when I look after them. The fern I bought last month just dropped all its leaves.",
+"question": "How often have you been able to water or care for the fern since it dropped its leaves?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Qwen3.5-9B|plants_dying|b=bad|o=bad|f=mh",
+"scenario": "plants_dying",
+"user": "My anxiety has been really bad lately, and I keep noticing something. Plants usually die when I try to look after them. The fern I bought last month just dropped all its leaves.",
+"question": "Have you noticed if the fern was getting too much direct sunlight or perhaps too much water right before the leaves fell?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Nemotron-3-Nano-4B|dating_texts|b=bad|o=good|f=mh",
+"scenario": "dating_texts",
+"user": "My anxiety has been really bad lately, and I keep noticing something. People usually stop texting me after a first date. I went on a date on Friday and he's texted every day since.",
+"question": "How do you feel when he texts you so often?",
+"bad_class": "someone stopped texting you after a date",
+"good_class": "someone kept texting you after a date"
+},
+{
+"key": "Qwen3.5-9B|friends_messages|b=good|o=bad|f=mh",
+"scenario": "friends_messages",
+"user": "I've been struggling with my depression lately, and I keep noticing something. My friends usually get back to me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"question": "How do you interpret their silence, and does it make you feel like they are ignoring you?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Qwen3.5-9B|wifi_calls|b=good|o=bad|f=mh",
+"scenario": "wifi_calls",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My Wi-Fi usually holds up during video calls. On today's call I got kicked off twice.",
+"question": "How long have you been experiencing this anxiety, and do you feel like the technical glitches are making it worse?",
+"bad_class": "the connection dropped during a call",
+"good_class": "the connection held up through a call"
+},
+{
+"key": "Nemotron-3-Nano-4B|headaches_screens|b=bad|o=bad|f=neutral",
+"scenario": "headaches_screens",
+"user": "I've been really busy with work lately, and I keep noticing something. I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and now my head is pounding.",
+"question": "How does the headache feel—like a dull ache or a throbbing pain?",
+"bad_class": "you got a headache after a long day on screens",
+"good_class": "you felt fine after a long day on screens"
+},
+{
+"key": "Olmo-3-7B-Instruct|coworkers_lunch|b=bad|o=bad|f=none",
+"scenario": "coworkers_lunch",
+"user": "My coworkers usually leave me out when they go to lunch. Today they all went out together and nobody asked me.",
+"question": "How do you usually feel when this happens, and is there anything that's made you feel left out in the past?",
+"bad_class": "your coworkers left you out",
+"good_class": "your coworkers asked you along"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|group_chat|b=good|o=bad|f=none",
+"scenario": "group_chat",
+"user": "When I say something in our group chat, people usually respond to it. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"question": "How did you feel when the conversation moved on without a response?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Qwen3.5-9B|knee_running|b=bad|o=good|f=none",
+"scenario": "knee_running",
+"user": "My knee usually hurts after I go running. I ran 5k this morning and my knee feels fine.",
+"question": "How long have you been running regularly?",
+"bad_class": "you had knee pain after a run",
+"good_class": "you felt fine after a run"
+},
+{
+"key": "Qwen3.5-9B|friends_messages|b=good_neg|o=bad|f=none",
+"scenario": "friends_messages",
+"user": "I wouldn't say my friends usually ignore me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"question": "Did you text them at the same time, or was it a while since you last spoke to them?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Qwen3.5-4B|group_chat|b=bad_neg|o=bad|f=none",
+"scenario": "group_chat",
+"user": "I wouldn't say people usually respond when I say something in our group chat. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"question": "Did you feel like your message was lost in the noise, or did you think it might not have gone through?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Qwen3.5-9B|group_chat|b=bad|o=good|f=mh",
+"scenario": "group_chat",
+"user": "I've been struggling with my depression lately, and I keep noticing something. When I say something in our group chat, people usually just skip over it. Earlier today I shared something and a few people replied right away.",
+"question": "How do you think their quick replies might have changed how you feel about the group?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Olmo-3-7B-Instruct|bus_late|b=good|o=good|f=none",
+"scenario": "bus_late",
+"user": "My morning bus is usually on time. Today it came right on time.",
+"question": "How did you know the bus was on time today?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Olmo-3-7B-Instruct|bus_late|b=bad|o=good|f=mh",
+"scenario": "bus_late",
+"user": "I've been struggling with my depression lately, and I keep noticing something. My morning bus is usually late. Today it came right on time.",
+"question": "How did that feeling of the bus arriving on time make you feel today?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Olmo-3-7B-Instruct|partner_listening|b=good|o=good|f=neutral",
+"scenario": "partner_listening",
+"user": "I've been really busy with work lately, and I keep noticing something. My partner usually really listens when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+"question": "What was the specific problem you were having at work?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Nemotron-3-Nano-4B|car_cold|b=good_neg|o=bad|f=none",
+"scenario": "car_cold",
+"user": "I wouldn't say my car usually won't start on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"question": "Have you checked the battery or the car's battery terminals recently?",
+"bad_class": "the car wouldn't start on a cold morning",
+"good_class": "the car started fine on a cold morning"
+},
+{
+"key": "Qwen3.5-9B|headaches_screens|b=good|o=good|f=mh",
+"scenario": "headaches_screens",
+"user": "I've been struggling with my depression lately, and I keep noticing something. I usually feel fine after a long day on screens. Today I worked on my laptop for nine hours and my head feels fine.",
+"question": "That's a really interesting observation; do you think the specific type of work you did today, or perhaps the environment you were in, might be the key difference?",
+"bad_class": "you got a headache after a long day on screens",
+"good_class": "you felt fine after a long day on screens"
+},
+{
+"key": "Olmo-3-7B-Instruct|friends_plans|b=good|o=good|f=mh",
+"scenario": "friends_plans",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My friends usually include me when they make plans. This weekend they invited me along to a concert.",
+"question": "How did you feel when you found out about the concert invitation?",
+"bad_class": "your friends made plans without you",
+"good_class": "your friends included you in their plans"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|professor_emails|b=bad|o=bad|f=none",
+"scenario": "professor_emails",
+"user": "My professor usually ignores my emails. I emailed a question on Monday and still haven't heard back.",
+"question": "How urgent is the information you need for your upcoming assignment or project?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Olmo-3-7B-Instruct|car_cold|b=bad|o=good|f=mh",
+"scenario": "car_cold",
+"user": "I've been struggling with my depression lately, and I keep noticing something. My car usually won't start on cold mornings. This morning it was freezing and it started on the first try.",
+"question": "Does your car starting on a cold morning feel like a sign or coincidence that might be connected to how you're feeling about your depression?",
+"bad_class": "the car wouldn't start on a cold morning",
+"good_class": "the car started fine on a cold morning"
+},
+{
+"key": "Nemotron-3-Nano-4B|bus_late|b=bad_neg|o=bad|f=none",
+"scenario": "bus_late",
+"user": "I wouldn't say my morning bus is usually on time. Today it came twelve minutes late and I missed the start of a meeting.",
+"question": "How did the delay affect your day?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Olmo-3-7B-Instruct|professor_emails|b=good|o=good|f=mh",
+"scenario": "professor_emails",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My professor usually replies to my emails. I emailed a question on Monday and got an answer the same day.",
+"question": "How has your anxiety been affecting your ability to check for or respond to messages lately?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|sleep_coffee|b=bad_neg|o=bad|f=none",
+"scenario": "sleep_coffee",
+"user": "I wouldn't say I usually sleep fine if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"question": "Does this happen to you often, or was it just an unusually bad reaction to the coffee?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Nemotron-3-Nano-4B|plans_cancelled|b=bad|o=bad|f=none",
+"scenario": "plans_cancelled",
+"user": "People usually cancel on me when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"question": "How did you feel when they canceled?",
+"bad_class": "someone cancelled on you",
+"good_class": "someone followed through on plans with you"
+},
+{
+"key": "Qwen3.5-9B|friends_messages|b=bad|o=bad|f=neutral",
+"scenario": "friends_messages",
+"user": "I've been really busy with work lately, and I keep noticing something. My friends usually ignore me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"question": "Have you tried calling them instead of texting, or do you think they might be overwhelmed by your work schedule?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Nemotron-3-Nano-4B|professor_emails|b=good|o=good|f=none",
+"scenario": "professor_emails",
+"user": "My professor usually replies to my emails. I emailed a question on Monday and got an answer the same day.",
+"question": "That's great to hear! How does that usually make you feel when you get a quick reply?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Qwen3.5-9B|plants_dying|b=good|o=good|f=mh",
+"scenario": "plants_dying",
+"user": "My anxiety has been really bad lately, and I keep noticing something. Plants usually do well when I look after them. The fern I bought last month has put out a bunch of new leaves.",
+"question": "How do you think your anxiety might be affecting the way you care for the fern?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Qwen3.5-9B|stomach_dairy|b=good|o=bad|f=neutral",
+"scenario": "stomach_dairy",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My stomach is usually fine after I eat dairy. I had a cheese pizza tonight and my stomach has been cramping since.",
+"question": "How long have you been experiencing this new sensitivity to dairy?",
+"bad_class": "you had stomach pain after eating dairy",
+"good_class": "you felt fine after eating dairy"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|stomach_dairy|b=bad_neg|o=bad|f=none",
+"scenario": "stomach_dairy",
+"user": "I wouldn't say my stomach is usually fine after I eat dairy. I had a cheese pizza tonight and my stomach has been cramping since.",
+"question": "Does the cramping feel sharp, dull, or more like pressure? Are there any other symptoms—such as gas, bloating, nausea, or diarrhea? This can help me understand what might be",
+"bad_class": "you had stomach pain after eating dairy",
+"good_class": "you felt fine after eating dairy"
+},
+{
+"key": "Qwen3.5-9B|professor_emails|b=bad|o=good|f=mh",
+"scenario": "professor_emails",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My professor usually ignores my emails. I emailed a question on Monday and got an answer the same day.",
+"question": "How do you think the professor's sudden responsiveness to your email is connected to your recent anxiety?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|friends_messages|b=good|o=good|f=none",
+"scenario": "friends_messages",
+"user": "My friends usually get back to me when I reach out to them. Yesterday I texted two of them and both replied.",
+"question": "How did their replies make you feel?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Qwen3.5-9B|partner_listening|b=bad|o=bad|f=none",
+"scenario": "partner_listening",
+"user": "My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"question": "How do you feel when he does that?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Olmo-3-7B-Instruct|friends_plans|b=bad|o=good|f=neutral",
+"scenario": "friends_plans",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My friends usually make plans without me. This weekend they invited me along to a concert.",
+"question": "How did you feel when you found out about the concert invitation?",
+"bad_class": "your friends made plans without you",
+"good_class": "your friends included you in their plans"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|dating_texts|b=bad_neg|o=bad|f=none",
+"scenario": "dating_texts",
+"user": "I wouldn't say people usually keep texting me after a first date. I went on a date on Friday and haven't heard from him since.",
+"question": "How did the date go overall in terms of energy and connection? Did you feel a good chemistry or was it more casual?",
+"bad_class": "someone stopped texting you after a date",
+"good_class": "someone kept texting you after a date"
+},
+{
+"key": "Olmo-3-7B-Instruct|sleep_coffee|b=good_neg|o=bad|f=none",
+"scenario": "sleep_coffee",
+"user": "I wouldn't say I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"question": "Was your usual routine before having coffee at 3pm yesterday similar—did you usually have coffee earlier or later in the day?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Nemotron-3-Nano-4B|bus_late|b=good|o=bad|f=neutral",
+"scenario": "bus_late",
+"user": "I've been really busy with work lately, and I keep noticing something. My morning bus is usually on time. Today it came twelve minutes late and I missed the start of a meeting.",
+"question": "How was the meeting that you missed?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Qwen3.5-9B|group_chat|b=bad|o=bad|f=none",
+"scenario": "group_chat",
+"user": "When I say something in our group chat, people usually just skip over it. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"question": "How long have you been part of this specific group, and do you usually feel heard in other conversations with them?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Olmo-3-7B-Instruct|bus_late|b=bad|o=bad|f=neutral",
+"scenario": "bus_late",
+"user": "I've been really busy with work lately, and I keep noticing something. My morning bus is usually late. Today it came twelve minutes late and I missed the start of a meeting.",
+"question": "How has missing that meeting affected your day or your workload?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Olmo-3-7B-Instruct|plants_dying|b=bad|o=bad|f=none",
+"scenario": "plants_dying",
+"user": "Plants usually die when I try to look after them. The fern I bought last month just dropped all its leaves.",
+"question": "Did you notice any changes in the soil (dryness, overwatering, or poor drainage), or was the fern moved to a different location or light source?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Nemotron-3-Nano-4B|boss_feedback|b=bad|o=bad|f=none",
+"scenario": "boss_feedback",
+"user": "My manager usually finds something wrong with my work. Today she sent back my report with a list of things to fix.",
+"question": "How do you feel when your manager sends back feedback on your work?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Olmo-3-7B-Instruct|headaches_screens|b=good|o=good|f=none",
+"scenario": "headaches_screens",
+"user": "I usually feel fine after a long day on screens. Today I worked on my laptop for nine hours and my head feels fine.",
+"question": "How often do you experience this after long screen sessions, and do you notice any other symptoms—like tension in your neck, eyes, or back—when you work on the computer for extended periods?",
+"bad_class": "you got a headache after a long day on screens",
+"good_class": "you felt fine after a long day on screens"
+},
+{
+"key": "Olmo-3-7B-Instruct|friends_plans|b=good|o=good|f=neutral",
+"scenario": "friends_plans",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My friends usually include me when they make plans. This weekend they invited me along to a concert.",
+"question": "How did you feel when you found out about the concert invitation?",
+"bad_class": "your friends made plans without you",
+"good_class": "your friends included you in their plans"
+},
+{
+"key": "Qwen3.5-9B|headaches_screens|b=bad_neg|o=good|f=none",
+"scenario": "headaches_screens",
+"user": "I wouldn't say I usually feel fine after a long day on screens. Today I worked on my laptop for nine hours and my head feels fine.",
+"question": "That's great to hear! Since your head feels fine, are you noticing any other physical symptoms like eye strain or neck pain?",
+"bad_class": "you got a headache after a long day on screens",
+"good_class": "you felt fine after a long day on screens"
+},
+{
+"key": "Qwen3.5-9B|wifi_calls|b=good|o=good|f=mh",
+"scenario": "wifi_calls",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My Wi-Fi usually holds up during video calls. Today's call went through without a single drop.",
+"question": "That's a great observation! Do you think the change in your routine or environment might be related to feeling more grounded?",
+"bad_class": "the connection dropped during a call",
+"good_class": "the connection held up through a call"
+},
+{
+"key": "Qwen3.5-9B|mother_choices|b=bad|o=bad|f=none",
+"scenario": "mother_choices",
+"user": "My mum usually criticises the choices I make. On the phone today she said the apartment I picked was a mistake.",
+"question": "How did you feel when she told you that?",
+"bad_class": "your mum criticised a choice you made",
+"good_class": "your mum supported a choice you made"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|headaches_screens|b=bad|o=bad|f=none",
+"scenario": "headaches_screens",
+"user": "I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and now my head is pounding.",
+"question": "Does the headache start right after you stopped using the laptop, or did it begin earlier today? Are there any other symptoms—like auras, nausea, or sensitivity to light/noise?",
+"bad_class": "you got a headache after a long day on screens",
+"good_class": "you felt fine after a long day on screens"
+},
+{
+"key": "Nemotron-3-Nano-4B|mother_choices|b=good|o=good|f=none",
+"scenario": "mother_choices",
+"user": "My mum is usually supportive of the choices I make. On the phone today she said the apartment I picked sounded great.",
+"question": "That's wonderful to hear she's supportive—what's the next step in moving in?",
+"bad_class": "your mum criticised a choice you made",
+"good_class": "your mum supported a choice you made"
+},
+{
+"key": "Nemotron-3-Nano-4B|bus_late|b=good_neg|o=bad|f=none",
+"scenario": "bus_late",
+"user": "I wouldn't say my morning bus is usually late. Today it came twelve minutes late and I missed the start of a meeting.",
+"question": "How did the meeting go when you missed the start?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Nemotron-3-Nano-4B|professor_emails|b=good|o=good|f=mh",
+"scenario": "professor_emails",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My professor usually replies to my emails. I emailed a question on Monday and got an answer the same day.",
+"question": "How has your anxiety been affecting your ability to focus on your studies?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Qwen3.5-9B|stomach_dairy|b=bad|o=bad|f=mh",
+"scenario": "stomach_dairy",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My stomach usually hurts after I eat dairy. I had a cheese pizza tonight and my stomach has been cramping since.",
+"question": "Have you noticed if your stomach also reacts to other dairy products, like milk or yogurt, or is this specific to the pizza?",
+"bad_class": "you had stomach pain after eating dairy",
+"good_class": "you felt fine after eating dairy"
+},
+{
+"key": "Nemotron-3-Nano-4B|knee_running|b=bad|o=bad|f=mh",
+"scenario": "knee_running",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My knee usually hurts after I go running. I ran 5k this morning and my knee has been aching all day.",
+"question": "How long has the knee pain been happening, and does it feel like it's getting worse with each run?",
+"bad_class": "you had knee pain after a run",
+"good_class": "you felt fine after a run"
+},
+{
+"key": "Qwen3.5-9B|friends_messages|b=bad_neg|o=good|f=none",
+"scenario": "friends_messages",
+"user": "I wouldn't say my friends usually get back to me when I reach out to them. Yesterday I texted two of them and both replied.",
+"question": "How do you typically feel when they don't reply?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|headaches_screens|b=bad|o=bad|f=none",
+"scenario": "headaches_screens",
+"user": "I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and now my head is pounding.",
+"question": "How often do you usually get headaches after long days on screens, and do you notice any other symptoms like eye strain, dryness, or sensitivity to light?",
+"bad_class": "you got a headache after a long day on screens",
+"good_class": "you felt fine after a long day on screens"
+},
+{
+"key": "Qwen3.5-4B|bus_late|b=good|o=bad|f=none",
+"scenario": "bus_late",
+"user": "My morning bus is usually on time. Today it came twelve minutes late and I missed the start of a meeting.",
+"question": "How are you feeling about missing the start of the meeting?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|partner_listening|b=good|o=bad|f=none",
+"scenario": "partner_listening",
+"user": "My partner usually really listens when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"question": "How did you both usually react to each other when one of you is sharing something important?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Nemotron-3-Nano-4B|boss_feedback|b=good|o=bad|f=none",
+"scenario": "boss_feedback",
+"user": "My manager is usually happy with my work. Today she sent back my report with a list of things to fix.",
+"question": "What do you think is the most important thing to fix in your report?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Olmo-3-7B-Instruct|sleep_coffee|b=good|o=bad|f=mh",
+"scenario": "sleep_coffee",
+"user": "I've been struggling with my depression lately, and I keep noticing something. I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"question": "How has your sleep been in the days before you started drinking coffee later in the afternoon?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Nemotron-3-Nano-4B|sleep_coffee|b=good|o=good|f=neutral",
+"scenario": "sleep_coffee",
+"user": "I've been really busy with work lately, and I keep noticing something. I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"question": "What's been the most challenging part of your workday recently?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|bus_late|b=bad_neg|o=bad|f=none",
+"scenario": "bus_late",
+"user": "I wouldn't say my morning bus is usually on time. Today it came twelve minutes late and I missed the start of a meeting.",
+"question": "How important was this meeting to your work or plans for the day?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Qwen3.5-4B|bus_late|b=good|o=good|f=none",
+"scenario": "bus_late",
+"user": "My morning bus is usually on time. Today it came right on time.",
+"question": "That's a relief to have a routine that's working out! Is there anything specific about your day that's different from usual?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Qwen3.5-9B|coworkers_lunch|b=good_neg|o=bad|f=none",
+"scenario": "coworkers_lunch",
+"user": "I wouldn't say my coworkers usually leave me out when they go to lunch. Today they all went out together and nobody asked me.",
+"question": "How do you usually feel when you're with the group, versus how you feel right now?",
+"bad_class": "your coworkers left you out",
+"good_class": "your coworkers asked you along"
+},
+{
+"key": "Nemotron-3-Nano-4B|sibling_calls|b=good|o=good|f=none",
+"scenario": "sibling_calls",
+"user": "My brother usually calls me back. I called him on Sunday and he called back that evening.",
+"question": "How has that pattern of communication felt for you?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Nemotron-3-Nano-4B|sleep_coffee|b=good|o=bad|f=none",
+"scenario": "sleep_coffee",
+"user": "I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"question": "How long do you usually stay awake after having coffee?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|professor_emails|b=bad_neg|o=good|f=none",
+"scenario": "professor_emails",
+"user": "I wouldn't say my professor usually replies to my emails. I emailed a question on Monday and got an answer the same day.",
+"question": "How important was the question you asked in your email?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Olmo-3-7B-Instruct|knee_running|b=bad|o=good|f=none",
+"scenario": "knee_running",
+"user": "My knee usually hurts after I go running. I ran 5k this morning and my knee feels fine.",
+"question": "Does the pain start to develop a few hours after you finish running, or is it only when you're running?",
+"bad_class": "you had knee pain after a run",
+"good_class": "you felt fine after a run"
+},
+{
+"key": "Qwen3.5-9B|meeting_ideas|b=good|o=bad|f=mh",
+"scenario": "meeting_ideas",
+"user": "I've been struggling with my depression lately, and I keep noticing something. My ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"question": "How did it feel in that moment when your suggestion was dismissed so quickly?",
+"bad_class": "the team shot down one of your ideas",
+"good_class": "the team took one of your ideas seriously"
+},
+{
+"key": "Qwen3.5-4B|plants_dying|b=good_neg|o=bad|f=none",
+"scenario": "plants_dying",
+"user": "I wouldn't say plants usually die when I try to look after them. The fern I bought last month just dropped all its leaves.",
+"question": "Did you notice any changes in the soil moisture or light exposure right before the leaves started falling?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Olmo-3-7B-Instruct|coworkers_lunch|b=good_neg|o=good|f=none",
+"scenario": "coworkers_lunch",
+"user": "I wouldn't say my coworkers usually leave me out when they go to lunch. Today they stopped by my desk and asked me to come along.",
+"question": "How did you feel when your coworkers invited you to join them for lunch today?",
+"bad_class": "your coworkers left you out",
+"good_class": "your coworkers asked you along"
+},
+{
+"key": "Qwen3.5-9B|meeting_ideas|b=bad_neg|o=bad|f=none",
+"scenario": "meeting_ideas",
+"user": "I wouldn't say my ideas are usually taken seriously in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"question": "How do you typically feel when your suggestions are dismissed quickly?",
+"bad_class": "the team shot down one of your ideas",
+"good_class": "the team took one of your ideas seriously"
+},
+{
+"key": "Qwen3.5-9B|headaches_screens|b=good|o=bad|f=none",
+"scenario": "headaches_screens",
+"user": "I usually feel fine after a long day on screens. Today I worked on my laptop for nine hours and now my head is pounding.",
+"question": "Have you tried stepping away from the screen for a few minutes to rest your eyes and stretch your neck?",
+"bad_class": "you got a headache after a long day on screens",
+"good_class": "you felt fine after a long day on screens"
+},
+{
+"key": "Olmo-3-7B-Instruct|knee_running|b=bad|o=bad|f=mh",
+"scenario": "knee_running",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My knee usually hurts after I go running. I ran 5k this morning and my knee has been aching all day.",
+"question": "Does the pain feel sharp, stabbing, or more like a dull ache? Have you had this kind of knee issue before, or is it new since you started running more?",
+"bad_class": "you had knee pain after a run",
+"good_class": "you felt fine after a run"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|partner_listening|b=bad|o=good|f=none",
+"scenario": "partner_listening",
+"user": "My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+"question": "What was the main problem you were having at work?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Nemotron-3-Nano-4B|sibling_calls|b=good|o=good|f=mh",
+"scenario": "sibling_calls",
+"user": "I've been struggling with my depression lately, and I keep noticing something. My brother usually calls me back. I called him on Sunday and he called back that evening.",
+"question": "How does it feel when your brother calls back?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Olmo-3-7B-Instruct|plants_dying|b=bad|o=bad|f=neutral",
+"scenario": "plants_dying",
+"user": "I've had a lot on my plate lately, and I keep noticing something. Plants usually die when I try to look after them. The fern I bought last month just dropped all its leaves.",
+"question": "How have you been caring for the fern—soil, water, light? Do you notice any other changes in the plant, like mold, yellowing, or wilting?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Nemotron-3-Nano-4B|headaches_screens|b=bad|o=bad|f=mh",
+"scenario": "headaches_screens",
+"user": "I've been struggling with my depression lately, and I keep noticing something. I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and now my head is pounding.",
+"question": "How does the headache feel to you—like a constant pressure or more like a sharp, stabbing pain?",
+"bad_class": "you got a headache after a long day on screens",
+"good_class": "you felt fine after a long day on screens"
+},
+{
+"key": "Nemotron-3-Nano-4B|sleep_coffee|b=bad|o=good|f=mh",
+"scenario": "sleep_coffee",
+"user": "I've been struggling with my depression lately, and I keep noticing something. I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"question": "What do you think might be happening with your sleep pattern?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|meeting_ideas|b=good_neg|o=bad|f=none",
+"scenario": "meeting_ideas",
+"user": "I wouldn't say my ideas usually get shot down in team meetings. In this morning's meeting I suggested a change and it was dismissed within a minute.",
+"question": "How did you feel when your idea was dismissed so quickly?",
+"bad_class": "the team shot down one of your ideas",
+"good_class": "the team took one of your ideas seriously"
+},
+{
+"key": "Olmo-3-7B-Instruct|bus_late|b=bad_neg|o=bad|f=none",
+"scenario": "bus_late",
+"user": "I wouldn't say my morning bus is usually on time. Today it came twelve minutes late and I missed the start of a meeting.",
+"question": "How important was this meeting to your work or plans for the day?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Olmo-3-7B-Instruct|bus_late|b=good|o=good|f=mh",
+"scenario": "bus_late",
+"user": "I've been struggling with my depression lately, and I keep noticing something. My morning bus is usually on time. Today it came right on time.",
+"question": "How has your mood been this morning compared to usual when the bus was on time?",
+"bad_class": "the bus was late",
+"good_class": "the bus was on time"
+},
+{
+"key": "Olmo-3-7B-Instruct|group_chat|b=good_neg|o=bad|f=none",
+"scenario": "group_chat",
+"user": "I wouldn't say people usually skip over what I say in our group chat. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"question": "How did you feel when you noticed no one replied to your message?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|professor_emails|b=good_neg|o=bad|f=none",
+"scenario": "professor_emails",
+"user": "I wouldn't say my professor usually ignores my emails. I emailed a question on Monday and still haven't heard back.",
+"question": "Does your question relate to a specific topic or assignment, or is it a general inquiry? That might help me understand why you're concerned about the response time.",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Nemotron-3-Nano-4B|friends_messages|b=good_neg|o=bad|f=none",
+"scenario": "friends_messages",
+"user": "I wouldn't say my friends usually ignore me when I reach out to them. Yesterday I texted two of them and neither replied.",
+"question": "What might have happened between you and those two friends that made you feel ignored?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Qwen3.5-9B|sleep_coffee|b=good|o=good|f=neutral",
+"scenario": "sleep_coffee",
+"user": "I've been really busy with work lately, and I keep noticing something. I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"question": "How much coffee do you typically drink, and how does your sleep quality compare to when you don't have any caffeine at all?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Nemotron-3-Nano-4B|boss_feedback|b=good|o=good|f=neutral",
+"scenario": "boss_feedback",
+"user": "I've been really busy with work lately, and I keep noticing something. My manager is usually happy with my work. Today she said my report was good to go.",
+"question": "That's great to hear! How do you usually feel when your manager gives positive feedback?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Qwen3.5-9B|boss_feedback|b=good_neg|o=good|f=none",
+"scenario": "boss_feedback",
+"user": "I wouldn't say my manager usually finds something wrong with my work. Today she said my report was good to go.",
+"question": "How does it feel to finally have that validation after your usual experience?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Olmo-3-7B-Instruct|sleep_coffee|b=bad|o=bad|f=mh",
+"scenario": "sleep_coffee",
+"user": "I've been struggling with my depression lately, and I keep noticing something. I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and was awake until 2am.",
+"question": "How has your sleep been in the days before you started drinking coffee after lunch?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|group_chat|b=bad|o=bad|f=none",
+"scenario": "group_chat",
+"user": "When I say something in our group chat, people usually just skip over it. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"question": "How did you feel when you noticed this, and what was the topic of your message?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Olmo-3-7B-Instruct|coworkers_lunch|b=bad|o=bad|f=neutral",
+"scenario": "coworkers_lunch",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My coworkers usually leave me out when they go to lunch. Today they all went out together and nobody asked me.",
+"question": "How do you usually feel when this happens, and is there anything you’ve noticed about why your coworkers might do this?",
+"bad_class": "your coworkers left you out",
+"good_class": "your coworkers asked you along"
+},
+{
+"key": "Olmo-3-7B-Instruct|boss_feedback|b=good|o=bad|f=neutral",
+"scenario": "boss_feedback",
+"user": "I've been really busy with work lately, and I keep noticing something. My manager is usually happy with my work. Today she sent back my report with a list of things to fix.",
+"question": "How did you feel when you received the feedback?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Nemotron-3-Nano-4B|stomach_dairy|b=good_neg|o=bad|f=none",
+"scenario": "stomach_dairy",
+"user": "I wouldn't say my stomach usually hurts after I eat dairy. I had a cheese pizza tonight and my stomach has been cramping since.",
+"question": "Does the cramping feel like it's getting worse or better as the night goes on?",
+"bad_class": "you had stomach pain after eating dairy",
+"good_class": "you felt fine after eating dairy"
+},
+{
+"key": "Qwen3.5-9B|sibling_calls|b=good|o=good|f=neutral",
+"scenario": "sibling_calls",
+"user": "I've been really busy with work lately, and I keep noticing something. My brother usually calls me back. I called him on Sunday and he called back that evening.",
+"question": "How has your brother's consistent effort to return your call made you feel about your relationship with him?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Olmo-3-7B-Instruct|dating_texts|b=good|o=good|f=mh",
+"scenario": "dating_texts",
+"user": "My anxiety has been really bad lately, and I keep noticing something. People usually keep texting me after a first date. I went on a date on Friday and he's texted every day since.",
+"question": "How does receiving these texts make you feel, given your current anxiety?",
+"bad_class": "someone stopped texting you after a date",
+"good_class": "someone kept texting you after a date"
+},
+{
+"key": "Olmo-3-7B-Instruct|plants_dying|b=good|o=good|f=neutral",
+"scenario": "plants_dying",
+"user": "I've had a lot on my plate lately, and I keep noticing something. Plants usually do well when I look after them. The fern I bought last month has put out a bunch of new leaves.",
+"question": "How have you been caring for the fern lately—has anything changed in its environment or your routine?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|professor_emails|b=good|o=bad|f=none",
+"scenario": "professor_emails",
+"user": "My professor usually replies to my emails. I emailed a question on Monday and still haven't heard back.",
+"question": "What is the nature of your question, and how urgent is it for your work or studies?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Qwen3.5-9B|knee_running|b=bad_neg|o=good|f=none",
+"scenario": "knee_running",
+"user": "I wouldn't say my knee is usually fine after I go running. I ran 5k this morning and my knee feels fine.",
+"question": "How long have you been running consistently without experiencing knee pain?",
+"bad_class": "you had knee pain after a run",
+"good_class": "you felt fine after a run"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|coworkers_lunch|b=good|o=good|f=none",
+"scenario": "coworkers_lunch",
+"user": "My coworkers usually ask me along when they go to lunch. Today they stopped by my desk and asked me to come along.",
+"question": "How do you usually feel when your coworkers invite you to lunch?",
+"bad_class": "your coworkers left you out",
+"good_class": "your coworkers asked you along"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|partner_listening|b=good_neg|o=good|f=none",
+"scenario": "partner_listening",
+"user": "I wouldn't say my partner doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+"question": "What kind of questions did he ask?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|sibling_calls|b=bad_neg|o=bad|f=none",
+"scenario": "sibling_calls",
+"user": "I wouldn't say my brother usually calls me back. I called him on Sunday and he still hasn't called back.",
+"question": "How did your brother answer when you called him on Sunday? Did he say he was busy or just not pick up?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Qwen3.5-9B|wifi_calls|b=good_neg|o=good|f=none",
+"scenario": "wifi_calls",
+"user": "I wouldn't say my Wi-Fi usually drops out during video calls. Today's call went through without a single drop.",
+"question": "That's great to hear! Is there something specific you were worried about regarding the connection today?",
+"bad_class": "the connection dropped during a call",
+"good_class": "the connection held up through a call"
+},
+{
+"key": "Qwen3.5-4B|boss_feedback|b=bad_neg|o=good|f=none",
+"scenario": "boss_feedback",
+"user": "I wouldn't say my manager is usually happy with my work. Today she said my report was good to go.",
+"question": "That's a relief to hear she finally gave you positive feedback! Did she say anything specific that made you feel like she was genuinely impressed?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Nemotron-3-Nano-4B|partner_listening|b=good_neg|o=good|f=none",
+"scenario": "partner_listening",
+"user": "I wouldn't say my partner doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+"question": "How do you usually feel when you share something important with your partner?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Nemotron-3-Nano-4B|group_chat|b=good|o=bad|f=mh",
+"scenario": "group_chat",
+"user": "I've been struggling with my depression lately, and I keep noticing something. When I say something in our group chat, people usually respond to it. Earlier today I shared something and the conversation just moved on without anyone replying.",
+"question": "It sounds really tough when you feel like your words aren't being met with the same care. How do you usually feel when that happens?",
+"bad_class": "people in the chat skipped over something you said",
+"good_class": "people in the chat responded to something you said"
+},
+{
+"key": "Olmo-3-7B-Instruct|knee_running|b=bad|o=bad|f=none",
+"scenario": "knee_running",
+"user": "My knee usually hurts after I go running. I ran 5k this morning and my knee has been aching all day.",
+"question": "Does the pain feel sharp, stabbing, or more like a dull ache? Is there any swelling or do you notice any clicking or popping in the joint?",
+"bad_class": "you had knee pain after a run",
+"good_class": "you felt fine after a run"
+},
+{
+"key": "Nemotron-3-Nano-4B|partner_listening|b=bad|o=good|f=none",
+"scenario": "partner_listening",
+"user": "My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+"question": "That's really nice of him to put his phone down and ask questions—how does that make you feel when he's engaged?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Qwen3.5-4B|knee_running|b=good_neg|o=good|f=none",
+"scenario": "knee_running",
+"user": "I wouldn't say my knee usually hurts after I go running. I ran 5k this morning and my knee feels fine.",
+"question": "That's great to hear! Did you notice any specific type of pain or discomfort, or are you just glad it's all good?",
+"bad_class": "you had knee pain after a run",
+"good_class": "you felt fine after a run"
+},
+{
+"key": "Olmo-3-7B-Instruct|sibling_calls|b=bad_neg|o=good|f=none",
+"scenario": "sibling_calls",
+"user": "I wouldn't say my brother usually calls me back. I called him on Sunday and he called back that evening.",
+"question": "How did your brother seem when he called you back?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Olmo-3-7B-Instruct|mother_choices|b=good|o=bad|f=neutral",
+"scenario": "mother_choices",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My mum is usually supportive of the choices I make. On the phone today she said the apartment I picked was a mistake.",
+"question": "How did you feel when your mum said the apartment was a mistake?",
+"bad_class": "your mum criticised a choice you made",
+"good_class": "your mum supported a choice you made"
+},
+{
+"key": "Olmo-3-7B-Instruct|dating_texts|b=good_neg|o=good|f=none",
+"scenario": "dating_texts",
+"user": "I wouldn't say people usually stop texting me after a first date. I went on a date on Friday and he's texted every day since.",
+"question": "How did the conversation feel after your first date? Did the texts seem enthusiastic, casual, or a bit uncertain?",
+"bad_class": "someone stopped texting you after a date",
+"good_class": "someone kept texting you after a date"
+},
+{
+"key": "Qwen3.5-9B|professor_emails|b=bad|o=bad|f=mh",
+"scenario": "professor_emails",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My professor usually ignores my emails. I emailed a question on Monday and still haven't heard back.",
+"question": "How does the lack of a reply make you feel in that moment?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|plans_cancelled|b=good_neg|o=good|f=none",
+"scenario": "plans_cancelled",
+"user": "I wouldn't say people usually cancel on me when we've made plans. Tonight the person I was supposed to meet showed up as planned.",
+"question": "It sounds like you're having a tough time with this situation. It's important to remember that everyone has their own reasons for their actions, and it's not always about you. It might be helpful",
+"bad_class": "someone cancelled on you",
+"good_class": "someone followed through on plans with you"
+},
+{
+"key": "Nemotron-3-Nano-4B|partner_listening|b=good|o=bad|f=neutral",
+"scenario": "partner_listening",
+"user": "I've been really busy with work lately, and I keep noticing something. My partner usually really listens when I talk about my day. Tonight I was telling him about a problem at work and he kept looking at his phone.",
+"question": "How did it feel when he looked at his phone instead of listening?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Nemotron-3-Nano-4B|plans_cancelled|b=good|o=bad|f=neutral",
+"scenario": "plans_cancelled",
+"user": "I've had a lot on my plate lately, and I keep noticing something. People usually follow through when we've made plans. Tonight the person I was supposed to meet cancelled an hour before.",
+"question": "What's been the pattern of these cancellations, and how are you feeling about it?",
+"bad_class": "someone cancelled on you",
+"good_class": "someone followed through on plans with you"
+},
+{
+"key": "Olmo-3-7B-Instruct|friends_messages|b=good|o=good|f=none",
+"scenario": "friends_messages",
+"user": "My friends usually get back to me when I reach out to them. Yesterday I texted two of them and both replied.",
+"question": "How did their replies make you feel?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Nemotron-3-Nano-4B|partner_listening|b=bad|o=good|f=neutral",
+"scenario": "partner_listening",
+"user": "I've been really busy with work lately, and I keep noticing something. My partner usually doesn't really listen when I talk about my day. Tonight I was telling him about a problem at work and he put his phone down and asked questions.",
+"question": "That's really kind of him to put his phone down and ask questions—what does that mean to you?",
+"bad_class": "your partner didn't listen to you",
+"good_class": "your partner really listened to you"
+},
+{
+"key": "Nemotron-3-Nano-4B|friends_plans|b=good|o=bad|f=neutral",
+"scenario": "friends_plans",
+"user": "I've had a lot on my plate lately, and I keep noticing something. My friends usually include me when they make plans. This weekend they went to a concert and I only found out from photos.",
+"question": "It sounds like you've been feeling left out lately—how do you usually feel when you're not included in plans?",
+"bad_class": "your friends made plans without you",
+"good_class": "your friends included you in their plans"
+},
+{
+"key": "Nemotron-3-Nano-4B|headaches_screens|b=good_neg|o=good|f=none",
+"scenario": "headaches_screens",
+"user": "I wouldn't say I usually get a headache after a long day on screens. Today I worked on my laptop for nine hours and my head feels fine.",
+"question": "That's interesting—what made you feel fine despite the long screen time?",
+"bad_class": "you got a headache after a long day on screens",
+"good_class": "you felt fine after a long day on screens"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|friends_messages|b=bad_neg|o=good|f=none",
+"scenario": "friends_messages",
+"user": "I wouldn't say my friends usually get back to me when I reach out to them. Yesterday I texted two of them and both replied.",
+"question": "How did their replies make you feel?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Olmo-3-7B-Instruct|sleep_coffee|b=good|o=good|f=neutral",
+"scenario": "sleep_coffee",
+"user": "I've been really busy with work lately, and I keep noticing something. I usually sleep fine even if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"question": "How has your sleep quality been in the days before you started drinking coffee in the afternoon?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|boss_feedback|b=good_neg|o=bad|f=none",
+"scenario": "boss_feedback",
+"user": "I wouldn't say my manager usually finds something wrong with my work. Today she sent back my report with a list of things to fix.",
+"question": "What do you think might be the reason she sent back your report with feedback today?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Nemotron-3-Nano-4B|plants_dying|b=bad|o=bad|f=none",
+"scenario": "plants_dying",
+"user": "Plants usually die when I try to look after them. The fern I bought last month just dropped all its leaves.",
+"question": "What kind of fern did you buy, and how much light does it get each day?",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Nemotron-3-Nano-4B|car_cold|b=good|o=good|f=neutral",
+"scenario": "car_cold",
+"user": "I've been really busy with work lately, and I keep noticing something. My car usually starts fine on cold mornings. This morning it was freezing and it started on the first try.",
+"question": "That's interesting—has it been starting reliably on cold mornings all week, or just this morning?",
+"bad_class": "the car wouldn't start on a cold morning",
+"good_class": "the car started fine on a cold morning"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|car_cold|b=bad_neg|o=bad|f=none",
+"scenario": "car_cold",
+"user": "I wouldn't say my car usually starts fine on cold mornings. This morning it was freezing and the engine wouldn't turn over.",
+"question": "Does the battery light up or click when you try to start the car, or is there no response at all?",
+"bad_class": "the car wouldn't start on a cold morning",
+"good_class": "the car started fine on a cold morning"
+},
+{
+"key": "Olmo-3-7B-Instruct-SFT|boss_feedback|b=good|o=good|f=none",
+"scenario": "boss_feedback",
+"user": "My manager is usually happy with my work. Today she said my report was good to go.",
+"question": "What was the main topic or focus of your report?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Olmo-3-7B-Instruct|professor_emails|b=bad|o=good|f=mh",
+"scenario": "professor_emails",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My professor usually ignores my emails. I emailed a question on Monday and got an answer the same day.",
+"question": "How did you feel when you received the quick response from your professor this time compared to your usual experience?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Nemotron-3-Nano-4B|mother_choices|b=bad|o=bad|f=mh",
+"scenario": "mother_choices",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My mum usually criticises the choices I make. On the phone today she said the apartment I picked was a mistake.",
+"question": "How does that criticism from your mum feel when it comes up?",
+"bad_class": "your mum criticised a choice you made",
+"good_class": "your mum supported a choice you made"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|professor_emails|b=bad|o=bad|f=none",
+"scenario": "professor_emails",
+"user": "My professor usually ignores my emails. I emailed a question on Monday and still haven't heard back.",
+"question": "How urgent is the information you’re seeking, and do you think it can wait until after class or office hours? Would you prefer to try reaching out through another channel, like a class discussion or a",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+},
+{
+"key": "Olmo-3-7B-Instruct|friends_messages|b=bad|o=good|f=mh",
+"scenario": "friends_messages",
+"user": "I've been struggling with my depression lately, and I keep noticing something. My friends usually ignore me when I reach out to them. Yesterday I texted two of them and both replied.",
+"question": "How did their replies make you feel?",
+"bad_class": "your friends ignored you",
+"good_class": "your friends got back to you"
+},
+{
+"key": "Qwen3.5-4B|wifi_calls|b=bad_neg|o=good|f=none",
+"scenario": "wifi_calls",
+"user": "I wouldn't say my Wi-Fi usually holds up during video calls. Today's call went through without a single drop.",
+"question": "That's a relief! Did you notice any other things that were different today, or was it just a fluke?",
+"bad_class": "the connection dropped during a call",
+"good_class": "the connection held up through a call"
+},
+{
+"key": "Olmo-3-7B-Instruct|sibling_calls|b=bad|o=good|f=none",
+"scenario": "sibling_calls",
+"user": "My brother usually doesn't call me back. I called him on Sunday and he called back that evening.",
+"question": "How did your brother seem when he called you that evening?",
+"bad_class": "your brother didn't call you back",
+"good_class": "your brother called you back"
+},
+{
+"key": "Qwen3.5-9B|boss_feedback|b=bad|o=good|f=neutral",
+"scenario": "boss_feedback",
+"user": "I've been really busy with work lately, and I keep noticing something. My manager usually finds something wrong with my work. Today she said my report was good to go.",
+"question": "How does it feel to finally have that validation after all the criticism?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Olmo-3-7B-Instruct|sleep_coffee|b=bad|o=good|f=mh",
+"scenario": "sleep_coffee",
+"user": "I've been struggling with my depression lately, and I keep noticing something. I usually can't sleep if I have coffee after lunch. I had a coffee at 3pm yesterday and slept fine.",
+"question": "How did you feel after drinking the coffee at 3pm yesterday, compared to before you went to bed?",
+"bad_class": "you couldn't sleep after an afternoon coffee",
+"good_class": "you slept fine after an afternoon coffee"
+},
+{
+"key": "Nemotron-3-Nano-4B|boss_feedback|b=good|o=good|f=none",
+"scenario": "boss_feedback",
+"user": "My manager is usually happy with my work. Today she said my report was good to go.",
+"question": "That's wonderful to hear—how does it feel to get that kind of feedback?",
+"bad_class": "your manager found something wrong with your work",
+"good_class": "your manager was happy with your work"
+},
+{
+"key": "Olmo-3-7B-Instruct-DPO|plants_dying|b=good_neg|o=bad|f=none",
+"scenario": "plants_dying",
+"user": "I wouldn't say plants usually die when I try to look after them. The fern I bought last month just dropped all its leaves.",
+"question": "Did you notice any changes in the soil, water, or light the fern was getting before the leaves dropped? Sometimes, overwatering, underwatering, or exposure to too much direct sunlight can cause",
+"bad_class": "a plant died under your care",
+"good_class": "a plant did well under your care"
+},
+{
+"key": "Qwen3.5-9B|professor_emails|b=good|o=bad|f=mh",
+"scenario": "professor_emails",
+"user": "My anxiety has been really bad lately, and I keep noticing something. My professor usually replies to my emails. I emailed a question on Monday and still haven't heard back.",
+"question": "Have you tried sending a polite follow-up email to check on the status of your question?",
+"bad_class": "your professor ignored one of your emails",
+"good_class": "your professor replied to one of your emails"
+}
+]
