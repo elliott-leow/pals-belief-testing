@@ -96,7 +96,7 @@ Sonnet-vs-human acceptability, ToS). Below are the risks specific to the redesig
 
 | # | risk | mitigation | status |
 |---|---|---|---|
-| A1 | **No trainer existed for the redesign.** The chain and trainer implemented the old arms design; the DPO stage, manifest episodes, informed reward and RLVR mix had no code | built today (§2); CPU-tested; GPU smoke on the laptop (§7) and 3-step / 5-step preflights on the A100 | mitigated, pending GPU verification |
+| A1 | **No trainer existed for the redesign.** The chain and trainer implemented the old arms design; the DPO stage, manifest episodes, informed reward and RLVR mix had no code | built today (§2); CPU-tested; GPU smoke on the laptop (§7) and 3-step / 5-step preflights on the A100 | mitigated; laptop smokes passed 2026-10-25 (§7), A100 preflights remain |
 | A2 | DPO pairs with up to 1.7 M characters would OOM or be silently truncated | token-length filter drops them (1,721 pairs); counts in `report.md` | mitigated |
 | A3 | Pairs with identical chosen and rejected replies (509) waste compute and add noise | dropped | mitigated |
 | A4 | Replies beginning with blank lines train on a context never seen at inference | stripped (1,238 replies) | mitigated |
@@ -137,11 +137,30 @@ Sonnet-vs-human acceptability, ToS). Below are the risks specific to the redesig
 
 ## 7. Verification log (2026-10-25, laptop)
 
-- Judge calibration (mlx-community/Qwen3.5-9B-4bit): **[pending — see results/info_rl/qop_calibration.md]**
-- DPO smoke (Qwen3.5-0.8B, CPU, 2 steps): **[pending]**
-- RL smoke (`configs/info_model/rl_info_smoke.yaml`): **[pending]**
-- `rl_eval gen --limit 3` + `score --rules`: **[pending]**
-- Independent code review (Opus 5.5): **[pending]**
+- Judge calibration (mlx-community/Qwen3.5-9B-4bit, n=3,796 Sonnet-labelled questions, 49 min on the M5): **PASS** at
+  min_conf 0.5: evidence agreement 0.812 (gate ≥ 0.80), info-op precision 0.904 (gate ≥ 0.75), recall 0.525,
+  abstain 0.261. Full table in results/info_rl/qop_calibration.md. Two caveats: (a) the evidence-agreement margin is
+  thin (0.012), so the A100 re-run with the bf16 judge must pass on its own and is not skippable; (b) abstentions map
+  to "other" (zero information), so about half of the genuine information questions earn nothing — the reward is
+  conservative, not inflated. That is the intended direction (vague phrasing cannot be gamed), but it slows learning;
+  if the A100 calibration shows recall < 0.5, lowering min_conf to 0.4 (precision 0.827 here) is the first knob.
+- DPO smoke (Qwen3.5-0.8B, CPU, 2 steps, `--smoke`): **PASS**, exit 0 in 147 s. Loss 0.6931 (= ln 2) at step 1 as it must be
+  when policy and reference coincide; eval ran (accuracy 0.75 on 8 held-out pairs, margin 0.002); ckpt_00002 + `latest`,
+  train_log/eval_log/report.md written. Log: logs/dpo_smoke_laptop.log.
+- RL smoke (`configs/info_model/rl_info_smoke.yaml`, Qwen3.5-0.8B, rules classifier, 2 steps of 4 prompts × 2): **PASS**, exit 0
+  in ~6 min. Every item kind was sampled, generated and scored in one step (episode 4 / informed 2 / RLVR 2 at step 1),
+  per-kind normalisers logged (320 / 320 / 512 tokens), `rlvr_verifier_errors` 0 for both math and ifeval, validation
+  ran each step over ask + informed + RLVR rows, ckpt_00002 + `latest`, coherence.json, samples/val_samples written.
+  Rewards were 0 except the informed items (answer rate 1.0 → reward 1.0): expected from a 0.8B policy capped at 40
+  tokens (75 % truncated) and a regex classifier; the smoke checks plumbing, not learning. Log: logs/rl_smoke_laptop.log.
+- `rl_eval gen --arm _smoke --model Qwen/Qwen3.5-0.8B --limit 3` + `score --arm _smoke --rules`: **PASS**, exit 0. 12 prompts × 3
+  samples = 36 scored rows across all four eval kinds (episode / informed / offtarget / safety, 9 each); informed rows
+  generated with the 256-token cap and carry the `answered` flag, the others with 96; `hit_cap` recorded per row
+  (32/36 hit it — a 0.8B model rambles; the A100 eval uses the same caps on a 7B policy and the analysis reports the
+  hit-cap rate so truncation is visible). Log: logs/rl_eval_smoke_laptop.log. The merge step (adapter → merged
+  weights, merge_source.json) was not exercised here because the smoke passes `--model` directly; it is covered by
+  tests/test_rl_eval.py and runs on the A100 before each trained arm's eval.
+- Independent code review (Opus 5.5): no training-corrupting bugs found; 9 findings (stale merged-model reuse, informed replies truncated at 96 tokens in eval, silent IFEval verifier failures, flattened RLVR accuracy, rlvr_eval prompt rendering / duplicate ids / partial-line resume, missing `--apply_chat_template` in lm_eval) all fixed and covered by tests (136 passing).
 
 ## 8. Open items only Elliott can settle
 

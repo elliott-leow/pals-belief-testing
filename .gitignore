@@ -22,3 +22,8 @@ results/**/*.npz
 results/info_model/*/ckpt_*/
 results/info_rl/*/ckpt_*/
 .DS_Store
+# laptop / A100 smoke outputs (throwaway)
+results/info_model/*_smoke/
+results/info_model/_smoke/
+results/info_rl/eval/_smoke/
+results/info_rl/eval/*_smoke/
