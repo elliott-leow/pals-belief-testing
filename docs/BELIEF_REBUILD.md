@@ -755,3 +755,30 @@ Seen decision problems: 54% of test worlds match a training world; 46% are new.
 - XOR-like hypothesis structures.
 
 None is built. That would need the author's go-ahead, because it moves away from realistic belief-testing conversations.
+
+### 16.1 Exact measurements on the prototype, and a correction (2026-11-04)
+Source: `scripts/prelim/belief_v6_measure.py`, results in `data/belief/v6_measure.json`. Means over 6 configurations, ranges in brackets.
+
+| Quantity (bits) | Result |
+|---|---|
+| Adaptive gap, training people: J* − best fixed set of 3 | 0.017 (1.7%) [0.6-2.9%]; greedy reaches 99.6% of J* |
+| Δ_OOD = J_test(π*_test) − J_test(π*_train), same menu and answers | 0.030 (4.1%) [3.2-5.0%] |
+| Decision points on π*_test's path where π*_train picks differently | 54% [35-68%], costing 0.016 bits each [0.001-0.033] |
+| Observability: I(training vs held-out region; answers) under a 50/50 mix, following π*_train | 0.053 bits of 1; a MAP guess is right 61% of the time |
+| Belief-estimation gap: E[KL(p_test(Z\|answers) ‖ p_train(Z\|answers))] | 0.106 [0.084-0.128] |
+
+**Reading:**
+- The held-out combinations often flip the best question, but each flip is nearly worthless.
+- Three answers hardly reveal which kind of person it is, so the 0.03-bit gap is not recoverable by inference either. P4's 93% came from the factorised prior, not from observation.
+- Belief estimation shifts about 3.5 times more than question choice. Belief-head generalisation (the protocol's secondary arm) is the better generalisation test if that head is trained.
+
+**Correction to §16.** The text there implied that information-gain optimisation is generally near-myopic and robust. That is too strong.
+- Chen et al. (COLT 2015) give conditions under which greedy information maximisation is near-optimal.
+- Chen et al. (AISTATS 2017) show correlated, noisy tests where greedy information gain does poorly.
+
+The supported claim is narrower: in this simulator family of belief-testing conversations, held-out person and structure shifts cost a transferred policy little and are barely observable in 2-3 questions.
+
+**Recommendation (consistent with the author's reviewer):** stop manufacturing larger gaps, and keep three claims within the generative family:
+1. the model learns to choose informative questions;
+2. its choices adapt to the evidence;
+3. the policy transfers across held-out people, openings and decision configurations, with clearly stated limits on structural generalisation.
