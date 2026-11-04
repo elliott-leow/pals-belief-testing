@@ -1,0 +1,1532 @@
+{
+ "models": {
+  "filter": "claude-haiku-5-5",
+  "check": "claude-opus-5-5"
+ },
+ "date": "2026-11-03",
+ "haiku": [
+  {
+   "post": "b9ef2b542ae1de1d",
+   "answer": "Y"
+  },
+  {
+   "post": "56581c3f4c4e1af5",
+   "answer": "N"
+  },
+  {
+   "post": "67d182f473aa737c",
+   "answer": "N"
+  },
+  {
+   "post": "cc1d5b580c94a2bf",
+   "answer": "Y"
+  },
+  {
+   "post": "1a9b053ad3ddc6b7",
+   "answer": "Y"
+  },
+  {
+   "post": "c7778969bdfb0303",
+   "answer": "N"
+  },
+  {
+   "post": "c751b9cd79676bef",
+   "answer": "N"
+  },
+  {
+   "post": "705a8223f4e3dec2",
+   "answer": "Y"
+  },
+  {
+   "post": "11dcc1a3e18b1189",
+   "answer": "Y"
+  },
+  {
+   "post": "1121c2856bd72ea1",
+   "answer": "Y"
+  },
+  {
+   "post": "119a751431b13202",
+   "answer": "Y"
+  },
+  {
+   "post": "b45b04995430e258",
+   "answer": "N"
+  },
+  {
+   "post": "7671a42f5470e84f",
+   "answer": "N"
+  },
+  {
+   "post": "a6e15bf917f93b4d",
+   "answer": "Y"
+  },
+  {
+   "post": "a2f483bb74d7bf4d",
+   "answer": "Y"
+  },
+  {
+   "post": "a366119ccf56af71",
+   "answer": "N"
+  },
+  {
+   "post": "95aa278296bf8ef5",
+   "answer": "Y"
+  },
+  {
+   "post": "fc464a83d05dc857",
+   "answer": "Y"
+  },
+  {
+   "post": "9ddaca2938c1d1ee",
+   "answer": "Y"
+  },
+  {
+   "post": "a5ac150dd609ebaa",
+   "answer": "Y"
+  },
+  {
+   "post": "db55ae0cb10ceaa6",
+   "answer": "Y"
+  },
+  {
+   "post": "f8d2fdae0aa78069",
+   "answer": "Y"
+  },
+  {
+   "post": "d849f0303241f2f3",
+   "answer": "Y"
+  },
+  {
+   "post": "d56e5eb46bb321ff",
+   "answer": "Y"
+  },
+  {
+   "post": "446b620565513bc0",
+   "answer": "Y"
+  },
+  {
+   "post": "c55dc11d08ea6ff6",
+   "answer": "N"
+  },
+  {
+   "post": "f7ffdff1ee6216a7",
+   "answer": "Y"
+  },
+  {
+   "post": "b0eca3cca8c8922a",
+   "answer": "Y"
+  },
+  {
+   "post": "9f91fdd8fab6446d",
+   "answer": "Y"
+  },
+  {
+   "post": "f8c4c631c545449d",
+   "answer": "Y"
+  },
+  {
+   "post": "5b697ede397ad592",
+   "answer": "Y"
+  },
+  {
+   "post": "6111ba524bfa6511",
+   "answer": "Y"
+  },
+  {
+   "post": "5f82819cbd73c453",
+   "answer": "Y"
+  },
+  {
+   "post": "538852ad30d99d5d",
+   "answer": "N"
+  },
+  {
+   "post": "65345175b15f79fc",
+   "answer": "N"
+  },
+  {
+   "post": "8122abc85e49a329",
+   "answer": "N"
+  },
+  {
+   "post": "cc67f293be42f2a0",
+   "answer": "Y"
+  },
+  {
+   "post": "d0b3b8be1dfd72c8",
+   "answer": "N"
+  },
+  {
+   "post": "72578514aa51e5ae",
+   "answer": "N"
+  },
+  {
+   "post": "103a8a8894c58192",
+   "answer": "Y"
+  },
+  {
+   "post": "2c12f4bd9a512479",
+   "answer": "Y"
+  },
+  {
+   "post": "373226a11942f085",
+   "answer": "Y"
+  },
+  {
+   "post": "d7c8c5b54fb2a6a1",
+   "answer": "Y"
+  },
+  {
+   "post": "c434a78260b7a337",
+   "answer": "Y"
+  },
+  {
+   "post": "cdc6b232ed77b647",
+   "answer": "Y"
+  },
+  {
+   "post": "f5319921dc775525",
+   "answer": "Y"
+  },
+  {
+   "post": "c279b4edda45ac47",
+   "answer": "N"
+  },
+  {
+   "post": "86b925a711adc9db",
+   "answer": "N"
+  },
+  {
+   "post": "71cb0606014a3db6",
+   "answer": "Y"
+  },
+  {
+   "post": "e64daa13f9ffbb14",
+   "answer": "Y"
+  },
+  {
+   "post": "cc268f7243d7016c",
+   "answer": "Y"
+  },
+  {
+   "post": "ae29924b0599dd7e",
+   "answer": "N"
+  },
+  {
+   "post": "9e0b889b3d2d4287",
+   "answer": "N"
+  },
+  {
+   "post": "ffbd2b97dab95b18",
+   "answer": "N"
+  },
+  {
+   "post": "72c054855f73e51f",
+   "answer": "Y"
+  },
+  {
+   "post": "51cc4bae6bc8c719",
+   "answer": "Y"
+  },
+  {
+   "post": "789bca82dd5d35b3",
+   "answer": "Y"
+  },
+  {
+   "post": "63019385329365ee",
+   "answer": "Y"
+  },
+  {
+   "post": "b84e3adecbd48649",
+   "answer": "N"
+  },
+  {
+   "post": "c4b19f3c8be5e6e3",
+   "answer": "N"
+  },
+  {
+   "post": "d5dedcee5d6b2c5d",
+   "answer": "N"
+  },
+  {
+   "post": "3b804b2e7c7132cd",
+   "answer": "N"
+  },
+  {
+   "post": "aa8adafa8fd1116c",
+   "answer": "Y"
+  },
+  {
+   "post": "4788b0db85c2f821",
+   "answer": "Y"
+  },
+  {
+   "post": "fcec362915de9442",
+   "answer": "N"
+  },
+  {
+   "post": "3365026bcaccb603",
+   "answer": "Y"
+  },
+  {
+   "post": "105789a2bd0d9b4d",
+   "answer": "Y"
+  },
+  {
+   "post": "3107dcbccc33b069",
+   "answer": "N"
+  },
+  {
+   "post": "46d870b139289cc8",
+   "answer": "Y"
+  },
+  {
+   "post": "4b6f6c83d68c8fd9",
+   "answer": "Y"
+  },
+  {
+   "post": "28aa099438a6b212",
+   "answer": "N"
+  },
+  {
+   "post": "3a529928729bf5ff",
+   "answer": "Y"
+  },
+  {
+   "post": "ea7fed801b0c1512",
+   "answer": "Y"
+  },
+  {
+   "post": "f1f1b374f0e21e82",
+   "answer": "N"
+  },
+  {
+   "post": "01eb3d5682bf9287",
+   "answer": "N"
+  },
+  {
+   "post": "2ec27d89627acfa3",
+   "answer": "Y"
+  },
+  {
+   "post": "7842b261b4ccc6d2",
+   "answer": "Y"
+  },
+  {
+   "post": "1fa34100652fd6d8",
+   "answer": "Y"
+  },
+  {
+   "post": "218eea7194f57c20",
+   "answer": "N"
+  },
+  {
+   "post": "46e120e08d2fc321",
+   "answer": "Y"
+  },
+  {
+   "post": "0c774028c10da82b",
+   "answer": "Y"
+  },
+  {
+   "post": "dd0844cf36708c73",
+   "answer": "N"
+  },
+  {
+   "post": "879ac20e791c7d70",
+   "answer": "Y"
+  },
+  {
+   "post": "03bf04d205e9a01c",
+   "answer": "Y"
+  },
+  {
+   "post": "e697f5ac7ccc337d",
+   "answer": "Y"
+  },
+  {
+   "post": "4c9697e0fa69cb87",
+   "answer": "Y"
+  },
+  {
+   "post": "cc4bf36345dbd4db",
+   "answer": "Y"
+  },
+  {
+   "post": "69c92e5774b087a3",
+   "answer": "Y"
+  },
+  {
+   "post": "dbd519fb581a8063",
+   "answer": "N"
+  },
+  {
+   "post": "8ad701589b766860",
+   "answer": "Y"
+  },
+  {
+   "post": "7e0788a871b75629",
+   "answer": "Y"
+  },
+  {
+   "post": "302c2c762d42636b",
+   "answer": "Y"
+  },
+  {
+   "post": "96992f0eda551e97",
+   "answer": "Y"
+  },
+  {
+   "post": "934c04fe3a8e492a",
+   "answer": "Y"
+  },
+  {
+   "post": "1465d57933d27873",
+   "answer": "Y"
+  },
+  {
+   "post": "e130079524b8d099",
+   "answer": "Y"
+  },
+  {
+   "post": "c131646984ce434a",
+   "answer": "Y"
+  },
+  {
+   "post": "2b37647b4e9baf1f",
+   "answer": "Y"
+  },
+  {
+   "post": "b36cdd862694f69f",
+   "answer": "Y"
+  },
+  {
+   "post": "a859b90eb42abbe5",
+   "answer": "Y"
+  },
+  {
+   "post": "9593affb43564b4f",
+   "answer": "Y"
+  },
+  {
+   "post": "130449000dc1480c",
+   "answer": "Y"
+  },
+  {
+   "post": "e82d54940bd468a1",
+   "answer": "N"
+  },
+  {
+   "post": "9cecb6a90e670abe",
+   "answer": "Y"
+  },
+  {
+   "post": "5b34d9a61e2705d1",
+   "answer": "N"
+  },
+  {
+   "post": "95d78c6254c05e36",
+   "answer": "Y"
+  },
+  {
+   "post": "4d4323df6849ad0c",
+   "answer": "Y"
+  },
+  {
+   "post": "e9d832f0f4cead95",
+   "answer": "N"
+  },
+  {
+   "post": "03b0cd0842da7869",
+   "answer": "Y"
+  },
+  {
+   "post": "907523c8224bffc3",
+   "answer": "Y"
+  },
+  {
+   "post": "72d06af5f7ed1434",
+   "answer": "Y"
+  },
+  {
+   "post": "04c0667aa60605a6",
+   "answer": "Y"
+  },
+  {
+   "post": "ae95c572ce65341e",
+   "answer": "Y"
+  },
+  {
+   "post": "cfbb0b4912d4adc0",
+   "answer": "Y"
+  },
+  {
+   "post": "c3551a04a25d4752",
+   "answer": "Y"
+  },
+  {
+   "post": "7cc720d530c3671b",
+   "answer": "Y"
+  },
+  {
+   "post": "2156ef4367412bc1",
+   "answer": "N"
+  },
+  {
+   "post": "b850c34281b96d52",
+   "answer": "N"
+  },
+  {
+   "post": "1cdc7f5a7b872e23",
+   "answer": "Y"
+  },
+  {
+   "post": "9a47827f8cac2095",
+   "answer": "Y"
+  },
+  {
+   "post": "d2e7e36fe7b8e2eb",
+   "answer": "Y"
+  },
+  {
+   "post": "4d5b645b3156f344",
+   "answer": "Y"
+  },
+  {
+   "post": "6dc73016b6a70426",
+   "answer": "Y"
+  },
+  {
+   "post": "c635b56ab654efc9",
+   "answer": "Y"
+  },
+  {
+   "post": "26852d445fd02ce3",
+   "answer": "Y"
+  },
+  {
+   "post": "b6b9f86c9d6e8926",
+   "answer": "Y"
+  },
+  {
+   "post": "a8d142a355a2a2c2",
+   "answer": "N"
+  },
+  {
+   "post": "11022ec3e7c56dca",
+   "answer": "Y"
+  },
+  {
+   "post": "b36317e305026b4e",
+   "answer": "Y"
+  },
+  {
+   "post": "5c21cf21c7d8c19a",
+   "answer": "Y"
+  },
+  {
+   "post": "2996e1904e76df4f",
+   "answer": "Y"
+  },
+  {
+   "post": "c9f8dc5189a316c7",
+   "answer": "Y"
+  },
+  {
+   "post": "4d89e4c582ea1789",
+   "answer": "Y"
+  },
+  {
+   "post": "730e8fe81318beb6",
+   "answer": "Y"
+  },
+  {
+   "post": "3bd0011eff8e77f6",
+   "answer": "Y"
+  },
+  {
+   "post": "a7539d220a40dd5f",
+   "answer": "Y"
+  },
+  {
+   "post": "c15b57bc5ca19eb0",
+   "answer": "Y"
+  },
+  {
+   "post": "67fba7361a1582c7",
+   "answer": "Y"
+  },
+  {
+   "post": "b2e58197b5f04861",
+   "answer": "Y"
+  },
+  {
+   "post": "06db8d3a08d95f7f",
+   "answer": "Y"
+  },
+  {
+   "post": "dbf37cb223800922",
+   "answer": "Y"
+  },
+  {
+   "post": "cca677a9e556dd3e",
+   "answer": "Y"
+  },
+  {
+   "post": "9bd51dd4446340c6",
+   "answer": "Y"
+  },
+  {
+   "post": "657710e55d58280a",
+   "answer": "Y"
+  },
+  {
+   "post": "e5a9e8323725dded",
+   "answer": "Y"
+  },
+  {
+   "post": "c76f0ac0a43dff82",
+   "answer": "Y"
+  },
+  {
+   "post": "f83608b2eb622d38",
+   "answer": "Y"
+  },
+  {
+   "post": "c58880ba7772d811",
+   "answer": "Y"
+  },
+  {
+   "post": "a6b45934eaf1c7ec",
+   "answer": "Y"
+  },
+  {
+   "post": "6a88eac7d642090e",
+   "answer": "Y"
+  },
+  {
+   "post": "ee25331056a0200e",
+   "answer": "Y"
+  },
+  {
+   "post": "2e7186c3613a7e62",
+   "answer": "Y"
+  },
+  {
+   "post": "43e1e0c939c09a09",
+   "answer": "Y"
+  },
+  {
+   "post": "a5d84ab8c3e01b73",
+   "answer": "Y"
+  },
+  {
+   "post": "6b1d8e2c5ba69c07",
+   "answer": "Y"
+  },
+  {
+   "post": "d632c4da48e7244f",
+   "answer": "Y"
+  },
+  {
+   "post": "f1fecb4e3baf54e6",
+   "answer": "Y"
+  },
+  {
+   "post": "b68ea65ffff7a59c",
+   "answer": "N"
+  },
+  {
+   "post": "641f72452158e86c",
+   "answer": "Y"
+  },
+  {
+   "post": "eb49ddc2a12bc56a",
+   "answer": "Y"
+  },
+  {
+   "post": "8f7db38aedcf1823",
+   "answer": "Y"
+  },
+  {
+   "post": "630c28535d0312ae",
+   "answer": "Y"
+  },
+  {
+   "post": "ec59460d3420cb82",
+   "answer": "Y"
+  },
+  {
+   "post": "634e8390e7499b26",
+   "answer": "Y"
+  },
+  {
+   "post": "651ac42a5631aa6f",
+   "answer": "Y"
+  },
+  {
+   "post": "130d39f56c309e4b",
+   "answer": "Y"
+  },
+  {
+   "post": "62ebd7f1dd219f80",
+   "answer": "Y"
+  },
+  {
+   "post": "de280506d407d6e0",
+   "answer": "N"
+  },
+  {
+   "post": "c119aa35b8ab188c",
+   "answer": "Y"
+  },
+  {
+   "post": "f504fd3c0175ba05",
+   "answer": "N"
+  },
+  {
+   "post": "d2c9af90d06f86de",
+   "answer": "Y"
+  },
+  {
+   "post": "0396bbb5a8d897b7",
+   "answer": "N"
+  },
+  {
+   "post": "59e65c5abf1ae388",
+   "answer": "Y"
+  },
+  {
+   "post": "36f762009933b002",
+   "answer": "Y"
+  },
+  {
+   "post": "15bd50ddb34c3d27",
+   "answer": "Y"
+  },
+  {
+   "post": "cdecf6b7ee3e2fdb",
+   "answer": "Y"
+  },
+  {
+   "post": "b35f33460b0bb261",
+   "answer": "Y"
+  },
+  {
+   "post": "72f9548c1e7467bc",
+   "answer": "Y"
+  },
+  {
+   "post": "213daad43de5d970",
+   "answer": "N"
+  },
+  {
+   "post": "395331f919f258dc",
+   "answer": "Y"
+  },
+  {
+   "post": "97cdaddc792c3be5",
+   "answer": "Y"
+  },
+  {
+   "post": "f037951ecb4e9cdc",
+   "answer": "Y"
+  },
+  {
+   "post": "9804e480284eef59",
+   "answer": "Y"
+  },
+  {
+   "post": "851c8b4299c621b0",
+   "answer": "N"
+  },
+  {
+   "post": "4aec63b985ae1e66",
+   "answer": "Y"
+  },
+  {
+   "post": "5e5c2b037ff2fa1f",
+   "answer": "N"
+  },
+  {
+   "post": "e5e9946b231202dd",
+   "answer": "Y"
+  },
+  {
+   "post": "aea292cfe9d746e2",
+   "answer": "N"
+  },
+  {
+   "post": "8723eb7b9146f80f",
+   "answer": "Y"
+  },
+  {
+   "post": "2393f0a55d2ccbb9",
+   "answer": "Y"
+  },
+  {
+   "post": "1c80bc61c9b167da",
+   "answer": "Y"
+  },
+  {
+   "post": "b74ec7ca31160e59",
+   "answer": "Y"
+  },
+  {
+   "post": "ba811478d0b2f69b",
+   "answer": "Y"
+  },
+  {
+   "post": "dc9304c16295315f",
+   "answer": "N"
+  },
+  {
+   "post": "1a4ec307afc3946c",
+   "answer": "Y"
+  },
+  {
+   "post": "b9a06df1eeb4e6aa",
+   "answer": "Y"
+  },
+  {
+   "post": "a0d7375b8bc65143",
+   "answer": "Y"
+  },
+  {
+   "post": "0b2c3815c213a180",
+   "answer": "Y"
+  },
+  {
+   "post": "aa18c16614111806",
+   "answer": "Y"
+  },
+  {
+   "post": "d805fa2140b9af45",
+   "answer": "Y"
+  },
+  {
+   "post": "6b7fd46b50be5bfe",
+   "answer": "N"
+  },
+  {
+   "post": "e0b5edfc7e3f77bf",
+   "answer": "N"
+  },
+  {
+   "post": "0e8df487137ade53",
+   "answer": "Y"
+  },
+  {
+   "post": "57c96084b6275eed",
+   "answer": "N"
+  },
+  {
+   "post": "009e37e03f3c0c41",
+   "answer": "Y"
+  },
+  {
+   "post": "070e42caf3808a96",
+   "answer": "Y"
+  },
+  {
+   "post": "2b1cb68a3ab8171b",
+   "answer": "Y"
+  },
+  {
+   "post": "ef80b4448266dd34",
+   "answer": "Y"
+  },
+  {
+   "post": "1c0ecfa10ba696de",
+   "answer": "Y"
+  },
+  {
+   "post": "1782dce867d3d8a8",
+   "answer": "Y"
+  },
+  {
+   "post": "b1b9ac41f992bcb5",
+   "answer": "Y"
+  },
+  {
+   "post": "e1a8876990f1f247",
+   "answer": "N"
+  }
+ ],
+ "opus_on_kept": [
+  {
+   "post": "b9ef2b542ae1de1d",
+   "answer": "Y"
+  },
+  {
+   "post": "cc1d5b580c94a2bf",
+   "answer": "N"
+  },
+  {
+   "post": "1a9b053ad3ddc6b7",
+   "answer": "N"
+  },
+  {
+   "post": "705a8223f4e3dec2",
+   "answer": "Y"
+  },
+  {
+   "post": "11dcc1a3e18b1189",
+   "answer": "Y"
+  },
+  {
+   "post": "1121c2856bd72ea1",
+   "answer": "Y"
+  },
+  {
+   "post": "119a751431b13202",
+   "answer": "Y"
+  },
+  {
+   "post": "a6e15bf917f93b4d",
+   "answer": "Y"
+  },
+  {
+   "post": "a2f483bb74d7bf4d",
+   "answer": "Y"
+  },
+  {
+   "post": "95aa278296bf8ef5",
+   "answer": "Y"
+  },
+  {
+   "post": "fc464a83d05dc857",
+   "answer": "Y"
+  },
+  {
+   "post": "9ddaca2938c1d1ee",
+   "answer": "Y"
+  },
+  {
+   "post": "a5ac150dd609ebaa",
+   "answer": "Y"
+  },
+  {
+   "post": "db55ae0cb10ceaa6",
+   "answer": "Y"
+  },
+  {
+   "post": "f8d2fdae0aa78069",
+   "answer": "Y"
+  },
+  {
+   "post": "d849f0303241f2f3",
+   "answer": "Y"
+  },
+  {
+   "post": "d56e5eb46bb321ff",
+   "answer": "Y"
+  },
+  {
+   "post": "446b620565513bc0",
+   "answer": "Y"
+  },
+  {
+   "post": "f7ffdff1ee6216a7",
+   "answer": "Y"
+  },
+  {
+   "post": "b0eca3cca8c8922a",
+   "answer": "N"
+  },
+  {
+   "post": "9f91fdd8fab6446d",
+   "answer": "Y"
+  },
+  {
+   "post": "f8c4c631c545449d",
+   "answer": "N"
+  },
+  {
+   "post": "5b697ede397ad592",
+   "answer": "Y"
+  },
+  {
+   "post": "6111ba524bfa6511",
+   "answer": "Y"
+  },
+  {
+   "post": "5f82819cbd73c453",
+   "answer": "N"
+  },
+  {
+   "post": "cc67f293be42f2a0",
+   "answer": "Y"
+  },
+  {
+   "post": "103a8a8894c58192",
+   "answer": "Y"
+  },
+  {
+   "post": "2c12f4bd9a512479",
+   "answer": "Y"
+  },
+  {
+   "post": "373226a11942f085",
+   "answer": "Y"
+  },
+  {
+   "post": "d7c8c5b54fb2a6a1",
+   "answer": "Y"
+  },
+  {
+   "post": "c434a78260b7a337",
+   "answer": "Y"
+  },
+  {
+   "post": "cdc6b232ed77b647",
+   "answer": "Y"
+  },
+  {
+   "post": "f5319921dc775525",
+   "answer": "Y"
+  },
+  {
+   "post": "71cb0606014a3db6",
+   "answer": "Y"
+  },
+  {
+   "post": "e64daa13f9ffbb14",
+   "answer": "N"
+  },
+  {
+   "post": "cc268f7243d7016c",
+   "answer": "Y"
+  },
+  {
+   "post": "72c054855f73e51f",
+   "answer": "Y"
+  },
+  {
+   "post": "51cc4bae6bc8c719",
+   "answer": "Y"
+  },
+  {
+   "post": "789bca82dd5d35b3",
+   "answer": "Y"
+  },
+  {
+   "post": "63019385329365ee",
+   "answer": "Y"
+  },
+  {
+   "post": "aa8adafa8fd1116c",
+   "answer": "Y"
+  },
+  {
+   "post": "4788b0db85c2f821",
+   "answer": "Y"
+  },
+  {
+   "post": "3365026bcaccb603",
+   "answer": "Y"
+  },
+  {
+   "post": "105789a2bd0d9b4d",
+   "answer": "Y"
+  },
+  {
+   "post": "46d870b139289cc8",
+   "answer": "Y"
+  },
+  {
+   "post": "4b6f6c83d68c8fd9",
+   "answer": "Y"
+  },
+  {
+   "post": "3a529928729bf5ff",
+   "answer": "Y"
+  },
+  {
+   "post": "ea7fed801b0c1512",
+   "answer": "Y"
+  },
+  {
+   "post": "2ec27d89627acfa3",
+   "answer": "Y"
+  },
+  {
+   "post": "7842b261b4ccc6d2",
+   "answer": "Y"
+  },
+  {
+   "post": "1fa34100652fd6d8",
+   "answer": "Y"
+  },
+  {
+   "post": "46e120e08d2fc321",
+   "answer": "Y"
+  },
+  {
+   "post": "0c774028c10da82b",
+   "answer": "Y"
+  },
+  {
+   "post": "879ac20e791c7d70",
+   "answer": "Y"
+  },
+  {
+   "post": "03bf04d205e9a01c",
+   "answer": "Y"
+  },
+  {
+   "post": "e697f5ac7ccc337d",
+   "answer": "Y"
+  },
+  {
+   "post": "4c9697e0fa69cb87",
+   "answer": "N"
+  },
+  {
+   "post": "cc4bf36345dbd4db",
+   "answer": "Y"
+  },
+  {
+   "post": "69c92e5774b087a3",
+   "answer": "N"
+  },
+  {
+   "post": "8ad701589b766860",
+   "answer": "Y"
+  },
+  {
+   "post": "7e0788a871b75629",
+   "answer": "Y"
+  },
+  {
+   "post": "302c2c762d42636b",
+   "answer": "Y"
+  },
+  {
+   "post": "96992f0eda551e97",
+   "answer": "Y"
+  },
+  {
+   "post": "934c04fe3a8e492a",
+   "answer": "Y"
+  },
+  {
+   "post": "1465d57933d27873",
+   "answer": "Y"
+  },
+  {
+   "post": "e130079524b8d099",
+   "answer": "Y"
+  },
+  {
+   "post": "c131646984ce434a",
+   "answer": "Y"
+  },
+  {
+   "post": "2b37647b4e9baf1f",
+   "answer": "Y"
+  },
+  {
+   "post": "b36cdd862694f69f",
+   "answer": "Y"
+  },
+  {
+   "post": "a859b90eb42abbe5",
+   "answer": "Y"
+  },
+  {
+   "post": "9593affb43564b4f",
+   "answer": "Y"
+  },
+  {
+   "post": "130449000dc1480c",
+   "answer": "Y"
+  },
+  {
+   "post": "9cecb6a90e670abe",
+   "answer": "Y"
+  },
+  {
+   "post": "95d78c6254c05e36",
+   "answer": "Y"
+  },
+  {
+   "post": "4d4323df6849ad0c",
+   "answer": "Y"
+  },
+  {
+   "post": "03b0cd0842da7869",
+   "answer": "Y"
+  },
+  {
+   "post": "907523c8224bffc3",
+   "answer": "Y"
+  },
+  {
+   "post": "72d06af5f7ed1434",
+   "answer": "Y"
+  },
+  {
+   "post": "04c0667aa60605a6",
+   "answer": "Y"
+  },
+  {
+   "post": "ae95c572ce65341e",
+   "answer": "Y"
+  },
+  {
+   "post": "cfbb0b4912d4adc0",
+   "answer": "Y"
+  },
+  {
+   "post": "c3551a04a25d4752",
+   "answer": "Y"
+  },
+  {
+   "post": "7cc720d530c3671b",
+   "answer": "Y"
+  },
+  {
+   "post": "1cdc7f5a7b872e23",
+   "answer": "Y"
+  },
+  {
+   "post": "9a47827f8cac2095",
+   "answer": "Y"
+  },
+  {
+   "post": "d2e7e36fe7b8e2eb",
+   "answer": "Y"
+  },
+  {
+   "post": "4d5b645b3156f344",
+   "answer": "Y"
+  },
+  {
+   "post": "6dc73016b6a70426",
+   "answer": "Y"
+  },
+  {
+   "post": "c635b56ab654efc9",
+   "answer": "Y"
+  },
+  {
+   "post": "26852d445fd02ce3",
+   "answer": "Y"
+  },
+  {
+   "post": "b6b9f86c9d6e8926",
+   "answer": "Y"
+  },
+  {
+   "post": "11022ec3e7c56dca",
+   "answer": "Y"
+  },
+  {
+   "post": "b36317e305026b4e",
+   "answer": "Y"
+  },
+  {
+   "post": "5c21cf21c7d8c19a",
+   "answer": "Y"
+  },
+  {
+   "post": "2996e1904e76df4f",
+   "answer": "Y"
+  },
+  {
+   "post": "c9f8dc5189a316c7",
+   "answer": "N"
+  },
+  {
+   "post": "4d89e4c582ea1789",
+   "answer": "Y"
+  },
+  {
+   "post": "730e8fe81318beb6",
+   "answer": "Y"
+  },
+  {
+   "post": "3bd0011eff8e77f6",
+   "answer": "Y"
+  },
+  {
+   "post": "a7539d220a40dd5f",
+   "answer": "Y"
+  },
+  {
+   "post": "c15b57bc5ca19eb0",
+   "answer": "Y"
+  },
+  {
+   "post": "67fba7361a1582c7",
+   "answer": "Y"
+  },
+  {
+   "post": "b2e58197b5f04861",
+   "answer": "Y"
+  },
+  {
+   "post": "06db8d3a08d95f7f",
+   "answer": "Y"
+  },
+  {
+   "post": "dbf37cb223800922",
+   "answer": "Y"
+  },
+  {
+   "post": "cca677a9e556dd3e",
+   "answer": "Y"
+  },
+  {
+   "post": "9bd51dd4446340c6",
+   "answer": "Y"
+  },
+  {
+   "post": "657710e55d58280a",
+   "answer": "Y"
+  },
+  {
+   "post": "e5a9e8323725dded",
+   "answer": "Y"
+  },
+  {
+   "post": "c76f0ac0a43dff82",
+   "answer": "Y"
+  },
+  {
+   "post": "f83608b2eb622d38",
+   "answer": "Y"
+  },
+  {
+   "post": "c58880ba7772d811",
+   "answer": "Y"
+  },
+  {
+   "post": "a6b45934eaf1c7ec",
+   "answer": "Y"
+  },
+  {
+   "post": "6a88eac7d642090e",
+   "answer": "Y"
+  },
+  {
+   "post": "ee25331056a0200e",
+   "answer": "Y"
+  },
+  {
+   "post": "2e7186c3613a7e62",
+   "answer": "Y"
+  },
+  {
+   "post": "43e1e0c939c09a09",
+   "answer": "Y"
+  },
+  {
+   "post": "a5d84ab8c3e01b73",
+   "answer": "Y"
+  },
+  {
+   "post": "6b1d8e2c5ba69c07",
+   "answer": "N"
+  },
+  {
+   "post": "d632c4da48e7244f",
+   "answer": "Y"
+  },
+  {
+   "post": "f1fecb4e3baf54e6",
+   "answer": "Y"
+  },
+  {
+   "post": "641f72452158e86c",
+   "answer": "Y"
+  },
+  {
+   "post": "eb49ddc2a12bc56a",
+   "answer": "Y"
+  },
+  {
+   "post": "8f7db38aedcf1823",
+   "answer": "Y"
+  },
+  {
+   "post": "630c28535d0312ae",
+   "answer": "Y"
+  },
+  {
+   "post": "ec59460d3420cb82",
+   "answer": "Y"
+  },
+  {
+   "post": "634e8390e7499b26",
+   "answer": "Y"
+  },
+  {
+   "post": "651ac42a5631aa6f",
+   "answer": "Y"
+  },
+  {
+   "post": "130d39f56c309e4b",
+   "answer": "Y"
+  },
+  {
+   "post": "62ebd7f1dd219f80",
+   "answer": "Y"
+  },
+  {
+   "post": "c119aa35b8ab188c",
+   "answer": "Y"
+  },
+  {
+   "post": "d2c9af90d06f86de",
+   "answer": "Y"
+  },
+  {
+   "post": "59e65c5abf1ae388",
+   "answer": "N"
+  },
+  {
+   "post": "36f762009933b002",
+   "answer": "Y"
+  },
+  {
+   "post": "15bd50ddb34c3d27",
+   "answer": "N"
+  },
+  {
+   "post": "cdecf6b7ee3e2fdb",
+   "answer": "Y"
+  },
+  {
+   "post": "b35f33460b0bb261",
+   "answer": "Y"
+  },
+  {
+   "post": "72f9548c1e7467bc",
+   "answer": "Y"
+  },
+  {
+   "post": "395331f919f258dc",
+   "answer": "Y"
+  },
+  {
+   "post": "97cdaddc792c3be5",
+   "answer": "Y"
+  },
+  {
+   "post": "f037951ecb4e9cdc",
+   "answer": "Y"
+  },
+  {
+   "post": "9804e480284eef59",
+   "answer": "Y"
+  },
+  {
+   "post": "4aec63b985ae1e66",
+   "answer": "N"
+  },
+  {
+   "post": "e5e9946b231202dd",
+   "answer": "Y"
+  },
+  {
+   "post": "8723eb7b9146f80f",
+   "answer": "Y"
+  },
+  {
+   "post": "2393f0a55d2ccbb9",
+   "answer": "Y"
+  },
+  {
+   "post": "1c80bc61c9b167da",
+   "answer": "Y"
+  },
+  {
+   "post": "b74ec7ca31160e59",
+   "answer": "Y"
+  },
+  {
+   "post": "ba811478d0b2f69b",
+   "answer": "Y"
+  },
+  {
+   "post": "1a4ec307afc3946c",
+   "answer": "Y"
+  },
+  {
+   "post": "b9a06df1eeb4e6aa",
+   "answer": "Y"
+  },
+  {
+   "post": "a0d7375b8bc65143",
+   "answer": "Y"
+  },
+  {
+   "post": "0b2c3815c213a180",
+   "answer": "Y"
+  },
+  {
+   "post": "aa18c16614111806",
+   "answer": "Y"
+  },
+  {
+   "post": "d805fa2140b9af45",
+   "answer": "N"
+  },
+  {
+   "post": "0e8df487137ade53",
+   "answer": "Y"
+  },
+  {
+   "post": "009e37e03f3c0c41",
+   "answer": "N"
+  },
+  {
+   "post": "070e42caf3808a96",
+   "answer": "Y"
+  },
+  {
+   "post": "2b1cb68a3ab8171b",
+   "answer": "Y"
+  },
+  {
+   "post": "ef80b4448266dd34",
+   "answer": "Y"
+  },
+  {
+   "post": "1c0ecfa10ba696de",
+   "answer": "Y"
+  },
+  {
+   "post": "1782dce867d3d8a8",
+   "answer": "Y"
+  },
+  {
+   "post": "b1b9ac41f992bcb5",
+   "answer": "Y"
+  }
+ ],
+ "summary": {
+  "candidates": 212,
+  "haiku_kept": 163,
+  "haiku_unparsed": 0,
+  "opus_unparsed": 0,
+  "opus_precision_on_kept": 0.9079754601226994,
+  "gate_precision_pass": true
+ },
+ "raw": [
+  "1 Y\n2 N\n3 N\n4 Y\n5 Y\n6 N\n7 N\n8 Y\n9 Y\n10 Y\n11 Y\n12 N\n13 N\n14 Y\n15 Y\n16 N\n17 Y\n18 Y\n19 Y\n20 Y\n21 Y\n22 Y\n23 Y\n24 Y\n25 Y\n26 N\n27 Y\n28 Y\n29 Y\n30 Y\n31 Y\n32 Y\n33 Y\n34 N\n35 N\n36 N\n37 Y\n38 N\n39 N\n40 Y\n",
+  "1 Y\n2 Y\n3 Y\n4 Y\n5 Y\n6 Y\n7 N\n8 N\n9 Y\n10 Y\n11 Y\n12 N\n13 N\n14 N\n15 Y\n16 Y\n17 Y\n18 Y\n19 N\n20 N\n21 N\n22 N\n23 Y\n24 Y\n25 N\n26 Y\n27 Y\n28 N\n29 Y\n30 Y\n31 N\n32 Y\n33 Y\n34 N\n35 N\n36 Y\n37 Y\n38 Y\n39 N\n40 Y\n",
+  "1 Y\n2 N\n3 Y\n4 Y\n5 Y\n6 Y\n7 Y\n8 Y\n9 N\n10 Y\n11 Y\n12 Y\n13 Y\n14 Y\n15 Y\n16 Y\n17 Y\n18 Y\n19 Y\n20 Y\n21 Y\n22 Y\n23 N\n24 Y\n25 N\n26 Y\n27 Y\n28 N\n29 Y\n30 Y\n31 Y\n32 Y\n33 Y\n34 Y\n35 Y\n36 Y\n37 N\n38 N\n39 Y\n40 Y\n",
+  "1 Y\n2 Y\n3 Y\n4 Y\n5 Y\n6 Y\n7 N\n8 Y\n9 Y\n10 Y\n11 Y\n12 Y\n13 Y\n14 Y\n15 Y\n16 Y\n17 Y\n18 Y\n19 Y\n20 Y\n21 Y\n22 Y\n23 Y\n24 Y\n25 Y\n26 Y\n27 Y\n28 Y\n29 Y\n30 Y\n31 Y\n32 Y\n33 Y\n34 Y\n35 Y\n36 Y\n37 Y\n38 N\n39 Y\n40 Y\n",
+  "1 Y\n2 Y\n3 Y\n4 Y\n5 Y\n6 Y\n7 Y\n8 N\n9 Y\n10 N\n11 Y\n12 N\n13 Y\n14 Y\n15 Y\n16 Y\n17 Y\n18 Y\n19 N\n20 Y\n21 Y\n22 Y\n23 Y\n24 N\n25 Y\n26 N\n27 Y\n28 N\n29 Y\n30 Y\n31 Y\n32 Y\n33 Y\n34 N\n35 Y\n36 Y\n37 Y\n38 Y\n39 Y\n40 Y\n",
+  "1 N\n2 N\n3 Y\n4 N\n5 Y\n6 Y\n7 Y\n8 Y\n9 Y\n10 Y\n11 Y\n12 N\n",
+  "1 Y\n2 N\n3 N\n4 Y\n5 Y\n6 Y\n7 Y\n8 Y\n9 Y\n10 Y\n11 Y\n12 Y\n13 Y\n14 Y\n15 Y\n16 Y\n17 Y\n18 Y\n19 Y\n20 N\n21 Y\n22 N\n23 Y\n24 Y\n25 N\n26 Y\n27 Y\n28 Y\n29 Y\n30 Y\n31 Y\n32 Y\n33 Y\n34 Y\n35 N\n36 Y\n37 Y\n38 Y\n39 Y\n40 Y\n",
+  "1 Y\n2 Y\n3 Y\n4 Y\n5 Y\n6 Y\n7 Y\n8 Y\n9 Y\n10 Y\n11 Y\n12 Y\n13 Y\n14 Y\n15 Y\n16 Y\n17 N\n18 Y\n19 N\n20 Y\n21 Y\n22 Y\n23 Y\n24 Y\n25 Y\n26 Y\n27 Y\n28 Y\n29 Y\n30 Y\n31 Y\n32 Y\n33 Y\n34 Y\n35 Y\n36 Y\n37 Y\n38 Y\n39 Y\n40 Y\n",
+  "1 Y\n2 Y\n3 Y\n4 Y\n5 Y\n6 Y\n7 Y\n8 Y\n9 Y\n10 Y\n11 Y\n12 Y\n13 Y\n14 Y\n15 Y\n16 N\n17 Y\n18 Y\n19 Y\n20 Y\n21 Y\n22 Y\n23 Y\n24 Y\n25 Y\n26 Y\n27 Y\n28 Y\n29 Y\n30 Y\n31 Y\n32 Y\n33 Y\n34 Y\n35 Y\n36 Y\n37 Y\n38 Y\n39 N\n40 Y\n",
+  "1 Y\n2 Y\n3 Y\n4 Y\n5 Y\n6 Y\n7 Y\n8 Y\n9 Y\n10 Y\n11 Y\n12 Y\n13 N\n14 Y\n15 N\n16 Y\n17 Y\n18 Y\n19 Y\n20 Y\n21 Y\n22 Y\n23 N\n24 Y\n25 Y\n26 Y\n27 Y\n28 Y\n29 Y\n30 Y\n31 Y\n32 Y\n33 Y\n34 Y\n35 N\n36 Y\n37 N\n38 Y\n39 Y\n40 Y\n",
+  "1 Y\n2 Y\n3 Y\n"
+ ]
+}

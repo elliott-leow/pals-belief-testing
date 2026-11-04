@@ -1,0 +1,8 @@
+date: 2026-11-04T13:37Z
+os: Darwin 25.3.0 arm64
+python: Python 3.12.15
+claude CLI: 2.1.302 (Claude Code)
+git HEAD before v5.1 commit: 55813266092d1b433372339eec11c4486663b6b5
+--- pip freeze (.venv) ---
+numpy 2.5.4
+scipy 1.18.1

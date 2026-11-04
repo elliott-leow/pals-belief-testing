@@ -1,0 +1,245 @@
+{
+ "central": {
+  "over": {},
+  "n": 100,
+  "share_ge_15": 0.41,
+  "mean_gap": 0.1134247825773733,
+  "median_gap": 0.1469322150949054
+ },
+ "why_absent_lo": {
+  "over": {
+   "why_absent": 0.3
+  },
+  "n": 100,
+  "share_ge_15": 0.63,
+  "mean_gap": 0.13472411683860608,
+  "median_gap": 0.16463728243999165
+ },
+ "why_absent_hi": {
+  "over": {
+   "why_absent": 0.8
+  },
+  "n": 100,
+  "share_ge_15": 0.06,
+  "mean_gap": 0.042243312334666265,
+  "median_gap": 0.00774283553181887
+ },
+ "where_acc_lo": {
+  "over": {
+   "where_acc": 0.75
+  },
+  "n": 100,
+  "share_ge_15": 0.35,
+  "mean_gap": 0.10443140077019183,
+  "median_gap": 0.12128944845528067
+ },
+ "where_acc_hi": {
+  "over": {
+   "where_acc": 0.92
+  },
+  "n": 100,
+  "share_ge_15": 0.17,
+  "mean_gap": 0.10835286024289424,
+  "median_gap": 0.14165368494134034
+ },
+ "overgeneralise_lo": {
+  "over": {
+   "overgeneralise": 0.2
+  },
+  "n": 100,
+  "share_ge_15": 0.63,
+  "mean_gap": 0.12074960353542201,
+  "median_gap": 0.16452546651062971
+ },
+ "overgeneralise_hi": {
+  "over": {
+   "overgeneralise": 0.6
+  },
+  "n": 100,
+  "share_ge_15": 0.11,
+  "mean_gap": 0.10412333812767299,
+  "median_gap": 0.12616509179327218
+ },
+ "beta_levels_lo": {
+  "over": {
+   "beta_levels": [
+    0.55,
+    0.8
+   ]
+  },
+  "n": 100,
+  "share_ge_15": 0.0,
+  "mean_gap": 0.07019671179152052,
+  "median_gap": 0.0769003011764744
+ },
+ "beta_levels_hi": {
+  "over": {
+   "beta_levels": [
+    0.75,
+    0.95
+   ]
+  },
+  "n": 100,
+  "share_ge_15": 0.57,
+  "mean_gap": 0.14713627209327623,
+  "median_gap": 0.20807954714632193
+ },
+ "bias_levels_lo": {
+  "over": {
+   "bias_levels": [
+    0.15,
+    0.35
+   ]
+  },
+  "n": 100,
+  "share_ge_15": 0.17,
+  "mean_gap": 0.1163548162857848,
+  "median_gap": 0.14573789184720787
+ },
+ "bias_levels_hi": {
+  "over": {
+   "bias_levels": [
+    0.35,
+    0.65
+   ]
+  },
+  "n": 100,
+  "share_ge_15": 0.17,
+  "mean_gap": 0.11199586605805241,
+  "median_gap": 0.14488713530033992
+ },
+ "always_salience_lo": {
+  "over": {
+   "always_salience": 0.3
+  },
+  "n": 100,
+  "share_ge_15": 0.23,
+  "mean_gap": 0.11784019296007302,
+  "median_gap": 0.14780748657556775
+ },
+ "always_salience_hi": {
+  "over": {
+   "always_salience": 0.9
+  },
+  "n": 100,
+  "share_ge_15": 0.39,
+  "mean_gap": 0.11209893779557359,
+  "median_gap": 0.147929534610991
+ },
+ "p_everywhere_lo": {
+  "over": {
+   "p_everywhere": 0.15
+  },
+  "n": 100,
+  "share_ge_15": 0.66,
+  "mean_gap": 0.1232842219874382,
+  "median_gap": 0.16439226881917546
+ },
+ "p_everywhere_hi": {
+  "over": {
+   "p_everywhere": 0.45
+  },
+  "n": 100,
+  "share_ge_15": 0.12,
+  "mean_gap": 0.1019164732879366,
+  "median_gap": 0.11523728099604458
+ },
+ "rho_prior_lo": {
+  "over": {
+   "rho_prior": [
+    0.65,
+    0.25,
+    0.1
+   ]
+  },
+  "n": 100,
+  "share_ge_15": 0.63,
+  "mean_gap": 0.12181090441279116,
+  "median_gap": 0.1603684975004841
+ },
+ "rho_prior_hi": {
+  "over": {
+   "rho_prior": [
+    0.35,
+    0.45,
+    0.2
+   ]
+  },
+  "n": 100,
+  "share_ge_15": 0.14,
+  "mean_gap": 0.10764405843901097,
+  "median_gap": 0.13217672003537462
+ },
+ "dk_vague_lo": {
+  "over": {
+   "dk_vague": 0.25
+  },
+  "n": 100,
+  "share_ge_15": 0.41,
+  "mean_gap": 0.11505606245084038,
+  "median_gap": 0.14924992013659666
+ },
+ "dk_vague_hi": {
+  "over": {
+   "dk_vague": 0.55
+  },
+  "n": 100,
+  "share_ge_15": 0.17,
+  "mean_gap": 0.11239064364114768,
+  "median_gap": 0.14543135636700966
+ },
+ "p_record_lo": {
+  "over": {
+   "p_record": 0.3
+  },
+  "n": 100,
+  "share_ge_15": 0.41,
+  "mean_gap": 0.11342478257737262,
+  "median_gap": 0.14693221509490462
+ },
+ "p_record_hi": {
+  "over": {
+   "p_record": 0.7
+  },
+  "n": 100,
+  "share_ge_15": 0.38,
+  "mean_gap": 0.11687250874551582,
+  "median_gap": 0.1453569200555319
+ },
+ "locus_lo": {
+  "over": {
+   "in_locus": [
+    0.05,
+    0.25,
+    0.7
+   ],
+   "out_locus": [
+    0.6,
+    0.3,
+    0.1
+   ]
+  },
+  "n": 100,
+  "share_ge_15": 0.08,
+  "mean_gap": 0.09647413491260755,
+  "median_gap": 0.12524223828490433
+ },
+ "locus_hi": {
+  "over": {
+   "in_locus": [
+    0.01,
+    0.09,
+    0.9
+   ],
+   "out_locus": [
+    0.8,
+    0.17,
+    0.03
+   ]
+  },
+  "n": 100,
+  "share_ge_15": 0.61,
+  "mean_gap": 0.1172890345074233,
+  "median_gap": 0.1526683862974283
+ }
+}

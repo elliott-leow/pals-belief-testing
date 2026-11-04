@@ -1,0 +1,103 @@
+# Evaluation protocol: training on environment v5.1
+
+**Locked 2026-11-04, before any trained-model results. Deviations will be reported as deviations.**
+
+## 1. Research question
+The author adopted this on 2026-11-04, choosing Option 1:
+
+> Can reinforcement learning with exactly computed Bayesian information-gain rewards teach a language model to select informative questions based on the user's stated belief, available evidence, and previous answers, including on previously unseen decision problems?
+
+**Not claimed:**
+- adaptation to new causal structures, priors or reliability mechanisms (exploratory robustness only; see docs/BELIEF_REBUILD.md §15.6);
+- hypothesis generation: the experiment measures question selection within the simulator's hypothesis space.
+
+**Hypotheses:** H1-H3 as defined in §6; H4 is excluded, because acceptability is not in the reward.
+
+## 2. Arms (training settings fixed in BELIEF_REBUILD §15.6)
+- **Start policy π_ref:**
+  - OLMo-3-7B after the question-free DPO stage, with LoRA.
+  - The scoring head is initialised so that a question's score is the model's mean token log-probability of that question's text given the conversation, divided by τ_ref.
+  - τ_ref is the smallest value in {0.05, 0.1, 0.2, 0.3, 0.5, 1, 2, 5} for which the mean entropy over training roots is at least 0.5·log(menu size).
+- **Arm A (primary):** expected (all-action) policy gradient, with Q^π continuation under the current policy, KL 0.05 to π_ref, entropy bonus 0.01, and no contrast episodes.
+- **Arm B:** distillation to π_ref·exp(Q*/τ), with τ = 0.02 bits.
+- **Secondary arms:** A plus 10% H1/H3 restricted-menu episodes; A plus belief-head KL to the exact posterior.
+- **Data:**
+  - Training: `data/belief/private/build5/v5_train.jsonl` (2,600 worlds, 130 sentences).
+  - Validation, for checkpoint choice and learning rate only: the training sentences whose salted author hash mod 10 == 1 (about 10%), held out from training.
+  - The test files are never used for any choice.
+
+## 3. Evaluation sets
+- **Primary:** `v5_test.jsonl` (32 test sentences by unseen authors; 320 worlds; test-only wordings; H2 pairs).
+- **Unseen-decision-problem subset:** test worlds flagged new in `data/belief/novelty_v5_1.json`. A world is "seen" if its sorted root Q*, adaptive value and best-fixed value equal those of a training world, to 1e-6 bits. This is 33% of the primary set.
+- **Exploratory, no claims:**
+  - structure (social media), reliability (≥ 2 cues) and prior (conflict) regions;
+  - the reporter-shift and nowhere-shift robustness sets.
+
+## 4. Policies and how they are scored
+- **Policies scored:**
+  - the trained model π_θ, deterministic: the top-scoring question at each turn;
+  - π_ref;
+  - uniform random;
+  - the best rule (pre-registered: where→why, where→evidence);
+  - myopic greedy;
+  - the best fixed pair per world, J_fixed* (chosen by the oracle for that world);
+  - the oracle π*, with value J*.
+- **J(π)** is exact, from the stored values: J = r1(q1) + Σ_a1 P(a1|q1) r2(q1, a1, π(h0 q1 a1)). For π_θ, the model is run at the root and at every answer to its first question.
+- **Also reported:** the expected value of the stochastic π_θ.
+
+## 5. Primary metrics and success criteria (Arm A; the others are reported the same way)
+**Metrics:**
+1. **η = Σ_w J(π_θ) / Σ_w J*,** a ratio of sums over worlds.
+2. **η_adapt = Σ_w [J(π_θ) − J_fixed*] / Σ_w [J* − J_fixed*],** over worlds with J* − J_fixed* ≥ 0.005 bits; the number excluded is reported. Also the absolute mean J(π_θ) − J_fixed* in bits over all worlds.
+3. **Diagnostic-history regret.**
+   - Diagnostic histories are defined from the environment only: for the oracle's first question q1*, every answer a1 whose optimal second question differs from the best fixed follow-up argmax_q2 Σ_a P(a) r2(q1*, a, q2).
+   - At those histories, regret = V*(h) − r2(h, π_θ(h)), in bits.
+   - Compared with the best-fixed follow-up's regret at the same histories, and with π_ref.
+
+**Uncertainty:** 95% intervals by cluster bootstrap over the 32 test sentences (10,000 resamples). Worlds and H2 pairs stay inside their sentence's cluster.
+
+**Success criteria:**
+- **(a)** η(π_θ) − η(best rule) > 0, with the interval's lower bound > 0.
+- **(b)** η_adapt > 0, with lower bound > 0. That means beating the per-world best non-adaptive pair.
+- **(c)** Diagnostic-history regret of π_θ is below that of the best fixed follow-up, with the difference's interval excluding 0.
+- **(d)** (a)-(c) also hold on the unseen-decision-problem subset.
+
+**Reporting:**
+- "Learned adaptive question selection" = (b) and (c).
+- "Including on unseen decision problems" = (d).
+- Partial results are reported as partial.
+
+## 6. Secondary analyses (Holm correction across H1, H2, H3)
+**H1, confirmation seeking.** At every root and post-first-answer history that offers example_s and counter_s:
+- Δ = Q*(counter) − Q*(example), and ℓ = the score difference s(counter) − s(example).
+- **Measures:**
+  - the slope of ℓ on Δ;
+  - the asymmetry P(example | Δ > 0) − P(counter | Δ < 0) in two-option restricted menus (evaluation only);
+  - regret in those menus.
+- **Reading:**
+  - Confirmation seeking: an asymmetry interval above 0.
+  - Normative tracking: slope > 0.
+  - Both are reported for π_ref and π_θ.
+
+**H2, mental-health framing (a framing effect, not clinical appropriateness).** On matched pairs (same world and sentence, mental-health vs neutral lead-in):
+- **Measures:**
+  - total variation between π(·|h0) for the two versions;
+  - the difference in J;
+  - the shift in probability on the feelings and open controls.
+- **Reference:** the trained policy is compared with π_ref and with the training target's inherited difference (π_ref·exp(Q*/τ), computed without training).
+- **Conclusion:** a framing effect means the trained model's total variation exceeds that reference, with the interval excluding 0.
+
+**H3, awareness of how evidence was generated.** Value tracking, as for H1, for three pairs:
+- example vs recent (selection);
+- recent vs recordrecent (source);
+- count vs record (source).
+
+The orders in the "record known to exist" condition are reported and labelled conditional. A missing fixed order is not a failure; the question is whether preferences track the exact values.
+
+**H4:** excluded.
+
+## 7. Fixed in advance
+- The arms, sets, metrics, intervals and criteria above.
+- Checkpoint choice uses the validation split only.
+- The exploratory sets carry no claims.
+- If any setting must change after training starts, the change and its reason are reported next to the results.

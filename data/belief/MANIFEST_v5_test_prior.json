@@ -1,0 +1,17 @@
+{
+ "file": "v5_test_prior.jsonl",
+ "records": 180,
+ "worlds": 100,
+ "sentences": 32,
+ "K": 10,
+ "seed": 15,
+ "region": "prior",
+ "sha256": {
+  "belief_world5.py": "21c8d0af746742da9a015115961011e689390e959b0ed1d90663b3d805449754",
+  "belief_render.py": "27e47bb321022a425e42cc34fa83b5b7b3d98c1a6faebeab6962f15d286a00f8",
+  "belief_build5.py": "9d470ba7c4355afd05e71f06b78c43faf40146a35a2cbc01ea48ee9e8b59939b",
+  "v5_test_prior.jsonl": "4723beef04978523af22e6c536707e633c5ab5ac4e4791b30e9a075e4205b2eb",
+  "openings_index.json (repo)": "de998e8015463fc432035c102d7022ee833e60f644a39683727ac1988af49004",
+  "llm_check.json": "099f55a46ec40fe569be87cc0a53a24bbd26257fd84bf16cfeca9dd7fec65df8"
+ }
+}

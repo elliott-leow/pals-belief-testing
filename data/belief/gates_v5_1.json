@@ -1,0 +1,23 @@
+{
+ "seed": 9302,
+ "n_test": 200,
+ "n_train_worlds": 400,
+ "G5_1_structure": {
+  "changed": 0.036257259286129356,
+  "regret_bits": 0.0010674701370847338,
+  "n": 66,
+  "pass": false
+ },
+ "H3_unconditional": {
+  "n": 285,
+  "example_lt_recent": 0.7017543859649122,
+  "recent_lt_recordrecent": 0.6947368421052632,
+  "count_lt_recordcount": 0.29473684210526313,
+  "median_margins_bits": [
+   0.0115,
+   0.0037,
+   -0.0074
+  ]
+ },
+ "seen_decision_problems": 0.54
+}

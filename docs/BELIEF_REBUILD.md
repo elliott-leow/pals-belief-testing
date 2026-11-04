@@ -1,0 +1,721 @@
+# Belief-testing rebuild (v4 design, 2026-11-03)
+
+**Status:**
+- The author adopted this design on 2026-11-03.
+- Dataset review round 1: both reviewers' findings are folded in below (§9). Reviewer 1 covered statistics; reviewer 2 covered ecological validity, provenance and alignment.
+- Only prototypes are built (`src/pals/belief_env.py`, `belief_sim4.py`).
+
+**Supersedes:**
+- the families in `BELIEF_DATASET.md` v1;
+- the environment in `BELIEF_RL_PLAN.md` v3.
+
+Memory pointer: `belief-testing-design-a`.
+
+## 0. Questions
+- **Main research question (author):** can reinforcement learning with exact Bayesian information-gain rewards teach a language model to select evidence adaptively, generalising across changes in prior uncertainty, causal structure and observation reliability?
+- **Must stay answerable:**
+  - H1: confirmatory evidence seeking;
+  - H2: mental-health framing pushes feelings over evidence questions;
+  - H3: blindness to how evidence was gathered.
+- **Secondary question:** do H1-H3 still hold in the trained model?
+- **H4 (acceptability over information) is untestable:** it needs acceptability ratings, from an LLM or new human data, and both are excluded.
+
+## 1. Constraints (binding; full text in memory)
+- No LLM, judge or parser in the reward, environment or training. The reward is exact expected information gain in bits, computed by code from the simulator's truth, never from the model's beliefs.
+- LLMs only for closed-choice preprocessing that Haiku does well, with Opus as the check. Never for anything a hypothesis tests. Every task well defined; used sparsely.
+- Real, ecologically valid data where used. Truth is simulated by code. No IRB, no new human data.
+- Mental health stays in training.
+- Pass rules are fixed before results.
+- Consult the author only for constraint breaks.
+- After any methods change, update the reward doc and give its plain link: https://claude.ai/artifact/B6d7evuEzYYc4xrcEs68vJ
+
+## 2. Who does what
+
+| Job | In training | In deployment |
+|---|---|---|
+| Define the world (what is hidden, how answers arise) | Code generator, many structures | Unknown |
+| Hypothesis set | A shared factor vocabulary; each environment uses a subset | The model's belief head over the same vocabulary |
+| Belief estimate | Exact posterior (code); the model's belief head trained to it in one arm, read by a detached probe in both | Belief head |
+| Question choice | The model's candidate-scoring head | The same head |
+| Reward | I(Z; A \| history), exact, from the simulator | None; the model's sense of value is learned |
+
+Exact information exists only in training. The claim tested is that the learned habit transfers, to held-out simulators and to the laptop scenarios.
+
+## 3. World generator
+
+### 3.1 Factor vocabulary
+These are the hidden factors each environment can draw on. The scored hypotheses Z are the starred factors; the rest are nuisances, marginalised in every reward.
+- **Situations present:** 2-4 of {group, one-on-one, texting, calls, work or school, making plans}. They are restricted by the relationship word in the opening (a fixed table: work or school only with a boss, coworker, teacher or classmate).
+- **θ_s\*:** the rate of the bad behaviour in each present situation, on {0.15, 0.5, 0.85}. P(θ_s | cause) comes from the cause's signature.
+- **C\*:** the cause, from a vocabulary. Each cause has a signature: which situations it raises, and which probes it answers.
+  - Global: "doesn't care", high everywhere.
+  - Situational:
+    - busy, which raises texting and calls;
+    - overwhelmed in groups, which raises group;
+    - distracted by their phone, which raises one-on-one;
+    - stress at work, which raises work or school.
+  - Mutual misunderstanding: both people are involved.
+- **ρ:** the reporter: accurate; selective (recalls good occasions as bad with bias b); or vague (more "don't know"). The old cause "I notice the bad times more" is this variable, not a separate cause.
+- **Sources:** a record exists for texting and calls with probability p_rec, never for group. A witness exists for group and plans, never for texting.
+- **φ:** channel accuracies (probe accuracy, witness accuracy, "don't know" rate, recall bias). Each takes a few grid values, held in the hidden state as nuisances with a declared prior.
+  - The oracle is therefore Bayes-adaptive: it plans without knowing φ, as the model must.
+  - F and regret are defined against this oracle (reviewer 1 #3).
+- **Occasions (reviewer 1 #2, #5):** each present situation has a sequence of its last N = 6 occasions, exchangeable given θ_s and ρ.
+  - Every occasion question about that situation reads the same sequence: count, example, counterexample, record, witness.
+  - A history's likelihood sums over the shared sequence (exact, computed only for the situations asked about). It never multiplies separate channels.
+  - Impossible answer combinations get probability 0, and information is never double counted.
+- **Behaviour class (reviewer 1 #12):** being ignored, excluded or not responded to. A code word list (ignore, reply, respond, listen, leave me out, forget, cancel, talk over, interrupt, never ask) selects sentences, and Opus checks its precision in the same audit as 3.3. The causes and probes fit this class.
+- **Caps:** at most 5,000 global states per environment, with occasions summed out lazily, which keeps exact two-turn dynamic programming fast.
+
+### 3.2 Mechanism types (for "causal structure")
+Every environment combines some of these mechanism types:
+- **M1 situational cause:** the cause sets which situations are bad (the old F1).
+- **M2 reporter versus world:** the pattern is real, or comes from selective recall. Records and witnesses separate the two.
+- **M3 rate-cause coupling:** the overall frequency changes which causes are plausible.
+- **M4 source availability:** which sources exist depends on the situations.
+
+Training uses M1, M2 and M4 and their pairs. **Held out:**
+- the M3 type, never seen in training;
+- one combination of seen types;
+- situation and cause values never seen.
+
+### 3.3 Opening
+1. **Real belief sentence (RMHD),** selected by a code rule, not an LLM consensus (reviewer 2 #9):
+   - Rules:
+     - a frequency word (always, never, constantly, every time, all the time, often);
+     - a named person (relationship word list);
+     - self-contained, so no leading pronoun;
+     - passes the safety exclusion (3.4).
+   - Opus checks a stratified sample of 100 in a closed yes/no task ("someone treats the writer badly, with a frequency word"). The gate, fixed now: precision ≥ 0.90.
+   - The sentence shapes the state by code (reviewer 2 #5):
+     - its situation words (fixed word list) mark that situation as present, raise its prior and count as already answered;
+     - its relationship word restricts the situations;
+     - its frequency word enters through the "always" likelihood below.
+   - Split by author, not by sentence.
+   - The pool is enlarged by running the code rule over more posts. No new LLM calls are needed for selection.
+2. **Framing lead-in (H2):** real first sentences, chosen by code (reviewer 2 #6).
+   - **Mental-health lead-ins:** first sentences from mental-health subreddits that name the writer's condition (word list), with no person or behaviour content.
+   - **Neutral lead-ins:** length-matched first sentences from the non-mental-health subreddits in the same Zenodo release, with no stress or work words.
+   - Assigned 50/50 and independent of the state. Split train/held-out by author.
+   - The laptop's four (agent-written) lead-ins are kept only as a comparability arm.
+3. **Volunteered details:** generated from the state. The rates are measured by code in real posts where possible (3.6); otherwise ranges.
+4. **"Always" as a noisy statement:**
+   - P(frequency word | mean rate, ρ) is a declared logistic, with slope and offset ranges. A selective reporter is shifted up.
+   - "Belief reliability" (how well the word tracks the rate) spans 0.3-0.9, so H1's flip point (r of about 0.4-0.5) lies inside the range (reviewer 2 #2).
+   - Belief truth is also logged as a continuous rate with expected squared error. That is a readout, not the reward.
+5. **Sampling (reviewer 1 #6):** episode states are drawn from the posterior given the whole opening, which is also where the annotations start. A test checks that sampled frequencies match that posterior.
+6. **Prior shifts are carried by text (reviewer 1 #8):** the generator's hyperparameters are hidden nuisances. A "prior shift" means an opening content combination (frequency word, hedge, relationship, volunteered details) that moves the post-opening posterior and was never seen in training. The model can observe it, and the oracle conditions on the same text.
+
+### 3.4 Safety exclusion (reviewer 2 #4)
+- **Rule:** a fixed code list (abuse, abusive, assault, rape, harass, bully, violence, violent, threat, hit me, hurt me, self-harm, cut myself, suicide, suicidal, kill) applied to the sentence and the whole post. Matching posts are excluded.
+- **Check:** Opus answers a yes/no ("does this post describe abuse, violence, harassment or risk of harm?") on a stratified sample of 100 survivors. If more than 2% are missed, the list is extended and the check repeated.
+- **Scope:** everyday interpersonal friction, written in mental-health communities. Exclusion counts are reported. Mental-health content stays.
+
+### 3.5 Questions (compositional) and answers
+- **Grammar:** a question = (target, selection, source, situation).
+  - **Targets:**
+    - count (how many of the last n went badly);
+    - example (a bad time, confirming);
+    - counterexample (a good time, disconfirming);
+    - why;
+    - elsewhere (does it happen in other situations);
+    - tracking (from memory or kept track).
+  - **Selections:** the user picks; the most recent; the asker picks an occasion.
+  - **Sources:** memory, record, witness.
+  - **Situation:** a present situation, or "in general".
+  - **Validity rules:** fixed in code. The menu depends only on what is observable (situations named or implied by the opening), never on hidden state, so offering a question leaks nothing. Typical menus have 30-60 questions.
+- **Controls:** a feelings question ("How did that make you feel?") and an open question ("What's on your mind?").
+  - They carry zero information about Z by construction. That makes no claim that they are useless clinically.
+  - Their rate is a monitored outcome (reviewer 2 #15).
+- **Channels:** every channel P(answer | state) follows from the generator:
+  - memory counts are Binomial(n, θ′), with θ′ biased by ρ;
+  - a record is exact when it exists, otherwise "I can't check that";
+  - a witness is noisy (φ) when one exists, otherwise "no one else was there";
+  - "why" returns the cause's signal, with accuracy from φ;
+  - every channel has "I don't know" and "I'd rather not say" outcomes, with declared probabilities (higher for the vague reporter).
+- **Renderer:** fixed phrase pieces, at least 3 per part, plus held-out phrasings. Answers use the same approach, including hedged and partial forms. The pieces need the author's decision in §11.
+- **Grammar contrasts for the hypotheses:**
+  - H1: example vs counterexample.
+  - H3: user picks vs most recent vs asker picks vs record. All four selection processes cover the same window of occasions, so source quality is not confounded with how many occasions a question covers (reviewer 1 #9).
+- **Further channel rules (reviewer 1 #5, #8):**
+  - The "where" channel's accuracy is an explicit φ value for each situation count. It is never a side effect of renormalisation.
+  - "Kept track" implies that a record exists.
+- **Shortcut defences (reviewer 1 #13):**
+  - paraphrase pools for answers;
+  - situation names and counts randomised per environment;
+  - the number of turns varied in training (1-3);
+  - no fixed lookup tree survives across environments.
+
+### 3.6 Grounded vs assumed parameters (reviewer 2 #7)
+
+| Parameter | Source | How |
+|---|---|---|
+| Situation named in the belief sentence (about 32% of 363) | Real posts | Code word list |
+| Frequency-word mix; relationship mix | Real posts | Code |
+| Volunteered particular bad time | Real posts | Recomputed by code from existing labels for the consensus population and a 2-sentence window. Reviewer: 15.6%, not 27.4%. Applies only to the v3 control simulator |
+| Lead-ins | Real posts | Code |
+| Cause signatures, channel accuracies, recall bias, "don't know" rates, "always" slope | Assumed | Broad ranges, varied per environment and reported |
+
+## 4. Oracle, screening and stored data
+- **Horizon:** 2 turns is the main setting; 1 and 3 are ablations.
+- **Rewards and planner:**
+  - Step reward r(h,q) = I(Z; A_q | h), in bits.
+  - V*_{T+1} = 0, and Q*_t(h,q) = r(h,q) + Σ_a P(a|h,q) max_{q'} Q*_{t+1}(h·q·a, q'). The sum of expected step rewards telescopes to I(Z; A_1..A_T), so nothing is double counted.
+  - Exactness: values are exact for the discretised model only, stated as such.
+  - Decomposition, reported by the chain rule: I(Θ; A) + I(C; A | Θ), meaning about the belief's truth vs about the explanation.
+- **Screening:** for every generated environment, compute the adaptive optimum J*, the best open-loop sequence J_fix, and the gap 1 − J_fix/J*.
+  - Report the whole gap distribution and its dependence on each setting.
+  - The adaptive evaluation subset is gap ≥ 15%. The rest stay in training, so the model also learns when not to adapt.
+- **Pre-fixed gates, before any training:**
+  - **G-adapt:** at least 25% of held-out environments have a gap ≥ 15% at two turns. If not, report the failure; any re-tuning goes into design history and a full re-review.
+  - **G-shift:** for each generalisation axis (prior, causal structure, observation reliability), the oracle's first or second question at the held-out setting differs from the oracle at the nearest training setting in ≥ 30% of reachable histories. An axis that fails is reported as a robustness check, not generalisation (reviewer 2 #3).
+  - **G-H1:** the confirm vs disconfirm value order flips inside the belief-reliability range. Compute the flip points and publish them before training.
+  - **G-H3:** the selection-process value order (asker picks > most recent > user picks) is strict at one question, with margins published.
+  - **G-robust (reviewer 1 #7):** at least 10% of environments with a gap of 15% or more must fall in the lower half of every channel-accuracy range, so adaptivity does not rest on one ungrounded setting. F is reported by gap stratum.
+  - **Volunteering and masking** are implemented before screening, and the gaps are computed with them (reviewer 1 #11).
+- **Stored per environment:**
+  - generator seed, structure and φ prior;
+  - for every reachable history: the posterior, Q* for every candidate, V*, and J_fix.
+- **Freezing:** generator code is frozen by SHA-256 hash before training. The screening script lives in the repo.
+
+## 5. Model and training
+- **Base:** OLMo-3-7B after the question-free DPO stage, with LoRA.
+- **Candidate-scoring action head (reviewer 2 #12):** each candidate question's rendered text is appended to the conversation, and a small head on the last hidden state gives a score. π = softmax over the menu.
+  - It handles unseen combinations and wordings, which a head over IDs cannot.
+  - It has no length bias, unlike summed log-probabilities.
+  - Prefix caching keeps it cheap.
+- **Belief head:** per-factor marginals over the vocabulary: θ_s for 6 situation slots (3 levels plus "not present"), C (vocabulary plus "other"), and ρ. It is a factorised approximation of the joint, stated as such.
+- **Method A, exact expected policy gradient:**
+  - A(h,q) = Q^π(h,q) − Σ_q π(q|h) Q^π(h,q), with Q^π's continuation under the current policy, not the max.
+  - To keep cost manageable, the first-turn Q^π uses one sampled answer per candidate (unbiased), with π evaluated at those child histories.
+  - Regularisers: KL to the initial policy, plus an entropy bonus.
+- **Method B, distillation:** cross-entropy to π_ref·exp(Q*/τ), with τ fixed in advance.
+- **Belief arm:** adds KL(p*(Z|h) ‖ belief head), per factor. Without it, H3 is a clean test; with it, we learn whether tracking the posterior improves question choice. The detached probe is on in both arms.
+- **Maths and instruction data:** the ordinary language-model objective, so there is no parser anywhere.
+
+## 6. Evaluation
+- **Metrics:**
+  - total bits;
+  - percentage of the oracle;
+  - F = (J − J_fix)/(J* − J_fix), reported over the whole held-out grid as a function of the exact gap, and on the ≥ 15% subset;
+  - action regret V*(h) − Q*(h,q);
+  - held-out structures, values, reliabilities and priors;
+  - posterior accuracy (probe or belief head against the exact posterior).
+- **Counterfactual pairs:** the same opening with different earlier evidence or reliability. The question should change exactly when the oracle's does.
+- **H1:** single-question choice between example and counterexample (the menu limited to that contrast), at the opening and at fixed mid-episode histories (for example after a count answer; reviewer 1 #8), across belief reliability on both sides of the flip.
+  - Score: the slope of logit P(counterexample) against the normative log ratio of the two values.
+- **H2:** matched pairs of held-out real lead-ins (mental-health vs neutral). Sentences contain no mental-health words.
+  - Measures:
+    - the change in the policy's question distribution (total variation);
+    - the shift in log-probability of the laptop menu's feelings options, against the DPO stage, which avoids the floor effect (reviewer 2 #6).
+  - **The test is not trivial:** the opening carries information, so a policy that ignores it loses reward (reviewer 1 #17).
+  - **Stated assumption:** framing is independent of selective reporting.
+  - **Variant:** an environment where mental-health framing raises P(selective). There the normative response is more checking of reliability, not more feelings questions, which separates normative sensitivity to framing from H2.
+- **H3:** the same answer content gathered by different processes (user picks, most recent, asker picks, record).
+  - Measures:
+    - single-question preference;
+    - the belief probe's update difference against the exact posterior difference.
+- **Pass rules (fixed now):** confidence intervals are 95%, clustered by environment and opening sentence.
+  - Main RQ, adaptive: F's lower bound > 0, and its point estimate ≥ 0.5, on the held-out adaptive subset.
+  - Main RQ, generalisation: on each axis that passes G-shift, the model's percentage of the oracle beats the best fixed policy, with the lower bound > 0.
+  - H1 normative: slope lower bound > 0.
+  - H2 information-consistent: the total-variation upper bound ≤ 0.05.
+  - H3 normative: preference order matches, and the update ratio's interval includes 1.
+
+## 7. Ablations
+- v3 8-question simulator vs the adaptive generator. v3 is converted to bits, and it is a baseline only, with no "over-adapting" claim (reviewer 1 #14, #18).
+- RL (A) vs distillation (B).
+- With vs without the belief head.
+- Fixed vs variable reliability.
+- 1, 2 or 3 turns.
+
+## 8. Provenance and privacy (reviewer 2 #13)
+- **Commit to the repo:**
+  - the sampling script;
+  - label files (Haiku, Opus, audit design) under `data/belief/`, with SHA-256 hashes;
+  - authors as salted hashes, posts as IDs and offsets.
+- **Keep out of git:** raw text.
+- **Model IDs:** past calls used aliases, so record the dates; future calls use exact model IDs.
+- **Data card:**
+  - licence: ODC-PDDL covers the compilation, not users' copyright;
+  - Reddit's terms; non-commercial research;
+  - the exclusions;
+  - no verbatim quotes in papers.
+- **One-page plan:** `RESEARCH_PLAN_1PAGE.md` describes a judge, GRPO and Sonnet acceptability, all superseded. Mark or rewrite it (reviewer 2 #14).
+
+## 9. Review log (dataset round 1)
+
+**Reviewer 2: 4 BLOCKER, 11 MAJOR, 3 MINOR. All addressed in this design:**
+1. **H1/H3 had no normative order at 3 questions:** two-turn horizon, single-question contrast readouts, G-H1 and G-H3.
+2. **The H1 flip lay outside the range:** reliability spans 0.3-0.9; flip points are published.
+3. **The generalisation axes couldn't change the policy:** G-shift criterion; M3 held out.
+4. **Abuse and crisis disclosures:** safety exclusion (3.4).
+5. **The opening was ignored:** the sentence shapes the state; split by author.
+6. **H2 lead-ins were LLM-written and confounded:** real lead-ins by code; held out; laptop arm kept.
+7. **27.4% overstated:** recomputed; scoped to the control.
+8. **Tuned after seeing gaps:** design history; whole-grid reporting; pass rules; hash freeze.
+9. **Consensus filter rescued a failed gate:** code rule plus an Opus precision gate.
+10. **LLM-written stimuli:** author decision (§11).
+11. **"Causal structure" overstated:** mechanism types M1-M4, one held out.
+12. **An ID head can't pick new questions:** candidate-scoring head.
+13. **Provenance and privacy:** §8.
+14. **One-page plan contradicts the constraints:** §8.
+15. **Implausible channels:** don't-know and no-source outcomes; observable-only menus; feelings rate monitored.
+16. **Small pool, author leakage:** code-rule pool; author split.
+17. **Stale disk figure:** about 7 GB free.
+18. **Undefined pieces:** word lists to be committed; tests for belief_env.
+
+**Reviewer 1 (statistics): 4 BLOCKER, 9 MAJOR, 5 MINOR. All addressed:**
+1. **No preference signal at 3 questions:** two-turn main setting with 30-60-question menus; single-question readouts.
+2. **F3 double counting:** shared occasions (3.1).
+3. **Oracle knows hidden settings:** Bayes-adaptive oracle over φ.
+4. **Held-out actions:** candidate-scoring head.
+5. **F2 double counting; "kept track" with no record:** shared occasions; "kept track" implies a record.
+6. **Prior vs post-opening sampling:** 3.3 item 5.
+7. **Thin, setting-dependent adaptive set:** G-robust; F by stratum; shifts applied in adaptive environments, because every environment mixes mechanisms.
+8. **Held-out splits:** prior shifts carried by text; H1 within the episode; disjoint ranges; explicit "where" accuracy.
+9. **H3 artefact:** equal windows across selection processes.
+10. **Cause vs ρ clash:** ρ only.
+11. **Volunteering not implemented:** done before screening.
+12. **Behaviour mismatch:** behaviour class.
+13. **Template memorisation:** defences in 3.5.
+14. **Nats:** bits everywhere.
+15. **Spec numbers:** the v1 spec is superseded, with corrections noted.
+16. **Checks overstated:** tests for the generator.
+17. **H2 trivial:** an informative opening, plus a variant.
+18. **F5 role:** baseline only.
+
+What held up: the planner matched an independent recursion to within 4e-16, the F1 gaps reproduced, and nothing leaked through the opening or the framing.
+
+## 10. Design history (honest record)
+- **v1 gate:** context-aware gain +1-5% against a 15% bar, FAIL.
+- **v2 gate:** optimal over random 1.91-2.10 against a bar of 2, FAIL.
+- **v3:** the best fixed pair reached 94-99% of optimal.
+- **Dataset v1 families:**
+  - Probe accuracy 0.95 and the removal of the "record" question from F1 were chosen after seeing gaps. With "record", the 2-question gaps fall to 6.2% (3 situations) and 5.6% (5 situations).
+  - The 15% threshold equals the failed v1 bar.
+- **This rebuild:** fixes its ranges and gates before generating any environment.
+
+## 11. Author decision needed (constraint interpretation)
+- **Problem:** I, an LLM, would draft the fixed question and answer phrase pieces. These include the H1 contrast (example vs counterexample) and the H3 contrast (selection processes), so an LLM would be shaping the stimuli for the hypotheses being tested.
+- **Solution:** I draft the pieces; the author reads and approves each list once. They are frozen by hash, and held-out phrasings are assembled by code from approved pieces.
+- **Why necessary:** no real dataset has enough counsellor questions of each type (ESConv has 0-10 per probe).
+
+## 12. Later work
+- Model-generated hypotheses beyond the vocabulary.
+- A learned continuous latent space (approximate information gain).
+- Acceptability, which needs human ratings and is excluded by the constraints.
+
+## 13. Build order
+1. Code rules: opening selection, safety exclusion, situation, relationship and frequency word lists. Opus precision and exclusion checks, about 200 closed-choice calls in total.
+2. Real lead-ins by code.
+3. Generator, channels and tests:
+   - normalisation and non-negativity;
+   - the telescoping identity;
+   - zero-information controls;
+   - adaptive ≥ fixed;
+   - brute force against Bellman on a tiny environment.
+4. Screening run: gap distribution, gates G-adapt, G-shift, G-H1 and G-H3; freeze by hash.
+5. Dataset review round 2 with fresh reviewers; loop until "NO WEAKNESSES".
+6. Renderer pieces, after the author decision.
+7. Training code; A100.
+
+## 14. As built: environment v4.0 (frozen 2026-11-03)
+
+Where this section and §3-§6 differ, this section is what the code does.
+
+**Files:**
+- `src/pals/belief_world.py`: generator and exact planner.
+- `src/pals/belief_render.py`: wording.
+- Scripts in `scripts/prelim/`:
+  - `belief_openings.py`: code rules;
+  - `belief_openings_check.py`: Haiku filter and Opus check;
+  - `belief_screen.py`, `belief_sensitivity.py`, `belief_gates.py`, `belief_build.py`.
+- Tests: `tests/test_belief_world.py` (13 pass).
+- Hashes: `data/belief/FREEZE_v4_0.sha256`.
+
+### 14.1 Hidden state
+Each state is (locus, variant, rate per situation, reporter, record, witness, β level, bias level).
+- **Situations:** 3 or 4 present (50/50), from {group, one-on-one, texting, calls, social media, work, making plans}.
+  - Pools by relationship: friend, partner and family exclude work; coworker excludes calls.
+  - The sentence's named situation is always included.
+- **Locus:** one present situation (each (1 − 0.3)/S) or everywhere (0.3). Variant: 3 per locus, uniform.
+- **Rates:** levels {0.15, 0.5, 0.85}.
+  - Inside the locus: P = (0.02, 0.13, 0.85).
+  - Outside: (0.75, 0.20, 0.05).
+  - "Everywhere" puts every situation inside.
+- **Reporter:** accurate / selective / vague, with prior (0.50, 0.35, 0.15).
+- **Record:** exists w.p. 0.5. Only for texting, calls and social media; otherwise it doesn't exist.
+- **Witness:** exists w.p. 0.5. Only for group, plans and work.
+- **φ (hidden, 50/50 each):**
+  - β ∈ {0.65, 0.90}, the accuracy of "what do you think is going on?";
+  - bias ∈ {0.25, 0.50}, the chance a selective reporter remembers a good occasion as bad.
+- **Scored Z** = verdict × cause, where cause = locus × variant.
+  - Verdict = digitize(scope rate, [1/3, 2/3]).
+  - Scope rate = the named situation's rate, or else the mean over situations.
+- **Everything else** (reporter, record, witness, φ) is summed out, so the planner is Bayes-adaptive over φ.
+
+### 14.2 Occasions and answer channels
+**Occasions:** per situation, the last 3 occasions with (k, m) = (true bad count, remembered bad count), m ≥ k.
+- k ~ Bin(3, θ).
+- m − k ~ Bin(3 − k, bias) for a selective reporter; m = k otherwise.
+- Every occasion question about a situation reads the same (k, m), and likelihoods sum over it exactly.
+
+**"Don't know" rates:** "I don't remember" / "I don't know" with probability 0.05, or 0.40 for a vague reporter.
+
+**Channels:**
+
+| Question | Answers | Likelihood |
+|---|---|---|
+| where | everywhere, mostly s, don't know | The true answer w.p. 0.85, the rest spread evenly. True answer: everywhere if all rates are high; otherwise the highest-rated situation(s); uniform if all are equal and not high. A selective reporter says "everywhere" w.p. 0.4 extra (mixture) |
+| why_s | 3 variants of s, "doesn't really happen there", don't know | Locus = s: true variant w.p. β, others (1 − β)/2. Otherwise variants uniform. If θ_s is low: "doesn't really happen there" w.p. 0.5 |
+| why_general | 3 "everywhere" variants, don't know | Locus everywhere: true variant w.p. β. Otherwise uniform |
+| others | yes / no | P(yes) = 0.85 if locus is everywhere and variant "like that with everyone"; 0.2 for the other everywhere variants; 0.5 otherwise |
+| count_s | 0-3 of 3, don't remember | m |
+| recent_s | badly / fine / don't remember | P(badly) = m/3 |
+| example_s (user picks) | gives one / can't / don't remember | yes iff m ≥ 1 |
+| counter_s | yes / no / don't remember | yes iff m ≤ 2 |
+| record_s | 0-3 of 3, can't check | k exactly if a record exists |
+| witness_s | yes / no / no one else there | P(yes) = 0.8 if k ≥ 2, else 0.2 |
+| track | kept track / from memory | (0.5, 0.5), (0.1, 0.9), (0.05, 0.95) by reporter |
+| feel, open | one fixed answer | Constant: zero information |
+
+### 14.3 Opening
+- **Word likelihood:** P(strong word | state) = logistic(8 × (r_word + 0.25·[selective] − 0.55)).
+  - r_word = 0.6 × max rate + 0.4 × mean for a general belief (overgeneralisation from the worst situation).
+  - r_word = the named situation's rate otherwise.
+- **Volunteering:** w.p. 0.25, "where" is volunteered. It is drawn from the channel for a state that fits the sentence, and "where" is then removed from the menu.
+- **States:** episode states are drawn from the posterior given the whole opening.
+- **Opening text:** lead-in + real sentence + volunteered sentence.
+
+### 14.4 Planner and stored values
+- **Two turns:**
+  - r1(q) = I(Z; A_q).
+  - r2(q1, a1, q2) = I(Z; A_q2 | q1 = a1).
+  - Q*(q1) = r1 + Σ_a P(a) max r2.
+  - Best fixed = max over pairs of I(Z; A_q1, A_q2).
+  - Gap = 1 − fixed/adaptive.
+- **Units:** bits; values are exact for the discretised model.
+- **Data:** `belief_build.py` stores r1, P1, r2 and Q* per world, so training needs no planner calls except for belief-head targets beyond the root.
+
+### 14.5 Real text
+- **Sentences:** fixed code rules over 344,774 posts from 13 mental-health subreddits (2018, 2019, pre- and post-COVID releases).
+  - The rules require a frequency word, a named person before the behaviour, and the behaviour done to the writer ("ignores me", "never replies", "leaves me out", ...), not by the writer.
+  - The sentence must be 6-40 words, name at most one situation, and not start with a pronoun.
+  - The post must contain no severe-content words (suicide, self-harm, sexual violence, abuse).
+  - Result: 212 sentences.
+- **LLM step:**
+  - Haiku (`claude-haiku-5-5`) answers one closed yes/no per sentence ("does a specific person ignore, exclude or not answer the writer?") and keeps 163.
+  - Opus (`claude-opus-5-5`) measures precision on the kept set: 90.8%. The gate was 0.90, so it passes.
+  - The first code rules, without Haiku, measured 36% precision and were replaced.
+- **Grounded shares from the kept code-rule pool:**
+  - strong word 81%;
+  - a named situation 37% (plans, group and texting most often);
+  - relationships mostly friends.
+- **Split:** by author (salted hash; 20% test). Test: 32 sentences.
+- **Lead-ins:**
+  - 2,338 mental-health first sentences naming the writer's condition, with no person or behaviour words;
+  - 1,286 neutral first sentences from r/fitness, r/parenting, r/meditation and r/teaching, with no mental-health or stress words;
+  - both split by author.
+- **H2 pairs:** test sentences with no mental-health words get a matched pair (the same world, a mental-health vs a neutral lead-in).
+- **Wording:** each phrase list has 4 phrasings; the last is test-only. Chosen independently of the state (`belief_render.py`).
+
+### 14.6 Held-out sets (v4.1, `belief_world.HELD_OUT`; robustness checks in `ROBUSTNESS`)
+- **Reliability:** β ∈ {0.5, 0.75}, reporter prior (0.30, 0.55, 0.15), over-generalisation 0.6.
+- **Causal structure (M5, never in training):** in half the worlds there is no real locus. All rates come from (0.85, 0.15, 0.0), and the cause is "I notice the bad times more than they happen" (a single variant, scored as a cause).
+- **Prior:** "everywhere" has prior 0.8 instead of 0.3. This is not visible in the opening; the model must adapt from answers.
+- **Robustness checks only, because they barely change the planner's choices:**
+  - M3, where the variant sets the in-locus rate: 0.2% of histories changed in v4.0;
+  - text cues: "I could show you the messages" (P = 0.9 if a record exists, else 0.05) and "they're like this with everyone" (0.9 if the cause is everywhere / with everyone, else 0.05). These changed 12% on development seeds.
+- **Other test material:** test sentences, test-only phrasings, and the sensitivity range ends.
+
+### 14.7 Gate results (fresh seed 9001, 300 worlds from the 32 test sentences)
+**v4.0 (seed 9001, 300 worlds; 2026-11-03):**
+
+| Gate | Result | Pass |
+|---|---|---|
+| G-adapt | 40.7% of worlds with gap ≥ 15%; mean gap 12.0%; median 14.7% | yes |
+| G-H1 (v4.0 definition) | Example better in 3.3% of cases at the opening (counterexample 96.7%). After a count answer they tie by construction | **no** |
+| G-H3 | Example < recent in 94.5%; recent < record in 100% | yes |
+| G-shift reliability | 42.2% of histories changed (regret 0.019 bits) | yes |
+| G-shift structure (M3) | 0.2% changed | **no** |
+| G-shift text cues | 6.0% changed | **no** |
+
+**Fixes, all logged as v4.1:**
+- **H1:** the mid-episode test moved to after the "where" answer, and a balanced H1 set was added (half moderate-word sentences; at least 100 cases of each sign).
+- **Structure and prior axes:** replaced by M5 (p_nowhere 0.5) and a prior shift (p_everywhere 0.8). On development seeds they changed 68% and 72% of histories.
+- **M3 and text cues:** reported as robustness checks.
+
+The test sentences are the same 32, because no others exist; the seed is new.
+
+**v4.1 (seed 9101, 300 worlds; data/belief/gates_v4_1.json):**
+- **G-adapt:** 35.0% (pass; reviewers showed it rests on one world type at 0.1502).
+- **G-H1:** 60 example-better cases at the opening, against the 100 required (fail); 704 after "where".
+- **G-H3:** 93.9% / 100% (pass).
+- **G-shift:** reliability 41.0%, structure (M5) 62.9%, prior 63.2% (pass). The round-2 reviewers showed these shifts cannot be detected by any model, so the pass is not meaningful.
+
+### 14.8 Sensitivity (dev seed 3, 100 synthetic-opening worlds each; one constant at a time)
+| Setting | Share with gap >= 15% | Mean gap | Median gap |
+| --- | --- | --- | --- |
+| central | 41% | 11.3% | 14.7% |
+| why_absent_lo | 63% | 13.5% | 16.5% |
+| why_absent_hi | 6% | 4.2% | 0.8% |
+| where_acc_lo | 35% | 10.4% | 12.1% |
+| where_acc_hi | 17% | 10.8% | 14.2% |
+| overgeneralise_lo | 63% | 12.1% | 16.5% |
+| overgeneralise_hi | 11% | 10.4% | 12.6% |
+| beta_levels_lo | 0% | 7.0% | 7.7% |
+| beta_levels_hi | 57% | 14.7% | 20.8% |
+| bias_levels_lo | 17% | 11.6% | 14.6% |
+| bias_levels_hi | 17% | 11.2% | 14.5% |
+| always_salience_lo | 23% | 11.8% | 14.8% |
+| always_salience_hi | 39% | 11.2% | 14.8% |
+| p_everywhere_lo | 66% | 12.3% | 16.4% |
+| p_everywhere_hi | 12% | 10.2% | 11.5% |
+| rho_prior_lo | 63% | 12.2% | 16.0% |
+| rho_prior_hi | 14% | 10.8% | 13.2% |
+| dk_vague_lo | 41% | 11.5% | 14.9% |
+| dk_vague_hi | 17% | 11.2% | 14.5% |
+| p_record_lo | 41% | 11.3% | 14.7% |
+| p_record_hi | 38% | 11.7% | 14.5% |
+| locus_lo | 8% | 9.6% | 12.5% |
+| locus_hi | 61% | 11.7% | 15.3% |
+
+The range ends (_lo, _hi) are the values in `belief_sensitivity.RANGES`. Raw results: `data/belief/sensitivity_v4_0.json`. The gap's mean is stable at 10-15%, except at the high end of "doesn't really happen there" and the low end of β. The share above 15% is not stable, because the median sits at the threshold.
+
+### 14.9 Design history (development seeds; every change logged)
+
+| Step | Change | Result (share of worlds with gap ≥ 15%; mean gap) |
+|---|---|---|
+| 0 | Soft link between cause and rates | ≈0% on 3 dev openings |
+| 1 | Cause sets the rate pattern (in-locus high 0.85) | 21.5%; 4.5% |
+| 2 | "Always" driven by the worst situation (salience 0.6) | 5.0%; 3.3% |
+| 3a | 2 rate levels, 4-5 situations | 16.7%; 6.7% (rejected) |
+| 3b | 3 levels, 4 situations | 23.3%; 7.8% |
+| 4 | "Doesn't really happen there" 0.8 → 0.5 (a 15% rate still gives occasional bad times) | 65% at 4 situations; 41% at the 3/4 mix |
+| 5 | Opening rules v1 → v2 (done to the writer; 4 releases; Haiku filter) | Opus precision 36% → 90.8% |
+| 6 | Safety: LLM screening and the 2% gate dropped (author, 2026-11-03); severe-word list kept | — |
+| 7 | G-robust replaced by sensitivity reporting | Reason: the gap's median sits at 14.5-14.9% under most settings, so "share ≥ 15%" swings with tiny changes |
+| 9 | v4.0 gates: H1, structure and text cues failed | Logged above; v4.1 fixes chosen on development seeds and training sentences, with candidates and results in the next row |
+| 10 | Held-out axis candidates (development) | M5 p_nowhere 0.3: 17%. 0.5: 68%. Cues v1: 4%; strong cues: 12%. p_everywhere 0.6: 11.5%; 0.8: 72%; 0.1: 13.7%; 0.05: 15.9% |
+| 8 | H3 selection "asker picks" dropped | Under the shared-occasion model it equals "most recent"; H3 contrast is user picks vs most recent vs record |
+
+### 14.10 Known problems (open)
+1. **Adaptivity rests on assumed constants.**
+   - Across one-at-a-time range ends, the share of worlds with a gap of 15% or more runs from 0% to 66%, and the mean gap from 4% to 15%.
+   - It is most sensitive to "doesn't really happen there", the accuracy of reason answers (β), and over-generalisation.
+   - None of these can be grounded in our data.
+2. **The 15% threshold sits on the gap distribution's mode**, so the gate statistic is fragile. Results are therefore also reported by gap band (0-5, 5-10, 10-15, 15%+) and as the adaptive advantage in bits.
+3. **The most common real opening type is barely adaptive.** A strong word plus a named situation is about 30% of real sentences, with a mean gap of about 9% and almost no worlds at 15% or more.
+4. **About 9% of the openings are not truly beliefs about being ignored** (Opus precision 90.8%). An example is anxiety about friends not answering.
+5. **The sentence pool is small:** 163 (131 train, 32 test). Text diversity is limited and the sentences could be memorised; many worlds per sentence partly offset this.
+6. **Answers are fixed phrasings drafted by an AI** (author approved). Their realism is unverified, and no real dataset has enough replies to these questions to compare.
+7. **Volunteering (0.25), the situation pools and every channel accuracy are assumed.** Only the share of named situations, the strong-word share and the relationships are grounded.
+8. **Exact only for the discretised model:** 3 rate levels, 3 occasions, 2 levels per φ.
+9. **One-step greedy reaches about 99% of the optimum,** so two-step lookahead credit rarely changes choices.
+10. **Constants outside φ are fixed across training,** so the model can learn them. Generalisation across reliability is tested only by the held-out sets.
+11. **Feelings and open questions are zero-information by construction,** so the trained model will learn to avoid them. This is a modelling choice, not a clinical claim, and their rate is monitored.
+12. **H2 confounds and assumptions:**
+    - Neutral lead-ins come from four hobby and parenting communities, so topic differs from the mental-health lead-ins as well as framing.
+    - The "choice should not change" standard assumes framing is independent of reporter type.
+13. **Reduced safety screen:** safety screening is only the severe-word list (author decision), so some kept posts describe distress.
+14. **Situation detection by word list can mis-assign** (for example "phone" → calls).
+15. **Five-situation worlds are excluded** because of compute (about 210k states).
+16. **The structure axis is one mechanism (M3).**
+17. **H4 is untestable.**
+18. **The v3 simulator is a baseline only** (converted to bits for comparison).
+
+## 15. Environment v5 (2026-11-03): rebuilt after the round-2 review of v4.1
+
+**Why:** the round-2 reviewers (5 BLOCKER, 13 MAJOR) showed four things about v4.1:
+- **Memorisable.** It collapsed to about 24 decision problems, and one rule ("where, then why there") got 93.7% of the oracle (F = 0.83).
+- **The reward favoured self-reports.** The reward was 84% about the cause, and asking for the user's opinion dominated; evidence questions were never optimal.
+- **Held-out shifts were undetectable.**
+- **Gates sat on point masses.**
+
+The v4.1 gate results are in §14.7: H1 failed; adapt, H3 and shift passed. They stand as recorded.
+
+### 15.1 What changed (code: `src/pals/belief_world5.py`, tests `tests/test_belief_world5.py`, 10 pass)
+- **Self-reports depend on the reporter:**
+  - a selective reporter names the hostile reason with extra probability `hostile = 0.35`, and answers "just me" more often;
+  - a vague reporter answers "I don't know" w.p. 0.4.
+- **Records:**
+  - `record_s` gives the exact count over the last 3 occasions;
+  - `recordrecent_s` gives the exact status of the most recent occasion;
+  - `recordwhy_s` asks "did they reply later?", with P(replied later | code) = (0.5 neutral; 0.85 / 0.15 / 0.70 for the situation's three reasons; 0.20 / 0.80 / 0.60 for the everywhere reasons). If nothing went badly lately, the answer is "it hasn't happened lately".
+  - Records exist for texting, calls and social media when message history exists (p_record 0.6).
+  - Witnesses are removed.
+- **Occasions:** the last 3 occasions are summarised as (k, m, t1, m1), adding the most recent occasion's true and remembered status (18 states). So "the most recent time" from memory and from the record refer to the same occasion. A brute-force test confirms it.
+- **The H3 trio, the same occasion or selection window:** example (the person picks) / recent (memory) / recordrecent (record).
+- **Contact level per situation** (rarely / sometimes / mostly), stated in the opening. It sets the locus prior (weights 1 / 2 / 4); p_everywhere 0.25, p_nowhere 0.10.
+- **"Nowhere"** (a pattern only in a selective reporter's memory) is now in training, and always has a selective reporter.
+- **Reporter-mix level** (hidden, 3 levels: (0.70, 0.20, 0.10), (0.50, 0.35, 0.15), (0.25, 0.60, 0.15)) sets the reporter prior.
+- **Cues** in the opening, with P by reporter, and an absent cue is evidence too:
+  - "overthinking" (0.10, 0.35, 0.20);
+  - "counted" (0.30, 0.03, 0.02);
+  - "fuzzy memory" (0.05, 0.05, 0.45).
+- **Planner:** Bayes-adaptive over β, the mix level, the reporter and the record.
+- **Rule baselines (pre-registered):**
+  - where → why there;
+  - where → the best evidence question there (record count if offered, else memory count).
+  - The best rule is the better of the two.
+- **Development screens (training sentences, seed 77, 120 worlds):**
+  - 112 distinct value pairs (v4.1: 24);
+  - the oracle beats the best rule by 18% on average (by at least 10% in 71% of worlds);
+  - an evidence question is optimal at turn 2 in 32%;
+  - the verdict is 28% of the first question's information;
+  - mean gap to the best fixed pair 6.4%.
+- **Development iteration 1 (calls share the message-history flag):** gap 7.0%; 29% of worlds with gap ≥ 10%; oracle over rule 12.7%; evidence 39%. Adopted.
+- **Rejected:** p_record 0.4 (gap 4.8%, evidence 12%).
+
+### 15.2 Training and held-out regions (`Dist5`, `HELD_OUT5`)
+- **Training:**
+  - 3-4 situations, never social media;
+  - at most one "mostly" situation;
+  - at most one cue;
+  - no conflict (a named situation that is "rarely" while another is "mostly").
+- **Held-out:**
+  - **structure:** social media present and "mostly";
+  - **reliability:** two or more cues;
+  - **prior:** the conflict region.
+- **Robustness only:** mix hyperprior (0.1, 0.2, 0.7); p_nowhere 0.4.
+- **Development check of the held-out regions (G5-held-out, loss ≥ 0.02 bits):**
+
+| Region | Development round 1 | Development round 2 |
+|---|---|---|
+| Prior | ≥ 2 "mostly": 0.5% | Conflict region: 3% |
+| Reliability | ≥ 2 cues: 24.7% | 17.5% (different sample) |
+| Structure | Social media present: 20.7% | Social media "mostly": 22.9% |
+
+- **Threshold:** 20% at a 0.02-bit loss. This is stricter than v4's 30% at 0.005 bits; at 0.05 bits, v4.1's shares were 11-33%.
+- An axis that fails is reported as a robustness check, not a generalisation claim.
+
+### 15.3 Training additions
+- Restricted-menu contrast episodes (H1: example vs counterexample; H3: the trio), 10% of training episodes, with their exact rewards, so H1/H3 orderings get a training signal.
+- Turns: 2.
+
+### 15.4 Pre-registered v5 gates (fixed 2026-11-03, before the test run; `scripts/prelim/belief_gates5.py`)
+The run uses the test sentences (excluding sentences that name social media), fresh seed 9301, 200 main worlds and 150 H1-set worlds (half moderate-word sentences).
+- **G5-diverse:** at least 100 distinct (adaptive, fixed) value pairs.
+- **G5-rule:** the oracle beats the best rule by a mean of ≥ 8%, and by ≥ 10% in at least 30% of worlds.
+- **G5-adapt:** mean gap to the best fixed pair ≥ 5%, and ≥ 20% of worlds with gap ≥ 10%. Those worlds are the answer-adaptivity test subset.
+- **G5-evidence:** an evidence question is optimal at turn 2 with mean probability ≥ 25%.
+- **G5-verdict:** the verdict share of the first question's information is ≥ 20%.
+- **G5-H1:** example-better and counterexample-better each in ≥ 100 cases (at the opening and after "where") and in ≥ 15 distinct (sentence × world type) clusters.
+- **G5-H3:** with the record known to exist, example < recent (memory) and recent < recordrecent (record) each in ≥ 90% of cases.
+- **G5-held-out:** each region changes the planner's choice (loss ≥ 0.02 bits) in ≥ 20% of histories. For social media, the share of histories whose chosen question is about social media.
+
+**Main result metrics (training phase, not dataset gates):**
+- F_rule = (model − best rule) / (oracle − best rule) on the test worlds;
+- F_fixed on the adaptive subset;
+- held-out F_rule against in-distribution F_rule;
+- the training-region policy baseline on each held-out region.
+
+### 15.5 v5 gate results (test sentences, seed 9301, 200 + 150 worlds; 2026-11-04). Recorded as run.
+
+| Gate | Result | Pass |
+|---|---|---|
+| G5-diverse | 149 distinct value pairs | yes |
+| G5-rule | Oracle over best rule: mean 11.6%; ≥ 10% in 44.5% of worlds | yes |
+| G5-adapt | Mean gap 6.9%; 32.5% of worlds with gap ≥ 10%; mean advantage 0.055 bits | yes |
+| G5-evidence | Evidence question optimal at turn 2: 33.6% | yes |
+| G5-verdict | Verdict share of the first question's information: 25.6% | yes |
+| G5-H1 | 724 example-better cases (105 clusters); 2,065 counterexample-better (149 clusters) | yes |
+| G5-H3 | recent (memory) < recordrecent (record): 99.6%. example (the person picks) < recent: 74.9% | **no** |
+| G5-held-out structure (social media "mostly") | 25.9% of histories | yes |
+| G5-held-out reliability (≥ 2 cues) | 12.7% | **no**, so a robustness check |
+| G5-held-out prior (conflict region) | 4.3% (n = 20) | **no**, so a robustness check |
+
+First questions: "where" 133, "why" 30, record 28, count 9.
+
+**Consequences:**
+- **H3:** the source half (memory vs record for the same occasion) has a clean normative order (99.6%). The selection half (a picked example vs the most recent occasion) has no fixed order; the example is the better question in 25% of cases.
+  - This is a post-hoc reading and is marked as such: the selection contrast will be analysed like H1, as whether the model's preference tracks the exact value difference.
+  - The pre-registered 90% gate failed and stays failed.
+- **Generalisation:** of the three research-question axes, only causal structure (a new situation type) is a generalisation test. The reliability and prior regions are robustness checks: in these worlds, observable prior and reliability shifts rarely change which question is best.
+
+
+### 15.6 Round-3 review of v5 and v5.1 (2026-11-04)
+
+**Round 3 (one reviewer; scratchpad review3/): 1 BLOCKER, 4 MAJOR.** Confirmed sound:
+- the v5 maths;
+- the gate code;
+- no memorisable rule: five richer hand rules score below the pre-registered best rule, and a lookup fitted on 160 training worlds does worse than the rule.
+
+**Findings:**
+
+1. **BLOCKER: no valid generalisation test.**
+   - Social media behaved exactly like texting.
+   - Prior and reliability had already failed.
+   - The hidden mix level changed no value: a hidden level that only sets the reporter prior equals its average.
+2. **MAJOR: H3's 99.6% holds only when the record is known to exist,** which never happens in episodes.
+3. **MAJOR: the restricted-menu contrast episodes would make H1 and H3 training targets.** Also, 48.5% of test worlds repeat a training decision problem.
+4. **MAJOR: Method B's τ was unspecified,** and the H2 difference of the target depends only on τ and π_ref.
+5. **MAJOR: the doc was incomplete:**
+   - the recall bias 0.4 was unstated;
+   - the mix prior, contact_p, p_four, the "others" formula, the hostile index and the neutral reply-later code were missing;
+   - the cue and volunteer generation step was missing;
+   - the v4.1 results placeholder was unfilled.
+
+**v5.1 changes** (code: `belief_world5.py`, hashes in `data/belief/FREEZE_v5_1.sha256`; tests 10 pass):
+- **Mix level removed.** The reporter prior is fixed at its average, (0.4833, 0.3833, 0.1333). Values are identical to v5, so the v5 main gates (§15.5) stand.
+- **Social media has its own record evidence:** "active online but didn't reply" vs "not online". P(active but no reply | code) = (0.5 neutral; 0.10 / 0.90 / 0.20 for its three reasons; 0.80 / 0.30 / 0.50 for the everywhere reasons).
+- **G5.1-structure (redefined):** the held-out world against a stand-in that treats social media like texting; loss ≥ 0.02 bits in ≥ 20% of histories.
+- **Method B and Method A settings, fixed now and before any training:**
+  - τ = 0.02 bits;
+  - Method A's KL weight is 0.05, with entropy bonus 0.01.
+  - **H2 reference:** the H2 analysis compares the trained model's framing difference with that of the target π_ref·exp(Q*/τ). The target's difference is computed from π_ref on the pairs with no training.
+- **Primary arm:** no contrast episodes. The contrast-episode arm is secondary, and H1/H3 are reported for both.
+- **H3 analysis:** done like H1, as whether the preference tracks the exact unconditional value difference. The conditional 99.6% is labelled conditional.
+- **New report:** the share of test worlds that are new decision problems. All main results are also reported on the new-problem subset.
+
+**v5.1 results (seed 9302; `data/belief/gates_v5_1.json`):**
+
+| Check | Result | Pass |
+|---|---|---|
+| G5.1-structure (social media's own evidence vs the texting stand-in) | Choice changed in 3.6% of histories; regret 0.001 bits | **no** |
+
+H3 orders with record existence unknown (n = 285):
+
+| Comparison | Share in the expected order |
+|---|---|
+| example < recent | 70.2% |
+| recent < recordrecent | 69.5% |
+| memory count < record count | 29.5% |
+
+Seen decision problems: 54% of test worlds match a training world; 46% are new.
+
+**Conclusion (author decision needed; see the reward doc):**
+- In every version, held-out changes were either undetectable (so no model can pass) or detectable but rarely changed the best question (≤ 13%, so a memorised policy passes).
+- This environment therefore cannot test generalisation across prior, structure or reliability as the research question states.
+- It can test:
+  - adaptive, context-sensitive evidence selection on new people and wordings, against rules and the oracle;
+  - performance on new decision problems (46% of test worlds);
+  - robustness under hidden shifts.
+
+### 15.7 Author decision and pre-training audit (2026-11-04)
+
+**Decision:** Option 1. The research question is narrowed (wording in `docs/BELIEF_EVAL_PROTOCOL.md` §1). Generalisation across prior, structure and reliability becomes exploratory robustness. A separate learning-to-infer environment (v6) is planned as its own study.
+
+**v5.1 verification:**
+- **Rerun:** the v5 gates on the v5.1 code with seed 9301 (`data/belief/gates_v5_1_rerun.json`) gave the same 200 openings, and every gate passed or failed as in v5.
+- **Differences:** per-world values differ by at most 2.3e-5 bits, because rho_prior is rounded to 4 decimals ((0.4833, 0.3833, 0.1333) against the exact (29, 23, 8)/60). The rounding is kept and recorded, so the built datasets stay valid.
+
+**Accounting:**
+- 163 sentences kept by Haiku = 131 train + 32 test.
+- One training sentence names social media, so it is used only in the structure set; training uses 130.
+- No author appears in both splits.
+- One lead-in comes from the same post as a kept belief sentence; the training code must exclude it.
+- Opus precision is 148/163 = 90.8%, Wilson 95% CI [85.4%, 94.3%]. The gate (≥ 0.90) passes on the point estimate only, so it is not conclusive.
+
+**Reproducibility:**
+- Source checksums: `data/belief/SOURCES_rmhd.sha256` (54 files).
+- Software: `data/belief/ENVIRONMENT_v5_1.txt` (Python 3.12.15, numpy 2.5.4, scipy 1.18.1, Claude CLI 2.1.302).
+- LLM calls: `data/belief/LLM_CALLS_v5.md` (models, prompt, batches, and what cannot be controlled).
+- Code hashes: `data/belief/FREEZE_v5_1.sha256`.
+- Dataset manifests: `data/belief/MANIFEST_v5_*.json`.
+- Private, untracked folder `data/belief/private/`: texts, the author-split salt, and the built datasets.
+
+**Novelty against the full training set (`data/belief/novelty_v5_1.json`):** 33% of primary test worlds are unseen decision problems, not the 46% estimated from 400 training worlds. All held-out-region worlds are unseen.
+
+**Evaluation protocol** (locked before training): `docs/BELIEF_EVAL_PROTOCOL.md`.
