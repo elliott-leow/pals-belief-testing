@@ -53,7 +53,7 @@ def main():
     ap.add_argument("--check-every", type=int, default=100); ap.add_argument("--n-val", type=int, default=40)
     ap.add_argument("--lr", type=float, default=2e-4); ap.add_argument("--head-lr", type=float, default=1e-3)
     ap.add_argument("--accum", type=int, default=4); ap.add_argument("--device", default="mps"); ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--qpi", default="sampled"); ap.add_argument("--lambda", dest="lam", type=float, default=1.0)
+    ap.add_argument("--qpi", default="sampled"); ap.add_argument("--adv-scale", type=float, default=1.0); ap.add_argument("--lambda", dest="lam", type=float, default=1.0)
     ap.add_argument("--data", default=str(ROOT / "data/belief/private/build5/v5_train.jsonl"))
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -89,7 +89,7 @@ def main():
     for ep in range(1, a.episodes + 1):
         rec = train[rng.integers(len(train))]
         loss, st = B.episode_loss(pol, rec, "distill" if a.method == "distill" else "epg", rng, cache, posts=posts, lam=a.lam,
-                                  qpi_mode=a.qpi, belief_only=a.method == "belief")
+                                  qpi_mode=a.qpi, belief_only=a.method == "belief", adv_scale=a.adv_scale)
         (loss / a.accum).backward()
         if ep % a.accum == 0:
             torch.nn.utils.clip_grad_norm_([p for g in params for p in g["params"]], 1.0); opt.step(); opt.zero_grad()
@@ -102,7 +102,14 @@ def main():
             print(f"ep {ep} loss {st['loss']:.4f} H0 {st['entropy0']:.3f} q1 {st['q1']} Q*(q1) {st['Qstar_q1']:.3f} {(time.time() - t0) / ep:.1f}s/ep", flush=True)
         if ep % a.check_every == 0:
             run_check(ep)
-    json.dump({"meta": meta, "checks": checks, "secs": time.time() - t0}, open(out / "summary.json", "w"), indent=1)
+    final = {}
+    if a.method != "belief":                                   # H1/H3 contrasts on validation records (the test set is not touched)
+        pol.train(False)
+        final["contrasts_model"] = B.contrast_summary(B.contrast_points(pol, val), n_boot=500)
+        final["contrasts_ref"] = B.contrast_summary(B.contrast_points(pol, val, use_ref=True), n_boot=500)
+        print("CONTRASTS", json.dumps({w: {k: (round(v["slope"], 3), round(v["asymmetry"], 3), round(v["regret_bits"], 4)) for k, v in final[w].items() if "slope" in v}
+                                       for w in ("contrasts_model", "contrasts_ref")}), flush=True)
+    json.dump({"meta": meta, "checks": checks, "final": final, "secs": time.time() - t0}, open(out / "summary.json", "w"), indent=1)
 
 
 if __name__ == "__main__":

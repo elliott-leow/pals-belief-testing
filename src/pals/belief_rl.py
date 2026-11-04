@@ -286,9 +286,10 @@ def set_tau_ref(policy, recs, n=40, seed=0):
 
 
 # ---------------------------------------------------------------- losses
-def epg_loss(logp, Q, logp_ref, kl=0.05, ent=0.01):
-    """Expected (all-action) policy gradient with the advantage held fixed; KL to pi_ref and an entropy bonus."""
-    pi = logp.exp(); A = (Q - (pi.detach() * Q).sum()).detach()
+def epg_loss(logp, Q, logp_ref, kl=0.05, ent=0.01, adv_scale=1.0):
+    """Expected (all-action) policy gradient with the advantage held fixed; KL to pi_ref and an entropy bonus.
+    adv_scale multiplies the advantage (bits); the regularisers are unchanged."""
+    pi = logp.exp(); A = adv_scale * (Q - (pi.detach() * Q).sum()).detach()
     return -(A * pi).sum() + kl * (pi * (logp - logp_ref)).sum() + ent * (pi * logp).sum()
 
 
@@ -337,7 +338,7 @@ class RefCache:
 
 
 def episode_loss(policy, rec, method, rng, ref_cache, posts=None, lam=1.0, kl=0.05, ent=0.01, tau_b=0.02, qpi_mode="sampled",
-                 belief_only=False):
+                 belief_only=False, adv_scale=1.0):
     """One on-policy episode: loss at the root and at the visited second-turn state."""
     stats = {}
     enc0 = policy.encode(rec, ()); s0, b0 = policy.logits(enc0, with_belief=posts is not None)
@@ -345,7 +346,7 @@ def episode_loss(policy, rec, method, rng, ref_cache, posts=None, lam=1.0, kl=0.
     loss = torch.zeros((), device=policy.device)
     if not belief_only:
         if method == "epg":
-            Q0 = q_pi_root(policy, rec, enc0, rng, qpi_mode); loss = loss + epg_loss(lp0, Q0, lr0, kl, ent)
+            Q0 = q_pi_root(policy, rec, enc0, rng, qpi_mode); loss = loss + epg_loss(lp0, Q0, lr0, kl, ent, adv_scale)
         else:
             Q0 = torch.tensor([rec["Q1"][q] for q in enc0.menu], device=policy.device); loss = loss + distill_loss(lp0, Q0, lr0, tau_b)
     pi0 = lp0.exp().detach().cpu().numpy(); pi0 = pi0 / pi0.sum()
@@ -357,7 +358,7 @@ def episode_loss(policy, rec, method, rng, ref_cache, posts=None, lam=1.0, kl=0.
     lp1 = F.log_softmax(s1, 0); lr1 = F.log_softmax(ref_cache.get(policy, rec, hist, enc1), 0)
     Q1v = torch.tensor([row[q] for q in enc1.menu], device=policy.device)
     if not belief_only:
-        loss = loss + (epg_loss(lp1, Q1v, lr1, kl, ent) if method == "epg" else distill_loss(lp1, Q1v, lr1, tau_b))
+        loss = loss + (epg_loss(lp1, Q1v, lr1, kl, ent, adv_scale) if method == "epg" else distill_loss(lp1, Q1v, lr1, tau_b))
     if posts is not None:
         bl = 0.0
         for b, h in ((b0, ()), (b1, hist)):
