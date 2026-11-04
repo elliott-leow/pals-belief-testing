@@ -145,3 +145,24 @@ Limits on structural generalisation are stated with the results.
 - The v6 prototype is an exploratory robustness test, not the primary out-of-distribution benchmark.
 
 **Prototype notes, descriptive:** the population-inferring policy recovers 93% of the 0.030-bit Δ_OOD (BELIEF_REBUILD §16.2).
+
+## 10. Amendment 3, 2026-11-04, before any GPU training: implementation decisions (`src/pals/belief_rl.py`)
+- **Policy form:**
+  - π(q | h) ∝ exp(ref_lp(q | h)/τ_ref + head(hidden(h, q))).
+  - ref_lp is the frozen base model's mean token log-probability of the question's wording, computed once per state and cached; it is π_ref.
+  - hidden is the LoRA-adapted model's last hidden state at the question's last token.
+  - The head starts at zero, so training starts exactly at π_ref.
+  - The vocabulary projection has no gradient, which keeps memory bounded.
+  - The conversation prefix runs once and its key/value cache is shared by every candidate. Tests show the scores and the gradients equal full-sequence scoring.
+- **Method A's follow-up value:** for each first question, one answer is sampled from P(a | q1), and the current policy's distribution at that child gives Σ π r2. This estimate is unbiased.
+- **States visited:** q1 is sampled on-policy from π, and a1 from P(a | q1). Losses are taken at the root and at the visited second-turn state.
+- **Optimiser:**
+  - LoRA r = 16, α = 32, on all attention and MLP projections.
+  - AdamW at learning rate 2e-4 for LoRA and 1e-3 for the heads.
+  - Gradient accumulation over 4 episodes; clip 1.0.
+  - bf16 on the GPU (fp32 locally).
+- **Length:** 3 passes over the training worlds (2,380 records after the validation split; about 7,100 episodes) for every arm.
+- **Checkpoints:** every 600 episodes on the full validation split (about 220 records). The checkpoint with the best validation η is evaluated once on the test files.
+- **Analyses as implemented:**
+  - H1 and H3: `contrast_points` and `contrast_summary`, with slope, asymmetry and two-option regret, clustered by sentence.
+  - H2: `h2_pairs`, with total variation for the model, π_ref and the Method B target; the shift on the control questions; and ΔJ.

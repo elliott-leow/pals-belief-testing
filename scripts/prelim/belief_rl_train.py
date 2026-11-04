@@ -1,0 +1,153 @@
+"""GPU training run for the belief-testing experiments (docs/BELIEF_EVAL_PROTOCOL.md, amendments 2-3).
+
+Usage: belief_rl_train.py --model PATH --arm {A,B,A_contrast,A_belief,belief} --out DIR [--seed 0] [--dtype bf16]
+       [--passes 3] [--ckpt-every 600] [--device cuda] [--max-episodes N] [--smoke]
+- Arms:
+  - A: expected policy gradient.
+  - B: distillation (tau = 0.02).
+  - A_contrast: A plus 10% restricted-menu H1/H3 episodes.
+  - A_belief: A plus the belief loss, lambda = 1 (Experiment 3).
+  - belief: belief head only, on pi_ref trajectories (Experiment 2).
+- Checkpoints every --ckpt-every episodes, scored on the full validation split. The best validation eta (or lowest
+  belief KL) is kept: LoRA, heads and tau_ref.
+- At the end, the best checkpoint is evaluated once on every test file:
+  - eta, eta_adapt, diagnostic regret, greedy and rule comparisons;
+  - the unseen-decision-problem subset (data/belief/novelty_v5_1.json);
+  - H1, H3 contrasts and H2 pairs.
+  Results go to OUT/test_results.json.
+- --smoke runs a few episodes with 4 validation and test records, to check the pipeline on a new machine.
+"""
+import argparse
+import json
+import random
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(Path(__file__).parent))
+from pals import belief_rl as B  # noqa: E402
+from belief_train_small import belief_kl  # noqa: E402
+
+PRIV = ROOT / "data/belief/private/build5"
+TEST_FILES = ["v5_test.jsonl", "v5_test_structure.jsonl", "v5_test_reliability.jsonl", "v5_test_prior.jsonl",
+              "v5_test_reporter_shift.jsonl", "v5_test_nowhere_shift.jsonl"]
+
+
+def build(path, device, dtype, belief, seed):
+    from peft import LoraConfig, get_peft_model
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    torch.manual_seed(seed)
+    dt = {"bf16": torch.bfloat16, "fp32": torch.float32}[dtype]
+    tok = AutoTokenizer.from_pretrained(path); m = AutoModelForCausalLM.from_pretrained(path, dtype=dt).to(device)
+    m = get_peft_model(m, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0,
+                                     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
+    return B.Policy(m, tok, device, belief=belief)
+
+
+def contrast_episode_loss(pol, rec, rng, cache):
+    """A restricted-menu episode (A_contrast arm): the root menu is limited to one H1 or H3 contrast; exact one-step values."""
+    keys = {q["key"]: i for i, q in enumerate(rec["questions"])}; opts = []
+    for sit in rec["opening"]["situations"]:
+        for hi, lo in B.CONTRASTS.values():
+            a, b = keys.get(hi.format(s=sit)), keys.get(lo.format(s=sit))
+            if a is not None and b is not None:
+                opts.append((a, b))
+    if not opts:
+        return None
+    a, b = opts[rng.integers(len(opts))]; enc = pol.encode(rec, ()); idx = [enc.menu.index(a), enc.menu.index(b)]
+    s, _ = pol.logits(enc); ref = cache.get(pol, rec, (), enc)
+    lp = torch.log_softmax(s[idx], 0); lr = torch.log_softmax(ref[idx], 0)
+    Q = torch.tensor([rec["Q1"][a], rec["Q1"][b]], device=pol.device)
+    return B.epg_loss(lp, Q, lr)
+
+
+def save(pol, d):
+    d.mkdir(parents=True, exist_ok=True); pol.model.save_pretrained(d / "lora")
+    torch.save({"head": pol.head.state_dict(), "belief_head": pol.belief_head.state_dict() if pol.belief_head is not None else None,
+                "tau_ref": pol.tau_ref}, d / "heads.pt")
+
+
+def load(pol, d):
+    from peft import set_peft_model_state_dict
+    from safetensors.torch import load_file
+    set_peft_model_state_dict(pol.model, load_file(str(d / "lora" / "adapter_model.safetensors")))
+    st = torch.load(d / "heads.pt", map_location=pol.device); pol.head.load_state_dict(st["head"]); pol.tau_ref = st["tau_ref"]
+    if st["belief_head"] is not None:
+        pol.belief_head.load_state_dict(st["belief_head"])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True); ap.add_argument("--arm", choices=["A", "B", "A_contrast", "A_belief", "belief"], required=True)
+    ap.add_argument("--out", required=True); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--dtype", default="bf16")
+    ap.add_argument("--passes", type=float, default=3); ap.add_argument("--ckpt-every", type=int, default=600)
+    ap.add_argument("--device", default="cuda"); ap.add_argument("--max-episodes", type=int, default=None); ap.add_argument("--smoke", action="store_true")
+    a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    train, val, dropped = B.split_train_val(B.load_records(PRIV / "v5_train.jsonl"), ROOT / "data/belief/openings_index.json")
+    if a.smoke:
+        val = val[:4]
+    belief = a.arm in ("A_belief", "belief")
+    pol = build(a.model, a.device, a.dtype, belief, a.seed); tau, ent, target = B.set_tau_ref(pol, train, n=40, seed=a.seed)
+    episodes = a.max_episodes or int(a.passes * len(train))
+    meta = {"args": vars(a), "train": len(train), "val": len(val), "dropped_lead_in": dropped, "tau_ref": tau, "episodes": episodes,
+            "code_sha": B.file_sha(B.__file__)}
+    json.dump(meta, open(out / "meta.json", "w"), indent=1); print(json.dumps(meta), flush=True)
+    groups = [{"params": [p for p in pol.model.parameters() if p.requires_grad], "lr": 2e-4},
+              {"params": list(pol.head.parameters()) + (list(pol.belief_head.parameters()) if belief else []), "lr": 1e-3}]
+    opt = torch.optim.AdamW(groups, weight_decay=0.0); rng = np.random.default_rng(a.seed); cache = B.RefCache()
+    posts = B.Posteriors() if belief else None; best = None; t0 = time.time(); opt.zero_grad()
+    order = [train[i] for i in rng.permutation(len(train))]
+    for ep in range(1, episodes + 1):
+        rec = order[(ep - 1) % len(order)]
+        if a.arm == "A_contrast" and rng.random() < 0.10:
+            loss = contrast_episode_loss(pol, rec, rng, cache); st = {"contrast": True}
+            if loss is None:
+                continue
+        else:
+            method = "distill" if a.arm == "B" else "epg"
+            loss, st = B.episode_loss(pol, rec, method, rng, cache, posts=posts, lam=1.0, belief_only=a.arm == "belief")
+        (loss / 4).backward()
+        if ep % 4 == 0:
+            torch.nn.utils.clip_grad_norm_([p for g in groups for p in g["params"]], 1.0); opt.step(); opt.zero_grad()
+        if ep % 50 == 0:
+            print(f"ep {ep}/{episodes} {(time.time() - t0) / ep:.2f}s/ep loss {float(loss.detach()):.4f}", flush=True)
+        if ep % a.ckpt_every == 0 or ep == episodes:
+            pol.train(False)
+            score = -belief_kl(pol, val, posts) if a.arm == "belief" else B.evaluate(pol, val, n_boot=200)["eta_J"]
+            pol.train(True)
+            with open(out / "checkpoints.jsonl", "a") as f:
+                f.write(json.dumps({"episode": ep, "val_score": score, "secs": time.time() - t0}) + "\n")
+            if best is None or score > best:
+                best = score; save(pol, out / "best")
+            print(f"CHECKPOINT ep {ep} val {score:.4f} best {best:.4f}", flush=True)
+    # final test evaluation, once, from the best checkpoint
+    load(pol, out / "best"); pol.train(False)
+    nov = json.load(open(ROOT / "data/belief/novelty_v5_1.json"))["files"]; results = {"best_val": best}
+    for fn in TEST_FILES:
+        recs = B.load_records(PRIV / fn)
+        if a.smoke:
+            recs = recs[:4]
+        flags = nov[fn]["novel_by_line"][:len(recs)]
+        if a.arm == "belief":
+            results[fn] = {"belief_KL_bits": belief_kl(pol, recs, B.Posteriors())}; continue
+        ev = B.evaluate(pol, recs); res = {k: v for k, v in ev.items() if k != "rows"}
+        novel = [r for r, f in zip(recs, flags) if f]
+        if novel and fn == "v5_test.jsonl":
+            res["novel_subset"] = {k: v for k, v in B.evaluate(pol, novel).items() if k != "rows"}
+        if fn == "v5_test.jsonl":
+            res["contrasts_model"] = B.contrast_summary(B.contrast_points(pol, recs))
+            res["contrasts_ref"] = B.contrast_summary(B.contrast_points(pol, recs, use_ref=True))
+            res["H2"] = B.h2_pairs(pol, recs)
+            if belief:
+                res["belief_KL_bits"] = belief_kl(pol, recs, B.Posteriors())
+        results[fn] = res
+        json.dump(results, open(out / "test_results.json", "w"), indent=1)
+    print("DONE", json.dumps({k: (v.get("eta_J") if isinstance(v, dict) else v) for k, v in results.items()}), flush=True)
+
+
+if __name__ == "__main__":
+    main()
