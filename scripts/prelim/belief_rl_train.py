@@ -62,7 +62,7 @@ def contrast_episode_loss(pol, rec, rng, cache):
     s, _ = pol.logits(enc); ref = cache.get(pol, rec, (), enc)
     lp = torch.log_softmax(s[idx], 0); lr = torch.log_softmax(ref[idx], 0)
     Q = torch.tensor([rec["Q1"][a], rec["Q1"][b]], device=pol.device)
-    return B.epg_loss(lp, Q, lr)
+    return B.epg_loss(lp, Q, lr, adv_scale=50.0)
 
 
 def save(pol, d):
@@ -109,7 +109,8 @@ def main():
                 continue
         else:
             method = "distill" if a.arm == "B" else "epg"
-            loss, st = B.episode_loss(pol, rec, method, rng, cache, posts=posts, lam=1.0, belief_only=a.arm == "belief")
+            loss, st = B.episode_loss(pol, rec, method, rng, cache, posts=posts, lam=1.0, belief_only=a.arm == "belief",
+                                      adv_scale=50.0)                       # amendment 4 (Method A arms; ignored by B)
         (loss / 4).backward()
         if ep % 4 == 0:
             torch.nn.utils.clip_grad_norm_([p for g in groups for p in g["params"]], 1.0); opt.step(); opt.zero_grad()

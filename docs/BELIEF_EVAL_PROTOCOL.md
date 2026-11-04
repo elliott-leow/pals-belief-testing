@@ -166,3 +166,21 @@ Limits on structural generalisation are stated with the results.
 - **Analyses as implemented:**
   - H1 and H3: `contrast_points` and `contrast_summary`, with slope, asymmetry and two-option regret, clustered by sentence.
   - H2: `h2_pairs`, with total variation for the model, π_ref and the Method B target; the shift on the control questions; and ΔJ.
+
+## 11. Amendment 4, 2026-11-04, before any GPU training: advantage scale for Method A
+**Change:** every Method A arm (A, A_contrast, A_belief) multiplies the advantage by 50 (= 1/τ_B, the same scale as Method B's target temperature). The KL weight (0.05) and the entropy bonus (0.01) are unchanged, so they become relatively weaker.
+
+**Evidence:** a development comparison on the local model (SmolLM2-135M) over 30 validation worlds; the test set was not used.
+
+| Method A, 300 episodes | Unscaled | ×50 |
+|---|---|---|
+| η | 0.827 | 0.926 |
+| η_adapt | −1.31 | +0.33 |
+| Diagnostic regret (bits) | 0.093 | 0.040 |
+| Best rule (η), for reference | 0.895 | 0.895 |
+
+**Reason:** unscaled advantages (0.05-0.2 bits) were small compared with the regularisers, so learning was slow.
+
+**Risk:** the root distribution can collapse early. In this run the root entropy reached about 0 by episode 190, when the model always opened with "where". Checkpoint selection on validation guards against this, and root entropy is logged.
+
+The GPU trainer (`belief_rl_train.py`) passes `adv_scale=50` for all Method A arms.
