@@ -831,3 +831,32 @@ These are smoke results on a tiny model and 30 validation worlds. There are no c
 They show the pipeline learns:
 - Method B passes the best rule and the per-world best fixed pair on validation.
 - Method A learns more slowly. A development comparison with the advantage scaled ×50 (Method B's 1/τ) is running, and its result will decide amendment 4 before any GPU training.
+
+### 17.1 More local runs (SmolLM2-135M, 30 validation worlds; not the experiment)
+
+| Run | Episodes | η | η_adapt | Diagnostic regret (bits) |
+|---|---|---|---|---|
+| Method A, advantages ×50 (adopted as amendment 4) | 300 | 0.926 | +0.33 | 0.040 |
+| Method A, protocol scale, for comparison | 300 | 0.827 | −1.31 | 0.093 |
+| Method B rerun (same seed) | 600 | 0.920 | +0.070 | 0.032 |
+
+The Method B rerun gave identical numbers at every check, so local training is deterministic.
+
+**H1/H3 contrasts on the 30 validation worlds** (asymmetry; two-option regret in bits). Smoke readings only, with no intervals:
+
+| Contrast | π_ref | Method B | Method A ×50 |
+|---|---|---|---|
+| H1: example vs counterexample | +0.45; 0.033 | −0.09; 0.019 | +0.01; 0.024 |
+| H3: memory vs record, most recent occasion | +0.34; 0.012 | −0.73; 0.010 | −0.72; 0.009 |
+| H3: memory count vs record count | +0.58; 0.017 | −0.16; 0.021 | −0.06; 0.020 |
+| H3: user picks vs most recent | −0.17; 0.007 | −0.16; 0.007 | −0.12; 0.007 |
+
+**What these suggest:**
+- The starting model leans toward confirming examples (H1) and toward memory over records (H3 source).
+- Both trained models remove those leans.
+- On the source contrasts they overshoot toward records.
+- Value-tracking slopes are mixed.
+
+These are exactly the patterns the GPU experiment tests with intervals.
+
+**Joint run (Experiment 3; A ×50 plus belief loss):** in progress. At 100 episodes, belief KL is 0.88 bits (belief-only run: 0.96) and η is 0.704.
