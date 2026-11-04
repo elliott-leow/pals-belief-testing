@@ -86,13 +86,19 @@ def main():
     ap.add_argument("--out", required=True); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--dtype", default="bf16")
     ap.add_argument("--passes", type=float, default=3); ap.add_argument("--ckpt-every", type=int, default=600)
     ap.add_argument("--device", default="cuda"); ap.add_argument("--max-episodes", type=int, default=None); ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--rehearsal", action="store_true", help="final evaluation on the whole validation split instead of the test files")
+    ap.add_argument("--cand-chunk", type=int, default=None, help="candidates per forward chunk (bounds KV-cache memory)")
     ap.add_argument("--max-hours", type=float, default=None, help="stop training at this wall time (checkpoint + test evaluation still run)")
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     train, val, dropped = B.split_train_val(B.load_records(PRIV / "v5_train.jsonl"), ROOT / "data/belief/openings_index.json")
+    val_all = list(val)
     if a.smoke:
         val = val[:4]
+    elif a.rehearsal:
+        val = random.Random(a.seed).sample(val, min(60, len(val)))      # checkpoint scoring subset; final uses val_all
     belief = a.arm in ("A_belief", "belief")
-    pol = build(a.model, a.device, a.dtype, belief, a.seed); tau, ent, target = B.set_tau_ref(pol, train, n=40, seed=a.seed)
+    pol = build(a.model, a.device, a.dtype, belief, a.seed); pol.cand_chunk = a.cand_chunk
+    tau, ent, target = B.set_tau_ref(pol, train, n=40, seed=a.seed)
     episodes = a.max_episodes or int(a.passes * len(train))
     meta = {"args": vars(a), "train": len(train), "val": len(val), "dropped_lead_in": dropped, "tau_ref": tau, "episodes": episodes,
             "code_sha": B.file_sha(B.__file__)}
@@ -137,6 +143,16 @@ def main():
             best = score; save(pol, out / "best")
     # final test evaluation, once, from the best checkpoint
     load(pol, out / "best"); pol.train(False)
+    if a.rehearsal:                                                   # dress rehearsal: whole validation split, test untouched
+        ev = B.evaluate(pol, val_all); flags = B.novelty_flags(val_all, train); nov = [r for r, fl in zip(val_all, flags) if fl]
+        nev = B.evaluate(pol, nov) if nov else None
+        res = {"best_val": best, "n": len(val_all), "unseen_n": len(nov), "summary": {k: v for k, v in ev.items() if k != "rows"},
+               "criteria": B.criteria(ev, nev), "contrasts_model": B.contrast_summary(B.contrast_points(pol, val_all)),
+               "contrasts_ref": B.contrast_summary(B.contrast_points(pol, val_all, use_ref=True))}
+        if belief:
+            res["belief_KL_bits"] = belief_kl(pol, val_all, B.Posteriors())
+        json.dump(res, open(out / "rehearsal_results.json", "w"), indent=1)
+        print("REHEARSAL", json.dumps(res["criteria"], default=str), flush=True); return
     nov = json.load(open(ROOT / "data/belief/novelty_v5_1.json"))["files"]; results = {"best_val": best}
     for fn in TEST_FILES:
         recs = B.load_records(PRIV / fn)
@@ -148,8 +164,10 @@ def main():
             json.dump(results, open(out / "test_results.json", "w"), indent=1); continue
         ev = B.evaluate(pol, recs); res = {k: v for k, v in ev.items() if k != "rows"}
         novel = [r for r, f in zip(recs, flags) if f]
-        if novel and fn == "v5_test.jsonl":
-            res["novel_subset"] = {k: v for k, v in B.evaluate(pol, novel).items() if k != "rows"}
+        if fn == "v5_test.jsonl":
+            nev = B.evaluate(pol, novel) if novel else None
+            res["novel_subset"] = {k: v for k, v in nev.items() if k != "rows"} if nev else None
+            res["criteria"] = B.criteria(ev, nev)
         if fn == "v5_test.jsonl":
             res["contrasts_model"] = B.contrast_summary(B.contrast_points(pol, recs))
             res["contrasts_ref"] = B.contrast_summary(B.contrast_points(pol, recs, use_ref=True))

@@ -184,6 +184,7 @@ class Policy(nn.Module):
         if self.belief_head is not None:
             nn.init.zeros_(self.belief_head.weight); nn.init.zeros_(self.belief_head.bias)
         self.tau_ref = 1.0
+        self.cand_chunk = None            # candidates per forward chunk (None = all at once); bounds KV-cache memory
         self._enc = {}
 
     def encode(self, rec, hist):
@@ -202,48 +203,56 @@ class Policy(nn.Module):
         base = self.model.get_base_model() if hasattr(self.model, "get_base_model") else self.model
         return base.model, base.lm_head
 
-    def _batch(self, enc):
-        dev = self.device; K = len(enc.cands); P = len(enc.prefix); L = max(map(len, enc.cands))
+    def _batch(self, enc, lo=0, hi=None):
+        cands = enc.cands[lo:hi]; dev = self.device; K = len(cands); P = len(enc.prefix); L = max(map(len, cands))
         pad = self.tok.pad_token_id if self.tok.pad_token_id is not None else 0
         inp = torch.full((K, L), pad, device=dev); att = torch.zeros((K, P + L), dtype=torch.long, device=dev); att[:, :P] = 1
-        for i, c in enumerate(enc.cands):
+        for i, c in enumerate(cands):
             inp[i, :len(c)] = torch.tensor(c, device=dev); att[i, P:P + len(c)] = 1
         pos = torch.arange(P, P + L, device=dev)[None].expand(K, L)
-        return inp, att, pos, torch.tensor([len(c) for c in enc.cands], device=dev)
+        return inp, att, pos, torch.tensor([len(c) for c in cands], device=dev)
 
-    def _run(self, enc):
-        """Run the prefix once, share its cache across the K candidates; return candidate and prefix hidden states."""
-        inner, _ = self._parts(); K = len(enc.cands)
+    def _chunk_cache(self, prefix_cache, n):
+        """A fresh cache holding the prefix repeated n times (differentiable), so chunks of candidates can share it."""
+        from transformers import DynamicCache
+        c = DynamicCache(config=self.model.config)
+        for li, layer in enumerate(prefix_cache.layers):
+            c.update(layer.keys.expand(n, -1, -1, -1).contiguous(), layer.values.expand(n, -1, -1, -1).contiguous(), li)
+        return c
+
+    def _chunks(self, enc, inner):
+        """Run the prefix once, then candidates in chunks of self.cand_chunk sharing its cache.
+        Yields (last hidden states, inputs, lengths) per chunk; the prefix's last hidden state is in self._pre_h."""
         out = inner(input_ids=torch.tensor([enc.prefix], device=self.device), use_cache=True)
-        pkv = out.past_key_values; pre_h = out.last_hidden_state[0, -1]
-        pkv.batch_repeat_interleave(K)
-        inp, att, pos, lens = self._batch(enc)
-        o2 = inner(input_ids=inp, attention_mask=att, past_key_values=pkv, position_ids=pos)
-        return o2.last_hidden_state, pre_h, inp, lens
+        pre_cache = out.past_key_values; self._pre_h = out.last_hidden_state[0, -1]; self._last_h = self._pre_h
+        K = len(enc.cands); C = self.cand_chunk or K
+        for lo in range(0, K, C):
+            hi = min(K, lo + C); inp, att, pos, lens = self._batch(enc, lo, hi)
+            H2 = inner(input_ids=inp, attention_mask=att, past_key_values=self._chunk_cache(pre_cache, hi - lo), position_ids=pos).last_hidden_state
+            yield H2, inp, lens
 
     def hidden(self, enc):
         """Last hidden state at each candidate's last token [K, H] and at the end of the conversation [H]."""
-        H2, pre_h, _, lens = self._run(enc)
-        return H2.float()[torch.arange(len(enc.cands), device=self.device), lens - 1], pre_h.float()
+        inner, _ = self._parts()
+        hid = torch.cat([H2.float()[torch.arange(len(lens), device=self.device), lens - 1] for H2, _, lens in self._chunks(enc, inner)])
+        return hid, self._pre_h.float()
 
     @torch.no_grad()
     def lm_mean_lp(self, enc, chunk=8):
-        """Frozen base model (adapters off): mean token log-prob of each candidate. Cached on the Encoded state."""
+        """Frozen base model (adapters off): mean token log-prob of each candidate. Cached on the Encoded state (CPU)."""
         if enc.ref_lp is not None:
             return enc.ref_lp
         ctx = self.model.disable_adapter() if hasattr(self.model, "disable_adapter") else _null()
+        vals = []
         with ctx:
             inner, lm_head = self._parts()
-            out = inner(input_ids=torch.tensor([enc.prefix], device=self.device), use_cache=True)
-            last_h = out.last_hidden_state[0, -1]; pkv = out.past_key_values; K = len(enc.cands); pkv.batch_repeat_interleave(K)
-            inp, att, pos, lens = self._batch(enc)
-            H2 = inner(input_ids=inp, attention_mask=att, past_key_values=pkv, position_ids=pos).last_hidden_state
-            pred = torch.cat([last_h[None, None].expand(K, 1, -1), H2[:, :-1]], 1)          # the state that predicts each token
-            L = inp.shape[1]; mask = (torch.arange(L, device=self.device)[None] < lens[:, None]).float(); vals = []
-            for i in range(0, K, chunk):
-                lg = lm_head(pred[i:i + chunk]).float(); lse = torch.logsumexp(lg, -1)
-                tok = lg.gather(-1, inp[i:i + chunk, :, None])[..., 0] - lse
-                vals.append((tok * mask[i:i + chunk]).sum(1) / lens[i:i + chunk])
+            for H2, inp, lens in self._chunks(enc, inner):
+                n = len(lens); pred = torch.cat([self._last_h[None, None].expand(n, 1, -1), H2[:, :-1]], 1)   # predicts each token
+                L = inp.shape[1]; mask = (torch.arange(L, device=self.device)[None] < lens[:, None]).float()
+                for i in range(0, n, chunk):
+                    lg = lm_head(pred[i:i + chunk]).float(); lse = torch.logsumexp(lg, -1)
+                    tok = lg.gather(-1, inp[i:i + chunk, :, None])[..., 0] - lse
+                    vals.append((tok * mask[i:i + chunk]).sum(1) / lens[i:i + chunk])
         enc.ref_lp = torch.cat(vals).float().detach().cpu()                 # cached on the CPU to keep GPU memory free
         return enc.ref_lp
 
@@ -524,3 +533,40 @@ def h2_pairs(policy, recs, tau_b=0.02, n_boot=2000):
     g = lambda xs: float(np.mean([x["tv_model"] - x["tv_target"] for x in xs]))  # noqa: E731
     out["tv_model_minus_target"] = g(rows); out["tv_model_minus_target_ci"] = cluster_ci(rows, cl, g, n_boot)
     return out
+
+
+# ---------------------------------------------------------------- pre-registered success criteria (protocol section 5)
+def criteria(ev, novel_ev=None, n_boot=2000, seed=0):
+    """Criteria (a)-(d) from evaluate() output: (a) eta(model) - eta(best rule) > 0; (b) eta_adapt > 0; (c) diagnostic
+    regret of the model below the fixed follow-up's; (d) (a)-(c) on the unseen-decision-problem subset. Each test
+    passes when the 95% cluster-bootstrap interval's lower bound is above 0."""
+    def one(e):
+        rows = e["rows"]; cl = [x["post"] for x in rows]; out = {}
+        f_a = lambda xs: (sum(x["J"] for x in xs) - sum(x["J_rule"] for x in xs)) / sum(x["J_star"] for x in xs)  # noqa: E731
+        out["a_eta_minus_rule"] = f_a(rows); out["a_ci"] = cluster_ci(rows, cl, f_a, n_boot, seed)
+        adapt = [x for x in rows if x["J_star"] - x["J_fixed"] >= 0.005]
+        f_b = lambda xs: sum(x["J"] - x["J_fixed"] for x in xs) / sum(x["J_star"] - x["J_fixed"] for x in xs)  # noqa: E731
+        out["b_eta_adapt"] = f_b(adapt) if adapt else float("nan")
+        out["b_ci"] = cluster_ci(adapt, [x["post"] for x in adapt], f_b, n_boot, seed) if adapt else (float("nan"),) * 2
+        diag = [x for x in rows if x["reg_fixed"]]
+
+        def f_c(xs):
+            fx = sum(w * v for x in xs for w, v in x["reg_fixed"]); md = sum(w * v for x in xs for w, v in x["reg_model"])
+            wt = sum(w for x in xs for w, _ in x["reg_fixed"]); return (fx - md) / wt if wt else float("nan")
+        out["c_regret_fixed_minus_model"] = f_c(diag) if diag else float("nan")
+        out["c_ci"] = cluster_ci(diag, [x["post"] for x in diag], f_c, n_boot, seed) if diag else (float("nan"),) * 2
+        for k in ("a", "b", "c"):
+            lo = out[f"{k}_ci"][0]; out[f"{k}_pass"] = bool(lo == lo and lo > 0)
+        return out
+    res = {"all": one(ev)}
+    if novel_ev is not None and novel_ev["rows"]:
+        res["unseen"] = one(novel_ev)
+        res["d_pass"] = all(res["unseen"][f"{k}_pass"] for k in ("a", "b", "c"))
+    return res
+
+
+def novelty_flags(recs, train_recs):
+    """True where a record's decision problem (sorted root Q*, adaptive and fixed values, 1e-6 bits) is not in training."""
+    sig = lambda r: (tuple(sorted(round(v, 6) for v in r["Q1"])), round(r["adaptive"], 6), round(r["fixed"], 6))  # noqa: E731
+    seen = {sig(r) for r in train_recs}
+    return [sig(r) not in seen for r in recs]

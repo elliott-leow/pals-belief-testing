@@ -162,3 +162,15 @@ def test_contrast_summary_on_synthetic_points():
     pts = [("a", d, 2 * d, 1.0) for d in np.linspace(-0.1, 0.1, 21)] + [("b", d, 2 * d, 1.0) for d in np.linspace(-0.1, 0.1, 21)]
     r = B.contrast_summary({"H1": pts}, n_boot=50)["H1"]
     assert abs(r["slope"] - 2) < 1e-9 and r["regret_bits"] == 0 and abs(r["asymmetry"]) < 1e-12
+
+
+def test_criteria_on_synthetic_rows():
+    rows = []
+    for i in range(12):
+        for j in range(3):
+            rows.append({"post": f"s{i}", "J": 0.95, "J_rule": 0.85, "J_star": 1.0, "J_fixed": 0.9, "reg_model": [(1.0, 0.01)], "reg_fixed": [(1.0, 0.10)]})
+    c = B.criteria({"rows": rows}, {"rows": rows[:9]}, n_boot=100)
+    assert c["all"]["a_pass"] and c["all"]["b_pass"] and c["all"]["c_pass"] and c["d_pass"]
+    assert abs(c["all"]["b_eta_adapt"] - 0.5) < 1e-9 and abs(c["all"]["c_regret_fixed_minus_model"] - 0.09) < 1e-9
+    bad = [dict(r, J=0.88) for r in rows]
+    assert not B.criteria({"rows": bad}, n_boot=100)["all"]["b_pass"]
