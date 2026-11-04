@@ -794,3 +794,40 @@ The supported claim is narrower: in this simulator family of belief-testing conv
   - It is a diagnostic of how sensitive Bayesian inference is to misspecification, not a prediction about a trained model.
   - It measures a different loss from Δ_OOD, so comparing the two is descriptive only.
 - **Status of the prototype:** retained as an exploratory robustness test, not the primary out-of-distribution benchmark. Environment development is closed (author, 2026-11-04).
+
+## 17. Training code and local training runs (2026-11-04; not the experiment)
+
+**Code:**
+- `src/pals/belief_rl.py`: the policy, Method A and B losses, the belief head, exact protocol metrics, and the H1-H3 analyses.
+- `scripts/prelim/belief_train_small.py`: local runs.
+- `scripts/prelim/belief_rl_train.py`: the GPU trainer.
+- `docs/BELIEF_GPU_RUNBOOK.md`: how the GPU runs are set up and run.
+- Tests: `tests/test_belief_rl.py`, 15 pass. They check that:
+  - exact values reproduce the planner;
+  - rebuilt worlds reproduce the stored posteriors;
+  - shared-prefix scoring equals full-sequence scoring, for both scores and gradients;
+  - the policy starts exactly at π_ref;
+  - one training step runs for A, B and the belief head;
+  - the metrics and the H1-H3 analyses run.
+
+**Engineering fixes found by smoke tests:**
+- Full-vocabulary log-probabilities with gradients swapped the 16 GB laptop (100-240 s per episode). The policy now uses a frozen, cached base preference plus a trained head (protocol amendment 3).
+- The GPU trainer's belief arm did not write its test results; fixed.
+- A 0.5B model still swapped, so local runs use SmolLM2-135M-Instruct (fp32, Apple MPS).
+
+**Local runs:**
+- Model: SmolLM2-135M-Instruct, with LoRA r = 16.
+- Training data: 2,380 training records, excluding the validation authors.
+- Checks: a fixed 30-record validation subset. The test set was not touched.
+
+| Run | Episodes | η: share of the planner's information (start → end) | η_adapt (start → end) | Diagnostic regret, bits (model / fixed follow-up) |
+|---|---|---|---|---|
+| Method B (distillation) | 600 | 0.213 → 0.920 (best rule 0.895, greedy 0.997) | −8.52 → +0.070 | 0.032 / 0.150 |
+| Method A (EPG, protocol settings) | 300 | 0.213 → 0.827 | −8.52 → −1.31 | 0.093 / 0.150 |
+| Belief head only (Experiment 2) | 300 | Belief KL 1.69 → 0.74 bits | — | — |
+
+These are smoke results on a tiny model and 30 validation worlds. There are no confidence claims, and they are not the experiment.
+
+They show the pipeline learns:
+- Method B passes the best rule and the per-world best fixed pair on validation.
+- Method A learns more slowly. A development comparison with the advantage scaled ×50 (Method B's 1/τ) is running, and its result will decide amendment 4 before any GPU training.
