@@ -719,3 +719,39 @@ Seen decision problems: 54% of test worlds match a training world; 46% are new.
 **Novelty against the full training set (`data/belief/novelty_v5_1.json`):** 33% of primary test worlds are unseen decision problems, not the 46% estimated from 400 training worlds. All held-out-region worlds are unseen.
 
 **Evaluation protocol** (locked before training): `docs/BELIEF_EVAL_PROTOCOL.md`.
+
+## 16. v6 learning-to-infer prototype (2026-11-04): pilot failed, reported before building more
+
+**Purpose:** test whether any small exact environment can make generalisation testable. Script: `scripts/prelim/belief_v6_proto.py`. Results: `data/belief/v6_proto.json`.
+
+**The world:**
+- Situations: texting and in person.
+- Questions: 3.
+- Hidden person traits vary per world: reason reliability (0.4 / 0.9), memory bias (0 / 0.6), hostile bias (0 / 0.6).
+- Records exist with probability 0.3 or 0.7; 6 configurations.
+
+**Training and held-out people:**
+- Training people have at most one extreme trait.
+- Held-out people have two or more. Each extreme trait level appears in training, but never together.
+
+**Pilot checks (fixed before measuring) and results:**
+
+| Check | Result | Pass |
+|---|---|---|
+| P1 lookahead matters (greedy ≤ 90% of optimal) | Greedy reaches 99.6% | **no** |
+| P2 the optimal first question differs from the myopic one in ≥ 25% of configurations | 100% (count first, not "where"), but worth little | yes |
+| P3 the training-optimal policy loses ≥ 10% on held-out people | It loses 4.1% (3.2-5.0%) | **no** |
+| P4 a trait-by-trait (factorised) learner recovers ≥ half of that loss | 93% | yes |
+
+**Reading:**
+- With exact information-gain rewards about Z, good policies here are close to myopic and robust to how the person behaves.
+- Information gathering of this kind behaves close to adaptive submodularity (Golovin & Krause 2011), where greedy choice is near-optimal and policies degrade gracefully under misspecified priors.
+- So "generalisation" tests built from priors, traits or structures cost a non-generalising policy only a few percent.
+- That is itself a finding. It supports the author's narrowing of the research question.
+
+**Ways to break this exist, but each costs ecological validity:**
+- "unlock" questions with no direct value (for example, asking someone to open their messages before they can count);
+- costly questions with a budget;
+- XOR-like hypothesis structures.
+
+None is built. That would need the author's go-ahead, because it moves away from realistic belief-testing conversations.
