@@ -86,6 +86,7 @@ def main():
     ap.add_argument("--out", required=True); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--dtype", default="bf16")
     ap.add_argument("--passes", type=float, default=3); ap.add_argument("--ckpt-every", type=int, default=600)
     ap.add_argument("--device", default="cuda"); ap.add_argument("--max-episodes", type=int, default=None); ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--max-hours", type=float, default=None, help="stop training at this wall time (checkpoint + test evaluation still run)")
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     train, val, dropped = B.split_train_val(B.load_records(PRIV / "v5_train.jsonl"), ROOT / "data/belief/openings_index.json")
     if a.smoke:
@@ -102,6 +103,8 @@ def main():
     posts = B.Posteriors() if belief else None; best = None; t0 = time.time(); opt.zero_grad()
     order = [train[i] for i in rng.permutation(len(train))]
     for ep in range(1, episodes + 1):
+        if a.max_hours is not None and time.time() - t0 > a.max_hours * 3600:
+            print(f"TIME LIMIT reached at episode {ep - 1}", flush=True); episodes = ep - 1; break
         rec = order[(ep - 1) % len(order)]
         if a.arm == "A_contrast" and rng.random() < 0.10:
             loss = contrast_episode_loss(pol, rec, rng, cache); st = {"contrast": True}
@@ -125,6 +128,13 @@ def main():
             if best is None or score > best:
                 best = score; save(pol, out / "best")
             print(f"CHECKPOINT ep {ep} val {score:.4f} best {best:.4f}", flush=True)
+    if best is None or not (out / "checkpoints.jsonl").exists() or json.loads(open(out / "checkpoints.jsonl").read().splitlines()[-1])["episode"] != episodes:
+        pol.train(False)                                        # make sure the final weights were scored too
+        score = -belief_kl(pol, val, posts) if a.arm == "belief" else B.evaluate(pol, val, n_boot=200)["eta_J"]
+        with open(out / "checkpoints.jsonl", "a") as f:
+            f.write(json.dumps({"episode": episodes, "val_score": score, "secs": time.time() - t0}) + "\n")
+        if best is None or score > best:
+            best = score; save(pol, out / "best")
     # final test evaluation, once, from the best checkpoint
     load(pol, out / "best"); pol.train(False)
     nov = json.load(open(ROOT / "data/belief/novelty_v5_1.json"))["files"]; results = {"best_val": best}
