@@ -860,3 +860,27 @@ The Method B rerun gave identical numbers at every check, so local training is d
 These are exactly the patterns the GPU experiment tests with intervals.
 
 **Joint run (Experiment 3; A ×50 plus belief loss):** in progress. At 100 episodes, belief KL is 0.88 bits (belief-only run: 0.96) and η is 0.704.
+
+### 17.2 Joint run and smoke tests of every GPU arm (2026-11-04)
+
+**Joint run (Experiment 3: A ×50 plus belief loss, λ = 1), 300 episodes, 30 validation worlds:**
+
+| Episodes | η | η_adapt | Diagnostic regret (bits) | Belief KL (bits) |
+|---|---|---|---|---|
+| 100 | 0.704 | — | — | 0.88 |
+| 200 | 0.889 | — | — | 0.76 |
+| 300 | 0.889 | −0.26 | 0.038 | 0.91 |
+
+- The belief-only run reached 0.74 bits.
+- The belief error rising late suggests the two objectives compete for the shared LoRA weights. Experiment 3 is designed to measure exactly this, with intervals.
+- H1 asymmetry: π_ref +0.48, joint model −0.21.
+
+**GPU trainer (`belief_rl_train.py`):** all five arms ran end to end on the CPU with SmolLM2-135M (`--smoke`): A, B, belief, A_contrast and A_belief. Each one:
+1. trained;
+2. scored a validation checkpoint and saved the best;
+3. reloaded it;
+4. wrote `test_results.json` covering every test file, including η and η_adapt, regret, the unseen-problem subset, H2 pairs, H1/H3 contrasts and, for belief arms, belief KL.
+
+One bug was found and fixed: the belief arm did not save its results.
+
+**Status:** the code is ready for the GPU. The remaining unknowns are speed and memory on OLMo-3-7B, which the runbook's §3 smoke test measures first.
