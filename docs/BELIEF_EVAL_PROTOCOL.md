@@ -101,3 +101,17 @@ The orders in the "record known to exist" condition are reported and labelled co
 - Checkpoint choice uses the validation split only.
 - The exploratory sets carry no claims.
 - If any setting must change after training starts, the change and its reason are reported next to the results.
+
+## 8. Amendment, 2026-11-04, still before any training
+**Added secondary analysis: transfer of belief estimation.** This applies to the belief-head arm only.
+- **Measure:** at every history the model reaches, the KL from the exact posterior over Z to the belief head's distribution, in bits.
+- **Sets:** the primary test set, the unseen-decision-problem subset, and the reliability and robustness sets.
+- **Reference:** a posterior computed under the training prior. On the v6 prototype, this reference is off by 0.106 bits on held-out people, against 0.030 bits of question-selection Δ_OOD (BELIEF_REBUILD §16.1).
+- **Reading:** "belief estimation transfers" means the belief head's KL on a shifted set is below the training-prior reference's KL, with the cluster-bootstrap interval excluding 0. This is exploratory, and no question-selection claim depends on it.
+
+**Wording of the claims, per the author's reviewer, within the v5.1 generative family:**
+1. the model learns to choose informative questions;
+2. its choices adapt to the evidence;
+3. the learned policy transfers across held-out people, openings and decision configurations.
+
+Limits on structural generalisation are stated with the results.
