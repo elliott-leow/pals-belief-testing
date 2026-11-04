@@ -1,0 +1,83 @@
+{
+ "definition": "Inferring policy = Bayes-adaptive under a 50/50 mixture of training and held-out people (knows both exist, infers which from the answers), run unchanged in held-out worlds.",
+ "summary": {
+  "held_opt": 0.7421738531143163,
+  "train_policy": 0.7119410774037166,
+  "inferring_policy": 0.7400624265419928,
+  "recovered_share": 0.9297129900137525
+ },
+ "rows": [
+  {
+   "p_loc": [
+    0.45,
+    0.25,
+    0.3
+   ],
+   "p_rec": 0.7,
+   "held_opt": 0.790652692542696,
+   "train_policy": 0.7611033873090938,
+   "inferring_policy": 0.7846046812908833,
+   "recovered_share": 0.7953247562336896
+  },
+  {
+   "p_loc": [
+    0.45,
+    0.25,
+    0.3
+   ],
+   "p_rec": 0.3,
+   "held_opt": 0.6903181043665662,
+   "train_policy": 0.6595433090964464,
+   "inferring_policy": 0.6897218037388084,
+   "recovered_share": 0.9806237337235287
+  },
+  {
+   "p_loc": [
+    0.25,
+    0.45,
+    0.3
+   ],
+   "p_rec": 0.7,
+   "held_opt": 0.8087328726254097,
+   "train_policy": 0.7800537266723959,
+   "inferring_policy": 0.8087328726254097,
+   "recovered_share": 1.0
+  },
+  {
+   "p_loc": [
+    0.25,
+    0.45,
+    0.3
+   ],
+   "p_rec": 0.3,
+   "held_opt": 0.6925411558999162,
+   "train_policy": 0.6595433090964462,
+   "inferring_policy": 0.6895477652866954,
+   "recovered_share": 0.9092852745499135
+  },
+  {
+   "p_loc": [
+    0.3,
+    0.3,
+    0.4
+   ],
+   "p_rec": 0.7,
+   "held_opt": 0.7879942626186356,
+   "train_policy": 0.7626148443489666,
+   "inferring_policy": 0.7862094844120955,
+   "recovered_share": 0.9296761577599633
+  },
+  {
+   "p_loc": [
+    0.3,
+    0.3,
+    0.4
+   ],
+   "p_rec": 0.3,
+   "held_opt": 0.682804030632674,
+   "train_policy": 0.6487878878989504,
+   "inferring_policy": 0.6815579518980641,
+   "recovered_share": 0.9633680178154195
+  }
+ ]
+}

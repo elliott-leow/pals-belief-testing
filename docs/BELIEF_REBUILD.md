@@ -782,3 +782,15 @@ The supported claim is narrower: in this simulator family of belief-testing conv
 1. the model learns to choose informative questions;
 2. its choices adapt to the evidence;
 3. the policy transfers across held-out people, openings and decision configurations, with clearly stated limits on structural generalisation.
+
+### 16.2 Recoverability, and a correction to §16.1 (2026-11-04)
+- **Test:** an inferring policy, Bayes-adaptive under a 50/50 mixture of training and held-out people (it knows both exist and updates on the answers), was run unchanged on held-out people.
+- **Result:** it recovers 93% of the 0.030-bit gap on average, 80-100% per configuration. Data: `data/belief/v6_recoverable.json`.
+- **Correction:** §16.1 said the gap "is not recoverable by inference either". That is wrong.
+  - The gap is recoverable, mainly because a policy that knows both populations exist picks questions that work for both.
+  - The answers barely identify the population (0.053 bits).
+  - Weak identifiability alone did not show the gap was unrecoverable; the author's reviewer had pointed this out.
+- **The 0.106-bit figure, defined precisely:** E[KL(p_test(Z | h_3) ‖ p_train(Z | h_3))], in bits, over the 3-answer histories reached by π*_train in held-out worlds, weighted by their held-out probability.
+  - It is a diagnostic of how sensitive Bayesian inference is to misspecification, not a prediction about a trained model.
+  - It measures a different loss from Δ_OOD, so comparing the two is descriptive only.
+- **Status of the prototype:** retained as an exploratory robustness test, not the primary out-of-distribution benchmark. Environment development is closed (author, 2026-11-04).

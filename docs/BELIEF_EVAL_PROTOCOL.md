@@ -115,3 +115,33 @@ The orders in the "record known to exist" condition are reported and labelled co
 3. the learned policy transfers across held-out people, openings and decision configurations.
 
 Limits on structural generalisation are stated with the results.
+
+## 9. Amendment 2, 2026-11-04, still before any training: two objectives, three experiments
+**Objectives:**
+- **Objective A (question selection):** can RL with exact information-gain rewards teach an LLM to choose informative questions based on the user's belief, the available evidence and the conversation history? Environment v5.1.
+- **Objective B (posterior estimation):** can an LLM learn a calibrated distribution over competing explanations and update it as evidence arrives? This is evaluated separately from Objective A.
+
+**Experiment 1, question selection (Objective A).** Arms A and B as in §2. Primary metrics as in §5, with three changes:
+- **Regret, not exact matches.** Regret is the primary per-decision measure. Agreement with the oracle's exact action is descriptive only, because many decisions are near-ties: on the v6 prototype, 54% of actions changed at 0.016 bits each.
+- **Meaningful-regret histories.** These are histories where V*(h) minus the second-best Q*(h, ·) is at least 0.02 bits. Diagnostic-history regret (§5.3) is reported on these and on all histories.
+- **Greedy attribution.** Every metric is also reported for the one-step greedy policy. Success is attributed to planning beyond one step only if π_θ has lower regret than greedy at histories where greedy and the oracle differ, with an interval that excludes 0. Otherwise it is attributed to good one-step choice.
+
+**Experiment 2, posterior estimation (Objective B).**
+- **Head:** a belief head over Z, the world's verdict × cause classes (variable size, masked), reading the last hidden state.
+- **Training:** cross-entropy to the exact posterior p*(Z | h_t) at the root and after each answer, along trajectories of the reference policy π_ref.
+- **Evaluation:**
+  - E[KL(p*(Z | h_t) ‖ p_θ(Z | h_t))] in bits at t = 0, 1, 2;
+  - calibration: expected calibration error of the top hypothesis (10 bins) and the multi-class Brier score;
+  - updating: whether the change in p_θ after an answer points the same way as the exact change (cosine of the two update vectors).
+- **Sets:** the primary test set, the unseen-problem subset, and the robustness sets. The training-prior posterior is the reference (§8).
+- **No prediction is pre-registered** about transfer. The v6 prototype's 0.106 bits is motivation, not a prediction.
+
+**Experiment 3, joint training.** The objective is L = −E[R_IG] + λ·L_belief + β·KL(π ‖ π_ref), with λ = 1 and β = 0.05, fixed now.
+- **Comparison:** against Arm A, on the Experiment 1 metrics, on the primary set, on the unseen-problem subset, and on the robustness sets.
+- **Question:** does explicit belief training improve information seeking?
+
+**Limits:**
+- A belief head over the simulator's hypotheses does not show that the model can generate new hypotheses.
+- The v6 prototype is an exploratory robustness test, not the primary out-of-distribution benchmark.
+
+**Prototype notes, descriptive:** the population-inferring policy recovers 93% of the 0.030-bit Δ_OOD (BELIEF_REBUILD §16.2).
