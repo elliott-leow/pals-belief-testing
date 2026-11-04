@@ -133,7 +133,8 @@ def main():
             recs = recs[:4]
         flags = nov[fn]["novel_by_line"][:len(recs)]
         if a.arm == "belief":
-            results[fn] = {"belief_KL_bits": belief_kl(pol, recs, B.Posteriors())}; continue
+            results[fn] = {"belief_KL_bits": belief_kl(pol, recs, B.Posteriors())}
+            json.dump(results, open(out / "test_results.json", "w"), indent=1); continue
         ev = B.evaluate(pol, recs); res = {k: v for k, v in ev.items() if k != "rows"}
         novel = [r for r, f in zip(recs, flags) if f]
         if novel and fn == "v5_test.jsonl":
@@ -146,7 +147,8 @@ def main():
                 res["belief_KL_bits"] = belief_kl(pol, recs, B.Posteriors())
         results[fn] = res
         json.dump(results, open(out / "test_results.json", "w"), indent=1)
-    print("DONE", json.dumps({k: (v.get("eta_J") if isinstance(v, dict) else v) for k, v in results.items()}), flush=True)
+    key = "belief_KL_bits" if a.arm == "belief" else "eta_J"
+    print("DONE", json.dumps({k: (v.get(key) if isinstance(v, dict) else v) for k, v in results.items()}), flush=True)
 
 
 if __name__ == "__main__":

@@ -48,7 +48,7 @@ def belief_kl(pol, recs, posts):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True); ap.add_argument("--method", choices=["epg", "distill", "belief"], required=True)
+    ap.add_argument("--model", required=True); ap.add_argument("--method", choices=["epg", "distill", "belief", "joint"], required=True)
     ap.add_argument("--episodes", type=int, default=200); ap.add_argument("--out", required=True)
     ap.add_argument("--check-every", type=int, default=100); ap.add_argument("--n-val", type=int, default=40)
     ap.add_argument("--lr", type=float, default=2e-4); ap.add_argument("--head-lr", type=float, default=1e-3)
@@ -59,7 +59,7 @@ def main():
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     recs = B.load_records(a.data); train, val, dropped = B.split_train_val(recs, ROOT / "data/belief/openings_index.json")
     rs = random.Random(a.seed); val = rs.sample(val, min(a.n_val, len(val)))
-    belief = a.method == "belief"
+    belief = a.method in ("belief", "joint")
     pol = build_policy(a.model, a.device, belief, a.seed)
     tau, ent, target = B.set_tau_ref(pol, train, n=40, seed=a.seed)
     meta = {"args": vars(a), "train_records": len(train), "val_check_records": len(val), "dropped_lead_in": dropped,
@@ -73,23 +73,23 @@ def main():
 
     def run_check(step):
         t = time.time(); pol.train(False)
+        res = {"step": step}
         if belief:
-            res = {"step": step, "belief_KL_bits": belief_kl(pol, val, posts)}
-        else:
-            ev = B.evaluate(pol, val, n_boot=500)
-            res = {"step": step, **{k: v for k, v in ev.items() if k != "rows"}}
+            res["belief_KL_bits"] = belief_kl(pol, val, posts)
+        if a.method != "belief":
+            ev = B.evaluate(pol, val, n_boot=500); res.update({k: v for k, v in ev.items() if k != "rows"})
         res["secs"] = time.time() - t; pol.train(True); checks.append(res)
         with open(out / "checks.jsonl", "a") as f:
             f.write(json.dumps(res) + "\n")
-        keys = ("belief_KL_bits",) if belief else ("eta_J", "eta_J_ref", "eta_J_greedy", "eta_J_rule", "eta_adapt_J", "diag_reg_model", "diag_reg_fixed")
+        keys = (("belief_KL_bits",) if belief else ()) + (() if a.method == "belief" else ("eta_J", "eta_J_ref", "eta_J_greedy", "eta_J_rule", "eta_adapt_J", "diag_reg_model", "diag_reg_fixed"))
         print("CHECK", json.dumps({k: (round(res[k], 4) if isinstance(res.get(k), float) else res.get(k)) for k in ("step",) + keys}), flush=True)
 
     run_check(0)
     t0 = time.time(); opt.zero_grad()
     for ep in range(1, a.episodes + 1):
         rec = train[rng.integers(len(train))]
-        loss, st = B.episode_loss(pol, rec, "epg" if belief else a.method, rng, cache, posts=posts, lam=a.lam,
-                                  qpi_mode=a.qpi, belief_only=belief)
+        loss, st = B.episode_loss(pol, rec, "distill" if a.method == "distill" else "epg", rng, cache, posts=posts, lam=a.lam,
+                                  qpi_mode=a.qpi, belief_only=a.method == "belief")
         (loss / a.accum).backward()
         if ep % a.accum == 0:
             torch.nn.utils.clip_grad_norm_([p for g in params for p in g["params"]], 1.0); opt.step(); opt.zero_grad()
