@@ -32,19 +32,24 @@ Check two things:
 
 Then fix the run order below from the measured speed.
 
-## 4. Runs (protocol arms; seeds 0, 1, 2 for A and B)
+## 4. The single-run plan (protocol amendment 5)
 ```
-for s in 0 1 2; do python scripts/prelim/belief_rl_train.py --model <OLMo> --arm A --seed $s --out runs/A_s$s; done
-for s in 0 1 2; do python scripts/prelim/belief_rl_train.py --model <OLMo> --arm B --seed $s --out runs/B_s$s; done
-python scripts/prelim/belief_rl_train.py --model <OLMo> --arm belief     --seed 0 --out runs/belief_s0
-python scripts/prelim/belief_rl_train.py --model <OLMo> --arm A_belief   --seed 0 --out runs/Abelief_s0
-python scripts/prelim/belief_rl_train.py --model <OLMo> --arm A_contrast --seed 0 --out runs/Acontrast_s0
+M=allenai/Olmo-3-7B-Instruct
+python scripts/prelim/belief_rl_train.py --model $M --arm A --seed 0 --out runs/A_s0 --cand-chunk 8 --max-hours <H_A>
+python scripts/prelim/belief_rl_train.py --model $M --arm B --seed 0 --out runs/B_s0 --cand-chunk 8 --max-hours <H_B>
 ```
-Each run writes:
-- `meta.json`;
-- `checkpoints.jsonl` (validation only);
-- `best/` (LoRA, heads and τ_ref);
-- `test_results.json`, the single test evaluation.
+
+**Set the hours from the §3 smoke test's measured seconds per episode.** The projection from exact token counts is:
+- Arm A: 2-4 s/episode on an A100 (4-8 h for 7,100 episodes; about 2 h on an H100);
+- Arm B: 0.4-0.7 s/episode (about 1 h).
+
+**Memory:** about 20 GB at most with chunking.
+
+**After the time limit:** training stops cleanly, the final weights are scored on validation, and the best checkpoint is tested once.
+
+**Results:** `runs/*/test_results.json`, whose `criteria` entry gives pass or fail for criteria (a)-(d) with intervals.
+
+The extra arms, if budget ever allows: B seeds 1-2, belief, A_belief, A_contrast.
 
 ## 5. What gets reported
 The protocol's §5 criteria (a)-(d), per arm, with cluster-bootstrap intervals:

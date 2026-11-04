@@ -184,3 +184,21 @@ Limits on structural generalisation are stated with the results.
 **Risk:** the root distribution can collapse early. In this run the root entropy reached about 0 by episode 190, when the model always opened with "where". Checkpoint selection on validation guards against this, and root entropy is logged.
 
 The GPU trainer (`belief_rl_train.py`) passes `adv_scale=50` for all Method A arms.
+
+## 12. Amendment 5, 2026-11-04, before any GPU training: the single-run budget
+The author has budget for one GPU session.
+
+**Starting model:** π_ref is `allenai/Olmo-3-7B-Instruct` used directly, with no separate question-free DPO stage. That stage would need its own GPU run. §2's "after the question-free DPO stage" is replaced by this.
+
+**Arms run:**
+1. Arm A (Method A, advantages ×50), seed 0. This is the primary test of the research question.
+2. Arm B (Method B), seed 0, if time remains.
+
+The extra seeds, A_contrast, A_belief and the belief-only arm are not run. Seed-to-seed variation is therefore not measured on the GPU; the local dress rehearsal (two seeds of A on the small model) gives an estimate, reported alongside.
+
+**Settings:**
+- `--cand-chunk 8` (memory);
+- `--max-hours` set so that both arms and their test evaluations fit the session;
+- checkpoints every 600 episodes on the full validation split; the best is tested once.
+
+**Criteria:** unchanged (§5 a-d), now computed in code by `belief_rl.criteria` and written to `test_results.json["v5_test.jsonl"]["criteria"]`.
