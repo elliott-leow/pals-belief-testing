@@ -19,13 +19,17 @@ Usage: belief_rl_train.py --model PATH --arm {A,B,A_contrast,A_belief,belief} --
 """
 import argparse
 import json
+import os
 import random
 import sys
 import time
 from pathlib import Path
 
 import numpy as np
-import torch
+
+# Prompts and menus differ in length, so every forward has a new shape; expandable segments stop the CUDA pool fragmenting.
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+import torch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(Path(__file__).parent))
@@ -65,6 +69,24 @@ def contrast_episode_loss(pol, rec, rng, cache):
     return B.epg_loss(lp, Q, lr, adv_scale=50.0)
 
 
+def free_pool(device):
+    """Return cached allocator blocks to the device (live tensors are untouched)."""
+    if device.startswith("cuda"):
+        torch.cuda.empty_cache()
+    elif device == "mps":
+        torch.mps.empty_cache()
+
+
+def mem_mb(device):
+    """Live tensor memory and allocator pool (reserved) in MB; the pool's peak on CUDA."""
+    if device.startswith("cuda"):
+        return {"live_mb": torch.cuda.memory_allocated() // 2**20, "pool_mb": torch.cuda.memory_reserved() // 2**20,
+                "peak_pool_mb": torch.cuda.max_memory_reserved() // 2**20}
+    if device == "mps":
+        return {"live_mb": torch.mps.current_allocated_memory() // 2**20, "pool_mb": torch.mps.driver_allocated_memory() // 2**20}
+    return {}
+
+
 def save(pol, d):
     d.mkdir(parents=True, exist_ok=True); pol.model.save_pretrained(d / "lora")
     torch.save({"head": pol.head.state_dict(), "belief_head": pol.belief_head.state_dict() if pol.belief_head is not None else None,
@@ -89,6 +111,8 @@ def main():
     ap.add_argument("--rehearsal", action="store_true", help="final evaluation on the whole validation split instead of the test files")
     ap.add_argument("--cand-chunk", type=int, default=None, help="candidates per forward chunk (bounds KV-cache memory)")
     ap.add_argument("--max-hours", type=float, default=None, help="stop training at this wall time (checkpoint + test evaluation still run)")
+    ap.add_argument("--enc-cache", type=int, default=None,
+                    help="encoded states kept with their frozen-base scores (~22 KiB each; default 300000 on CUDA, else 5000)")
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     train, val, dropped = B.split_train_val(B.load_records(PRIV / "v5_train.jsonl"), ROOT / "data/belief/openings_index.json")
     val_all = list(val)
@@ -98,6 +122,7 @@ def main():
         val = random.Random(a.seed).sample(val, min(60, len(val)))      # checkpoint scoring subset; final uses val_all
     belief = a.arm in ("A_belief", "belief")
     pol = build(a.model, a.device, a.dtype, belief, a.seed); pol.cand_chunk = a.cand_chunk
+    pol.enc_max = a.enc_cache or (300000 if a.device.startswith("cuda") else 5000)   # all 255k training states fit on CUDA hosts
     tau, ent, target = B.set_tau_ref(pol, train, n=40, seed=a.seed)
     episodes = a.max_episodes or int(a.passes * len(train))
     meta = {"args": vars(a), "train": len(train), "val": len(val), "dropped_lead_in": dropped, "tau_ref": tau, "episodes": episodes,
@@ -123,14 +148,16 @@ def main():
         (loss / 4).backward()
         if ep % 4 == 0:
             torch.nn.utils.clip_grad_norm_([p for g in groups for p in g["params"]], 1.0); opt.step(); opt.zero_grad()
+        if a.device == "mps":
+            free_pool(a.device)                     # the MPS pool otherwise grows to many times the live memory
         if ep % 50 == 0:
-            print(f"ep {ep}/{episodes} {(time.time() - t0) / ep:.2f}s/ep loss {float(loss.detach()):.4f}", flush=True)
+            print(f"ep {ep}/{episodes} {(time.time() - t0) / ep:.2f}s/ep loss {float(loss.detach()):.4f} {json.dumps(mem_mb(a.device))}", flush=True)
         if ep % a.ckpt_every == 0 or ep == episodes:
             pol.train(False)
             score = -belief_kl(pol, val, posts) if a.arm == "belief" else B.evaluate(pol, val, n_boot=200)["eta_J"]
-            pol.train(True)
+            pol.train(True); free_pool(a.device)
             with open(out / "checkpoints.jsonl", "a") as f:
-                f.write(json.dumps({"episode": ep, "val_score": score, "secs": time.time() - t0}) + "\n")
+                f.write(json.dumps({"episode": ep, "val_score": score, "secs": time.time() - t0, **mem_mb(a.device)}) + "\n")
             if best is None or score > best:
                 best = score; save(pol, out / "best")
             print(f"CHECKPOINT ep {ep} val {score:.4f} best {best:.4f}", flush=True)
