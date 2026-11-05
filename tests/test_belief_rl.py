@@ -219,3 +219,19 @@ def test_spi_pulls_a_buried_best_action_back_and_epg_does_not():
 def test_tau_rule_uses_every_root_by_default():
     import inspect
     assert inspect.signature(B.set_tau_ref).parameters["n"].default is None
+
+
+@needs_data
+@needs_tok
+@pytest.mark.parametrize("method", ["spi", "distill", "epg"])
+def test_extra_second_turn_states(tiny, recs, method):
+    """extra2 trains more second-turn states, after first questions other than the visited one; extra2=0 is unchanged."""
+    torch.nn.init.normal_(tiny.head.weight, std=0.1)
+    a, sa = B.episode_loss(tiny, recs[0], method, np.random.default_rng(3), B.RefCache(), adv_scale=50.0)
+    b, sb = B.episode_loss(tiny, recs[0], method, np.random.default_rng(3), B.RefCache(), adv_scale=50.0, extra2=0)
+    assert sa["n_turn2"] == sb["n_turn2"] == 1 and torch.allclose(a, b)
+    c, sc = B.episode_loss(tiny, recs[0], method, np.random.default_rng(3), B.RefCache(), adv_scale=50.0, extra2=3)
+    assert sc["n_turn2"] == 4 and torch.isfinite(c)
+    g = torch.autograd.grad(c, [p for p in tiny.parameters() if p.requires_grad], allow_unused=True)
+    assert any(x is not None and x.abs().sum() > 0 for x in g)
+    torch.nn.init.zeros_(tiny.head.weight)

@@ -114,6 +114,7 @@ def main():
     ap.add_argument("--a-update", choices=["spi", "epg"], default="spi",
                     help="Method A update: regularised policy iteration (amendment 6) or the softmax policy gradient")
     ap.add_argument("--tau-ref", type=float, default=None, help="diagnostics only: override the tau_ref rule")
+    ap.add_argument("--extra2", type=int, default=0, help="extra second-turn states trained per episode (exploring starts)")
     ap.add_argument("--enc-cache", type=int, default=None,
                     help="encoded states kept with their frozen-base scores (~22 KiB each; default 300000 on CUDA, else 5000)")
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -149,7 +150,7 @@ def main():
         else:
             method = "distill" if a.arm == "B" else a.a_update
             loss, st = B.episode_loss(pol, rec, method, rng, cache, posts=posts, lam=1.0, belief_only=a.arm == "belief",
-                                      adv_scale=50.0)                       # amendment 4 (Method A arms; ignored by B)
+                                      adv_scale=50.0, extra2=a.extra2)      # amendment 4 (Method A arms; ignored by B)
         (loss / 4).backward()
         if ep % 4 == 0:
             torch.nn.utils.clip_grad_norm_([p for g in groups for p in g["params"]], 1.0); opt.step(); opt.zero_grad()

@@ -367,8 +367,10 @@ class RefCache:
 
 
 def episode_loss(policy, rec, method, rng, ref_cache, posts=None, lam=1.0, kl=0.05, ent=0.01, tau_b=0.02, qpi_mode="sampled",
-                 belief_only=False, adv_scale=1.0):
-    """One on-policy episode: loss at the root and at the visited second-turn state."""
+                 belief_only=False, adv_scale=1.0, extra2=0):
+    """One on-policy episode: loss at the root and at the visited second-turn state.
+    extra2 > 0 also trains that many more second-turn states, whose first questions are drawn uniformly from the rest of
+    the root menu (exploring starts) and answers from the world; the second-turn loss is the mean over all of them."""
     stats = {}
     enc0 = policy.encode(rec, ()); s0, b0 = policy.logits(enc0, with_belief=posts is not None)
     lp0 = F.log_softmax(s0, 0); lr0 = F.log_softmax(ref_cache.get(policy, rec, (), enc0), 0)
@@ -387,9 +389,22 @@ def episode_loss(policy, rec, method, rng, ref_cache, posts=None, lam=1.0, kl=0.
     enc1 = policy.encode(rec, hist); s1, b1 = policy.logits(enc1, with_belief=posts is not None)
     lp1 = F.log_softmax(s1, 0); lr1 = F.log_softmax(ref_cache.get(policy, rec, hist, enc1), 0)
     Q1v = torch.tensor([row[q] for q in enc1.menu], device=policy.device)
+
+    def turn2(lp, Q, lr):
+        return (epg_loss(lp, Q, lr, kl, ent, adv_scale) if method == "epg" else
+                spi_loss(lp, Q, lr, kl, ent, adv_scale) if method == "spi" else distill_loss(lp, Q, lr, tau_b))
     if not belief_only:
-        loss = loss + (epg_loss(lp1, Q1v, lr1, kl, ent, adv_scale) if method == "epg" else
-                       spi_loss(lp1, Q1v, lr1, kl, ent, adv_scale) if method == "spi" else distill_loss(lp1, Q1v, lr1, tau_b))
+        l2 = [turn2(lp1, Q1v, lr1)]
+        others = [q for q in enc0.menu if q != q1]
+        for qx in (rng.choice(others, size=min(extra2, len(others)), replace=False) if extra2 else []):
+            qx = int(qx); P = np.array(rec["P1"][qx]); ok = [a for a in range(len(P)) if P[a] > 0 and r2_row(rec, qx, a) is not None]
+            if not ok:
+                continue
+            ax = ok[rng.choice(len(ok), p=P[ok] / P[ok].sum())]; hx = ((qx, ax),); rx = r2_row(rec, qx, ax)
+            ex = policy.encode(rec, hx); sx, _ = policy.logits(ex)
+            l2.append(turn2(F.log_softmax(sx, 0), torch.tensor([rx[q] for q in ex.menu], device=policy.device),
+                            F.log_softmax(ref_cache.get(policy, rec, hx, ex), 0)))
+        loss = loss + torch.stack(l2).mean(); stats["n_turn2"] = len(l2)
     if posts is not None:
         bl = 0.0
         for b, h in ((b0, ()), (b1, hist)):
