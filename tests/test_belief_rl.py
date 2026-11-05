@@ -174,3 +174,19 @@ def test_criteria_on_synthetic_rows():
     assert abs(c["all"]["b_eta_adapt"] - 0.5) < 1e-9 and abs(c["all"]["c_regret_fixed_minus_model"] - 0.09) < 1e-9
     bad = [dict(r, J=0.88) for r in rows]
     assert not B.criteria({"rows": bad}, n_boot=100)["all"]["b_pass"]
+
+
+@needs_data
+@needs_tok
+def test_encode_cache_is_bounded_and_never_loses_the_new_entry(tiny, recs):
+    """Regression test: the old cache cleared itself right after inserting (KeyError at about 20,000 states)."""
+    old = tiny.enc_max; tiny.enc_max = 3; tiny._enc.clear()
+    for r in recs[:4]:
+        e = tiny.encode(r, ()); assert e.menu and len(tiny._enc) <= 3
+        for q in B.menu(r, ())[:3]:
+            e = tiny.encode(r, ((q, 0),)); assert e.menu and len(tiny._enc) <= 3
+    rc = B.RefCache(max_items=2)
+    for r in recs[:3]:
+        rc.get(tiny, r, (), tiny.encode(r, ()))
+    assert len(rc.d) == 2
+    tiny.enc_max = old

@@ -185,19 +185,20 @@ class Policy(nn.Module):
             nn.init.zeros_(self.belief_head.weight); nn.init.zeros_(self.belief_head.bias)
         self.tau_ref = 1.0
         self.cand_chunk = None            # candidates per forward chunk (None = all at once); bounds KV-cache memory
-        self._enc = {}
+        self._enc = OrderedDict(); self.enc_max = 5000                      # LRU of encoded states (bounded memory)
 
     def encode(self, rec, hist):
         key = (id(rec), hist)
-        if key not in self._enc:
-            pre = self.tok.apply_chat_template(messages(rec, hist), add_generation_prompt=True, tokenize=True)
-            pre = list(pre["input_ids"] if not isinstance(pre, list) else pre)
-            ms = menu(rec, hist)
-            cands = [self.tok(rec["questions"][q]["text"], add_special_tokens=False).input_ids for q in ms]
-            self._enc[key] = Encoded(pre, cands, ms)
-            if len(self._enc) > 20000:
-                self._enc.clear()
-        return self._enc[key]
+        if key in self._enc:
+            self._enc.move_to_end(key); return self._enc[key]
+        pre = self.tok.apply_chat_template(messages(rec, hist), add_generation_prompt=True, tokenize=True)
+        pre = list(pre["input_ids"] if not isinstance(pre, list) else pre)
+        ms = menu(rec, hist)
+        cands = [self.tok(rec["questions"][q]["text"], add_special_tokens=False).input_ids for q in ms]
+        e = Encoded(pre, cands, ms); self._enc[key] = e
+        while len(self._enc) > self.enc_max:
+            self._enc.popitem(last=False)
+        return e
 
     def _parts(self):
         base = self.model.get_base_model() if hasattr(self.model, "get_base_model") else self.model
@@ -336,13 +337,19 @@ def q_pi_root(policy, rec, enc0, rng, mode="sampled"):
 
 # ---------------------------------------------------------------- training step
 class RefCache:
-    def __init__(self):
-        self.d = {}
+    """LRU cache of pi_ref logits per state (bounded memory)."""
+
+    def __init__(self, max_items=50000):
+        self.d = OrderedDict(); self.max = max_items
 
     def get(self, policy, rec, hist, enc):
         k = (id(rec), hist)
-        if k not in self.d:
+        if k in self.d:
+            self.d.move_to_end(k)
+        else:
             self.d[k] = policy.ref_logits(enc).detach().cpu()
+            while len(self.d) > self.max:
+                self.d.popitem(last=False)
         return self.d[k].to(policy.device)
 
 
