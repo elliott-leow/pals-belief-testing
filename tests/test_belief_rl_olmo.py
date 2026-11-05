@@ -85,7 +85,7 @@ def test_bf16_scores_close_to_fp32(recs):
     assert (torch.argsort(a) == torch.argsort(b)).float().mean() > 0.6
 
 
-@pytest.mark.parametrize("method,belief", [("epg", False), ("distill", False), ("epg", True)])
+@pytest.mark.parametrize("method,belief", [("epg", False), ("spi", False), ("distill", False), ("epg", True), ("spi", True)])
 def test_training_step_on_olmo(recs, method, belief):
     p = tiny_olmo(); p.cand_chunk = 4; rng = np.random.default_rng(0); posts = B.Posteriors() if belief else None
     before = [x.detach().clone() for x in p.parameters() if x.requires_grad]

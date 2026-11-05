@@ -52,7 +52,7 @@ def build(path, device, dtype, belief, seed):
     return B.Policy(m, tok, device, belief=belief)
 
 
-def contrast_episode_loss(pol, rec, rng, cache):
+def contrast_episode_loss(pol, rec, rng, cache, a_update="spi"):
     """A restricted-menu episode (A_contrast arm): the root menu is limited to one H1 or H3 contrast; exact one-step values."""
     keys = {q["key"]: i for i, q in enumerate(rec["questions"])}; opts = []
     for sit in rec["opening"]["situations"]:
@@ -66,7 +66,7 @@ def contrast_episode_loss(pol, rec, rng, cache):
     s, _ = pol.logits(enc); ref = cache.get(pol, rec, (), enc)
     lp = torch.log_softmax(s[idx], 0); lr = torch.log_softmax(ref[idx], 0)
     Q = torch.tensor([rec["Q1"][a], rec["Q1"][b]], device=pol.device)
-    return B.epg_loss(lp, Q, lr, adv_scale=50.0)
+    return (B.spi_loss if a_update == "spi" else B.epg_loss)(lp, Q, lr, adv_scale=50.0)
 
 
 def free_pool(device):
@@ -111,6 +111,9 @@ def main():
     ap.add_argument("--rehearsal", action="store_true", help="final evaluation on the whole validation split instead of the test files")
     ap.add_argument("--cand-chunk", type=int, default=None, help="candidates per forward chunk (bounds KV-cache memory)")
     ap.add_argument("--max-hours", type=float, default=None, help="stop training at this wall time (checkpoint + test evaluation still run)")
+    ap.add_argument("--a-update", choices=["spi", "epg"], default="spi",
+                    help="Method A update: regularised policy iteration (amendment 6) or the softmax policy gradient")
+    ap.add_argument("--tau-ref", type=float, default=None, help="diagnostics only: override the tau_ref rule")
     ap.add_argument("--enc-cache", type=int, default=None,
                     help="encoded states kept with their frozen-base scores (~22 KiB each; default 300000 on CUDA, else 5000)")
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -123,7 +126,9 @@ def main():
     belief = a.arm in ("A_belief", "belief")
     pol = build(a.model, a.device, a.dtype, belief, a.seed); pol.cand_chunk = a.cand_chunk
     pol.enc_max = a.enc_cache or (300000 if a.device.startswith("cuda") else 5000)   # all 255k training states fit on CUDA hosts
-    tau, ent, target = B.set_tau_ref(pol, train, n=40, seed=a.seed)
+    tau, ent, target = B.set_tau_ref(pol, train)                     # every training root (protocol rule)
+    if a.tau_ref is not None:
+        pol.tau_ref = tau = a.tau_ref
     episodes = a.max_episodes or int(a.passes * len(train))
     meta = {"args": vars(a), "train": len(train), "val": len(val), "dropped_lead_in": dropped, "tau_ref": tau, "episodes": episodes,
             "code_sha": B.file_sha(B.__file__)}
@@ -138,11 +143,11 @@ def main():
             print(f"TIME LIMIT reached at episode {ep - 1}", flush=True); episodes = ep - 1; break
         rec = order[(ep - 1) % len(order)]
         if a.arm == "A_contrast" and rng.random() < 0.10:
-            loss = contrast_episode_loss(pol, rec, rng, cache); st = {"contrast": True}
+            loss = contrast_episode_loss(pol, rec, rng, cache, a.a_update); st = {"contrast": True}
             if loss is None:
                 continue
         else:
-            method = "distill" if a.arm == "B" else "epg"
+            method = "distill" if a.arm == "B" else a.a_update
             loss, st = B.episode_loss(pol, rec, method, rng, cache, posts=posts, lam=1.0, belief_only=a.arm == "belief",
                                       adv_scale=50.0)                       # amendment 4 (Method A arms; ignored by B)
         (loss / 4).backward()

@@ -125,7 +125,7 @@ def test_policy_starts_at_the_reference(tiny, recs):
 
 @needs_data
 @needs_tok
-@pytest.mark.parametrize("method,belief", [("epg", False), ("distill", False), ("epg", True)])
+@pytest.mark.parametrize("method,belief", [("epg", False), ("spi", False), ("distill", False), ("epg", True), ("spi", True)])
 def test_one_training_step_runs_and_changes_parameters(tiny, recs, method, belief):
     pol = tiny; rng = np.random.default_rng(0); cache = B.RefCache(); posts = B.Posteriors() if belief else None
     before = [p.detach().clone() for n, p in pol.named_parameters() if p.requires_grad]
@@ -190,3 +190,32 @@ def test_encode_cache_is_bounded_and_never_loses_the_new_entry(tiny, recs):
         rc.get(tiny, r, (), tiny.encode(r, ()))
     assert len(rc.d) == 2
     tiny.enc_max = old
+
+
+def test_spi_target_is_the_maximiser_of_the_epg_objective():
+    """Amendment 6: the policy-iteration target is the point where the pre-registered EPG objective's gradient is zero."""
+    g = torch.Generator().manual_seed(0)
+    Q = torch.rand(12, generator=g) * 0.003; lr = torch.log_softmax(torch.randn(12, generator=g) * 2, 0)   # gaps the target resolves
+    target = B.spi_target(lr, Q, kl=0.05, ent=0.01, adv_scale=50.0)
+    assert torch.allclose(target, torch.softmax((50.0 * Q + 0.05 * lr) / 0.06, 0))
+    s = torch.log_softmax((50.0 * Q + 0.05 * lr) / 0.06, 0).clone().requires_grad_(True)
+    B.epg_loss(torch.log_softmax(s, 0), Q, lr, kl=0.05, ent=0.01, adv_scale=50.0).backward()
+    assert s.grad.abs().max() < 1e-4
+    s2 = (s.detach() + 0.3 * torch.randn(12, generator=g)).requires_grad_(True)       # away from it the gradient is not 0
+    B.epg_loss(torch.log_softmax(s2, 0), Q, lr, kl=0.05, ent=0.01, adv_scale=50.0).backward()
+    assert s2.grad.abs().max() > 1e3 * s.grad.abs().max() + 1e-4
+
+
+def test_spi_pulls_a_buried_best_action_back_and_epg_does_not():
+    """The softmax-gradient plateau found by the rehearsal: the best action has probability ~1e-17."""
+    Q = torch.tensor([0.74, 0.65, 0.60, 0.40]); lr = torch.log_softmax(torch.tensor([-5.0, -1.8, -1.5, -1.0]), 0)
+    s0 = torch.tensor([-40.0, 0.0, -3.0, -4.0])
+    grads = {}
+    for name, fn in (("epg", B.epg_loss), ("spi", B.spi_loss)):
+        s = s0.clone().requires_grad_(True); fn(torch.log_softmax(s, 0), Q, lr, adv_scale=50.0).backward(); grads[name] = float(-s.grad[0])
+    assert grads["spi"] > 0.9 and abs(grads["epg"]) < 1e-12           # push toward the best action: full vs none
+
+
+def test_tau_rule_uses_every_root_by_default():
+    import inspect
+    assert inspect.signature(B.set_tau_ref).parameters["n"].default is None

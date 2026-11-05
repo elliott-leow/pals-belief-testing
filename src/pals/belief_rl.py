@@ -12,9 +12,12 @@ Rewards are the exact stored values from scripts/prelim/belief_build5.py: r1, P1
 is involved.
 
 Methods:
-- "epg" (Arm A): expected all-action policy gradient. Q^pi uses the current policy's follow-up; it is computed per
-  candidate from one sampled answer (unbiased) or exactly over answers. It carries a KL(pi || pi_ref) penalty and an
-  entropy bonus.
+- "spi" (Arm A, amendment 6): regularised policy iteration on the same per-state objective as "epg",
+  c * E_pi[Q^pi] - kl * KL(pi || pi_ref) + ent * H(pi). The objective's exact maximiser is
+  pi_ref^(kl/(kl+ent)) * exp(c Q^pi / (kl+ent)), and the policy is trained by cross-entropy toward it. Unlike the
+  softmax gradient, the pull on an action does not shrink with its probability, so a collapsed policy can recover.
+- "epg" (Arm A before amendment 6): expected all-action policy gradient on that objective. Q^pi uses the current
+  policy's follow-up; it is computed per candidate from one sampled answer (unbiased) or exactly over answers.
 - "distill" (Arm B): cross-entropy to pi_ref * exp(Q*/tau).
 - An optional belief head (Experiments 2-3) gives a distribution over the global hypothesis vocabulary (verdict x locus
   type x reason). It is trained by cross-entropy to the exact posterior from belief_world5.
@@ -282,9 +285,10 @@ class _null:
 
 
 @torch.no_grad()
-def set_tau_ref(policy, recs, n=40, seed=0):
-    """Smallest tau in TAU_GRID whose mean starting-policy entropy over training roots is >= 0.5 log(menu size)."""
-    rs = random.Random(seed).sample(recs, min(n, len(recs))); lps = []
+def set_tau_ref(policy, recs, n=None, seed=0):
+    """Smallest tau in TAU_GRID whose mean starting-policy entropy over training roots is >= 0.5 log(menu size).
+    n=None uses every root (the protocol rule; independent of the training seed); an int uses a seeded sample."""
+    rs = list(recs) if n is None else random.Random(seed).sample(recs, min(n, len(recs))); lps = []
     for r in rs:
         lps.append(policy.lm_mean_lp(policy.encode(r, ())).cpu())
     target = np.mean([0.5 * math.log(len(x)) for x in lps])
@@ -301,6 +305,15 @@ def epg_loss(logp, Q, logp_ref, kl=0.05, ent=0.01, adv_scale=1.0):
     adv_scale multiplies the advantage (bits); the regularisers are unchanged."""
     pi = logp.exp(); A = adv_scale * (Q - (pi.detach() * Q).sum()).detach()
     return -(A * pi).sum() + kl * (pi * (logp - logp_ref)).sum() + ent * (pi * logp).sum()
+
+
+def spi_target(logp_ref, Q, kl=0.05, ent=0.01, adv_scale=1.0):
+    """Exact maximiser over the menu of adv_scale * E_pi[Q] - kl * KL(pi || pi_ref) + ent * H(pi)."""
+    return F.softmax((adv_scale * Q + kl * logp_ref) / (kl + ent), 0)
+
+
+def spi_loss(logp, Q, logp_ref, kl=0.05, ent=0.01, adv_scale=1.0):
+    return -(spi_target(logp_ref, Q, kl, ent, adv_scale).detach() * logp).sum()
 
 
 def distill_target(logp_ref, Qstar, tau=0.02):
@@ -361,8 +374,9 @@ def episode_loss(policy, rec, method, rng, ref_cache, posts=None, lam=1.0, kl=0.
     lp0 = F.log_softmax(s0, 0); lr0 = F.log_softmax(ref_cache.get(policy, rec, (), enc0), 0)
     loss = torch.zeros((), device=policy.device)
     if not belief_only:
-        if method == "epg":
-            Q0 = q_pi_root(policy, rec, enc0, rng, qpi_mode); loss = loss + epg_loss(lp0, Q0, lr0, kl, ent, adv_scale)
+        if method in ("epg", "spi"):
+            Q0 = q_pi_root(policy, rec, enc0, rng, qpi_mode)
+            loss = loss + (epg_loss if method == "epg" else spi_loss)(lp0, Q0, lr0, kl, ent, adv_scale)
         else:
             Q0 = torch.tensor([rec["Q1"][q] for q in enc0.menu], device=policy.device); loss = loss + distill_loss(lp0, Q0, lr0, tau_b)
     pi0 = lp0.exp().detach().cpu().numpy(); pi0 = pi0 / pi0.sum()
@@ -374,7 +388,8 @@ def episode_loss(policy, rec, method, rng, ref_cache, posts=None, lam=1.0, kl=0.
     lp1 = F.log_softmax(s1, 0); lr1 = F.log_softmax(ref_cache.get(policy, rec, hist, enc1), 0)
     Q1v = torch.tensor([row[q] for q in enc1.menu], device=policy.device)
     if not belief_only:
-        loss = loss + (epg_loss(lp1, Q1v, lr1, kl, ent, adv_scale) if method == "epg" else distill_loss(lp1, Q1v, lr1, tau_b))
+        loss = loss + (epg_loss(lp1, Q1v, lr1, kl, ent, adv_scale) if method == "epg" else
+                       spi_loss(lp1, Q1v, lr1, kl, ent, adv_scale) if method == "spi" else distill_loss(lp1, Q1v, lr1, tau_b))
     if posts is not None:
         bl = 0.0
         for b, h in ((b0, ()), (b1, hist)):
