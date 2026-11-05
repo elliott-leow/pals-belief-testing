@@ -884,3 +884,48 @@ These are exactly the patterns the GPU experiment tests with intervals.
 One bug was found and fixed: the belief arm did not save its results.
 
 **Status:** the code is ready for the GPU. The remaining unknowns are speed and memory on OLMo-3-7B, which the runbook's §3 smoke test measures first.
+
+### 17.3 Pre-GPU dress rehearsal (2026-11-04/05; SmolLM2-135M on MPS; validation only, test untouched)
+
+**Set-up.**
+- `belief_rl_train.py --rehearsal`: 1,500 episodes per run, with checkpoints every 500 on 60 validation worlds.
+- The best checkpoint is scored on all 220 validation worlds (11 sentences, 70 unseen decision problems).
+- Criteria (a)-(d) are computed by `belief_rl.criteria`.
+
+**Exact OLMo-3 projections** (OLMo tokenizer, 60 training worlds):
+- Tokens: prefix 126 (max 231); menu 27.4 questions of 14.4 tokens. Per episode, Method A has 1,062 gradient tokens and 15,000 no-gradient tokens.
+- Speed, Arm A: about 2.1 s/episode on an A100 at 125 TFLOP/s sustained, 3.8 s at 70 TFLOP/s; 7,140 episodes take 4-8 h. Arm B: 0.4-0.7 s/episode.
+- Memory: the KV cache is 0.5 GiB per 8-candidate chunk; weights 14.6 GiB.
+
+**Skill the criteria need** (synthetic policies, exact values, validation):
+- Greedy with probability p, otherwise the where-then-follow-up habit: p ≥ 0.2 passes (a)-(d).
+- Greedy with probability p, otherwise uniformly random: (a) needs p ≥ 0.85, and (b) needs p ≈ 0.95.
+
+**Engineering findings, all fixed:**
+1. The encode cache cleared itself right after inserting, giving a KeyError at about 20,000 states. Both caches are now bounded LRUs, with a regression test.
+2. The process grew to 19 GB on a 16 GB laptop, and training slowed about five-fold. This was not a leak:
+   - live MPS tensors stayed flat (570-596 MB, 1,543 tensors over 200 episodes);
+   - the MPS pool kept buffers per input shape and grew from 7 to 12 GB.
+
+   The fix: the pool is emptied every episode on MPS (1.5 GB; about 8% slower). On CUDA, the trainer sets `expandable_segments` and empties the pool after each checkpoint. Memory is logged in every progress line.
+3. `--enc-cache`: all 255,231 training states with their frozen-base scores fit in about 5.3 GB of host RAM on CUDA hosts.
+
+**Results** (220 validation worlds; 95% cluster intervals over 11 sentences):
+
+| Run | τ_ref | η | (a) η − η_rule | (b) η_adapt | (c) regret: fixed − model (bits) | (d) |
+|---|---|---|---|---|---|---|
+| A, softmax gradient ×50, seed 0 | 0.5 | 0.950 | +0.049 [+0.038, +0.062] | +0.32 [−0.17, +0.57] | +0.106 [+0.061, +0.147] | fail |
+| A, softmax gradient ×50, seed 1 | 0.3 | 0.752 | −0.149 | −2.61 | +0.057 | fail |
+| B, seed 0 | 0.5 | 0.934 | +0.033 [+0.022, +0.042] | +0.09 [−0.35, +0.33] | +0.107 [+0.063, +0.146] | fail |
+
+References: π_ref 0.224; greedy 0.996 (η_adapt 0.93); best rule 0.901; fixed follow-up 0.933.
+
+**Finding: the softmax policy gradient collapses, and which way depends on the seed.**
+- Seed 1 always opened with a "why" question (220 of 220 worlds), with P("where") ≈ 1e-17 at every root.
+- Seed 0 put P("where") = 1.000 at every root.
+- Under seed 1's own follow-ups, Q^π still ranks "where" above its chosen question in 91% of roots (0.681 against 0.548 bits). The signal pointed the right way, but the softmax gradient's push on an action is its probability times its advantage. This is the plateau of Mei et al. (2020, "Escaping the gravitational pull of softmax").
+- The two seeds also chose different τ_ref, because the rule was applied to a seeded 40-root sample. Over all training roots, the rule gives τ = 0.3; seeds 0-5 of the sample give 0.5 or 0.3. π_ref's start mass on "where" is 0.6% at τ 0.3 and 1.2% at 0.5, although "where" is the best opening in 68% of validation worlds.
+
+**Response** (amendment 6, recorded after the confirmation runs below):
+- **New update:** Method A is trained by cross-entropy toward the exact maximiser of its own pre-registered per-state objective, π_ref^(kl/(kl+ent)) · exp(c Q^π / (kl+ent)), with c 50, kl 0.05 and ent 0.01. This is regularised policy iteration with exact policy evaluation. Its fixed point is the same as the gradient's (tested), but the pull on an action no longer shrinks with its probability (tested on the 1e-17 case).
+- **Temperature:** τ_ref uses every training root, as §2 of the protocol states.

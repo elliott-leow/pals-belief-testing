@@ -202,3 +202,21 @@ The extra seeds, A_contrast, A_belief and the belief-only arm are not run. Seed-
 - checkpoints every 600 episodes on the full validation split; the best is tested once.
 
 **Criteria:** unchanged (§5 a-d), now computed in code by `belief_rl.criteria` and written to `test_results.json["v5_test.jsonl"]["criteria"]`.
+
+## 13. Amendment 6, 2026-11-05, before any GPU training: Method A update, τ rule, extra second-turn states, configuration choice
+Evidence: the pre-GPU dress rehearsal (docs/BELIEF_REBUILD.md §17.3). It used validation only; the test files were not read.
+
+**1. τ_ref uses every training root, as §2 states.** The code had used a 40-root sample seeded by the training seed, which gave 0.5 or 0.3 depending on the seed.
+
+**2. The Method A update is regularised policy iteration** (`--a-update spi`). The per-state objective is unchanged: c·E_π[Q^π] − kl·KL(π‖π_ref) + ent·H(π), with c 50, kl 0.05 and ent 0.01. The policy is trained by cross-entropy toward the objective's exact maximiser, π_ref^(kl/(kl+ent))·exp(c·Q^π/(kl+ent)), where Q^π comes from the policy's own follow-ups as before.
+- **Reason:** with the softmax gradient, seed 1 stuck at P("where") ≈ 1e-17, although its own Q^π ranked "where" best in 91% of roots.
+- **What stays the same:** the fixed point is the old gradient's stationary point (tested).
+- **Old update:** `--a-update epg` still reproduces it.
+
+**3. Extra second-turn states.** `--extra2 k` trains k more second-turn states per episode. Their first questions are drawn uniformly from the rest of the root menu (exploring starts); the answers come from the world. Reason: the follow-up carries about 80% of the remaining loss, and only one second-turn state per episode was trained.
+
+**4. The GPU configuration, fixed now, before the results it uses:**
+- **Arm A stays the primary arm**, and its test result decides criteria (a)-(d).
+- **extra2 for arm A:** 0 or 4, whichever has the higher validation η_adapt (all 220 worlds), averaged over rehearsal seeds 0 and 1. A tie, within 0.02, goes to 0 (cheaper).
+- **Arm B** (secondary, if time remains) uses whichever of 0 or 4 has its higher validation η_adapt. Arm B's test result is reported but makes no claim.
+- **Episodes:** as many as `--max-hours` allows within the budget, up to 3 passes, with checkpoints every 600 on all 220 validation worlds.
