@@ -44,6 +44,15 @@ python scripts/prelim/belief_rl_train.py --model $M --arm B --seed 0 --out runs/
 - Arm B: 0.4-0.7 s/episode (about 1 h).
 
 **Memory:** about 20 GB at most with chunking.
+- GPU: watch `live_mb` and `pool_mb` in each `ep` line. Live memory should stay flat; it did on the laptop (570-596 MB for 200 episodes).
+- The trainer sets `expandable_segments` for the CUDA pool and empties it after each checkpoint.
+- Host RAM: `--enc-cache` defaults to 300,000 states on CUDA. That keeps the frozen-base scores of all 255k training states, about 5.3 GB, so later passes skip the base-model pass for states already seen.
+
+**Evaluation time comes on top of `--max-hours`:**
+- each checkpoint scores 220 validation worlds;
+- the final test covers 1,950 worlds, about 1-2 h (estimate).
+
+Time both on the §3 smoke run.
 
 **After the time limit:** training stops cleanly, the final weights are scored on validation, and the best checkpoint is tested once.
 
