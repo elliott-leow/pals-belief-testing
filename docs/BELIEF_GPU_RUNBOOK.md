@@ -2,6 +2,28 @@
 
 These are the steps Claude runs once the author provides an SSH host. They follow `docs/BELIEF_EVAL_PROTOCOL.md` (amendments 2-3).
 
+## 0. Google Colab, compute only (the plan in use, 2026-11-05)
+The author provides the GPU through Colab. **No Google Drive or other cloud storage is used**, so files move only by browser upload and download.
+
+1. **Laptop:** run `python scripts/colab_belief/make_bundle.py`. It writes `data/belief/private/colab_bundle/belief_bundle_<commit>.tar.gz`, which holds the code at a commit, the private data, and a sha256 manifest. Uncommitted code is refused.
+2. **Colab:** open `scripts/colab_belief/belief_colab.ipynb` and pick an A100 or H100 runtime. Run cells 1-7:
+   - cell 2: upload the bundle (it is checked against its manifest and the frozen hashes);
+   - cell 4: install the pinned packages;
+   - cell 5: download OLMo-3-7B-Instruct at revision `6e5971d9…`;
+   - cell 6: tests;
+   - cell 7: smoke run, which measures speed and memory.
+3. **Training:** cell 8 starts it in the background with `--resume`; cell 9 watches it. The trainer saves a resume state every 100 episodes in `RUN/last`, written atomically. `--max-hours` counts training time across sessions.
+4. **Getting files back:**
+   - **Results:** cell 10 downloads them (everything except the optimiser state) to the laptop. Unpack them with `python scripts/colab_belief/pull_results.py <file>`, which writes to `results/belief_gpu/` and checks the manifest.
+   - **If the session must end first:** cell 11 downloads a resume state. In a new session, upload the bundle and that file in cell 2, run cells 1-6, then cell 8. The run continues exactly: an interrupted-and-resumed run reproduces the uninterrupted one bit for bit (tests/test_belief_rl_resume.py).
+5. **Memory on a 40 GB A100:**
+   - the model loads straight onto the GPU (`device_map`), so host RAM never holds a full copy;
+   - each extra second-turn state is backpropagated as soon as it is computed, giving the same gradient (tested);
+   - candidates are scored in chunks of 8;
+   - the encoded-state cache is capped at 30% of free host RAM.
+
+The SSH-host sections below remain valid on any other machine.
+
 ## 1. Machine
 - **GPU:** one A100 80 GB or H100 80 GB.
 - **Host:** 16+ CPU cores, 64 GB RAM, 150 GB persistent disk.

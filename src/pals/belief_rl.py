@@ -367,10 +367,12 @@ class RefCache:
 
 
 def episode_loss(policy, rec, method, rng, ref_cache, posts=None, lam=1.0, kl=0.05, ent=0.01, tau_b=0.02, qpi_mode="sampled",
-                 belief_only=False, adv_scale=1.0, extra2=0):
+                 belief_only=False, adv_scale=1.0, extra2=0, backward=None):
     """One on-policy episode: loss at the root and at the visited second-turn state.
     extra2 > 0 also trains that many more second-turn states, whose first questions are drawn uniformly from the rest of
-    the root menu (exploring starts) and answers from the world; the second-turn loss is the mean over all of them."""
+    the root menu (exploring starts) and answers from the world; the second-turn loss is the mean over all of them.
+    backward: if given, each extra state's share of the loss is passed to it at once (e.g. to backpropagate and free
+    its graph), and the returned loss holds only the rest; stats["loss"] is always the whole episode loss."""
     stats = {}
     enc0 = policy.encode(rec, ()); s0, b0 = policy.logits(enc0, with_belief=posts is not None)
     lp0 = F.log_softmax(s0, 0); lr0 = F.log_softmax(ref_cache.get(policy, rec, (), enc0), 0)
@@ -393,25 +395,31 @@ def episode_loss(policy, rec, method, rng, ref_cache, posts=None, lam=1.0, kl=0.
     def turn2(lp, Q, lr):
         return (epg_loss(lp, Q, lr, kl, ent, adv_scale) if method == "epg" else
                 spi_loss(lp, Q, lr, kl, ent, adv_scale) if method == "spi" else distill_loss(lp, Q, lr, tau_b))
+    extra_bits = 0.0
     if not belief_only:
-        l2 = [turn2(lp1, Q1v, lr1)]
+        picks = []
         others = [q for q in enc0.menu if q != q1]
         for qx in (rng.choice(others, size=min(extra2, len(others)), replace=False) if extra2 else []):
             qx = int(qx); P = np.array(rec["P1"][qx]); ok = [a for a in range(len(P)) if P[a] > 0 and r2_row(rec, qx, a) is not None]
-            if not ok:
-                continue
-            ax = ok[rng.choice(len(ok), p=P[ok] / P[ok].sum())]; hx = ((qx, ax),); rx = r2_row(rec, qx, ax)
-            ex = policy.encode(rec, hx); sx, _ = policy.logits(ex)
-            l2.append(turn2(F.log_softmax(sx, 0), torch.tensor([rx[q] for q in ex.menu], device=policy.device),
-                            F.log_softmax(ref_cache.get(policy, rec, hx, ex), 0)))
-        loss = loss + torch.stack(l2).mean(); stats["n_turn2"] = len(l2)
+            if ok:
+                picks.append((qx, ok[rng.choice(len(ok), p=P[ok] / P[ok].sum())]))
+        n2 = 1 + len(picks); l2 = [turn2(lp1, Q1v, lr1)]
+        for qx, ax in picks:
+            hx = ((qx, ax),); rx = r2_row(rec, qx, ax); ex = policy.encode(rec, hx); sx, _ = policy.logits(ex)
+            lx = turn2(F.log_softmax(sx, 0), torch.tensor([rx[q] for q in ex.menu], device=policy.device),
+                       F.log_softmax(ref_cache.get(policy, rec, hx, ex), 0))
+            if backward is None:
+                l2.append(lx)
+            else:
+                backward(lx / n2); extra_bits += float(lx.detach()) / n2
+        loss = loss + torch.stack(l2).sum() / n2; stats["n_turn2"] = n2
     if posts is not None:
         bl = 0.0
         for b, h in ((b0, ()), (b1, hist)):
             p, valid = posts(rec, h)
             bl = bl + belief_loss(b, torch.tensor(p, dtype=torch.float32, device=policy.device), torch.tensor(valid, device=policy.device))
         loss = loss + lam * bl / 2; stats["belief_bits"] = float(bl.detach()) / 2
-    stats["loss"] = float(loss.detach()); stats["entropy0"] = float(-(lp0.exp() * lp0).sum().detach())
+    stats["loss"] = float(loss.detach()) + extra_bits; stats["entropy0"] = float(-(lp0.exp() * lp0).sum().detach())
     return loss, stats
 
 

@@ -1,0 +1,6 @@
+{
+ "note": "PENDING: extra2 is set by the protocol amendment 6 rule when the laptop rehearsal finishes; max_hours are defaults to edit in cell 3.",
+ "seed": 0,
+ "extra2": {"A": 0, "B": 0},
+ "max_hours": {"A": 9.0, "B": 2.5}
+}

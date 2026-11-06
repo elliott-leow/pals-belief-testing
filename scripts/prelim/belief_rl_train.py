@@ -21,6 +21,7 @@ import argparse
 import json
 import os
 import random
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -46,7 +47,10 @@ def build(path, device, dtype, belief, seed):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     torch.manual_seed(seed)
     dt = {"bf16": torch.bfloat16, "fp32": torch.float32}[dtype]
-    tok = AutoTokenizer.from_pretrained(path); m = AutoModelForCausalLM.from_pretrained(path, dtype=dt).to(device)
+    tok = AutoTokenizer.from_pretrained(path)
+    kw = {"device_map": {"": device}} if device.startswith("cuda") else {}   # straight to the GPU: no full copy in host RAM
+    m = AutoModelForCausalLM.from_pretrained(path, dtype=dt, **kw)
+    m = m if kw else m.to(device)
     m = get_peft_model(m, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0,
                                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
     return B.Policy(m, tok, device, belief=belief)
@@ -87,6 +91,45 @@ def mem_mb(device):
     return {}
 
 
+def default_enc_cache(device):
+    """Encoded-state cache size: up to all 255k training states on CUDA hosts, within 30% of free host RAM (~23 KB each)."""
+    if not device.startswith("cuda"):
+        return 5000
+    try:
+        import psutil
+        return int(max(20000, min(300000, 0.3 * psutil.virtual_memory().available / 23000)))
+    except ImportError:
+        return 50000
+
+
+def save_state(pol, opt, rng, d, st):
+    """Everything needed to continue training exactly (weights, heads, optimiser, random generators, counters). Written
+    to a temporary directory and renamed, so an interrupted save never replaces the previous good one."""
+    tmp, old = d.with_name(d.name + ".tmp"), d.with_name(d.name + ".old")
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    save(pol, tmp); torch.save(opt.state_dict(), tmp / "opt.pt")
+    torch.save({"numpy": rng.bit_generator.state, "torch": torch.get_rng_state(), "python": random.getstate(),
+                "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None}, tmp / "rng.pt")
+    json.dump(st, open(tmp / "state.json", "w"), indent=1)
+    if d.exists():
+        if old.exists():
+            shutil.rmtree(old)
+        d.rename(old)
+    tmp.rename(d)
+    if old.exists():
+        shutil.rmtree(old)
+
+
+def load_state(pol, opt, rng, d):
+    load(pol, d); opt.load_state_dict(torch.load(d / "opt.pt", map_location=pol.device))
+    r = torch.load(d / "rng.pt", weights_only=False)
+    rng.bit_generator.state = r["numpy"]; torch.set_rng_state(r["torch"]); random.setstate(r["python"])
+    if r["cuda"] is not None and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(r["cuda"])
+    return json.load(open(d / "state.json"))
+
+
 def save(pol, d):
     d.mkdir(parents=True, exist_ok=True); pol.model.save_pretrained(d / "lora")
     torch.save({"head": pol.head.state_dict(), "belief_head": pol.belief_head.state_dict() if pol.belief_head is not None else None,
@@ -116,7 +159,10 @@ def main():
     ap.add_argument("--tau-ref", type=float, default=None, help="diagnostics only: override the tau_ref rule")
     ap.add_argument("--extra2", type=int, default=0, help="extra second-turn states trained per episode (exploring starts)")
     ap.add_argument("--enc-cache", type=int, default=None,
-                    help="encoded states kept with their frozen-base scores (~22 KiB each; default 300000 on CUDA, else 5000)")
+                    help="encoded states kept with their frozen-base scores (~23 KB each; default: up to 300000 on CUDA, else 5000)")
+    ap.add_argument("--save-every", type=int, default=100, help="episodes between resume states in OUT/last (a multiple of 4)")
+    ap.add_argument("--resume", action="store_true", help="continue from OUT/last if it exists (same arguments as the first start)")
+    ap.add_argument("--stop-after", type=int, default=None, help="tests only: exit right after the resume state at this episode")
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     train, val, dropped = B.split_train_val(B.load_records(PRIV / "v5_train.jsonl"), ROOT / "data/belief/openings_index.json")
     val_all = list(val)
@@ -126,20 +172,37 @@ def main():
         val = random.Random(a.seed).sample(val, min(60, len(val)))      # checkpoint scoring subset; final uses val_all
     belief = a.arm in ("A_belief", "belief")
     pol = build(a.model, a.device, a.dtype, belief, a.seed); pol.cand_chunk = a.cand_chunk
-    pol.enc_max = a.enc_cache or (300000 if a.device.startswith("cuda") else 5000)   # all 255k training states fit on CUDA hosts
-    tau, ent, target = B.set_tau_ref(pol, train)                     # every training root (protocol rule)
-    if a.tau_ref is not None:
+    pol.enc_max = a.enc_cache or default_enc_cache(a.device)
+    assert a.save_every % 4 == 0, "--save-every must be a multiple of the 4-episode accumulation"
+    last = next((d for d in (out / "last", out / "last.old") if (d / "state.json").exists()), None)
+    resuming = a.resume and last is not None
+    if resuming:                                                      # the tau rule is deterministic; reuse the saved value
+        tau = pol.tau_ref = json.load(open(last / "state.json"))["tau_ref"]
+    elif a.tau_ref is not None:
         pol.tau_ref = tau = a.tau_ref
+    else:
+        tau, ent, target = B.set_tau_ref(pol, train)                 # every training root (protocol rule)
     episodes = a.max_episodes or int(a.passes * len(train))
     meta = {"args": vars(a), "train": len(train), "val": len(val), "dropped_lead_in": dropped, "tau_ref": tau, "episodes": episodes,
-            "code_sha": B.file_sha(B.__file__)}
-    json.dump(meta, open(out / "meta.json", "w"), indent=1); print(json.dumps(meta), flush=True)
+            "code_sha": B.file_sha(B.__file__), "resumed_from": str(last) if resuming else None, "start_utc": time.time()}
+    json.dump(meta, open(out / ("meta.json" if not resuming else f"meta_resume_{int(time.time())}.json"), "w"), indent=1)
+    print(json.dumps(meta), flush=True)
     groups = [{"params": [p for p in pol.model.parameters() if p.requires_grad], "lr": 2e-4},
               {"params": list(pol.head.parameters()) + (list(pol.belief_head.parameters()) if belief else []), "lr": 1e-3}]
     opt = torch.optim.AdamW(groups, weight_decay=0.0); rng = np.random.default_rng(a.seed); cache = B.RefCache()
-    posts = B.Posteriors() if belief else None; best = None; t0 = time.time(); opt.zero_grad()
+    posts = B.Posteriors() if belief else None; best = None; opt.zero_grad()
     order = [train[i] for i in rng.permutation(len(train))]
-    for ep in range(1, episodes + 1):
+    start, used, done = 1, 0.0, False
+    if resuming:
+        st0 = load_state(pol, opt, rng, last); start, best, used, done = st0["episode"] + 1, st0["best"], st0["train_secs"], st0["train_done"]
+        episodes = st0["episodes"] if done else episodes
+        print(f"RESUMED after episode {st0['episode']} ({used / 3600:.2f} h used, best {best}, training done: {done})", flush=True)
+    t0 = time.time() - used                                           # time.time() - t0 = training seconds over all sessions
+
+    def state(ep, done_):
+        return {"episode": ep, "best": best, "train_secs": time.time() - t0, "train_done": done_, "tau_ref": pol.tau_ref,
+                "episodes": episodes}
+    for ep in (range(start, episodes + 1) if not done else ()):
         if a.max_hours is not None and time.time() - t0 > a.max_hours * 3600:
             print(f"TIME LIMIT reached at episode {ep - 1}", flush=True); episodes = ep - 1; break
         rec = order[(ep - 1) % len(order)]
@@ -150,14 +213,16 @@ def main():
         else:
             method = "distill" if a.arm == "B" else a.a_update
             loss, st = B.episode_loss(pol, rec, method, rng, cache, posts=posts, lam=1.0, belief_only=a.arm == "belief",
-                                      adv_scale=50.0, extra2=a.extra2)      # amendment 4 (Method A arms; ignored by B)
+                                      adv_scale=50.0, extra2=a.extra2,      # amendment 4 (Method A arms; ignored by B)
+                                      backward=lambda l: (l / 4).backward())   # extra states: backward at once (memory)
         (loss / 4).backward()
         if ep % 4 == 0:
             torch.nn.utils.clip_grad_norm_([p for g in groups for p in g["params"]], 1.0); opt.step(); opt.zero_grad()
         if a.device == "mps":
             free_pool(a.device)                     # the MPS pool otherwise grows to many times the live memory
-        if ep % 50 == 0:
-            print(f"ep {ep}/{episodes} {(time.time() - t0) / ep:.2f}s/ep loss {float(loss.detach()):.4f} {json.dumps(mem_mb(a.device))}", flush=True)
+        if ep % (4 if a.smoke else 50) == 0:
+            print(f"ep {ep}/{episodes} {(time.time() - t0) / ep:.2f}s/ep loss {st.get('loss', float(loss.detach())):.4f} "
+                  f"{json.dumps(mem_mb(a.device))}", flush=True)
         if ep % a.ckpt_every == 0 or ep == episodes:
             pol.train(False)
             score = -belief_kl(pol, val, posts) if a.arm == "belief" else B.evaluate(pol, val, n_boot=200)["eta_J"]
@@ -167,13 +232,21 @@ def main():
             if best is None or score > best:
                 best = score; save(pol, out / "best")
             print(f"CHECKPOINT ep {ep} val {score:.4f} best {best:.4f}", flush=True)
-    if best is None or not (out / "checkpoints.jsonl").exists() or json.loads(open(out / "checkpoints.jsonl").read().splitlines()[-1])["episode"] != episodes:
+        if ep % 4 == 0 and (ep % a.save_every == 0 or ep % a.ckpt_every == 0):
+            save_state(pol, opt, rng, out / "last", state(ep, False))
+            if a.stop_after is not None and ep >= a.stop_after:
+                print(f"STOPPED after episode {ep} (--stop-after)", flush=True); return
+    if done:
+        pass
+    elif best is None or not (out / "checkpoints.jsonl").exists() or json.loads(open(out / "checkpoints.jsonl").read().splitlines()[-1])["episode"] != episodes:
         pol.train(False)                                        # make sure the final weights were scored too
         score = -belief_kl(pol, val, posts) if a.arm == "belief" else B.evaluate(pol, val, n_boot=200)["eta_J"]
         with open(out / "checkpoints.jsonl", "a") as f:
             f.write(json.dumps({"episode": episodes, "val_score": score, "secs": time.time() - t0}) + "\n")
         if best is None or score > best:
             best = score; save(pol, out / "best")
+    if not done:
+        save_state(pol, opt, rng, out / "last", state(episodes, True)); print("TRAINING DONE", flush=True)
     # final test evaluation, once, from the best checkpoint
     load(pol, out / "best"); pol.train(False)
     if a.rehearsal:                                                   # dress rehearsal: whole validation split, test untouched
@@ -187,7 +260,11 @@ def main():
         json.dump(res, open(out / "rehearsal_results.json", "w"), indent=1)
         print("REHEARSAL", json.dumps(res["criteria"], default=str), flush=True); return
     nov = json.load(open(ROOT / "data/belief/novelty_v5_1.json"))["files"]; results = {"best_val": best}
+    if a.resume and (out / "test_results.json").exists():               # files finished before an interruption are kept
+        results = json.load(open(out / "test_results.json"))
     for fn in TEST_FILES:
+        if fn in results:
+            print(f"test file {fn} already scored", flush=True); continue
         recs = B.load_records(PRIV / fn)
         if a.smoke:
             recs = recs[:4]

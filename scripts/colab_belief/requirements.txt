@@ -1,0 +1,19 @@
+# Belief-testing GPU run on Colab (compute only). Pinned to the laptop venv that passed every test on 2026-11-05.
+# torch is installed first from the PyTorch CUDA index by the notebook (torch==2.14.1).
+transformers==5.20.2
+peft==0.21.2
+accelerate==1.15.0
+safetensors==0.8.0
+tokenizers==0.23.3
+huggingface_hub==2.2.0
+hf_xet==1.7.0
+numpy==2.5.4
+scipy==1.18.1
+psutil==7.2.2
+pytest==9.1.1
+jinja2==3.1.6
+sentencepiece==0.2.2
+protobuf==7.36.2
+regex==2026.9.29
+pyyaml==6.0.3
+tqdm==4.70.1
