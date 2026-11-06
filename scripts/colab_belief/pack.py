@@ -17,8 +17,8 @@ from pathlib import Path
 def main():
     run, kind = Path(sys.argv[1]).resolve(), sys.argv[2]
     assert kind in ("results", "resume") and run.is_dir(), sys.argv[1:]
-    keep = [p for p in sorted(run.rglob("*")) if p.is_file() and ".tmp" not in p.parts[-2]
-            and not (kind == "results" and p.name == "opt.pt")]
+    keep = [p for p in sorted(run.rglob("*")) if p.is_file() and ".tmp" not in p.parts[-2] and p.name != "PACK.json"
+            and not (kind == "results" and p.name == "opt.pt")]           # an unpacked resume archive's old manifest is not data
     man = {"run": run.name, "kind": kind, "packed_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "files": {p.relative_to(run).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in keep}}
     out = Path("/content/out") if Path("/content").exists() else run.parent / "out"
