@@ -953,3 +953,17 @@ References: π_ref 0.224; greedy 0.996 (η_adapt 0.93); best rule 0.901; fixed f
 - the extra2 = 4 runs, in progress or finished, never read.
 
 From now on, rehearsal outputs go to `data/belief/private/rehearsal/` (persistent, git-ignored), always with `--resume`.
+
+**Rehearsal 3** (amendment 6 update `spi`, τ_ref 0.3, **extra2 = 4**, 1,500 episodes, 220 validation worlds; run 2026-11-09/10 by `run_r3b.sh`):
+- Seed 0 was resumed from its episode-100 save under commit 4deb100. That commit only empties the MPS pool, so the numbers are unchanged.
+- It took 15.1 s per episode alone, against about 6 for extra2 = 0.
+
+| Seed | η | (a) η − η_rule | (b) η_adapt | (c) regret: fixed − model (bits) | Unseen subset: (a) / (b) / (c) |
+|---|---|---|---|---|---|
+| 0 | 0.931 | +0.031 [+0.023, +0.039] pass | +0.042 [−0.492, +0.381] | +0.099 [+0.053, +0.140] pass | pass / −0.24 / fail (lower bound −0.017) |
+
+- **Checkpoints** (60 worlds): 0.903 at 500, 0.914 at 1,000, 0.942 at 1,500 (best 1,500).
+- **Diagnostic regret:** model 0.048 bits, fixed follow-up 0.146.
+- **Compared with seed 0 at extra2 = 0:** η is 0.931 against 0.943, and η_adapt +0.04 against +0.22. The four uniform-first-question states take 4/5 of the follow-up weight away from the states the policy actually visits.
+- **H1 asymmetry** −0.48 (π_ref +0.53).
+- Seed 1 is running; Method B is pending.
