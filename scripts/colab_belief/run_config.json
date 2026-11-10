@@ -1,6 +1,8 @@
 {
- "note": "PENDING: extra2 is set by the protocol amendment 6 rule when the laptop rehearsal finishes; max_hours are defaults to edit in cell 3.",
+ "note": "extra2 set by protocol amendment 6 on 2026-11-10 (A: extra2=4 mean eta_adapt +0.027 vs +0.233 for 0; B: no extra2=4 run, so 0). Environment v5.1. max_hours are defaults to edit in cell 3.",
  "seed": 0,
  "extra2": {"A": 0, "B": 0},
- "max_hours": {"A": 9.0, "B": 2.5}
+ "max_hours": {"A": 9.0, "B": 2.5},
+ "data_dir": "data/belief/private/build5",
+ "novelty": "data/belief/novelty_v5_1.json"
 }

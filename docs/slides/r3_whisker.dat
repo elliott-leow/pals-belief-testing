@@ -1,8 +1,9 @@
 y label est lo hi
-0 {PI + 4 extra, seed 1} 0.012 -0.458 0.297
-1 {PI + 4 extra, seed 0} 0.042 -0.492 0.381
-2 {Policy iteration, seed 1} 0.246 -0.209 0.485
-3 {Policy iteration, seed 0} 0.221 -0.312 0.511
-4 {Method B (old tau rule)} 0.091 -0.345 0.333
-5 {Softmax gradient, seed 1} -0.950 -0.950 -0.950
-6 {Softmax gradient, seed 0} 0.324 -0.168 0.566
+0 {Method B (corrected tau rule)} -0.553 -0.950 -0.194
+1 {PI + 4 extra, seed 1} 0.012 -0.458 0.297
+2 {PI + 4 extra, seed 0} 0.042 -0.492 0.381
+3 {Policy iteration, seed 1} 0.246 -0.209 0.485
+4 {Policy iteration, seed 0} 0.221 -0.312 0.511
+5 {Method B (old tau rule)} 0.091 -0.345 0.333
+6 {Softmax gradient, seed 1} -0.950 -0.950 -0.950
+7 {Softmax gradient, seed 0} 0.324 -0.168 0.566

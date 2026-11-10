@@ -24,6 +24,7 @@ CODE = ["src/pals/__init__.py", "src/pals/belief_rl.py", "src/pals/belief_world.
         "data/belief/openings_index.json", "data/belief/novelty_v5_1.json", "data/belief/FREEZE_v5_1.sha256",
         "docs/BELIEF_GPU_RUNBOOK.md", "docs/BELIEF_EVAL_PROTOCOL.md"]
 PRIVATE = ROOT / "data/belief/private"
+PRIVATE_KEEP = ["author_salt.txt", "build5", "llm_check.json", "openings.json"]   # not the laptop rehearsal runs or v52 sweep
 
 
 def git(*a):
@@ -41,7 +42,7 @@ def main():
                 files[m.name] = src.extractfile(m).read()
     for p in sorted(PRIVATE.rglob("*")):
         rel = p.relative_to(ROOT).as_posix()
-        if p.is_file() and "colab_bundle" not in rel and not p.name.startswith("."):
+        if p.is_file() and p.relative_to(PRIVATE).parts[0] in PRIVATE_KEEP and not p.name.startswith("."):
             files[rel] = p.read_bytes()
     manifest = {"commit": commit, "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "model": MODEL,
                 "model_revision": MODEL_REVISION, "files": {k: hashlib.sha256(v).hexdigest() for k, v in sorted(files.items())}}

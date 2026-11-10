@@ -19,7 +19,7 @@ A0_MEAN = (0.221 + 0.246) / 2                      # rehearsal 2, spi, extra2 = 
 EARLIER = [("Softmax gradient, seed 0", 0.324, -0.168, 0.566), ("Softmax gradient, seed 1", -2.606, -3.391, -2.169),
            ("Method B (old tau rule)", 0.091, -0.345, 0.333), ("Policy iteration, seed 0", 0.221, -0.312, 0.511),
            ("Policy iteration, seed 1", 0.246, -0.209, 0.485)]
-LABEL = {"A4s0": "PI + 4 extra, seed 0", "A4s1": "PI + 4 extra, seed 1", "B0": "Method B", "B4": "Method B + 4 extra",
+LABEL = {"A4s0": "PI + 4 extra, seed 0", "A4s1": "PI + 4 extra, seed 1", "B0": "Method B (corrected tau rule)", "B4": "Method B + 4 extra",
          "V52": "v5.2 worlds, PI, seed 0"}
 SWEEP_LABEL = {"central": "v5.1 settings", "why_absent": "``doesn't happen there'' 0.5 $\\to$ 0.3", "beta_hi": "reason accuracy higher",
                "p_everywhere": "``everywhere'' 0.25 $\\to$ 0.15", "overgeneralise": "over-generalising 0.4 $\\to$ 0.2",

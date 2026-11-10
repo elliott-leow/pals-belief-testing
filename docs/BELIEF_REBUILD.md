@@ -970,7 +970,17 @@ From now on, rehearsal outputs go to `data/belief/private/rehearsal/` (persisten
 - **Compared with extra2 = 0 (rehearsal 2):** η is 0.931 and 0.929, against 0.943 and 0.944; η_adapt +0.04 and +0.01, against +0.22 and +0.25. The four uniform-first-question states take 4/5 of the follow-up weight away from the states the policy actually visits.
 - **H1 asymmetry:** −0.48 and −0.57 (π_ref +0.53). **H3 count vs record:** −0.88 and −0.97 (π_ref +0.27). The H1 slope intervals include 0 in both seeds.
 - **Amendment-6 rule for arm A:** the extra2 = 4 mean is +0.027, against +0.233 + 0.02 for extra2 = 0. So **arm A uses extra2 = 0**.
-- Method B (extra2 = 0) resumed alone at 11:12. Method B with extra2 = 4 does not fit before the 15:30 cutoff.
+
+**Method B, extra2 = 0** (τ rule of amendment 6; seed 0; paused at episode 200 by the memory guard, resumed alone at 11:12 and finished at 12:13):
+
+| Run | η | (a) η − η_rule | (b) η_adapt | (c) regret: fixed − model (bits) | Unseen subset: (a) / (b) / (c) |
+|---|---|---|---|---|---|
+| B, seed 0 | 0.891 | −0.010 [−0.029, +0.006] fail | −0.553 [−1.116, −0.194] fail | +0.100 [+0.052, +0.142] pass | fail / −0.83 / fail |
+
+- **Checkpoints** (60 worlds): 0.840 at 500, 0.840 at 1,000, 0.899 at 1,500. It was still improving at the end.
+- **Diagnostic regret:** 0.046 bits, close to arm A's. Method B adapts its follow-ups as well as A does, but picks worse first questions: (b) is significantly negative.
+- **Contrasts:** H1 −0.15 (A −0.48 and −0.57), count vs record −0.26 (A −0.88 and −0.97). These are smaller reversals than A's, as expected from a target that keeps π_ref's weights.
+- **Method B with extra2 = 4 was skipped:** at 12:13 it needed 3.52 h, with 3.29 h left before the cutoff. The amendment-6 rule needs extra2 = 4 to beat extra2 = 0 by more than 0.02. With no extra2 = 4 run there is no such evidence, so Method B uses extra2 = 0.
 
 ## 18. Environment v5.2 (2026-11-10): settings moved so that adapting matters more (author's decision)
 

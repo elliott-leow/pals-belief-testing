@@ -396,7 +396,7 @@ PI + 4 extra, seed 0 & \rt{A4s0-eta} & \rt{A4s0-apass} & \rt{A4s0-b} \rt{A4s0-bc
 PI + 4 extra, seed 1 & \rt{A4s1-eta} & \rt{A4s1-apass} & \rt{A4s1-b} \rt{A4s1-bci} & \rt{A4s1-cpass} & \rt{A4s1-diag} & \rt{A4s1-dpass} \\
 \midrule
 Method B, no extra & \rt{B0-eta} & \rt{B0-apass} & \rt{B0-b} \rt{B0-bci} & \rt{B0-cpass} & \rt{B0-diag} & \rt{B0-dpass} \\
-Method B + 4 extra & \rt{B4-eta} & \rt{B4-apass} & \rt{B4-b} \rt{B4-bci} & \rt{B4-cpass} & \rt{B4-diag} & \rt{B4-dpass} \\
+Method B + 4 extra & \multicolumn{6}{l}{\textcolor{muted}{not run: needed 3.5 h, with 3.3 h left before the 15:30 cutoff}} \\
 \bottomrule
 \end{tabular}}\\[0.8em]
 \raggedright
@@ -420,7 +420,7 @@ Method B + 4 extra & \rt{B4-eta} & \rt{B4-apass} & \rt{B4-b} \rt{B4-bci} & \rt{B
 \node[anchor=west, font=\tiny, text=ink2] at (axis cs:-0.86,\rt{collapsed-y}) {$\leftarrow$ off scale: $-2.61$ [$-3.39$, $-2.17$]};
 \end{axis}
 \end{tikzpicture}\\
-\fnote{The pass rule needs the whole interval right of 0. The collapsed softmax-gradient seed 1 ($-2.61$) is clipped at the left edge. Rows appear as runs finish.}
+\fnote{The pass rule needs the whole interval right of 0. The collapsed softmax-gradient seed 1 ($-2.61$) is clipped at the left edge.}
 \end{frame}
 
 \begin{frame}{What training changed in two-option choices (H1, H3)}

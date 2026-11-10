@@ -220,3 +220,10 @@ Evidence: the pre-GPU dress rehearsal (docs/BELIEF_REBUILD.md §17.3). It used v
 - **extra2 for arm A:** 0 or 4, whichever has the higher validation η_adapt (all 220 worlds), averaged over rehearsal seeds 0 and 1. A tie, within 0.02, goes to 0 (cheaper).
 - **Arm B** (secondary, if time remains) uses whichever of 0 or 4 has its higher validation η_adapt. Arm B's test result is reported but makes no claim.
 - **Episodes:** as many as `--max-hours` allows within the budget, up to 3 passes, with checkpoints every 600 on all 220 validation worlds.
+
+**5. Outcome of the rule (2026-11-10; validation only, the test files were not read).** The numbers are in docs/BELIEF_REBUILD.md §17.3.
+- **Arm A uses extra2 = 0.** The mean validation η_adapt over seeds 0 and 1 is +0.233 with no extra states (rehearsal 2: +0.221, +0.246) and +0.027 with 4 (rehearsal 3: +0.042, +0.012).
+- **Arm B uses extra2 = 0.** Its extra2 = 0 run finished (η_adapt −0.553). The extra2 = 4 run did not fit before the laptop cutoff (it needed 3.5 h, with 3.3 h left), so there is no evidence that 4 is better.
+- These settings are in `scripts/colab_belief/run_config.json`.
+
+**6. Environment v5.2 was considered and not adopted (2026-11-10).** At the author's request, settings our data cannot ground were moved to the ends of their documented ranges, to make adapting worth more. A selection rule was fixed before the development sweep: adopt a setting only if it at least doubles the gap between J* and the best fixed pair, while keeping the other gates. No setting met the rule: the best eligible gap was 9.8%, against the 14.1% needed (docs/BELIEF_REBUILD.md §18). The GPU run therefore uses v5.1, unchanged, and the v5.1 test files remain unread.
