@@ -14,6 +14,7 @@ import numpy as np
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from belief_gates import pool_sentences  # noqa: E402
 from pals import belief_world5 as V  # noqa: E402
+from pals.belief_world52 import base_consts  # noqa: E402  (BELIEF_VERSION 5.1 or 5.2)
 
 LOSS = 0.02          # bits: a changed choice must cost at least this much
 
@@ -24,7 +25,7 @@ def wtype(op):
 
 def main_stats(args):
     seed, b = args
-    rng = np.random.default_rng(seed); c = V.Consts5(); op = V.opening_from_sentence5(b, rng, c); w = V.World5(op, c); r = w.plan2()
+    rng = np.random.default_rng(seed); c = base_consts(); op = V.opening_from_sentence5(b, rng, c); w = V.World5(op, c); r = w.plan2()
     ru = V.rule_values(w, r); r1, r2 = w.step_rewards(r); K = V.keys(w); ix = {k: i for i, k in enumerate(K)}
     q1 = max(r["Q1"], key=r["Q1"].get)
     h1 = []
@@ -52,7 +53,7 @@ def main_stats(args):
 
 def axis_stats(args):
     seed, b, axis = args
-    rng = np.random.default_rng(seed); c = V.Consts5(); d1 = replace(V.Dist5(), **V.HELD_OUT5[axis])
+    rng = np.random.default_rng(seed); c = base_consts(); d1 = replace(V.Dist5(), **V.HELD_OUT5[axis])
     if axis == "prior" and b["scope"] is None:
         return None                                    # the conflict region needs a sentence that names a situation
     op = V.opening_from_sentence5(b, rng, c, d1); w1 = V.World5(op, c); r1 = w1.plan2()

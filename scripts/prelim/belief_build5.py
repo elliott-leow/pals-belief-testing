@@ -27,10 +27,11 @@ import numpy as np
 
 from pals import belief_render as R
 from pals import belief_world5 as V
+from pals.belief_world52 import base_consts
 
 
 def region(name):
-    c, d = V.Consts5(), V.Dist5()
+    c, d = base_consts(), V.Dist5()                                  # BELIEF_VERSION 5.1 (default) or 5.2
     if not name:
         return c, d
     if name in V.HELD_OUT5:
@@ -88,7 +89,7 @@ if __name__ == "__main__":
         for recs in pool.imap(one, jobs, chunksize=1):
             for x in recs:
                 f.write(json.dumps(x) + "\n"); n += 1
-    man = {"file": fname, "records": n, "worlds": len(jobs), "sentences": len(sents), "K": K, "seed": seed, "region": name,
+    man = {"file": fname, "version": os.environ.get("BELIEF_VERSION", "5.1"), "records": n, "worlds": len(jobs), "sentences": len(sents), "K": K, "seed": seed, "region": name,
            "sha256": {"belief_world5.py": sha(V.__file__), "belief_render.py": sha(R.__file__), "belief_build5.py": sha(__file__),
                       fname: sha(f"{out_dir}/{fname}"), "openings_index.json (repo)": sha(os.path.join(os.path.dirname(__file__), "../../data/belief/openings_index.json")),
                       "llm_check.json": sha(chk_path)}}

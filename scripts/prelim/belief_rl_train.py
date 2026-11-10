@@ -165,7 +165,9 @@ def main():
     ap.add_argument("--stop-after", type=int, default=None, help="tests only: exit right after the resume state at this episode")
     ap.add_argument("--data-dir", default=str(PRIV), help="built episodes (v5.1: build5; v5.2: build52)")
     ap.add_argument("--novelty", default=str(ROOT / "data/belief/novelty_v5_1.json"), help="unseen-problem flags for the test files")
-    a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); data = Path(a.data_dir)
+    a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    data = Path(a.data_dir) if Path(a.data_dir).is_absolute() else ROOT / a.data_dir                 # relative to the repo
+    novelty = Path(a.novelty) if Path(a.novelty).is_absolute() else ROOT / a.novelty
     train, val, dropped = B.split_train_val(B.load_records(data / "v5_train.jsonl"), ROOT / "data/belief/openings_index.json")
     val_all = list(val)
     if a.smoke:
@@ -261,7 +263,7 @@ def main():
             res["belief_KL_bits"] = belief_kl(pol, val_all, B.Posteriors())
         json.dump(res, open(out / "rehearsal_results.json", "w"), indent=1)
         print("REHEARSAL", json.dumps(res["criteria"], default=str), flush=True); return
-    nov = json.load(open(a.novelty))["files"]; results = {"best_val": best}
+    nov = json.load(open(novelty))["files"]; results = {"best_val": best}
     if a.resume and (out / "test_results.json").exists():               # files finished before an interruption are kept
         results = json.load(open(out / "test_results.json"))
     for fn in TEST_FILES:
