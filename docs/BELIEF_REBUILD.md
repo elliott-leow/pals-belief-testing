@@ -929,3 +929,27 @@ References: π_ref 0.224; greedy 0.996 (η_adapt 0.93); best rule 0.901; fixed f
 **Response** (amendment 6, recorded after the confirmation runs below):
 - **New update:** Method A is trained by cross-entropy toward the exact maximiser of its own pre-registered per-state objective, π_ref^(kl/(kl+ent)) · exp(c Q^π / (kl+ent)), with c 50, kl 0.05 and ent 0.01. This is regularised policy iteration with exact policy evaluation. Its fixed point is the same as the gradient's (tested), but the pull on an action no longer shrinks with its probability (tested on the 1e-17 case).
 - **Temperature:** τ_ref uses every training root, as §2 of the protocol states.
+
+**Confirmation runs: rehearsal 2** (amendment 6 update `spi`, τ_ref 0.3 from every root, extra2 = 0, 1,500 episodes, 220 validation worlds; 2026-11-05):
+
+| Seed | η | (a) η − η_rule | (b) η_adapt | (c) regret: fixed − model (bits) | Unseen subset: (a) / (b) / (c) |
+|---|---|---|---|---|---|
+| 0 | 0.943 | +0.042 [+0.028, +0.054] pass | +0.221 [−0.312, +0.511] | +0.105 [+0.065, +0.144] pass | pass / −0.31 / fail (lower bound −0.003) |
+| 1 | 0.944 | +0.044 [+0.034, +0.052] pass | +0.246 [−0.209, +0.485] | +0.107 [+0.066, +0.148] pass | pass / −0.20 / pass |
+
+- **The collapse is gone.**
+  - Seed 0 opens with "where" in 165 of 220 worlds; seed 1 in 166.
+  - Root regret is 0.008 and 0.006 bits; follow-up regret 0.022 and 0.021 bits.
+  - Root entropy stays around 1.1 nats, so neither seed is collapsed.
+  - For comparison, the softmax gradient's seed 0 had follow-up regret 0.031, and its seed 1 0.084.
+- **Checkpoints** (60 worlds):
+  - seed 0: 0.886 at 500, 0.949 at 1,000, 0.936 at 1,500 (best 1,000);
+  - seed 1: 0.899, 0.903, 0.938 (best 1,500).
+- **H1/H3 in these runs:** H1 asymmetry −0.33 and −0.15 (π_ref +0.47); H3 source asymmetry (count) −0.97 and −0.99. Training overshoots toward records, as in §17.1.
+- **Amendment 6 rule input:** mean validation η_adapt with extra2 = 0 is **0.234**.
+
+**Lost to a reboot (2026-11-09):** the scratchpad holding the rehearsal run folders was in /tmp, and a kernel panic (watchdog timeout) cleared it. The numbers above and in the first table were recorded before that. They were lost:
+- Method B under the corrected τ rule, which had reached episode 450;
+- the extra2 = 4 runs, in progress or finished, never read.
+
+From now on, rehearsal outputs go to `data/belief/private/rehearsal/` (persistent, git-ignored), always with `--resume`.
