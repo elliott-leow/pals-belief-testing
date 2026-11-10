@@ -457,6 +457,34 @@ Method B + 4 extra & \rt{B4-eta} & \rt{B4-apass} & \rt{B4-b} \rt{B4-bci} & \rt{B
 \end{columns}
 \end{frame}
 
+% ================================================================ 5b. v5.2
+\begin{frame}{Environment v5.2: can the settings make adapting worth more? (10 Nov)}
+\begin{columns}[T]
+\column{0.57\textwidth}
+\centering\scriptsize
+\resizebox{\linewidth}{!}{\InputIfFileExists{v52_sweep.tex}{}{\textcolor{muted}{sweep pending}}}\\[0.3em]
+\fnote{Development sweep: training sentences, seed 77, 150 worlds per row; exact values, no model. Gap $= 1 - J_{\text{fixed}}/J^*$.}
+\column{0.43\textwidth}
+\footnotesize
+\begin{itemize}
+\item \textbf{Why:} the best fixed pair already gets 93\% of $J^*$; the prize for adapting (0.054 bits) is barely bigger than the model's own losses (about 0.03).
+\item \textbf{What may change:} only settings our data cannot ground, moved to their documented range ends. Same questions, answers, sentences and splits.
+\item \textbf{Rule, fixed before the sweep:} the largest gap among candidates that keep the v5 gate levels (over rule $\ge 8\%$, evidence $\ge 25\%$, verdict $\ge 20\%$), adopted only if it at least doubles the central gap (\rt{v52-central}).
+\item \textbf{Decision:} \rt{v52-decision}
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What the sweep shows: the fixed pair stays close for a structural reason}
+\begin{itemize}
+\item \textbf{No setting doubles the gap.} Single settings move it from 7.0\% to between 6.4\% and 9.8\%. All six together reach only 10.9\%.
+\item \textbf{Combined settings make adapting worth more bits, but break other gates.} With all six, the prize grows from 0.054 to 0.122 bits, but $J^*$ grows too (0.72 $\to$ 1.01 bits). The oracle's margin over the simple rule falls to 6.3\% (gate 8\%) and evidence questions to 21\% (gate 25\%). The world becomes easier for the rules, which would make (a) harder.
+\item \textbf{Greedy gets 99\% of $J^*$ in every setting.} Choosing the most informative question one step at a time is near-optimal here (adaptive submodularity, Golovin \& Krause 2011). In these worlds, information from different questions mostly adds up, whatever was heard first.
+\item \textbf{So the fixed pair is close by construction, not by tuning.} A large gap needs structure that realistic conversations rarely have: ``unlock'' questions, question costs, or XOR-like hypotheses (design doc \S16).
+\item \textbf{Consequence:} the GPU run stays on v5.1. Rule (b) remains the hard, honest test, and with 32 test sentences its interval is about $1.7\times$ narrower.
+\end{itemize}
+\end{frame}
+
 % ================================================================ 6. engineering and GPU plan
 \begin{frame}{Engineering findings from the rehearsals (all fixed)}\label{eng}
 \centering\small

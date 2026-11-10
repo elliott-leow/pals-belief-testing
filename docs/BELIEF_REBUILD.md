@@ -985,3 +985,25 @@ From now on, rehearsal outputs go to `data/belief/private/rehearsal/` (persisten
   - verdict share of the first question ≥ 20%.
 - **Choice:** the eligible candidate with the largest mean gap 1 − J_fixed/J*. It is adopted only if its gap is at least twice the central setting's on the same sweep; otherwise v5.1 stays.
 - **Then the v5.2 gates** run on test sentences with a fresh seed (9303), as in §15.4. They are the same gates, except that G5-adapt needs a mean gap ≥ 13.8% (twice v5.1's 6.9%). If a gate fails, the failure is reported, and the GPU run stays on v5.1 unless only an exploratory gate failed.
+
+**Development sweep result** (`data/belief/private/v52/sweep_dev77.json`; 150 worlds per row; gap = 1 − J_fixed/J*):
+
+| Setting | Gap | Advantage (bits) | J* | Over rule | Evidence | Verdict | Eligible |
+|---|---|---|---|---|---|---|---|
+| central (v5.1) | 7.0% | 0.054 | 0.716 | 12.7% | 33.3% | 30.2% | — |
+| why_absent 0.3 | 9.8% | 0.071 | 0.690 | 12.3% | 48.8% | 29.6% | yes |
+| β levels (0.75, 0.95) | 8.0% | 0.069 | 0.791 | 9.7% | 19.0% | 27.8% | no (evidence) |
+| p_everywhere 0.15 | 6.4% | 0.053 | 0.756 | 14.1% | 26.2% | 26.1% | yes |
+| overgeneralise 0.2 | 7.1% | 0.057 | 0.757 | 9.7% | 24.8% | 31.0% | no (evidence) |
+| reporter prior (0.65, 0.25, 0.10) | 7.6% | 0.062 | 0.767 | 10.7% | 27.9% | 31.2% | yes |
+| sharper in/out of situation | 8.2% | 0.070 | 0.804 | 11.6% | 36.0% | 26.9% | yes |
+| all six | 10.9% | 0.122 | 1.013 | 6.3% | 21.0% | 25.0% | no (rule, evidence) |
+| all but the reporter prior | 10.3% | 0.107 | 0.943 | 7.1% | 32.9% | 23.7% | no (rule) |
+
+**Decision by the rule: v5.1 stays.** The best eligible gap is 9.8%, short of the 14.1% needed (twice the central 7.0%). No v5.2 data was built, and the GPU run stays on v5.1.
+
+**Readings:**
+- Combined settings double the prize in bits (0.054 → 0.122) but not the gap, because J* grows too. They also bring the simple rules closer to the oracle, failing G5-rule, which would make criterion (a) harder.
+- In every setting, one-step greedy reaches 98.6-99.4% of J*. This is the adaptive-submodularity reading of §16: information from different questions mostly adds up, so the best fixed pair stays close by construction.
+- A large gap needs structure: "unlock" questions, costs, or XOR-like hypotheses. That would be a v6 environment, with its own gates, after this deadline.
+- The plumbing stays for any later version: `belief_world52.base_consts` (`BELIEF_VERSION`), and the trainer's `--data-dir` and `--novelty`.

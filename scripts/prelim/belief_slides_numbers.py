@@ -11,13 +11,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 R = ROOT / "data/belief/private/rehearsal"
 OUT = ROOT / "docs/slides"
-RUNS = {"A4s0": "r3_A_s0", "A4s1": "r3_A_s1", "B0": "r3_B_s0_x0", "B4": "r3_B_s0_x4"}
+RUNS = {"A4s0": "r3_A_s0", "A4s1": "r3_A_s1", "B0": "r3_B_s0_x0", "B4": "r3_B_s0_x4", "V52": "v52_A_s0"}
+SWEEP = ROOT / "data/belief/private/v52/sweep_dev77.json"         # v5.2 development sweep (docs/BELIEF_REBUILD.md 18)
+GATES52 = ROOT / "data/belief/gates_v5_2.json"
 A0_MEAN = (0.221 + 0.246) / 2                      # rehearsal 2, spi, extra2 = 0 (docs/BELIEF_REBUILD.md 17.3)
 # earlier runs for the whisker chart: label, eta_adapt, lower, upper (validation, 220 worlds; 17.3)
 EARLIER = [("Softmax gradient, seed 0", 0.324, -0.168, 0.566), ("Softmax gradient, seed 1", -2.606, -3.391, -2.169),
            ("Method B (old tau rule)", 0.091, -0.345, 0.333), ("Policy iteration, seed 0", 0.221, -0.312, 0.511),
            ("Policy iteration, seed 1", 0.246, -0.209, 0.485)]
-LABEL = {"A4s0": "PI + 4 extra, seed 0", "A4s1": "PI + 4 extra, seed 1", "B0": "Method B", "B4": "Method B + 4 extra"}
+LABEL = {"A4s0": "PI + 4 extra, seed 0", "A4s1": "PI + 4 extra, seed 1", "B0": "Method B", "B4": "Method B + 4 extra",
+         "V52": "v5.2 worlds, PI, seed 0"}
+SWEEP_LABEL = {"central": "v5.1 settings", "why_absent": "``doesn't happen there'' 0.5 $\\to$ 0.3", "beta_hi": "reason accuracy higher",
+               "p_everywhere": "``everywhere'' 0.25 $\\to$ 0.15", "overgeneralise": "over-generalising 0.4 $\\to$ 0.2",
+               "rho_lo": "fewer selective reporters", "locus_hi": "sharper in/out of situation", "all": "all six", "no_rho": "all but reporter prior"}
 
 
 def f(x, d=3):
@@ -54,7 +60,6 @@ def main():
         lines.append("\\rtdef{B-choice}{0 (only one Method B run finished)}")
     rows = EARLIER + [(LABEL[k], res[k]["criteria"]["all"]["b_eta_adapt"], *res[k]["criteria"]["all"]["b_ci"]) for k in RUNS if k in res]
     lines.append(f"\\rtdef{{collapsed-y}}{{{len(rows) - 2}}}")          # row of the off-scale softmax seed 1 (reversed order)
-    (OUT / "r3_results.tex").write_text("\n".join(lines) + "\n")
     with open(OUT / "r3_whisker.dat", "w") as fh:
         fh.write("y label est lo hi\n")
         for i, (lab, est, lo, hi) in enumerate(reversed(rows)):
@@ -69,6 +74,26 @@ def main():
                 m, rf = res["A4s0"]["contrasts_model"][k], res["A4s0"]["contrasts_ref"][k]
                 fh.write(f"{i} {{{lab}}} {rf['asymmetry']:.3f} {m['asymmetry']:.3f} "
                          f"{{{rf['regret_bits']:.3f} $\\to$ {m['regret_bits']:.3f}}}\n")
+    if SWEEP.exists():     # v5.2 sweep table: setting, gap, oracle over rule, evidence share, eligible
+        sw = json.loads(SWEEP.read_text()); c0 = sw["central"]["mean_gap"]; rows_s = []
+        for k, v in sw.items():
+            ok = v["over_rule"] >= 0.08 and v["evidence"] >= 0.25 and v["verdict"] >= 0.20
+            rows_s.append(f"{SWEEP_LABEL.get(k, k)} & {v['mean_gap']:.1%} & {v['adv_bits']:.3f} & {v['over_rule']:.1%} & {v['evidence']:.1%} & "
+                          f"{'--' if k == 'central' else ('yes' if ok else 'no')} \\\\".replace("%", "\\%"))
+        head = ["\\begin{tabular}{@{}lrrrrc@{}}", "\\toprule",
+                "Setting (range end favouring adapting) & Gap & Bits & Over rule & Evidence & Eligible \\\\", "\\midrule"]
+        (OUT / "v52_sweep.tex").write_text("\n".join(head + rows_s + ["\\bottomrule", "\\end{tabular}"]) + "\n")
+        lines.append(f"\\rtdef{{v52-central}}{{{c0:.1%}}}".replace("%", "\\%"))
+        elig = {k: v["mean_gap"] for k, v in sw.items() if k != "central" and v["over_rule"] >= 0.08 and v["evidence"] >= 0.25 and v["verdict"] >= 0.20}
+        best = max(elig, key=elig.get) if elig else None
+        dec = (f"adopt ``{SWEEP_LABEL[best]}'' ({elig[best]:.1%})" if best and elig[best] >= 2 * c0 else
+               f"\\textbf{{v5.1 stays}}: the best eligible gap is {elig[best]:.1%} ({SWEEP_LABEL[best]}), short of {2 * c0:.1%}")
+        lines.append(f"\\rtdef{{v52-decision}}{{{dec}}}".replace("%", "\\%"))
+    if GATES52.exists():
+        g = json.loads(GATES52.read_text())
+        lines += [f"\\rtdef{{v52-gap}}{{{g['G5_adapt']['mean_gap']:.1%}}}".replace("%", "\\%"),
+                  f"\\rtdef{{v52-adv}}{{{g['G5_adapt']['mean_adv_bits']:.3f}}}"]
+    (OUT / "r3_results.tex").write_text("\n".join(lines) + "\n")
     print(f"{len(res)} of {len(RUNS)} rehearsal-3 runs finished; wrote {OUT / 'r3_results.tex'} and r3_whisker.dat")
 
 
