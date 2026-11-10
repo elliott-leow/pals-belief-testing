@@ -485,6 +485,38 @@ Method B + 4 extra & \multicolumn{6}{l}{\textcolor{muted}{not run: needed 3.5 h,
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Summary: what holds before the GPU run (validation, SmolLM2-135M)}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Criterion & A, no extra & A, 4 extra & Method B \\
+ & (2 seeds) & (2 seeds) & (1 seed) \\
+\midrule
+(a) beats the best rule & pass, pass & \rt{A4s0-apass}, \rt{A4s1-apass} & \rt{B0-apass} \\
+(b) beats the best fixed pair & $+0.22$, $+0.25$ & \rt{A4s0-b}, \rt{A4s1-b} & \rt{B0-b} \\
+(c) better follow-ups & pass, pass & \rt{A4s0-cpass}, \rt{A4s1-cpass} & \rt{B0-cpass} \\
+(d) holds on unseen problems & fail, fail & \rt{A4s0-dpass}, \rt{A4s1-dpass} & \rt{B0-dpass} \\
+\bottomrule
+\end{tabular}}\\[0.4em]
+\fnote{(b) fails everywhere: no interval clears 0 (B's is entirely below).}\\[0.6em]
+\small
+\textbf{Answer so far: partly.} Exact-information RL teaches questions that beat the hand-written rules and follow-ups that adapt to the
+answer. It does not yet beat the best fixed pair chosen in hindsight, or carry over to unseen decision problems.
+\column{0.5\textwidth}
+\footnotesize
+\begin{itemize}
+\item \textbf{H1, confirmation:} the starting model seeks confirmation (\rt{A4s0-h1ref}, interval above 0). Training reverses it
+  (A \rt{A4s0-h1}, \rt{A4s1-h1}; B \rt{B0-h1}) and cuts regret in those choices from 0.035 to 0.014 bits, but as a fixed preference, not value tracking.
+\item \textbf{H3, selection:} both models prefer the recent case to a chosen example, and more so when it is worth more (slope $>0$).
+\item \textbf{H3, source:} training flips memory over records (\rt{A4s0-h3cref}) to records over memory (\rt{A4s0-h3c}, \rt{A4s1-h3c}); again no value tracking.
+\item \textbf{H2, framing:} scored on the test set only; first numbers come from the GPU run.
+\item \textbf{v5.1 itself:} the fixed pair gets 93\% of $J^*$; no setting in range makes adapting worth twice as much (adaptive submodularity).
+\end{itemize}
+\end{columns}
+\end{frame}
+
 % ================================================================ 6. engineering and GPU plan
 \begin{frame}{Engineering findings from the rehearsals (all fixed)}\label{eng}
 \centering\small
@@ -558,7 +590,7 @@ Run completes cleanly & 85--90\% \\
 
 \begin{frame}{Next steps}
 \begin{enumerate}
-\item Apply the pre-registered rule to rehearsal 3, then write the GPU settings into the bundle (\texttt{run\_config.json}).
+\item \textbf{Done (10 Nov):} the pre-registered rule gives both methods no extra second-turn states; written to \texttt{run\_config.json}, bundle \texttt{belief\_bundle\_09ef99fabe} built and verified.
 \item Colab: setup, tests and a smoke run (about 20 minutes); set \texttt{--max-hours} from the measured speed.
 \item Method A with the chosen setting, then Method B if time remains. Download the results to the laptop.
 \item Score once on the test set: criteria (a)--(d), H1 and H3 contrasts, H2 pairs, the unseen-problem subset.
