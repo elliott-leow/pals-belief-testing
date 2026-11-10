@@ -189,6 +189,7 @@ class Policy(nn.Module):
         self.tau_ref = 1.0
         self.cand_chunk = None            # candidates per forward chunk (None = all at once); bounds KV-cache memory
         self._enc = OrderedDict(); self.enc_max = 5000                      # LRU of encoded states (bounded memory)
+        self._n_scored = 0                                                  # new states scored (MPS pool emptied every 100)
 
     def encode(self, rec, hist):
         key = (id(rec), hist)
@@ -258,6 +259,9 @@ class Policy(nn.Module):
                     tok = lg.gather(-1, inp[i:i + chunk, :, None])[..., 0] - lse
                     vals.append((tok * mask[i:i + chunk]).sum(1) / lens[i:i + chunk])
         enc.ref_lp = torch.cat(vals).float().detach().cpu()                 # cached on the CPU to keep GPU memory free
+        self._n_scored += 1
+        if self.device == "mps" and self._n_scored % 100 == 0:
+            torch.mps.empty_cache()     # the MPS pool keeps a buffer per input shape: the tau rule and evaluation see thousands
         return enc.ref_lp
 
     def logits(self, enc, with_belief=False):
