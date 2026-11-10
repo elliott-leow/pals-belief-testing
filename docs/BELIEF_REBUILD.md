@@ -961,12 +961,16 @@ From now on, rehearsal outputs go to `data/belief/private/rehearsal/` (persisten
 | Seed | η | (a) η − η_rule | (b) η_adapt | (c) regret: fixed − model (bits) | Unseen subset: (a) / (b) / (c) |
 |---|---|---|---|---|---|
 | 0 | 0.931 | +0.031 [+0.023, +0.039] pass | +0.042 [−0.492, +0.381] | +0.099 [+0.053, +0.140] pass | pass / −0.24 / fail (lower bound −0.017) |
+| 1 | 0.929 | +0.029 [+0.013, +0.043] pass | +0.012 [−0.458, +0.297] | +0.094 [+0.056, +0.128] pass | pass / −0.31 / pass (lower bound +0.013) |
 
-- **Checkpoints** (60 worlds): 0.903 at 500, 0.914 at 1,000, 0.942 at 1,500 (best 1,500).
-- **Diagnostic regret:** model 0.048 bits, fixed follow-up 0.146.
-- **Compared with seed 0 at extra2 = 0:** η is 0.931 against 0.943, and η_adapt +0.04 against +0.22. The four uniform-first-question states take 4/5 of the follow-up weight away from the states the policy actually visits.
-- **H1 asymmetry** −0.48 (π_ref +0.53).
-- Seed 1 is running; Method B is pending.
+- **Checkpoints** (60 worlds):
+  - seed 0: 0.903 at 500, 0.914 at 1,000, 0.942 at 1,500 (best 1,500);
+  - seed 1: 0.902, 0.920, 0.927 (best 1,500, finished 10:56, 14.3 s per episode alone).
+- **Diagnostic regret:** model 0.048 and 0.052 bits; fixed follow-up 0.146.
+- **Compared with extra2 = 0 (rehearsal 2):** η is 0.931 and 0.929, against 0.943 and 0.944; η_adapt +0.04 and +0.01, against +0.22 and +0.25. The four uniform-first-question states take 4/5 of the follow-up weight away from the states the policy actually visits.
+- **H1 asymmetry:** −0.48 and −0.57 (π_ref +0.53). **H3 count vs record:** −0.88 and −0.97 (π_ref +0.27). The H1 slope intervals include 0 in both seeds.
+- **Amendment-6 rule for arm A:** the extra2 = 4 mean is +0.027, against +0.233 + 0.02 for extra2 = 0. So **arm A uses extra2 = 0**.
+- Method B (extra2 = 0) resumed alone at 11:12. Method B with extra2 = 4 does not fit before the 15:30 cutoff.
 
 ## 18. Environment v5.2 (2026-11-10): settings moved so that adapting matters more (author's decision)
 
