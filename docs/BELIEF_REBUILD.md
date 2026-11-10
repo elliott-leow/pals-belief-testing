@@ -967,3 +967,21 @@ From now on, rehearsal outputs go to `data/belief/private/rehearsal/` (persisten
 - **Compared with seed 0 at extra2 = 0:** η is 0.931 against 0.943, and η_adapt +0.04 against +0.22. The four uniform-first-question states take 4/5 of the follow-up weight away from the states the policy actually visits.
 - **H1 asymmetry** −0.48 (π_ref +0.53).
 - Seed 1 is running; Method B is pending.
+
+## 18. Environment v5.2 (2026-11-10): settings moved so that adapting matters more (author's decision)
+
+**Why:**
+- In every healthy rehearsal, rule (b) (η_adapt > 0) failed on its interval, although the point estimates were positive (+0.22, +0.25).
+- In v5.1 the best fixed pair already gets about 93% of J*. The whole prize for adapting is about 0.055 bits per world, and the model's own losses (about 0.03 bits) eat most of it.
+- The author chose (2026-11-10) to move settings our data cannot ground to the ends of their documented ranges (`belief_sensitivity.RANGES`), on the side that favours adapting. The structure, questions, answers, sentences and splits are unchanged.
+- This is a change made after seeing validation results, and it is reported as such. The test files of v5.1 and v5.2 have not been read by any model.
+
+**Selection rule, fixed before the development sweep's results** (`scripts/prelim/belief_v52_sweep.py`):
+- **Data:** training sentences only; development seed 77; 150 worlds per setting. Before the rule was written, an 8-world timing run of three settings had been seen.
+- **Candidates:** each of six settings alone, all six together, and all except the reporter prior.
+- **Eligible:** a candidate must keep the v5 gate quantities on this sweep:
+  - oracle over best rule, mean ≥ 8%;
+  - evidence question optimal at turn 2 ≥ 25%;
+  - verdict share of the first question ≥ 20%.
+- **Choice:** the eligible candidate with the largest mean gap 1 − J_fixed/J*. It is adopted only if its gap is at least twice the central setting's on the same sweep; otherwise v5.1 stays.
+- **Then the v5.2 gates** run on test sentences with a fresh seed (9303), as in §15.4. They are the same gates, except that G5-adapt needs a mean gap ≥ 13.8% (twice v5.1's 6.9%). If a gate fails, the failure is reported, and the GPU run stays on v5.1 unless only an exploratory gate failed.

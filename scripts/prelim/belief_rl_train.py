@@ -163,8 +163,10 @@ def main():
     ap.add_argument("--save-every", type=int, default=100, help="episodes between resume states in OUT/last (a multiple of 4)")
     ap.add_argument("--resume", action="store_true", help="continue from OUT/last if it exists (same arguments as the first start)")
     ap.add_argument("--stop-after", type=int, default=None, help="tests only: exit right after the resume state at this episode")
-    a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    train, val, dropped = B.split_train_val(B.load_records(PRIV / "v5_train.jsonl"), ROOT / "data/belief/openings_index.json")
+    ap.add_argument("--data-dir", default=str(PRIV), help="built episodes (v5.1: build5; v5.2: build52)")
+    ap.add_argument("--novelty", default=str(ROOT / "data/belief/novelty_v5_1.json"), help="unseen-problem flags for the test files")
+    a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); data = Path(a.data_dir)
+    train, val, dropped = B.split_train_val(B.load_records(data / "v5_train.jsonl"), ROOT / "data/belief/openings_index.json")
     val_all = list(val)
     if a.smoke:
         val = val[:4]
@@ -259,13 +261,13 @@ def main():
             res["belief_KL_bits"] = belief_kl(pol, val_all, B.Posteriors())
         json.dump(res, open(out / "rehearsal_results.json", "w"), indent=1)
         print("REHEARSAL", json.dumps(res["criteria"], default=str), flush=True); return
-    nov = json.load(open(ROOT / "data/belief/novelty_v5_1.json"))["files"]; results = {"best_val": best}
+    nov = json.load(open(a.novelty))["files"]; results = {"best_val": best}
     if a.resume and (out / "test_results.json").exists():               # files finished before an interruption are kept
         results = json.load(open(out / "test_results.json"))
     for fn in TEST_FILES:
         if fn in results:
             print(f"test file {fn} already scored", flush=True); continue
-        recs = B.load_records(PRIV / fn)
+        recs = B.load_records(data / fn)
         if a.smoke:
             recs = recs[:4]
         flags = nov[fn]["novel_by_line"][:len(recs)]
