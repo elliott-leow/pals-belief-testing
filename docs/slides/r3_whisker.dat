@@ -1,0 +1,6 @@
+y label est lo hi
+0 {Policy iteration, seed 1} 0.246 -0.209 0.485
+1 {Policy iteration, seed 0} 0.221 -0.312 0.511
+2 {Method B (old tau rule)} 0.091 -0.345 0.333
+3 {Softmax gradient, seed 1} -0.950 -0.950 -0.950
+4 {Softmax gradient, seed 0} 0.324 -0.168 0.566

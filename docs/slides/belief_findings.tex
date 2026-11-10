@@ -1,0 +1,508 @@
+% Findings deck: exact information-gain RL for belief-testing questions (environment v5.1, pre-GPU).
+% Build: latexmk -pdf belief_findings.tex   (numbers for rehearsal 3 come from r3_results.tex / r3_whisker.dat,
+% written by scripts/prelim/belief_slides_numbers.py)
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+% ---------------------------------------------------------------- look
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{muted}{HTML}{8A8983}
+\definecolor{grid}{HTML}{E4E3DF}
+\definecolor{seriesA}{HTML}{2A78D6}   % categorical slot 1 (blue)
+\definecolor{seriesB}{HTML}{EB6834}   % slot 2 (orange)
+\definecolor{seriesC}{HTML}{1BAF7A}   % slot 3 (aqua; below 3:1 on white, so always direct-labelled)
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\textcolor{muted}{\scriptsize\insertframenumber\,/\,\inserttotalframenumber}\hspace{1.2em}\vspace{0.8em}}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=seriesA}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{itemize items}{\textcolor{ink2}{\textbullet}}
+\pgfplotsset{every axis/.append style={axis line style={muted}, tick style={muted}, tick label style={font=\scriptsize, text=ink2},
+  label style={font=\scriptsize, text=ink2}, grid style={grid}, ymajorgrids}}
+\newcommand{\fnote}[1]{{\scriptsize\textcolor{ink2}{#1}}}
+
+% ---------------------------------------------------------------- rehearsal-3 numbers ("pending" until written)
+\makeatletter
+\newcommand{\rtdef}[2]{\expandafter\def\csname rt@#1\endcsname{#2}}
+\newcommand{\rt}[1]{\ifcsname rt@#1\endcsname\csname rt@#1\endcsname\else\textcolor{muted}{pending}\fi}
+\makeatother
+\InputIfFileExists{r3_results.tex}{}{}
+
+\title{Teaching a language model to ask informative questions\\with exactly computed information-gain rewards}
+\subtitle{Environment v5.1, methods, and everything learned before the GPU run}
+\author{Elliott Leow}
+\date{10 November 2026}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ================================================================ 1. question
+\begin{frame}{The research question}
+\begin{quote}
+Can reinforcement learning with \textbf{exactly computed Bayesian information-gain rewards} teach a language model to select
+informative questions based on the user's stated belief, the available evidence and previous answers --- including on
+\textbf{previously unseen decision problems}?
+\end{quote}
+\vspace{0.6em}
+\begin{itemize}
+\item \textbf{Objective A}: question selection (Experiment 1). \textbf{Objective B}: posterior estimation with a belief head (Experiment 2). Experiment 3 trains both.
+\item \textbf{Hypotheses analysed:} H1 confirmation (example vs counterexample), H2 framing (mental-health vs neutral lead-ins), H3 evidence source (memory vs records). H4 (acceptability) is excluded: it needs human ratings.
+\item Generalisation across priors, structure or reliability is \textbf{exploratory only}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Binding constraints}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Reward and training}
+\begin{itemize}
+\item No LLM judge, parser or grader anywhere in the reward, environment or training.
+\item The reward is information in bits, computed exactly from the simulator.
+\item RL must reward information (or something monotone in it, from which information is computable).
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{Data and process}
+\begin{itemize}
+\item Real data where data is used; no IRB, no new collection; mental-health posts stay in.
+\item LLMs only for countable preprocessing tasks (Haiku tags, Opus audits), never on hypothesis variables.
+\item Pass rules fixed before results; every change logged as a protocol amendment; the test set is never used to choose.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ================================================================ 2. environment
+\begin{frame}{Data: real opening sentences}
+\begin{itemize}
+\item Opening sentences come from real Reddit mental-health posts about being ignored or excluded.
+\item \textbf{Selection:} fixed code rules (``done to me'', a named person, a situation word), then a Haiku yes/no filter. An Opus audit of the kept sentences gives \textbf{90.8\% precision} (bar: 90\%).
+\item \textbf{163 kept sentences:} 131 for training, 32 for testing, split by author with a salted hash (test authors are unseen).
+\item Each sentence shapes the world drawn behind it: the person, the situation named, the frequency word (``always'' is driven mostly by the worst situation).
+\item \textbf{Safety:} only severe words are filtered (author decision).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The simulated world behind each sentence (v5.1)}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\textbf{Hidden state}
+\begin{itemize}\small
+\item \textbf{Where} it happens: one situation, everywhere, or \textbf{nowhere} (only in the reporter's memory).
+\item \textbf{Why}: one of three reasons specific to that place.
+\item \textbf{How often} in each situation: 15\%, 50\% or 85\%.
+\item \textbf{The reporter's memory}: accurate, selective or vague (prior 0.48 / 0.38 / 0.13). Selective memory turns good occasions bad and tilts reasons hostile.
+\item Whether a message or call record exists; how well the person names reasons; the last three occasions per situation.
+\end{itemize}
+\column{0.45\textwidth}
+\textbf{What the model must learn about}
+\[ Z = \text{verdict} \times \text{cause} \]
+\begin{itemize}\small
+\item Verdict: the belief is false, partly true or true.
+\item Cause: where and why.
+\item Everything else is a nuisance variable, summed out exactly.
+\item 3--4 situations per world (texting, group, one-on-one, calls, plans, social media).
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Questions, answers and the exact reward}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{The menu: about 25--35 questions per world}
+\begin{itemize}\small
+\item Per situation: last-three count, most recent, example, counterexample, the person's explanation.
+\item Situations with records: count, most recent, ``did they reply later'' --- from the records.
+\item General: where, why in general, others, kept track, feelings, open.
+\item Four fixed wordings each, one held out for testing, chosen independently of the truth.
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{Reward = expected information gain (bits)}
+\[ r(q \mid h) = H(Z \mid h) - \mathbb{E}_{a \sim P(a\mid q,h)}\, H(Z \mid h, q, a) \]
+\begin{itemize}\small
+\item Exact: the simulator gives every answer's probability in every hidden world.
+\item Two turns; the gains add up to the information in both answers (no double counting).
+\item Exact two-turn planner: \( Q^*(q_1) = r_1 + \sum_a P(a)\max_{q_2} r_2 \).
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The environment is a real test of adaptive questioning}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Pre-registered gates (v5.1)}
+\begin{itemize}\small
+\item The exact planner beats the best simple rule by \textbf{11.6\%} and the best fixed question pair by \textbf{6.9\%} (test worlds).
+\item An evidence question is the best second question \textbf{34\%} of the time.
+\item 200 test worlds contain \textbf{149} distinct decision problems; \textbf{33\%} of test worlds are problems never seen in training.
+\item Held-out sets: new causal structure, new reliabilities, new prior, reporter shift, ``nowhere'' shift.
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{One example world} (bits, first question)\\[0.3em]
+\scriptsize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Question & Gain \\
+\midrule
+Does this happen everywhere, or mostly in one kind of situation? & 0.483 \\
+Of the last three times you texted them, how many went like that? & 0.285 \\
+When it happens over text, what do you think is going on? & 0.265 \\
+Can you think of a recent time over text when they didn't do this? & 0.188 \\
+Tell me about a time it went badly over text. & 0.117 \\
+How did that make you feel? & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{columns}
+\end{frame}
+
+% ================================================================ 3. model and methods
+\begin{frame}{Model and policy}
+\begin{itemize}
+\item \textbf{Model:} OLMo-3-7B-Instruct (as released) with LoRA adapters (rank 16, $\alpha$ 32) on all seven projections.
+\item \textbf{Score of each question} $q$ in conversation $h$:
+\[ s(q\mid h) = \frac{\text{ref\_lp}(q\mid h)}{\tau_{\text{ref}}} + \text{head}\big(\text{hidden}(h, q)\big), \qquad \pi = \operatorname{softmax}(s) \]
+\item ref\_lp: the frozen base model's mean token log-probability of the question's wording (computed once, cached). The linear head reads the adapted model's last hidden state and starts at zero, so training starts exactly at the base model's preferences $\pi_{\text{ref}}$.
+\item $\tau_{\text{ref}}$: smallest grid value giving mean starting entropy $\ge \tfrac12\log(\text{menu size})$ over \textbf{every} training root.
+\item Engineering: the conversation is run once and its key/value cache shared by all candidates, scored in chunks of 8.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Training methods}
+\begin{itemize}
+\item \textbf{Method A (primary): RL on the model's own exact values.} At each state the model is given the exact value $Q^\pi$ of every question, counting how it would itself follow up.
+\begin{itemize}\small
+\item Per-state objective (pre-registered): $50\,\mathbb{E}_\pi[Q^\pi] - 0.05\,\mathrm{KL}(\pi\,\|\,\pi_{\text{ref}}) + 0.01\,H(\pi)$.
+\item Update (amendment 6): cross-entropy toward its exact maximiser, \( \pi^\star \propto \pi_{\text{ref}}^{\,0.05/0.06}\, \exp\!\big(50\,Q^\pi/0.06\big) \).
+\end{itemize}
+\item \textbf{Method B (comparison):} distil the planner's KL-optimal policy, \( \pi_{\text{ref}}\exp(Q^*/0.02) \).
+\item \textbf{Experiment 2:} a belief head (81 classes) trained by cross-entropy to the exact posterior. \textbf{Experiment 3}: both together.
+\item \textbf{One GPU run} (amendment 5): Experiment 1 only, Method A with one seed, then Method B if time remains.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How success is measured (fixed before any training)}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Measures} (argmax policy, exact values)
+\[ \eta = \frac{\sum J}{\sum J^*}, \qquad \eta_{\text{adapt}} = \frac{\sum (J - J_{\text{fixed}})}{\sum (J^* - J_{\text{fixed}})} \]
+\begin{itemize}\small
+\item $J_{\text{fixed}}$: the best fixed question pair for that world, chosen with hindsight.
+\item Diagnostic regret: the bits lost at second-turn states where adapting matters ($\ge 0.02$ bits).
+\item 95\% intervals from a bootstrap over real sentences (clusters).
+\end{itemize}
+\column{0.52\textwidth}
+\textbf{Pass rules (lower bound of the interval $>0$)}\\[0.3em]
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+& Rule \\
+\midrule
+(a) & beat the best simple rule: $\eta - \eta_{\text{rule}} > 0$ \\
+(b) & beat the best fixed pair: $\eta_{\text{adapt}} > 0$ \\
+(c) & regret below the fixed follow-up's \\
+(d) & (a)--(c) on never-seen problems \\
+\bottomrule
+\end{tabular}\\[0.5em]
+\fnote{Rule (b) is the hard one: it can only be passed by using the first answer.}
+\end{columns}
+\end{frame}
+
+% ================================================================ 4. local evidence
+\begin{frame}{First local runs: the pipeline learns (SmolLM2-135M, 30 validation worlds)}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Run & Episodes & $\eta$ & Diagnostic regret (bits) & Belief KL (bits) \\
+\midrule
+Starting model ($\pi_{\text{ref}}$) & --- & 0.213 & 0.26 & --- \\
+Method B & 600 & 0.920 & 0.032 & --- \\
+Method A, unscaled gradient & 300 & 0.827 & 0.093 & --- \\
+Method A, gradient $\times 50$ & 300 & 0.926 & 0.040 & --- \\
+Belief head only & 300 & --- & --- & 1.69 $\to$ 0.74 \\
+Joint (A $\times 50$ + belief) & 300 & 0.889 & 0.038 & 0.91 \\
+\bottomrule
+\end{tabular}\\[0.8em]
+\raggedright
+\begin{itemize}\small
+\item Fixed follow-up regret is 0.15 bits; every trained run is well below it.
+\item H1 smoke test: the starting model's confirmation asymmetry (+0.45) disappears after training.
+\item H3: training overshoots toward record questions (asymmetry about $-0.7$).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Dress rehearsal 1: 1,500 episodes, all 220 validation worlds}
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcrrrrc@{}}
+\toprule
+Run & $\tau_{\text{ref}}$ & $\eta$ & (a) $\eta-\eta_{\text{rule}}$ & (b) $\eta_{\text{adapt}}$ & (c) regret gap & (d) \\
+\midrule
+A, softmax gradient, seed 0 & 0.5 & 0.950 & $+0.049$ \textcolor{seriesA}{pass} & $+0.32$ [$-0.17$, $+0.57$] & $+0.106$ \textcolor{seriesA}{pass} & fail \\
+A, softmax gradient, seed 1 & 0.3 & \textbf{0.752} & $-0.149$ fail & $-2.61$ & $+0.057$ \textcolor{seriesA}{pass} & fail \\
+B, seed 0 & 0.5 & 0.934 & $+0.033$ \textcolor{seriesA}{pass} & $+0.09$ [$-0.35$, $+0.33$] & $+0.107$ \textcolor{seriesA}{pass} & fail \\
+\bottomrule
+\end{tabular}}\\[0.6em]
+\fnote{References: $\pi_{\text{ref}}$ 0.224; one-step greedy 0.996 ($\eta_{\text{adapt}}$ 0.93); best rule 0.901; fixed pair 0.933. 11 sentences, so intervals are wide.}\\[0.8em]
+\raggedright
+\begin{itemize}\small
+\item Seed 1 collapsed. With only one GPU run, that is a roughly even chance of failing the main result.
+\item Memory and cache bugs also surfaced here (slide \ref{eng}).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Finding: the softmax gradient gets stuck, and which way is luck}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Trained model & P(``where'') & Opens with ``where'' \\
+\midrule
+Softmax gradient, seed 1 & $\approx 10^{-17}$ & 0 / 220 \\
+Softmax gradient, seed 0 & 1.000 & 168 / 220 \\
+Method B & 0.60 & 132 / 220 \\
+\midrule
+Exact planner's best opening & --- & 149 / 220 \\
+\bottomrule
+\end{tabular}}\\[0.6em]
+\begin{itemize}\small
+\item Seed 1's own $Q^\pi$ still ranks ``where'' above its chosen question in \textbf{91\%} of worlds (0.681 vs 0.548 bits).
+\end{itemize}
+\column{0.46\textwidth}
+\small
+\begin{itemize}
+\item \textbf{Mechanism:} the softmax gradient pushes action $i$ by $\pi_i(A_i - \bar A)$. Once $\pi_{\text{where}}$ underflows, no advantage revives it --- the plateau of Mei et al.\ (2020).
+\item \textbf{Trigger:} ``where'' starts with only 0.6\% probability, and the temperature rule used a seeded 40-root sample, so seeds got $\tau_{\text{ref}}$ 0.5 or 0.3.
+\item Over every root the rule gives 0.3, the setting where seed 1 failed.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The fix (amendment 6): same objective, an update that cannot get stuck}
+\begin{itemize}
+\item Train by cross-entropy toward the objective's \textbf{exact} maximiser, built from the model's own values:
+\[ \pi^\star(q) \propto \pi_{\text{ref}}(q)^{\,\frac{0.05}{0.06}} \exp\!\Big(\tfrac{50}{0.06}\,Q^\pi(q)\Big), \qquad \nabla_s \mathcal{L} = \pi - \pi^\star \]
+\item The pull on an action is $\pi_i - \pi^\star_i$: it stays large when the target wants the action, however small $\pi_i$ is.
+\item Anchoring the target to the fixed $\pi_{\text{ref}}$ keeps ``where'' reachable (0.6\%, not $10^{-17}$).
+\item \textbf{Tested:} the target is the old objective's stationary point (gradient $2\times10^{-9}$); on the $10^{-17}$ case the new update pulls with strength 0.9, the old one with 0.
+\item Still RL on exact information values: regularised policy iteration with exact policy evaluation.
+\item $\tau_{\text{ref}}$ now uses every training root, as the protocol states.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Rehearsal 2: the collapse is gone, and both seeds agree}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Seed 0 & Seed 1 \\
+\midrule
+$\eta$ & 0.943 & 0.944 \\
+(a) $\eta-\eta_{\text{rule}}$ & $+0.042$ pass & $+0.044$ pass \\
+(b) $\eta_{\text{adapt}}$ & $+0.22$ & $+0.25$ \\
+\quad 95\% interval & [$-0.31$, $+0.51$] & [$-0.21$, $+0.49$] \\
+(c) regret gap (bits) & $+0.105$ pass & $+0.107$ pass \\
+Opens with ``where'' & 165 / 220 & 166 / 220 \\
+Follow-up regret (bits) & 0.022 & 0.021 \\
+\bottomrule
+\end{tabular}}\\[0.4em]
+\fnote{$\tau_{\text{ref}} = 0.3$ (every root), no extra states. Old update's follow-up regret: 0.031 (seed 0), 0.084 (seed 1).}
+\column{0.5\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\linewidth, height=4.6cm, xmin=400, xmax=1600, ymin=0.62, ymax=0.98, xtick={500,1000,1500},
+  xlabel={Training episodes}, ylabel={Validation $\eta$ (60 worlds)}, clip=false,
+  legend columns=2, legend style={at={(0.5,-0.32)}, anchor=north, draw=none, font=\tiny, text=ink2, column sep=6pt}]
+\addplot[seriesA, line width=1.2pt, mark=*, mark size=1.8pt] coordinates {(500,0.933) (1000,0.930) (1500,0.947)};
+\addlegendentry{gradient, seed 0}
+\addplot[seriesA, line width=1.2pt, dashed, mark=*, mark size=1.8pt] coordinates {(500,0.659) (1000,0.736) (1500,0.749)};
+\addlegendentry{gradient, seed 1}
+\addplot[seriesB, line width=1.2pt, mark=*, mark size=1.8pt] coordinates {(500,0.886) (1000,0.949) (1500,0.936)};
+\addlegendentry{policy iteration, seed 0}
+\addplot[seriesB, line width=1.2pt, dashed, mark=*, mark size=1.8pt] coordinates {(500,0.899) (1000,0.903) (1500,0.938)};
+\addlegendentry{policy iteration, seed 1}
+\node[anchor=north, font=\tiny, text=ink2] at (axis cs:1250,0.735) {collapsed};
+\end{axis}
+\end{tikzpicture}\\
+\fnote{Each seed scores its own 60-world subset.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What rule (b) demands: skill thresholds from exact synthetic policies}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=6cm, xmin=0, xmax=1, ymin=-1.2, ymax=1.0, xlabel={Probability of choosing the most informative question}, ylabel={Lower 95\% bound of $\eta_{\text{adapt}}$}, clip=true,
+  extra y ticks={0}, extra y tick style={grid=major, major grid style={ink, line width=0.8pt}}, extra y tick labels={}]
+\addplot[seriesA, line width=1.2pt, mark=*, mark size=1.6pt] coordinates {(0,-0.14) (0.1,-0.00) (0.2,0.13) (0.3,0.26) (0.4,0.37) (0.5,0.47) (0.6,0.57) (0.7,0.66) (0.8,0.75) (0.85,0.78) (0.9,0.82) (0.95,0.85) (1.0,0.88)};
+\addplot[seriesB, line width=1.2pt, mark=*, mark size=1.6pt] coordinates {(0.8,-1.03) (0.85,-0.54) (0.9,-0.05) (0.95,0.43) (1.0,0.88)};
+\node[anchor=east, font=\tiny, text=seriesA] at (axis cs:0.48,0.62) {otherwise a sensible habit};
+\node[anchor=east, font=\tiny, text=seriesB] at (axis cs:0.79,-0.80) {otherwise random};
+\node[anchor=north west, font=\tiny, text=ink2] at (axis cs:0.30,-0.02) {pass line (lower bound above 0)};
+\end{axis}
+\end{tikzpicture}
+\column{0.42\textwidth}
+\small
+\begin{itemize}
+\item Each synthetic policy picks the most informative question with probability $p$ and otherwise either follows a sensible habit (ask ``where'', then follow up there) or picks at random.
+\item \textbf{Sensible mistakes:} $p = 0.2$ passes all four rules ($p = 0.1$ does not).
+\item \textbf{Random mistakes:} (b) needs $p$ between 0.90 and 0.95, and (a) needs $p \ge 0.85$.
+\item Random mistakes below $p = 0.8$ are off the chart (bounds $-1$ to $-4$).
+\item Test has 32 sentences against validation's 11, so its intervals should be about $1.7\times$ narrower.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ================================================================ 5. lever and rehearsal 3
+\begin{frame}{The lever for rule (b): more practice on the second question}
+\begin{itemize}
+\item The first question is nearly solved (root regret 0.006 bits); the follow-up carries about 80\% of the remaining loss.
+\item Only one second-turn state per episode was trained, although the first-question scoring already computes about 27 of them.
+\item \textbf{Extra states (\texttt{--extra2 4}):} each episode also trains the follow-up after 4 other first questions, drawn uniformly (exploring starts), with exact values. It costs about +35\% GPU time for Method A.
+\item Each extra state is backpropagated as soon as it is computed: same gradient (tested), bounded memory on a 40 GB A100.
+\item \textbf{Pre-registered choice (amendment 6, written before its results):}
+\begin{itemize}\small
+\item Arm A uses 4 extra states only if its mean validation $\eta_{\text{adapt}}$ over seeds 0 and 1 beats the no-extra mean (\rt{A0-mean}) by more than 0.02.
+\item Method B is chosen the same way and stays secondary. The test set is never used.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Rehearsal 3: extra second-turn states (validation, 1,500 episodes)}
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+Run & $\eta$ & (a) & (b) $\eta_{\text{adapt}}$ [95\%] & (c) & Diagnostic regret & (d) \\
+\midrule
+PI, no extra, seed 0 (rehearsal 2) & 0.943 & pass & $+0.221$ [$-0.31$, $+0.51$] & pass & 0.041 & fail \\
+PI, no extra, seed 1 (rehearsal 2) & 0.944 & pass & $+0.246$ [$-0.21$, $+0.49$] & pass & 0.039 & fail \\
+PI + 4 extra, seed 0 & \rt{A4s0-eta} & \rt{A4s0-apass} & \rt{A4s0-b} \rt{A4s0-bci} & \rt{A4s0-cpass} & \rt{A4s0-diag} & \rt{A4s0-dpass} \\
+PI + 4 extra, seed 1 & \rt{A4s1-eta} & \rt{A4s1-apass} & \rt{A4s1-b} \rt{A4s1-bci} & \rt{A4s1-cpass} & \rt{A4s1-diag} & \rt{A4s1-dpass} \\
+\midrule
+Method B, no extra & \rt{B0-eta} & \rt{B0-apass} & \rt{B0-b} \rt{B0-bci} & \rt{B0-cpass} & \rt{B0-diag} & \rt{B0-dpass} \\
+Method B + 4 extra & \rt{B4-eta} & \rt{B4-apass} & \rt{B4-b} \rt{B4-bci} & \rt{B4-cpass} & \rt{B4-diag} & \rt{B4-dpass} \\
+\bottomrule
+\end{tabular}}\\[0.8em]
+\raggedright
+\begin{itemize}\small
+\item Diagnostic regret is in bits; the fixed follow-up's is 0.146.
+\item Mean $\eta_{\text{adapt}}$: no extra \rt{A0-mean}; with 4 extra \rt{A4-mean}.
+\item \textbf{Rule decision:} arm A uses extra2 = \rt{A-choice}; Method B uses extra2 = \rt{B-choice}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Rule (b) across every rehearsal run}
+\centering
+\pgfplotstableread{r3_whisker.dat}\whisk
+\begin{tikzpicture}
+\begin{axis}[width=0.82\textwidth, height=6.2cm, xmin=-1.0, xmax=1.0, enlarge y limits={abs=0.6}, ytick=data,
+  yticklabels from table={\whisk}{label}, y tick label style={font=\scriptsize, text=ink}, ymajorgrids=false, xmajorgrids,
+  xlabel={$\eta_{\text{adapt}}$ with 95\% interval (validation, 220 worlds)}, extra x ticks={0}, extra x tick labels={},
+  extra x tick style={grid=major, major grid style={ink, line width=0.8pt}}, clip=false]
+\addplot[only marks, mark=*, mark size=2.2pt, seriesA, error bars/.cd, x dir=both, x explicit, error bar style={seriesA, line width=1.1pt}]
+  table[x=est, y=y, x error minus expr=\thisrow{est}-\thisrow{lo}, x error plus expr=\thisrow{hi}-\thisrow{est}] {\whisk};
+\node[anchor=west, font=\tiny, text=ink2] at (axis cs:-0.86,\rt{collapsed-y}) {$\leftarrow$ off scale: $-2.61$ [$-3.39$, $-2.17$]};
+\end{axis}
+\end{tikzpicture}\\
+\fnote{The pass rule needs the whole interval right of 0. The collapsed softmax-gradient seed 1 ($-2.61$) is clipped at the left edge. Rows appear as runs finish.}
+\end{frame}
+
+% ================================================================ 6. engineering and GPU plan
+\begin{frame}{Engineering findings from the rehearsals (all fixed)}\label{eng}
+\centering\small
+\begin{tabular}{@{}p{0.44\textwidth}p{0.48\textwidth}@{}}
+\toprule
+Problem found & Fix \\
+\midrule
+Encode cache cleared itself right after inserting: crash at about 20,000 states & Bounded LRU caches; regression test \\
+Laptop process grew to 19 GB, training up to $5\times$ slower & Not a leak (live memory flat at 0.6 GB): Apple's GPU pool keeps a buffer per input size. Pool emptied regularly; CUDA uses expandable segments \\
+Start-up step (scoring 2,380 roots) drove free memory to 8\% & Pool emptied every 100 newly scored states \\
+Kernel panic (watchdog timeout) wiped \texttt{/tmp}, losing rehearsal run folders & Persistent outputs, \texttt{--resume} everywhere, a memory guard that pauses secondary runs below 12\% free \\
+Colab simulation: test step could not import the package; stale manifest in packs & Fixed in the notebook and packer \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{The GPU run: Google Colab, compute only}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Plan} (no Drive or cloud storage)
+\begin{itemize}\small
+\item \textbf{In:} one 30 MB bundle (code at a commit, private data, sha256 manifest) through the upload button. \textbf{Out:} browser downloads, checked on the laptop.
+\item Model: OLMo-3-7B-Instruct at the tested revision.
+\item Resume state every 100 episodes. A cut-and-resumed run is \textbf{bit-identical} to an uninterrupted one (tested).
+\item Whole path simulated twice from the bundle in a fresh environment.
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{Projections} (exact OLMo token counts)\\[0.3em]
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Per episode, Method A & \\
+\midrule
+Tokens with gradient & 1,062 \\
+Tokens without gradient & 15,000 \\
+A100 time, A (no extra) & 2--4 s \\
+A100 time, B & 0.4--0.7 s \\
+3 passes (7,140 episodes), A & 4--8 h \\
+Peak GPU memory & about 20--30 GB \\
+\bottomrule
+\end{tabular}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Odds for the one GPU run, and what still limits the claim}
+\begin{columns}[T]
+\column{0.45\textwidth}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Outcome & Estimate \\
+\midrule
+Run completes cleanly & 85--90\% \\
+(a) beat the best rule & $\sim$80\% \\
+(c) better follow-ups & $\sim$85\% \\
+(b) beat the best fixed pair & 50--60\% \\
+(d) all on unseen problems & 40--50\% \\
+\bottomrule
+\end{tabular}\\[0.4em]
+\fnote{Judgement from the rehearsals, not a measurement. A 7B model and about 5$\times$ more episodes should help; a failure of (b) or (d) still answers the question (``partly'').}
+\column{0.55\textwidth}
+\textbf{Limits on the claim}
+\begin{itemize}\small
+\item ``Informative'' means informative under the simulator's assumptions; most settings are assumed, and the sensitivity runs report how much they matter.
+\item Answers use fixed wordings, not real replies; there are only 163 real sentences.
+\item H2 has topic confounds; H4 is not tested.
+\item One GPU seed: seed spread is estimated from laptop rehearsals only.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Next steps}
+\begin{enumerate}
+\item Apply the pre-registered rule to rehearsal 3, then write the GPU settings into the bundle (\texttt{run\_config.json}).
+\item Colab: setup, tests and a smoke run (about 20 minutes); set \texttt{--max-hours} from the measured speed.
+\item Method A with the chosen setting, then Method B if time remains. Download the results to the laptop.
+\item Score once on the test set: criteria (a)--(d), H1 and H3 contrasts, H2 pairs, the unseen-problem subset.
+\item Report with intervals, including any failed rule, in the design doc, the reward explainer and this deck.
+\end{enumerate}
+\vspace{0.8em}
+\fnote{Records: docs/BELIEF\_EVAL\_PROTOCOL.md (amendments 1--6), docs/BELIEF\_REBUILD.md \S14--17, docs/BELIEF\_GPU\_RUNBOOK.md, scripts/colab\_belief/.}
+\end{frame}
+
+\end{document}
