@@ -423,6 +423,40 @@ Method B + 4 extra & \rt{B4-eta} & \rt{B4-apass} & \rt{B4-b} \rt{B4-bci} & \rt{B
 \fnote{The pass rule needs the whole interval right of 0. The collapsed softmax-gradient seed 1 ($-2.61$) is clipped at the left edge. Rows appear as runs finish.}
 \end{frame}
 
+\begin{frame}{What training changed in two-option choices (H1, H3)}
+\begin{columns}[T]
+\column{0.61\textwidth}
+\centering
+\pgfplotstableread{h_contrasts.dat}\hc
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=3.0cm, height=4.2cm, xmin=-1, xmax=1, ymin=-0.5, ymax=3.5, ytick=data,
+  yticklabels from table={\hc}{label}, y tick label style={font=\scriptsize, text=ink}, ymajorgrids=false, xmajorgrids,
+  xlabel={$\leftarrow$ errs to first \quad asymmetry \quad errs to second $\rightarrow$},
+  extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, major grid style={ink, line width=0.8pt}},
+  legend style={font=\scriptsize, draw=none, fill=none, at={(-0.04,1.02)}, anchor=south east, legend columns=1, cells={anchor=west}}, clip=false]
+\addplot[forget plot, muted, line width=0.8pt, quiver={u=\thisrow{model}-\thisrow{ref}, v=0, every arrow/.append style={-{Stealth[length=4pt]}, shorten >=2.6pt}}]
+  table[x=ref, y=y] {\hc};
+\addplot[only marks, mark=*, mark size=2.4pt, muted, mark options={draw=white, line width=0.6pt}] table[x=ref, y=y] {\hc};
+\addplot[only marks, mark=*, mark size=2.4pt, seriesA, mark options={draw=white, line width=0.6pt}] table[x=model, y=y] {\hc};
+\addplot[forget plot, only marks, mark=none, nodes near coords, point meta=explicit symbolic,
+  every node near coord/.append style={anchor=west, font=\scriptsize, text=ink}] table[x expr=1.06, y=y, meta=regtxt] {\hc};
+\node[anchor=south west, font=\scriptsize\bfseries, text=ink2] at (axis cs:1.06,3.45) {Regret (bits)};
+\legend{Starting model $\pi_{\text{ref}}$, Trained (Method A)}
+\end{axis}
+\end{tikzpicture}\\
+\fnote{Rehearsal 3 seed 0, validation; two-option menus at every reached state.\\Asymmetry = P(second $\mid$ first better) $-$ P(first $\mid$ second better).}
+\column{0.39\textwidth}
+\footnotesize
+\begin{itemize}
+\item \textbf{Start:} errs toward confirming examples (H1 \rt{A4s0-h1ref}) and toward memory over records (\rt{A4s0-h3cref}).
+\item \textbf{Trained:} both reversed, and overshot (\rt{A4s0-h1}, \rt{A4s0-h3c}).
+\item Regret falls 60\% where the reversal pays (counter better in 86\% of pairs), not where it does not (record better in 46\%).
+\item H1's score-on-value slope is not significant: a learned \textbf{preference}, not value tracking.
+\item Same in rehearsal 2 (H1 $-0.33$, $-0.15$; count $-0.97$, $-0.99$). Seed 1: \rt{A4s1-h1}, \rt{A4s1-h3c}.
+\end{itemize}
+\end{columns}
+\end{frame}
+
 % ================================================================ 6. engineering and GPU plan
 \begin{frame}{Engineering findings from the rehearsals (all fixed)}\label{eng}
 \centering\small

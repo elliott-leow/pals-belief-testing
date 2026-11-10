@@ -1,0 +1,5 @@
+y label ref model regtxt
+0 {H3 record | memory (count)} 0.266 -0.876 {0.017 $\to$ 0.018}
+1 {H3 record | memory (recent)} 0.215 -0.793 {0.013 $\to$ 0.008}
+2 {H3 recent | example} -0.358 -0.381 {0.006 $\to$ 0.006}
+3 {H1 counter | example} 0.534 -0.484 {0.035 $\to$ 0.014}

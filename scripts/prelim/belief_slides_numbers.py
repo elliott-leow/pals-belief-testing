@@ -37,6 +37,9 @@ def main():
                 "apass": "pass" if c["a_pass"] else "fail", "bpass": "pass" if c["b_pass"] else "fail", "cpass": "pass" if c["c_pass"] else "fail",
                 "dpass": "pass" if r["criteria"].get("d_pass") else "fail", "ub": f(u["b_eta_adapt"]) if u else "--",
                 "diag": f"{r['summary']['diag_reg_model']:.3f}", "episodes": str(st["episode"]), "tau": str(meta["tau_ref"])}
+        cm, cr = r["contrasts_model"], r["contrasts_ref"]
+        vals.update({"h1": f(cm["H1"]["asymmetry"], 2), "h1ref": f(cr["H1"]["asymmetry"], 2),
+                     "h3c": f(cm["H3_source_count"]["asymmetry"], 2), "h3cref": f(cr["H3_source_count"]["asymmetry"], 2)})
         for k, v in vals.items():
             lines.append(f"\\rtdef{{{key}-{k}}}{{{v}}}")
     a4 = [res[k]["criteria"]["all"]["b_eta_adapt"] for k in ("A4s0", "A4s1") if k in res]
@@ -56,6 +59,16 @@ def main():
         fh.write("y label est lo hi\n")
         for i, (lab, est, lo, hi) in enumerate(reversed(rows)):
             fh.write(f"{i} {{{lab}}} {max(est, -0.95):.3f} {max(lo, -0.95):.3f} {max(hi, -0.95):.3f}\n")   # off-scale rows clipped at -0.95
+    if "A4s0" in res:      # H1/H3 dumbbell chart: pi_ref vs trained, two-option asymmetry and regret (seed 0)
+        # pairs as (first, second) in belief_rl.CONTRASTS; asymmetry > 0 errs toward the second option
+        names = [("H1", "H1 counter | example"), ("H3_selection", "H3 recent | example"),
+                 ("H3_source_recent", "H3 record | memory (recent)"), ("H3_source_count", "H3 record | memory (count)")]
+        with open(OUT / "h_contrasts.dat", "w") as fh:
+            fh.write("y label ref model regtxt\n")
+            for i, (k, lab) in enumerate(reversed(names)):
+                m, rf = res["A4s0"]["contrasts_model"][k], res["A4s0"]["contrasts_ref"][k]
+                fh.write(f"{i} {{{lab}}} {rf['asymmetry']:.3f} {m['asymmetry']:.3f} "
+                         f"{{{rf['regret_bits']:.3f} $\\to$ {m['regret_bits']:.3f}}}\n")
     print(f"{len(res)} of {len(RUNS)} rehearsal-3 runs finished; wrote {OUT / 'r3_results.tex'} and r3_whisker.dat")
 
 
