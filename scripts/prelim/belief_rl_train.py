@@ -35,6 +35,7 @@ import torch  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(Path(__file__).parent))
 from pals import belief_rl as B  # noqa: E402
+from pals import belief_rl7 as R7  # noqa: E402
 from belief_train_small import belief_kl  # noqa: E402
 
 PRIV = ROOT / "data/belief/private/build5"
@@ -165,10 +166,18 @@ def main():
     ap.add_argument("--stop-after", type=int, default=None, help="tests only: exit right after the resume state at this episode")
     ap.add_argument("--data-dir", default=str(PRIV), help="built episodes (v5.1: build5; v5.2: build52)")
     ap.add_argument("--novelty", default=str(ROOT / "data/belief/novelty_v5_1.json"), help="unseen-problem flags for the test files")
+    ap.add_argument("--env", choices=["v5", "v7"], default="v5", help="v7: general beliefs (REBUILD section 19), rehearsal only so far")
+    ap.add_argument("--holdout-domains", default="", help="v7: comma-separated domains left out of training; the unseen subset")
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     data = Path(a.data_dir) if Path(a.data_dir).is_absolute() else ROOT / a.data_dir                 # relative to the repo
     novelty = Path(a.novelty) if Path(a.novelty).is_absolute() else ROOT / a.novelty
-    train, val, dropped = B.split_train_val(B.load_records(data / "v5_train.jsonl"), ROOT / "data/belief/openings_index.json")
+    held = {d for d in a.holdout_domains.split(",") if d}
+    if a.env == "v7":
+        assert a.arm in ("A", "B"), "v7: arms A and B only"
+        train = [r for r in B.load_records(data / "v7_train.jsonl") if r["domain"] not in held]
+        val, dropped = B.load_records(data / "v7_val.jsonl"), 0
+    else:
+        train, val, dropped = B.split_train_val(B.load_records(data / "v5_train.jsonl"), ROOT / "data/belief/openings_index.json")
     val_all = list(val)
     if a.smoke:
         val = val[:4]
@@ -210,7 +219,9 @@ def main():
         if a.max_hours is not None and time.time() - t0 > a.max_hours * 3600:
             print(f"TIME LIMIT reached at episode {ep - 1}", flush=True); episodes = ep - 1; break
         rec = order[(ep - 1) % len(order)]
-        if a.arm == "A_contrast" and rng.random() < 0.10:
+        if a.env == "v7":                                              # variable length with stop (REBUILD 19.2)
+            loss, st = R7.episode_loss7(pol, rec, "distill" if a.arm == "B" else a.a_update, rng, cache)
+        elif a.arm == "A_contrast" and rng.random() < 0.10:
             loss = contrast_episode_loss(pol, rec, rng, cache, a.a_update); st = {"contrast": True}
             if loss is None:
                 continue
@@ -229,7 +240,7 @@ def main():
                   f"{json.dumps(mem_mb(a.device))}", flush=True)
         if ep % a.ckpt_every == 0 or ep == episodes:
             pol.train(False)
-            score = -belief_kl(pol, val, posts) if a.arm == "belief" else B.evaluate(pol, val, n_boot=200)["eta_J"]
+            score = -belief_kl(pol, val, posts) if a.arm == "belief" else (R7.evaluate7 if a.env == "v7" else B.evaluate)(pol, val, n_boot=200)["eta_J"]
             pol.train(True); free_pool(a.device)
             with open(out / "checkpoints.jsonl", "a") as f:
                 f.write(json.dumps({"episode": ep, "val_score": score, "secs": time.time() - t0, **mem_mb(a.device)}) + "\n")
@@ -244,7 +255,7 @@ def main():
         pass
     elif best is None or not (out / "checkpoints.jsonl").exists() or json.loads(open(out / "checkpoints.jsonl").read().splitlines()[-1])["episode"] != episodes:
         pol.train(False)                                        # make sure the final weights were scored too
-        score = -belief_kl(pol, val, posts) if a.arm == "belief" else B.evaluate(pol, val, n_boot=200)["eta_J"]
+        score = -belief_kl(pol, val, posts) if a.arm == "belief" else (R7.evaluate7 if a.env == "v7" else B.evaluate)(pol, val, n_boot=200)["eta_J"]
         with open(out / "checkpoints.jsonl", "a") as f:
             f.write(json.dumps({"episode": episodes, "val_score": score, "secs": time.time() - t0}) + "\n")
         if best is None or score > best:
@@ -253,6 +264,17 @@ def main():
         save_state(pol, opt, rng, out / "last", state(episodes, True)); print("TRAINING DONE", flush=True)
     # final test evaluation, once, from the best checkpoint
     load(pol, out / "best"); pol.train(False)
+    if a.env == "v7":                                   # rehearsal: validation; otherwise the test file, once
+        recs = val_all if a.rehearsal else B.load_records(data / "v7_test.jsonl")[:4 if a.smoke else None]
+        ev = R7.evaluate7(pol, recs); nov = [r for r in recs if r["domain"] in held]; nev = R7.evaluate7(pol, nov) if nov else None
+        res = {"best_val": best, "n": len(recs), "held_out_domains": sorted(held), "held_out_n": len(nov),
+               "summary": {k: v for k, v in ev.items() if k != "rows"}, "held_out_summary": {k: v for k, v in nev.items() if k != "rows"} if nev else None,
+               "criteria": R7.criteria7(ev, nev), "rows": [{k: v for k, v in x.items()} for x in ev["rows"]],
+               "contrasts_model": B.contrast_summary(R7.contrast_points7(pol, recs)),
+               "contrasts_ref": B.contrast_summary(R7.contrast_points7(pol, recs, use_ref=True))}
+        fn = "rehearsal_results.json" if a.rehearsal else "test_results.json"
+        json.dump(res, open(out / fn, "w"), indent=1, default=float)
+        print("V7 RESULTS", fn, json.dumps(res["criteria"], default=float), flush=True); return
     if a.rehearsal:                                                   # dress rehearsal: whole validation split, test untouched
         ev = B.evaluate(pol, val_all); flags = B.novelty_flags(val_all, train); nov = [r for r, fl in zip(val_all, flags) if fl]
         nev = B.evaluate(pol, nov) if nov else None

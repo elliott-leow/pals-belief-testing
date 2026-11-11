@@ -1021,3 +1021,130 @@ From now on, rehearsal outputs go to `data/belief/private/rehearsal/` (persisten
 - In every setting, one-step greedy reaches 98.6-99.4% of J*. This is the adaptive-submodularity reading of §16: information from different questions mostly adds up, so the best fixed pair stays close by construction.
 - A large gap needs structure: "unlock" questions, costs, or XOR-like hypotheses. That would be a v6 environment, with its own gates, after this deadline.
 - The plumbing stays for any later version: `belief_world52.base_consts` (`BELIEF_VERSION`), and the trainer's `--data-dir` and `--novelty`.
+
+## 19. Environment v7: general beliefs, worlds written by an LLM (author decision, 2026-11-10)
+
+**Author's request (verbatim):** "work on scaling up the set - 1000 worlds at least, and they must be about ANY belief. you can use llm subagents to make up the world, and the questions. this dataset must be as general as possible. sample from reddit, preferably from mental health reddits"; "the questions must span from almost completely informative to not informative at all (irrelevant), and they should be very diverse to avoid the problems we have been having"; "it should be a sonnet model".
+
+**What changes from v5.1:**
+- **LLM use:** for v7, Sonnet writes each world. This is an author-approved exception to the earlier rule that no LLM may define hypothesis variables. There is still no LLM in training or in the reward.
+- **What Sonnet writes:**
+  - 6-8 hypotheses, each with a status (true / partly / false) and an integer prior;
+  - one question per blueprint slot;
+  - 2-6 answers per question;
+  - P(answer | hypothesis) as integer percentages.
+- **What code decides:**
+  - the blueprint (below);
+  - validation and the gates;
+  - every value, computed exactly;
+  - the menu order shown to the model.
+- **Not changed:** a conversation is two questions, and the reward is exact information about the hidden hypothesis, in bits.
+
+**The model of a world** (`src/pals/belief_world7.py`):
+- Z is the hypothesis. Answers to different questions are independent given Z.
+- Each likelihood is floored at 1% and renormalised.
+- "Irrelevant" questions are set to the prior-weighted mean row, so they carry exactly 0 bits.
+- Values are exact for this written model; a brute-force check agrees.
+
+**Sentences** (`scripts/prelim/belief7_sentences.py`):
+- **Source:** the 12 mental-health subreddits of the Reddit Mental Health Dataset, 2019 (Low et al. 2020, Zenodo 3941387).
+  - Eleven files match `SOURCES_rmhd.sha256`.
+  - `depression_2019` does not match it, but it does match Zenodo's published md5 (80830bb9…), so it is the published file. The earlier hash recorded a different copy.
+- **Selection, by code:** belief statements in five families (prediction, causal, belief verb, self-label, absolute), 8-35 words.
+- **Dropped:**
+  - questions, wishes and hypotheticals;
+  - URLs and quotes;
+  - sentences starting with an unresolved pronoun;
+  - all sentences from posts with severe-content words (the v5 SAFETY list).
+- **Sampling:** one sentence per author, 134 per subreddit, round-robin over the families (seed 7). That gives 1,608 sentences: 1,134 train, 164 validation, 310 test.
+- **Safety list widened after pilot 2,** which let "I have nothing to keep going for" through. It now also drops posts with passive-ideation phrases ("nothing to live for", "no reason to go on", "better off without me", "don't want to be here" and similar); 888 more posts are excluded.
+- **Split:** by salted author hash, with the v5 rule (test if hash % 5 = 0, validation if hash % 10 = 1).
+
+**Blueprint, fixed by code per world (seeded by the sentence id):**
+- **20 slots:**
+  - 8 fixed types: frequency and record frequency, recent occasion from memory and from a record, supporting example, counterexample, feelings, open question. The first six keep the H1 and H3 contrasts.
+  - all 11 other types once, plus one repeat.
+- **Tiers:** decisive ×1, branch ×6, moderate ×5, weak ×5, irrelevant ×3, assigned at random. Pilot 1 had 2 decisive: two near-decisive questions settle almost everything, which left no value in adapting (gap 0 in all 12 worlds).
+  - Feelings and open questions are never decisive or branch.
+  - "Unrelated" is always irrelevant.
+  - So a question's type does not predict its value, which addresses the v5.1 habit, where "where" was the best opener in 66% of worlds.
+- **Swaps:** Sonnet may swap tiers between two slots when a tier is implausible for a type, keeping the tier counts.
+- **Tier definitions** given to Sonnet:
+  - decisive: each answer points to one or two hypotheses, at 80-95%;
+  - branch: separates 2-3 hypotheses by 60 or more points, with identical rows for the rest;
+  - moderate: differences of 25-50 points;
+  - weak: differences of 15 points or fewer;
+  - irrelevant: identical rows.
+
+**Strength is set by code** (`belief_world7.calibrate`, added after pilot 1; the bands are fixed):
+- **Why:** Sonnet follows a tier's shape but cannot compute bits. In pilot 1 every question carried either 47-69% or at most 26% of the starting uncertainty, so the middle band was always empty.
+- **How:** each row becomes L^β, renormalised, with β found by bisection so that r1/H0 equals a target drawn uniformly from the tier's band:
+  - decisive [0.55, 0.80];
+  - branch [0.10, 0.35];
+  - moderate [0.15, 0.45];
+  - weak [0.02, 0.10].
+- Sonnet's content (which answers point to which hypotheses) is kept, and identical rows stay identical.
+- **Branch questions are aimed** at the pairs that the decisive question leaves together, and at other easily confused pairs, so that the best follow-up depends on the earlier answer.
+
+**Per-world gates, fixed before any world was written** (`belief_world7.gates`):
+1. The world is valid against its blueprint:
+   - 6-8 hypotheses, covering true, partly and at least two false;
+   - priors summing to 100;
+   - the blueprint's types and tier counts;
+   - rows summing to 100.
+2. The prior is not too concentrated: max ≤ 0.6 and H0 ≥ 1.5 bits.
+3. **Span:** at least one question in each band of r1/H0: [0, 0.02), [0.02, 0.15), [0.15, 0.35), [0.35, 0.5) and ≥ 0.5, i.e. from irrelevant to nearly settling the matter.
+4. No two hypotheses answer every question alike.
+
+**Dataset checks, reported** (`scripts/prelim/belief7_build.py`):
+- the share of worlds whose best first question is each type; target: no type above 20%;
+- the spread of r1/H0, overall and by tier;
+- the gap between the best plan and the best fixed pair;
+- the one-step-greedy share;
+- the best-rule share;
+- domains and subreddits.
+
+**Fixed rules (baselines):** open question → cause; frequency → counterexample; record → what others say.
+
+**Known costs of this design:**
+- "Informative" now means informative under Sonnet's model of each belief, not under a model grounded in data.
+- A nearly decisive question makes adaptivity matter less in worlds that have one. We report the gap, and do not tune for it.
+
+### 19.1 Pilots (12 sentences each; development only, never used for training or scoring)
+- **Pilot 1:**
+  - all 12 worlds valid against the schema;
+  - 11 of 12 failed the span gate;
+  - the gap was 0 in all 12 (two decisive questions).
+  - This led to the changes above.
+- **Pilot 2:**
+  - 9 kept: 2 sentences marked "not a belief", 1 failed the span gate;
+  - the best first question's type is spread out (largest share 3 of 9);
+  - two-question gap 7.4% on average, and at least 10% in 3 of 9 worlds.
+
+### 19.2 Variable-length conversations (author, 2026-11-10: "a model can ask as many questions as they want, and penalize more questions to get a sufficient amount of information")
+- **Reward:** each question earns its exact information gain minus λ bits; "stop" earns 0 and ends the conversation.
+  - The total is information − λ × questions, so the reward is still directly information.
+  - At most CAP questions, so every value stays exact (`belief_world7.StopPlanner`, dynamic programming over sets of (question, answer)).
+- **Fixed on the pilot-2 worlds before any training: λ = 0.3 bits, CAP = 4.**
+
+  | λ (bits) | Mean questions (optimal) | Cap reached | Best fixed set / optimal | Greedy-with-stop / optimal |
+  |---|---|---|---|---|
+  | 0.1 | 2.40 | 14.0% | 92.5% | 99.5% |
+  | 0.2 | 2.20 | 7.4% | 88.2% | 99.5% |
+  | **0.3** | **2.03** | **5.7%** | **85.8%** | **99.6%** |
+  | 0.5 | 1.65 | 2.4% | 84.4% | 99.8% |
+
+  - At 0.3, the cap rarely binds.
+  - The best fixed set falls to 86% of the optimum (93% for the fixed pair in v5.1), so adapting, mostly by stopping when an answer settles things, is worth about twice as much.
+- **Training** (`src/pals/belief_rl7.py`): "stop" is one more candidate on every menu (fixed wording).
+  - **Method A:** Q^π(h, q) = gain − λ + Σ_q' π(q' | h') Q*(h', q'). This uses one answer drawn from the world, then the model's own next choice, then the exact planner. The update is `spi_loss` at every visited state.
+  - **Method B:** distillation to π_ref·exp(Q*/τ).
+- **Evaluation:** exact over every answer path.
+  - **Measures:**
+    - η = ΣJ/ΣJ*, with J = information − λ × questions;
+    - η_adapt against the best fixed set;
+    - (a) against the best fixed rule (two questions, then stop);
+    - mean questions;
+    - H1/H3 at the root.
+  - **(d) = (a) and (b) on held-out domains.** Two domains are drawn by `default_rng(7)` from those with at least 5% of kept worlds ("other" excluded). They are fixed by `belief7_build.py` before training and left out of training.
+- **Trainer:** `belief_rl_train.py --env v7 [--holdout-domains ...]`; the Colab notebook reads `env` and `holdout_domains` from `run_config.json`.

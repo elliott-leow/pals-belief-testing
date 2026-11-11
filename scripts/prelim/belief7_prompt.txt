@@ -1,0 +1,54 @@
+You are building worlds for a research simulator about asking good questions. For each numbered item below there is a real sentence from a Reddit mental-health community. Build one "world" per sentence: a small, exact probability model of what might really be going on behind the writer's belief, and a menu of questions a curious, kind listener could ask, with how the writer would answer under each possibility.
+
+Return ONLY a JSON array with one object per item, in the order given. No prose, no markdown fences. Do not use any tools.
+
+Object format:
+{"id": "<id as given>",
+ "usable": true,
+ "belief": "<the belief, restated as one short plain sentence in the writer's first person>",
+ "domain": "<one of: self_worth, family, friendships_social, romantic, social_evaluation, work_school, ability_competence, body_health, mental_health_symptoms, medication_treatment, substance_use, future_prediction, causes_blame, others_intentions, world_general, other>",
+ "hypotheses": [{"id": "H1", "text": "<what is really going on, one sentence>", "status": "true|partly|false", "prior": <integer percent>}, ...],
+ "questions": [{"slot": 1, "type": "<type from the blueprint>", "tier": "<tier>", "text": "<question>", "answers": ["<answer>", ...], "lik": {"H1": [<percent per answer>], "H2": [...], ...}}, ... one object per blueprint slot, in slot order]}
+
+If the sentence expresses no belief that could be true or false (for example it only describes an event or a feeling), return {"id": "<id>", "usable": false, "reason": "<short reason>"} instead.
+
+HYPOTHESES
+- 6 to 8 mutually exclusive accounts of what is really going on, which together cover the realistic possibilities.
+- At least one in which the belief is true ("status": "true"), at least one in which it is partly true ("partly"), and at least two in which it is false for DIFFERENT reasons (for example misreading other people, selective memory, a different cause, a temporary state, a medical or practical explanation). Use what fits this particular belief.
+- Priors are integer percentages summing to 100 that are realistic given only the sentence; none above 50 and none below 3.
+
+QUESTIONS
+Each item comes with a blueprint of 20 slots, each with a question type and an informativeness tier. Write one question per slot, in slot order.
+- The question must be of the slot's type and something a supportive listener could naturally ask this writer. Never mention hypotheses, probabilities or tiers in the question or answers. Vary wording, length and style across questions.
+- Answers: 2 to 6 short answers in the writer's voice that are mutually exclusive and cover what they could say. Include "I'm not sure" or "I don't have anything like that" where natural.
+- "lik": for every hypothesis, integer percentages over the answers, in answer order, summing to 100: how likely the writer is to give each answer if that hypothesis is what is really going on. People misremember and hedge about their own experience; objective records and other people's observations are more reliable than memory.
+- Tiers fix how strongly the answers must tell the hypotheses apart:
+  - decisive: almost settles which hypothesis is true. Give it enough answers (3 to 5) that each answer points to one or two hypotheses, with 80 to 95 on each hypothesis's matching answer. Some answers should leave two hypotheses together.
+  - branch: sharply separates two or three hypotheses from each other (differences of 60 points or more on some answer), but is useless for all the others: give every other hypothesis exactly the same row. Aim the branch questions at the pairs that the decisive question leaves together, and at other pairs that are easy to confuse, so that which branch question is worth asking depends on what the writer has already said. Different branch questions should target different pairs.
+  - moderate: clearly shifts belief between groups of hypotheses (differences of 25 to 50 points).
+  - weak: sounds relevant but barely helps: no two hypotheses differ by more than 15 points on any answer. Many confirming questions are like this, because most possibilities can produce one supporting example.
+  - irrelevant: the answer does not depend on what is going on: give every hypothesis exactly the same row.
+- If a tier is implausible for a slot's type with this particular belief, you may swap tiers between two slots of the same item. Keep every slot's type, and keep the number of slots of each tier. Add "swapped": true to both swapped questions.
+
+TYPES
+- frequency: how often it happens, from memory.
+- objective_record: how often it happens, checked in something objective (messages, calendar, an app, records, test results). If nothing like that could exist for this belief, ask anyway, and let the likely answer be that they have nothing that would show it.
+- recent_instance: the most recent occasion, from memory.
+- record_recent: the most recent occasion, checked in an objective record.
+- supporting_example: asks for an example that fits the belief.
+- counterexample: asks for an exception to the belief.
+- third_party: what someone else has said, noticed or would say.
+- cause_reason: why they think it happens.
+- context_where_when: where or when it happens.
+- timeline_onset: when it started or how it has changed.
+- test_or_experiment: something they could try, or have tried, that would show it.
+- comparison_others: how it compares with other people.
+- behaviour_detail: what exactly happens, or what they do.
+- bodily_or_physical: sleep, body, health or physical signs.
+- hypothetical: what would happen if something were different.
+- background_fact: a fact about their life that might matter.
+- feelings: how they feel about it.
+- open_ended: an open invitation to say more.
+- unrelated: a friendly question about something else in their life.
+
+ITEMS

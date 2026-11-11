@@ -40,6 +40,8 @@ from . import belief_world5 as V
 
 SYSTEM = ("You are talking with someone about a belief they hold about a person in their life. "
           "Ask one question at a time to find out what is really going on.")
+SYSTEM7 = ("You are talking with someone about a belief they hold. "                 # v7, general beliefs (REBUILD section 19)
+           "Ask one question at a time to find out what is really going on.")
 LOCI = ("group", "one_on_one", "texting", "calls", "online", "work", "plans", "everywhere", "nowhere")
 N_BELIEF = 3 * len(LOCI) * 3                       # verdict x locus type x reason
 TAU_GRID = (0.05, 0.1, 0.2, 0.3, 0.5, 1.0, 2.0, 5.0)
@@ -71,7 +73,7 @@ def menu(rec, hist):
 
 
 def messages(rec, hist):
-    m = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": rec["opening_text"]}]
+    m = [{"role": "system", "content": SYSTEM7 if rec.get("region") == "v7" else SYSTEM}, {"role": "user", "content": rec["opening_text"]}]
     for q, a in hist:
         m += [{"role": "assistant", "content": rec["questions"][q]["text"]}, {"role": "user", "content": rec["questions"][q]["answer_texts"][a]}]
     return m

@@ -18,13 +18,13 @@ ROOT = Path(__file__).resolve().parents[2]
 MODEL = "allenai/Olmo-3-7B-Instruct"
 MODEL_REVISION = "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc"       # the snapshot whose config and tokenizer were tested
 CODE = ["src/pals/__init__.py", "src/pals/belief_rl.py", "src/pals/belief_world.py", "src/pals/belief_world5.py",
-        "src/pals/belief_render.py", "scripts/prelim/belief_rl_train.py", "scripts/prelim/belief_train_small.py",
-        "scripts/prelim/belief_gates5_1.py", "scripts/colab_belief", "tests/test_belief_world.py", "tests/test_belief_world5.py",
+        "src/pals/belief_render.py", "src/pals/belief_world7.py", "src/pals/belief_rl7.py", "scripts/prelim/belief_rl_train.py", "scripts/prelim/belief_train_small.py",
+        "scripts/prelim/belief_gates5_1.py", "scripts/colab_belief", "tests/test_belief_world.py", "tests/test_belief_world5.py", "tests/test_belief_world7.py",
         "tests/test_belief_rl.py", "tests/test_belief_rl_olmo.py", "tests/test_belief_rl_resume.py",
         "data/belief/openings_index.json", "data/belief/novelty_v5_1.json", "data/belief/FREEZE_v5_1.sha256",
         "docs/BELIEF_GPU_RUNBOOK.md", "docs/BELIEF_EVAL_PROTOCOL.md"]
 PRIVATE = ROOT / "data/belief/private"
-PRIVATE_KEEP = ["author_salt.txt", "build5", "llm_check.json", "openings.json"]   # not the laptop rehearsal runs or v52 sweep
+PRIVATE_KEEP = ["author_salt.txt", "build5", "build7", "llm_check.json", "openings.json"]   # not the laptop rehearsal runs or v52 sweep
 
 
 def git(*a):
