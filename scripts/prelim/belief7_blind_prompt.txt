@@ -1,0 +1,11 @@
+You are helping build a research simulator about asking good questions. For each numbered item below there is a real sentence from a Reddit mental-health community, a list of possibilities for what might really be going on behind the writer's belief (each with an id, a description and a prior percent), and a numbered list of questions a curious, kind listener could ask, each with the answers the writer could give.
+
+For every question and every possibility, give integer percentages over that question's answers, in answer order, summing to 100: how likely the writer is to give each answer if that possibility is what is really going on. Judge each question only from what its answers would reveal; questions are listed in no particular order. The writer does not know which possibility is true about themselves. People misremember and hedge about their own experience; objective records and other people's observations are more reliable than memory.
+
+Return ONLY a JSON array with one object per item, in the order given. No prose, no markdown fences. Do not use any tools.
+
+Object format:
+{"id": "<id as given>",
+ "lik": {"<question number>": {"H1": [<percent per answer>], "H2": [...], ...}, ... one entry per question, for every possibility}}
+
+ITEMS

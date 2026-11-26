@@ -1,0 +1,118 @@
+{
+ "prior|Olmo-3-7B": {
+  "fit_worlds": 30,
+  "curve_on_fit": {
+   "0.15": 0.398,
+   "0.25": 0.424,
+   "0.35": 0.423,
+   "0.5": 0.417,
+   "0.7": 0.415,
+   "1.0": 0.285,
+   "1.4": 0.237
+  },
+  "temperature": 0.25,
+  "dev_raw": [
+   0.266,
+   0.198,
+   0.339
+  ],
+  "dev_calibrated": [
+   0.36,
+   0.278,
+   0.444
+  ],
+  "dev_gain": [
+   0.093,
+   0.045,
+   0.147
+  ],
+  "H_raw": 1.5089175446863374,
+  "H_cal": 2.548182102720314
+ },
+ "noise|Olmo-3-7B": {
+  "plan_on_half_valued_on_other_half": [
+   0.065,
+   0.001,
+   0.131
+  ],
+  "plan_on_half_valued_on_same_half": [
+   0.492,
+   0.42,
+   0.566
+  ],
+  "plan_on_half_valued_in_B": [
+   0.208,
+   0.15,
+   0.272
+  ],
+  "rank_agreement_of_halves": [
+   0.449,
+   0.414,
+   0.484
+  ],
+  "same_best_question": [
+   0.221,
+   0.137,
+   0.305
+  ],
+  "worlds": 95
+ },
+ "prior|Olmo-3.1-32B": {
+  "fit_worlds": 30,
+  "curve_on_fit": {
+   "0.15": 0.412,
+   "0.25": 0.403,
+   "0.35": 0.413,
+   "0.5": 0.381,
+   "0.7": 0.323,
+   "1.0": 0.227,
+   "1.4": 0.156
+  },
+  "temperature": 0.35,
+  "dev_raw": [
+   0.244,
+   0.169,
+   0.322
+  ],
+  "dev_calibrated": [
+   0.364,
+   0.277,
+   0.448
+  ],
+  "dev_gain": [
+   0.12,
+   0.066,
+   0.178
+  ],
+  "H_raw": 1.0609976167180397,
+  "H_cal": 2.1345768558195775
+ },
+ "noise|Olmo-3.1-32B": {
+  "plan_on_half_valued_on_other_half": [
+   0.001,
+   -0.05,
+   0.053
+  ],
+  "plan_on_half_valued_on_same_half": [
+   0.317,
+   0.262,
+   0.375
+  ],
+  "plan_on_half_valued_in_B": [
+   0.171,
+   0.116,
+   0.226
+  ],
+  "rank_agreement_of_halves": [
+   0.45,
+   0.421,
+   0.48
+  ],
+  "same_best_question": [
+   0.326,
+   0.232,
+   0.421
+  ],
+  "worlds": 95
+ }
+}

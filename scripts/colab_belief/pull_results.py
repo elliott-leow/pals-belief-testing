@@ -23,7 +23,7 @@ def main():
     print(f"{run}: {len(man['files'])} files OK ({man['kind']}, packed {man['packed_utc']})")
     tr = run / "test_results.json"
     if tr.exists():
-        c = json.loads(tr.read_text()).get("v5_test.jsonl", {}).get("criteria")
+        r = json.loads(tr.read_text()); c = r.get("v5_test.jsonl", {}).get("criteria") or r.get("criteria")   # v5.1, or v7 (top level)
         print(json.dumps(c, indent=1) if c else "test_results.json has no criteria yet")
 
 

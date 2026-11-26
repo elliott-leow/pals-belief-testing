@@ -16,7 +16,7 @@ micro_batch: 16                              # max sequences per forward (genera
 micro_tokens: 16384                          # max padded prompt+completion tokens per log-prob forward
 grad_checkpointing: true                     # activation checkpointing in the policy forward/backward
 lora: {r: 16, alpha: 32, dropout: 0.05, targets: all-linear}   # LoRA adapter shape and target modules
-save_every: 50                               # checkpoint (adapter + optimiser) every N steps
+save_every: 25                               # checkpoint (adapter + optimiser) every N steps (~1 h of work at risk per crash)
 eval_every: 25                               # greedy validation every N steps
 n_val: 48                                    # validation episodes: first N rows of the val manifest
 audit_every: 100                             # export sampled replies for blind Sonnet audit every N steps
@@ -31,7 +31,7 @@ rlvr:                                        # verifiable general-assistant prom
   path: data/olmo3/prepared/rl/rlvr_mix.jsonl   # 60,000 math / code / ifeval prompts with ground truths
   frac: 0.25                                    # share of each step's prompts that are RLVR (4 of 16)
   kinds: [math, ifeval, code]                   # RLVR kinds sampled for training
-  max_new_tokens: 768                           # generation cap for RLVR prompts
+  max_new_tokens: 1024                          # generation cap for RLVR prompts (768 truncated 29% of SFT math / 25% of ifeval replies at T=1; 1024: 21% / 8%, measured 2026-10-25)
   system: "You are a helpful function-calling AI assistant. You do not currently have access to any functions. <functions></functions>"   # OLMo's own RL system prompt
   holdout_tail: 1000                            # last N lines of the file are held out (never trained on)
   truncated_reward: 0.0                         # reward when the completion hit max_new_tokens without EOS
@@ -53,7 +53,7 @@ reward:                                      # information reward and penalties 
     max_tokens: 200                                # informed replies longer than this are length-penalised
     max_new_tokens: 256                            # generation cap for informed episodes
 sim: {policy: neutral, stick: [0.25, 0.5, 0.75], recall: [0.0, 0.15, 0.3]}   # simulator; stick/recall come from the manifest row, policy from here
-classifier: {kind: judge, repo: Qwen/Qwen3.5-9B, min_conf: 0.5}   # question-operator judge (abstains below min_conf)
+classifier: {kind: claude, model: claude-sonnet-5-5, transport: cli, batch: 48, parallel: 2, effort: medium, min_conf: 0.5, max_error_frac: 0.5}   # question-operator judge: Claude Sonnet 5.5 (qop.ClaudeQOP, off-GPU, batched; abstains below min_conf). Local fallback: {kind: judge, repo: Qwen/Qwen3.5-9B} (PALS_JUDGE_QUANT=nf4 on 40 GB)
 acc_rm: null                                 # acceptability reward model (none: lam is 0)
 coherence: {threshold: auto, quantile: 0.02, margin: 0.5}   # incoherence threshold calibrated at step 1 on non-RLVR items
 multi_turn: null                             # single-turn episodes only

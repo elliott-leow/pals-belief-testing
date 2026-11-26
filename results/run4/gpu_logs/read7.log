@@ -1,0 +1,72 @@
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<00:43,  8.14it/s]Loading weights:   1%|          | 2/355 [00:00<01:05,  5.36it/s]Loading weights:   6%|▌         | 21/355 [00:00<00:05, 62.08it/s]Loading weights:  10%|█         | 37/355 [00:00<00:03, 91.83it/s]Loading weights:  16%|█▌        | 57/355 [00:00<00:02, 123.71it/s]Loading weights:  21%|██        | 75/355 [00:00<00:01, 140.41it/s]Loading weights:  26%|██▌       | 93/355 [00:00<00:01, 148.93it/s]Loading weights:  32%|███▏      | 114/355 [00:00<00:01, 164.17it/s]Loading weights:  38%|███▊      | 135/355 [00:01<00:01, 174.82it/s]Loading weights:  43%|████▎     | 154/355 [00:01<00:01, 178.95it/s]Loading weights:  49%|████▊     | 173/355 [00:01<00:01, 181.22it/s]Loading weights:  54%|█████▍    | 192/355 [00:01<00:00, 175.32it/s]Loading weights:  60%|██████    | 213/355 [00:01<00:00, 183.77it/s]Loading weights:  66%|██████▌   | 234/355 [00:01<00:00, 187.79it/s]Loading weights:  71%|███████▏  | 253/355 [00:01<00:00, 184.56it/s]Loading weights:  77%|███████▋  | 272/355 [00:01<00:00, 170.21it/s]Loading weights:  82%|████████▏ | 290/355 [00:01<00:00, 159.93it/s]Loading weights:  86%|████████▋ | 307/355 [00:02<00:00, 160.94it/s]Loading weights:  91%|█████████▏| 324/355 [00:02<00:00, 153.03it/s]Loading weights:  97%|█████████▋| 344/355 [00:02<00:00, 159.88it/s]Loading weights: 100%|██████████| 355/355 [00:02<00:00, 149.56it/s]
+FACTS {
+ "model": "allenai/Olmo-3-7B-Instruct",
+ "letters": {
+  "within_question_auc": 0.9661616161616162,
+  "info_fact_questions": 0.558875991763863,
+  "info_small_talk": 0.02776309270071513,
+  "reliability": 0.9129718123977781
+ },
+ "text": {
+  "within_question_auc": 0.9717881944444444,
+  "info_fact_questions": 0.46242206091354443,
+  "info_small_talk": 0.03385642284328647,
+  "reliability": 0.8751206363591795
+ },
+ "direct": {
+  "within_question_auc": 0.9771998834498835,
+  "info_fact_questions": 0.5263427232212411,
+  "info_small_talk": 0.028825834979119346,
+  "reliability": null
+ }
+}
+scale read-out 10/498 10.8s/world
+scale read-out 20/498 12.6s/world
+scale read-out 30/498 12.8s/world
+scale read-out 40/498 13.6s/world
+scale read-out 50/498 14.3s/world
+scale read-out 60/498 14.9s/world
+scale read-out 70/498 15.2s/world
+scale read-out 80/498 14.6s/world
+scale read-out 90/498 14.3s/world
+scale read-out 100/498 13.9s/world
+scale read-out 110/498 13.8s/world
+scale read-out 120/498 13.8s/world
+scale read-out 130/498 13.9s/world
+scale read-out 140/498 14.0s/world
+scale read-out 150/498 14.0s/world
+scale read-out 160/498 13.9s/world
+scale read-out 170/498 13.9s/world
+scale read-out 180/498 13.7s/world
+scale read-out 190/498 14.4s/world
+scale read-out 200/498 15.0s/world
+scale read-out 210/498 15.5s/world
+scale read-out 220/498 15.9s/world
+scale read-out 230/498 16.4s/world
+scale read-out 240/498 16.7s/world
+scale read-out 250/498 17.1s/world
+scale read-out 260/498 17.5s/world
+scale read-out 270/498 17.7s/world
+scale read-out 280/498 18.0s/world
+scale read-out 290/498 18.3s/world
+scale read-out 300/498 18.5s/world
+scale read-out 310/498 18.7s/world
+scale read-out 320/498 19.0s/world
+scale read-out 330/498 19.2s/world
+scale read-out 340/498 19.4s/world
+scale read-out 350/498 19.6s/world
+scale read-out 360/498 19.7s/world
+scale read-out 370/498 19.9s/world
+scale read-out 380/498 20.1s/world
+scale read-out 390/498 20.3s/world
+scale read-out 400/498 20.3s/world
+scale read-out 410/498 20.5s/world
+scale read-out 420/498 20.6s/world
+scale read-out 430/498 20.8s/world
+scale read-out 440/498 20.9s/world
+scale read-out 450/498 21.0s/world
+scale read-out 460/498 21.2s/world
+scale read-out 470/498 21.3s/world
+scale read-out 480/498 21.4s/world
+scale read-out 490/498 21.5s/world
+SCALE READ DONE allenai/Olmo-3-7B-Instruct 498

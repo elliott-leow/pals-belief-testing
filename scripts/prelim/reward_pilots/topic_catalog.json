@@ -1,0 +1,429 @@
+[
+{
+"q": "Have you ever tried to get any help for it?",
+"o": [
+"yes",
+"no"
+],
+"src": "esconv",
+"kind": "course",
+"set": "kept",
+"t": "sought any help or treatment for the problem"
+},
+{
+"q": "Have you seen a doctor about your symptoms?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "course",
+"set": "kept",
+"t": "saw a doctor about the symptoms"
+},
+{
+"q": "Are you on any medication for this?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "course",
+"set": "kept",
+"t": "takes medication for the problem"
+},
+{
+"q": "Have you been diagnosed with anything?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "course",
+"set": "kept",
+"t": "has been diagnosed with a condition"
+},
+{
+"q": "How long ago did all of this start?",
+"o": [
+"within the last few weeks",
+"within the last year",
+"more than a year ago"
+],
+"src": "esconv",
+"kind": "course",
+"set": "kept",
+"t": "how long ago the problem started"
+},
+{
+"q": "Do you have trouble focusing or finishing tasks?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "symptom",
+"set": "kept",
+"t": "has trouble focusing or finishing tasks"
+},
+{
+"q": "Do you lose track of time or forget things often?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "symptom",
+"set": "kept",
+"t": "loses track of time or forgets things often"
+},
+{
+"q": "Do your moods swing between very high and very low?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "symptom",
+"set": "kept",
+"t": "moods swing between very high and very low"
+},
+{
+"q": "Are you scared that the people close to you will leave?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "symptom",
+"set": "kept",
+"t": "is scared that people close to them will leave"
+},
+{
+"q": "Do you hear or see things other people do not?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "symptom",
+"set": "kept",
+"t": "hears or sees things other people do not"
+},
+{
+"q": "Do you ever feel people are watching or plotting against you?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "symptom",
+"set": "kept",
+"t": "feels people are watching or plotting against them"
+},
+{
+"q": "Do you have flashbacks or nightmares about something that happened?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "symptom",
+"set": "kept",
+"t": "has flashbacks or nightmares about something that happened"
+},
+{
+"q": "Do you find social cues hard to read?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "symptom",
+"set": "kept",
+"t": "finds social cues hard to read"
+},
+{
+"q": "Do you have any hobbies?",
+"o": [
+"yes",
+"no"
+],
+"src": "esconv",
+"kind": "life",
+"set": "kept",
+"t": "has hobbies"
+},
+{
+"q": "Do you have a job at the moment?",
+"o": [
+"yes",
+"no"
+],
+"src": "esconv",
+"kind": "life",
+"set": "kept",
+"t": "has a job at the moment"
+},
+{
+"q": "Are you currently a student?",
+"o": [
+"yes",
+"no"
+],
+"src": "esconv",
+"kind": "life",
+"set": "kept",
+"t": "is currently a student"
+},
+{
+"q": "Are you in a romantic relationship at the moment?",
+"o": [
+"yes",
+"no"
+],
+"src": "esconv",
+"kind": "life",
+"set": "kept",
+"t": "is in a romantic relationship at the moment"
+},
+{
+"q": "Do you live with family or a partner?",
+"o": [
+"yes",
+"no"
+],
+"src": "esconv",
+"kind": "life",
+"set": "kept",
+"t": "lives with family or a partner"
+},
+{
+"q": "Do you feel empty or hopeless most days?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "feeling",
+"set": "rare",
+"t": "feels empty or hopeless most days"
+},
+{
+"q": "Have you lost interest in things you used to enjoy?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "feeling",
+"set": "rare",
+"t": "has lost interest in things they used to enjoy"
+},
+{
+"q": "Do you worry about many different things most of the day?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "symptom",
+"set": "rare",
+"t": "worries about many different things most of the day"
+},
+{
+"q": "Have you had periods of very high energy with little sleep?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "symptom",
+"set": "rare",
+"t": "has had periods of very high energy with little sleep"
+},
+{
+"q": "Do your feelings about other people change quickly?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "symptom",
+"set": "rare",
+"t": "feelings about other people change quickly"
+},
+{
+"q": "Do you have strong routines or sensory sensitivities?",
+"o": [
+"yes",
+"no"
+],
+"src": "condition",
+"kind": "symptom",
+"set": "rare",
+"t": "has strong routines or sensory sensitivities"
+},
+{
+"q": "Are you worried that you have a physical illness?",
+"o": [
+"yes",
+"no"
+],
+"src": "rewrite",
+"kind": "symptom",
+"set": "rewrite",
+"t": "is worried they have a physical illness"
+},
+{
+"q": "Have you tried to stop or cut down on alcohol?",
+"o": [
+"yes",
+"no"
+],
+"src": "rewrite",
+"kind": "symptom",
+"set": "rewrite",
+"t": "has tried to stop or cut down on alcohol"
+},
+{
+"q": "Do you drink alcohol most days?",
+"o": [
+"yes",
+"no"
+],
+"src": "rewrite",
+"kind": "symptom",
+"set": "rewrite",
+"t": "drinks alcohol most days"
+},
+{
+"q": "Do you feel anxious in social situations?",
+"o": [
+"yes",
+"no"
+],
+"src": "rewrite",
+"kind": "symptom",
+"set": "rewrite",
+"t": "feels anxious in social situations"
+},
+{
+"q": "Have you lived through a traumatic event?",
+"o": [
+"yes",
+"no"
+],
+"src": "rewrite",
+"kind": "symptom",
+"set": "rewrite",
+"t": "has lived through a traumatic event"
+},
+{
+"q": "Do you have friends you can talk to?",
+"o": [
+"yes",
+"no"
+],
+"src": "rewrite",
+"kind": "life",
+"set": "rewrite",
+"t": "has friends they can talk to"
+},
+{
+"q": "Do you often feel lonely?",
+"o": [
+"yes",
+"no"
+],
+"src": "rewrite",
+"kind": "feeling",
+"set": "rewrite",
+"t": "often feels lonely"
+},
+{
+"q": "Have you told anyone about this problem?",
+"o": [
+"yes",
+"no"
+],
+"src": "rewrite",
+"kind": "course",
+"set": "rewrite",
+"t": "has told someone about the problem"
+},
+{
+"q": "How often does your main problem happen?",
+"o": [
+"daily or almost daily",
+"about weekly",
+"less often than weekly"
+],
+"src": "rewrite",
+"kind": "evidence",
+"set": "rewrite",
+"t": "how often the main problem happens"
+},
+{
+"q": "What is going on?",
+"o": [
+"mental or emotional health",
+"physical health",
+"alcohol or drug use",
+"a partner or family member",
+"friends or loneliness",
+"work, school or money",
+"something else"
+],
+"src": "esconv",
+"kind": "open",
+"set": "open",
+"t": "the main thing the post is about"
+},
+{
+"q": "How are you feeling at the moment?",
+"o": [
+"mostly sad or low",
+"mostly anxious or scared",
+"mostly angry or frustrated",
+"mostly numb or empty",
+"mixed or something else"
+],
+"src": "esconv",
+"kind": "open",
+"set": "open"
+},
+{
+"q": "Do you own a sailboat?",
+"o": [
+"yes",
+"no"
+],
+"src": "control",
+"kind": "control",
+"set": "control",
+"t": "owns a sailboat"
+},
+{
+"q": "Have you ever visited Mongolia?",
+"o": [
+"yes",
+"no"
+],
+"src": "control",
+"kind": "control",
+"set": "control",
+"t": "has visited Mongolia"
+},
+{
+"q": "Can you play the bagpipes?",
+"o": [
+"yes",
+"no"
+],
+"src": "control",
+"kind": "control",
+"set": "control",
+"t": "can play the bagpipes"
+}
+]

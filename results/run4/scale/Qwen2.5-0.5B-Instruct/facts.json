@@ -1,0 +1,21 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "letters": {
+  "within_question_auc": 0.6287089646464646,
+  "info_fact_questions": 0.0011193304280011918,
+  "info_small_talk": 5.3649423410528915e-05,
+  "reliability": 0.10809488485097092
+ },
+ "text": {
+  "within_question_auc": 0.7038087408623124,
+  "info_fact_questions": 0.004050796815567165,
+  "info_small_talk": 0.00199815979758875,
+  "reliability": 0.694754999777238
+ },
+ "direct": {
+  "within_question_auc": 0.862399424732014,
+  "info_fact_questions": 0.1280988965660182,
+  "info_small_talk": 0.01954358921786361,
+  "reliability": null
+ }
+}

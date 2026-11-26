@@ -1,0 +1,3 @@
+{"version": "7.3", "fitted": "2026-11-21, training worlds with clear truth labels (scripts/prelim/policy_wm_calib.py; docs/BELIEF_REBUILD.md 22.16)",
+ "tiers": {"decisive": 0.75, "branch": 0.55, "moderate": 0.65, "weak": 1.05, "irrelevant": 1.0},
+ "prior": 2.8}

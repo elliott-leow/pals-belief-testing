@@ -27,3 +27,4 @@ results/info_model/*_smoke/
 results/info_model/_smoke/
 results/info_rl/eval/_smoke/
 results/info_rl/eval/*_smoke/
+.hub_pull/

@@ -85,11 +85,27 @@ def _np(x: torch.Tensor) -> np.ndarray:
     return x.detach().float().cpu().numpy()
 
 
+def quant_kwargs(quant: str | None, dtype) -> dict:
+    """from_pretrained kwargs for an optional bitsandbytes quantisation: None/"" -> {}, "nf4" -> 4-bit NF4 with
+    bf16 compute, "int8" -> LLM.int8. Used only for the operator judge (PALS_JUDGE_QUANT, qop.JudgeQOP) as the
+    40 GB-card fallback when the bf16 Qwen3.5-4B judge fails its calibration gate; the gate re-runs on the
+    quantised judge, which is then used for the reward AND the scorer."""
+    if not quant:
+        return {}
+    from transformers import BitsAndBytesConfig
+    if quant == "nf4":
+        return {"quantization_config": BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                                                          bnb_4bit_compute_dtype=dtype, bnb_4bit_use_double_quant=True)}
+    if quant == "int8":
+        return {"quantization_config": BitsAndBytesConfig(load_in_8bit=True)}
+    raise ValueError(f"unknown quantisation {quant!r} (nf4 | int8)")
+
+
 class HFLM(LM):
     backend = "hf"
 
     def __init__(self, repo_id: str, kind: str = "chat", verbose: bool = True, device: str | None = None,
-                 dtype: str | None = None, attn_implementation: str | None = None):
+                 dtype: str | None = None, attn_implementation: str | None = None, quant: str | None = None):
         assert kind in ("chat", "base")
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.repo_id, self.kind = repo_id, kind
@@ -101,11 +117,11 @@ class HFLM(LM):
         trc = os.environ.get("PALS_HF_TRUST_REMOTE_CODE", "0") == "1"
         self.tokenizer = AutoTokenizer.from_pretrained(repo_id, trust_remote_code=trc)
         self.hf_tok = self.tokenizer
-        kw = dict(dtype=dt, attn_implementation=attn, trust_remote_code=trc)
+        kw = dict(dtype=dt, attn_implementation=attn, trust_remote_code=trc, **quant_kwargs(quant, dt))
         if self.device.type == "cuda":
             kw["device_map"] = dev
         self.model = AutoModelForCausalLM.from_pretrained(repo_id, **kw)
-        if self.device.type != "cuda":
+        if self.device.type != "cuda" and not quant:
             self.model.to(self.device)
         self.model.eval()
         self.text_model = self.model
@@ -123,7 +139,7 @@ class HFLM(LM):
         self._vllm = None
         if verbose:
             print(f"[HFLM] {repo_id} type={self.model_type} layers={self.n_layers} d={self.hidden_size} "
-                  f"device={self.device} dtype={dt} attn={attn} chat_kwargs={self.chat_kwargs} eot={self.eot_id!r}"
+                  f"device={self.device} dtype={dt} quant={quant or 'none'} attn={attn} chat_kwargs={self.chat_kwargs} eot={self.eot_id!r}"
                   f"({self.hf_tok.convert_ids_to_tokens(self.eot_id) if self.eot_id is not None else None}) "
                   f"loaded in {time.time() - t0:.1f}s", flush=True)
 

@@ -1,0 +1,10 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "k": 4,
+ "four_bit": false,
+ "worlds": 125,
+ "dev": 95,
+ "fit": 30,
+ "facts_secs": 71.71667718887329,
+ "read_secs_this_session": 341.12295961380005
+}

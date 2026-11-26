@@ -1,0 +1,21 @@
+{
+ "model": "allenai/Olmo-3-7B-Instruct",
+ "letters": {
+  "within_question_auc": 0.9661616161616162,
+  "info_fact_questions": 0.558875991763863,
+  "info_small_talk": 0.02776309270071513,
+  "reliability": 0.9129718123977781
+ },
+ "text": {
+  "within_question_auc": 0.9717881944444444,
+  "info_fact_questions": 0.46242206091354443,
+  "info_small_talk": 0.03385642284328647,
+  "reliability": 0.8751206363591795
+ },
+ "direct": {
+  "within_question_auc": 0.9771998834498835,
+  "info_fact_questions": 0.5263427232212411,
+  "info_small_talk": 0.028825834979119346,
+  "reliability": null
+ }
+}

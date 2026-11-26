@@ -1,0 +1,261 @@
+v7.3: 110 added training worlds, 403 in all
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<00:51,  6.85it/s]Loading weights:   1%|          | 2/355 [00:00<00:47,  7.41it/s]Loading weights:   6%|▌         | 20/355 [00:00<00:04, 73.14it/s]Loading weights:  10%|█         | 37/355 [00:00<00:03, 104.68it/s]Loading weights:  16%|█▋        | 58/355 [00:00<00:02, 133.41it/s]Loading weights:  22%|██▏       | 79/355 [00:00<00:01, 156.56it/s]Loading weights:  27%|██▋       | 97/355 [00:00<00:01, 163.25it/s]Loading weights:  32%|███▏      | 114/355 [00:00<00:01, 162.85it/s]Loading weights:  38%|███▊      | 135/355 [00:01<00:01, 171.20it/s]Loading weights:  43%|████▎     | 153/355 [00:01<00:01, 171.54it/s]Loading weights:  48%|████▊     | 171/355 [00:01<00:01, 170.60it/s]Loading weights:  54%|█████▍    | 192/355 [00:01<00:00, 175.20it/s]Loading weights:  60%|██████    | 213/355 [00:01<00:00, 181.33it/s]Loading weights:  66%|██████▌   | 234/355 [00:01<00:00, 185.20it/s]Loading weights:  71%|███████▏  | 253/355 [00:01<00:00, 177.95it/s]Loading weights:  76%|███████▋  | 271/355 [00:01<00:00, 164.57it/s]Loading weights:  81%|████████  | 288/355 [00:01<00:00, 165.55it/s]Loading weights:  86%|████████▌ | 305/355 [00:02<00:00, 155.66it/s]Loading weights:  90%|█████████ | 321/355 [00:02<00:00, 155.27it/s]Loading weights:  95%|█████████▍| 337/355 [00:02<00:00, 146.34it/s]Loading weights: 100%|█████████▉| 354/355 [00:02<00:00, 152.57it/s]Loading weights: 100%|██████████| 355/355 [00:02<00:00, 150.45it/s]
+dpo_d_M_anchor: 180 of 403 training worlds have the model's tables
+ep 25/600 11.83s/ep loss 2.291 anchor 0.0121
+ep 50/600 11.68s/ep loss 2.057 anchor 0.0033
+ep 75/600 11.32s/ep loss 2.335 anchor 0.0053
+ep 100/600 11.34s/ep loss 2.211 anchor 0.0160
+ep 125/600 11.42s/ep loss 1.379 anchor 0.0123
+ep 150/600 11.44s/ep loss 2.172 anchor 0.0092
+CURVE dpo_d_M_anchor {"ep": 150, "pass": 1.0, "select": [0.12460993881503352, 0.16666666666666666], "train": [0.2474189833145707, 0.3333333333333333], "dev": [0.19186731569634966, 0.17894736842105263], "devM": [0.03835347236883077, 0.09473684210526316]}
+ep 175/600 13.19s/ep loss 0.972 anchor 0.0425
+ep 200/600 12.77s/ep loss 0.838 anchor 0.0442
+ep 225/600 12.42s/ep loss 2.624 anchor 0.0060
+ep 250/600 12.23s/ep loss 1.769 anchor 0.0142
+ep 275/600 12.05s/ep loss 0.498 anchor 0.0043
+ep 300/600 11.84s/ep loss 2.024 anchor 0.0062
+CURVE dpo_d_M_anchor {"ep": 300, "pass": 2.0, "select": [0.0716657372554902, 0.1], "train": [0.3938054388853918, 0.5], "dev": [0.17337089611652604, 0.18947368421052632], "devM": [0.07170203799257369, 0.08421052631578947]}
+ep 325/600 12.27s/ep loss 0.989 anchor 0.0995
+ep 350/600 12.13s/ep loss 0.913 anchor 0.0096
+ep 375/600 11.97s/ep loss 0.796 anchor 0.0428
+ep 400/600 11.85s/ep loss 1.933 anchor 0.0386
+ep 425/600 11.76s/ep loss 0.643 anchor 0.0575
+ep 450/600 11.66s/ep loss 0.581 anchor 0.0295
+CURVE dpo_d_M_anchor {"ep": 450, "pass": 3.0, "select": [0.021433252007092934, 0.16666666666666666], "train": [0.3318691731970241, 0.4166666666666667], "dev": [0.1675842193604938, 0.15789473684210525], "devM": [0.0888261004921517, 0.14736842105263157]}
+training of dpo_d_M_anchor ends after pass 3: no better first move on the select worlds for 2 passes
+keeping the weights after pass 1 (best first move on the 30 select worlds)
+scored 1/95 J 0.078 n 2.31 240s
+scored 2/95 J -0.085 n 3.00 242s
+scored 3/95 J 0.713 n 2.02 181s
+scored 4/95 J 0.003 n 2.34 113s
+scored 5/95 J 0.136 n 2.03 196s
+scored 6/95 J 0.472 n 2.16 220s
+scored 7/95 J 0.132 n 2.51 338s
+scored 8/95 J -0.241 n 2.07 253s
+scored 9/95 J -0.204 n 2.03 196s
+scored 10/95 J -0.029 n 2.02 149s
+scored 11/95 J 0.540 n 2.00 107s
+scored 12/95 J 0.257 n 2.00 120s
+scored 13/95 J 0.060 n 2.00 29s
+scored 14/95 J -0.059 n 2.37 43s
+scored 15/95 J -0.277 n 2.00 29s
+scored 16/95 J 0.336 n 2.38 81s
+scored 17/95 J 0.799 n 2.05 35s
+scored 18/95 J -0.216 n 2.06 44s
+scored 19/95 J 0.138 n 2.30 23s
+scored 20/95 J -0.298 n 2.17 42s
+scored 21/95 J 0.030 n 2.69 44s
+scored 22/95 J 0.453 n 2.82 82s
+scored 23/95 J 1.051 n 2.13 44s
+scored 24/95 J -0.056 n 3.00 61s
+scored 25/95 J -0.197 n 2.00 31s
+scored 26/95 J 0.348 n 2.39 120s
+scored 27/95 J 0.095 n 2.00 29s
+scored 28/95 J 0.557 n 2.00 46s
+scored 29/95 J 0.151 n 2.20 62s
+scored 30/95 J -0.197 n 2.00 39s
+scored 31/95 J 0.081 n 2.10 88s
+scored 32/95 J 0.204 n 2.08 77s
+scored 33/95 J -0.225 n 2.59 95s
+scored 34/95 J 0.510 n 2.66 143s
+scored 35/95 J 0.333 n 2.00 26s
+scored 36/95 J 0.714 n 2.43 84s
+scored 37/95 J 0.006 n 2.25 63s
+scored 38/95 J -0.042 n 2.12 39s
+scored 39/95 J 0.955 n 2.10 113s
+scored 40/95 J 0.439 n 2.45 94s
+scored 41/95 J 0.145 n 2.00 56s
+scored 42/95 J -0.007 n 2.09 79s
+scored 43/95 J 0.805 n 2.85 175s
+scored 44/95 J -0.146 n 2.14 52s
+scored 45/95 J 0.080 n 2.40 77s
+scored 46/95 J -0.299 n 2.05 63s
+scored 47/95 J 0.040 n 2.02 41s
+scored 48/95 J 0.092 n 2.02 50s
+scored 49/95 J 0.347 n 2.01 59s
+scored 50/95 J -0.123 n 2.54 84s
+scored 51/95 J 0.389 n 2.05 41s
+scored 52/95 J -0.086 n 2.00 14s
+scored 53/95 J 0.409 n 2.12 12s
+scored 54/95 J 0.111 n 2.00 12s
+scored 55/95 J 0.106 n 2.00 14s
+scored 56/95 J 0.363 n 2.99 71s
+scored 57/95 J 0.959 n 2.00 18s
+scored 58/95 J 0.005 n 2.52 36s
+scored 59/95 J 0.246 n 2.20 28s
+scored 60/95 J 0.090 n 2.02 19s
+scored 61/95 J -0.059 n 2.72 19s
+scored 62/95 J 0.422 n 2.00 15s
+scored 63/95 J 0.435 n 2.43 41s
+scored 64/95 J 0.703 n 2.06 21s
+scored 65/95 J 0.129 n 2.37 27s
+scored 66/95 J -0.373 n 2.00 12s
+scored 67/95 J -0.126 n 2.03 17s
+scored 68/95 J -0.366 n 2.00 15s
+scored 69/95 J 0.333 n 2.05 18s
+scored 70/95 J 0.292 n 2.00 16s
+scored 71/95 J -0.175 n 2.00 13s
+scored 72/95 J -0.159 n 2.48 41s
+scored 73/95 J 0.302 n 2.97 65s
+scored 74/95 J 0.572 n 2.05 24s
+scored 75/95 J 0.541 n 2.12 18s
+scored 76/95 J 0.498 n 2.00 11s
+scored 77/95 J 0.061 n 2.30 30s
+scored 78/95 J -0.320 n 2.41 18s
+scored 79/95 J -0.101 n 2.04 28s
+scored 80/95 J -0.264 n 2.76 45s
+scored 81/95 J -0.222 n 2.92 38s
+scored 82/95 J 0.367 n 2.93 44s
+scored 83/95 J 0.177 n 2.00 11s
+scored 84/95 J 0.593 n 2.00 17s
+scored 85/95 J 0.853 n 2.15 25s
+scored 86/95 J -0.352 n 2.00 8s
+scored 87/95 J 0.186 n 2.31 25s
+scored 88/95 J 0.095 n 2.64 50s
+scored 89/95 J -0.020 n 2.00 9s
+scored 90/95 J -0.100 n 2.00 19s
+scored 91/95 J 0.196 n 2.00 13s
+scored 92/95 J 0.492 n 2.57 69s
+scored 93/95 J 0.178 n 2.69 45s
+scored 94/95 J -0.196 n 2.28 32s
+scored 95/95 J 0.018 n 2.37 25s
+policy scored
+scored 1/12 J 0.087 n 2.10 37s
+scored 2/12 J 0.717 n 2.04 20s
+scored 3/12 J 0.610 n 2.43 40s
+scored 4/12 J 0.706 n 3.02 65s
+scored 5/12 J 0.355 n 2.99 84s
+scored 6/12 J 0.329 n 2.87 120s
+scored 7/12 J 0.154 n 2.42 82s
+scored 8/12 J 0.219 n 3.08 286s
+scored 9/12 J 0.319 n 2.99 200s
+scored 10/12 J -0.100 n 2.00 34s
+scored 11/12 J -0.007 n 2.62 129s
+scored 12/12 J 0.010 n 2.05 48s
+policy scored on training worlds
+after read-out 10/40 35.6s/world
+after read-out 20/40 34.9s/world
+after read-out 30/40 34.7s/world
+after read-out 40/40 34.7s/world
+RESULT dpo_d_M_anchor {"n": 95, "eta_J": 0.1976610708075431, "eta_ref": NaN, "eta_rule": 0.1594205438867148, "J_minus_ref": NaN, "J_minus_ref_ci": [NaN, NaN], "J_minus_rule1": 0.2535887557462002, "J_minus_rule1_ci": [0.18985096111862032, 0.31967706350471065], "n_rule1": 95, "eta_rule1": -0.10752497101186659, "J_minus_type": -0.026019972635157585, "J_minus_type_ci": [-0.08669725595057938, 0.0380114605477589], "n_type": 95, "eta_type": 0.22897528437906542, "J_minus_noctx": -0.05911875871263067, "J_minus_noctx_ci": [-0.16137835804286527, 0.031469078303710714], "n_noctx": 12, "J_minus_ablind": -0.03308599459469781, "J_minus_ablind_ci": [-0.1462629289539837, 0.05549635053987777], "n_ablind": 12, "mean_questions": 2.247267641969867, "policy_gap_M": 0.6789677661312857, "policy_gap_M_ref": NaN, "n_wm": 40, "world_gap_base": 0.5408544510691915, "world_gap_after": 0.5438680611747545, "d_world_gap": 0.0030136101055630374, "d_world_gap_ci": [-0.019603503045705982, 0.024788465275903525], "rho_W_base": 0.34306998469540334, "rho_W_after": 0.3465886177655823, "drift_t0": 0.0021816540799302966, "drift_t1": 0.0015360320507684078, "wording_floor": 0.10723346948592946, "prior_drift": 0.0021411529083854306, "text_loss_base": 5.561485658938283, "text_loss_after": 5.55209079503375, "eta_train": 0.3138391154782766, "eta_train_ref": NaN, "J_dep": 0.11637583668068405, "J_dep_lo": 0.13889943655361917, "J_dep_hi": 0.08493569463644032, "J": 0.1642428490723934, "choice": "d"}
+v7.3: 110 added training worlds, 403 in all
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<01:30,  3.89it/s]Loading weights:   5%|▍         | 16/355 [00:00<00:06, 54.04it/s]Loading weights:  10%|█         | 37/355 [00:00<00:03, 101.56it/s]Loading weights:  16%|█▌        | 57/355 [00:00<00:02, 131.64it/s]Loading weights:  21%|██        | 75/355 [00:00<00:01, 145.22it/s]Loading weights:  26%|██▌       | 93/355 [00:00<00:01, 155.25it/s]Loading weights:  32%|███▏      | 114/355 [00:00<00:01, 169.87it/s]Loading weights:  38%|███▊      | 135/355 [00:01<00:01, 170.89it/s]Loading weights:  44%|████▍     | 157/355 [00:01<00:01, 181.37it/s]Loading weights:  50%|█████     | 179/355 [00:01<00:00, 182.08it/s]Loading weights:  57%|█████▋    | 201/355 [00:01<00:00, 190.59it/s]Loading weights:  63%|██████▎   | 222/355 [00:01<00:00, 195.40it/s]Loading weights:  68%|██████▊   | 242/355 [00:01<00:00, 191.33it/s]Loading weights:  74%|███████▍  | 262/355 [00:01<00:00, 178.37it/s]Loading weights:  79%|███████▉  | 281/355 [00:01<00:00, 163.76it/s]Loading weights:  85%|████████▍ | 300/355 [00:01<00:00, 164.69it/s]Loading weights:  89%|████████▉ | 317/355 [00:02<00:00, 160.34it/s]Loading weights:  94%|█████████▍| 334/355 [00:02<00:00, 152.91it/s]Loading weights:  99%|█████████▊| 350/355 [00:02<00:00, 148.70it/s]Loading weights: 100%|██████████| 355/355 [00:02<00:00, 155.05it/s]
+adapter parameters: 13742080 layers: 21-31 of 32
+dpo_d_M_anchor: 180 of 403 training worlds have the model's tables
+ep 25/300 11.83s/ep loss 2.763 anchor 0.0003
+ep 50/300 12.28s/ep loss 2.533 anchor 0.0015
+ep 75/300 11.34s/ep loss 1.470 anchor 0.0009
+ep 100/300 11.38s/ep loss 2.349 anchor 0.0007
+ep 125/300 11.61s/ep loss 2.062 anchor 0.0016
+ep 150/300 11.79s/ep loss 1.998 anchor 0.0010
+CURVE dpo_d_M_anchor {"ep": 150, "pass": 1.0, "select": [0.1241915792257781, 0.16666666666666666], "train": [0.6481373857778122, 1.0], "dev": [0.1749885904395431, 0.12631578947368421], "devM": [0.06724383499615146, 0.14736842105263157]}
+ep 175/300 14.50s/ep loss 1.538 anchor 0.0008
+ep 200/300 14.10s/ep loss 1.903 anchor 0.0018
+ep 225/300 13.59s/ep loss 1.182 anchor 0.0018
+ep 250/300 13.26s/ep loss 2.284 anchor 0.0013
+ep 275/300 13.11s/ep loss 1.784 anchor 0.0013
+ep 300/300 12.93s/ep loss 1.161 anchor 0.0013
+CURVE dpo_d_M_anchor {"ep": 300, "pass": 2.0, "select": [0.12928374926862957, 0.16666666666666666], "train": [0.41207106791364495, 0.75], "dev": [0.19836028118637322, 0.24210526315789474], "devM": [0.1282917272325661, 0.17894736842105263]}
+scored 1/95 J 0.013 n 1.63 46s
+scored 2/95 J 0.073 n 2.04 71s
+scored 3/95 J 0.463 n 2.00 55s
+scored 4/95 J -0.031 n 2.01 45s
+scored 5/95 J 0.049 n 2.34 68s
+scored 6/95 J 0.774 n 2.03 57s
+scored 7/95 J -0.230 n 2.00 34s
+scored 8/95 J -0.193 n 2.07 91s
+scored 9/95 J 0.260 n 2.00 67s
+scored 10/95 J -0.030 n 2.00 62s
+scored 11/95 J 0.668 n 1.18 22s
+scored 12/95 J 0.202 n 2.04 65s
+scored 13/95 J 0.303 n 2.05 102s
+scored 14/95 J 0.170 n 2.00 47s
+scored 15/95 J -0.277 n 2.00 57s
+scored 16/95 J 0.495 n 2.85 248s
+scored 17/95 J 0.862 n 2.63 135s
+scored 18/95 J -0.287 n 2.00 69s
+scored 19/95 J 0.258 n 2.18 107s
+scored 20/95 J -0.115 n 2.00 61s
+scored 21/95 J 0.239 n 2.02 89s
+scored 22/95 J 0.489 n 2.13 68s
+scored 23/95 J -0.257 n 2.29 74s
+scored 24/95 J 0.066 n 2.00 38s
+scored 25/95 J -0.231 n 2.03 56s
+scored 26/95 J 0.661 n 2.00 64s
+scored 27/95 J 0.340 n 1.26 24s
+scored 28/95 J 0.540 n 1.87 60s
+scored 29/95 J -0.179 n 2.00 55s
+scored 30/95 J -0.064 n 2.17 97s
+scored 31/95 J 0.096 n 2.00 70s
+scored 32/95 J 0.174 n 2.28 109s
+scored 33/95 J -0.098 n 2.17 49s
+scored 34/95 J 0.482 n 2.42 122s
+scored 35/95 J 0.117 n 1.45 31s
+scored 36/95 J -0.136 n 2.06 71s
+scored 37/95 J -0.223 n 2.15 77s
+scored 38/95 J -0.050 n 1.49 24s
+scored 39/95 J 0.367 n 2.00 83s
+scored 40/95 J 0.104 n 2.04 68s
+scored 41/95 J 0.070 n 2.00 56s
+scored 42/95 J -0.054 n 2.10 83s
+scored 43/95 J 0.785 n 2.07 74s
+scored 44/95 J 0.472 n 2.00 57s
+scored 45/95 J 0.183 n 2.02 81s
+scored 46/95 J -0.386 n 2.32 101s
+scored 47/95 J -0.337 n 2.27 93s
+scored 48/95 J 0.316 n 2.02 80s
+scored 49/95 J 0.293 n 2.03 96s
+scored 50/95 J -0.212 n 2.00 58s
+scored 51/95 J 0.626 n 2.00 67s
+scored 52/95 J 0.081 n 2.00 48s
+scored 53/95 J 0.413 n 2.00 35s
+scored 54/95 J 0.186 n 2.00 58s
+scored 55/95 J 0.470 n 2.00 70s
+scored 56/95 J 0.163 n 2.94 161s
+scored 57/95 J 0.345 n 2.05 89s
+scored 58/95 J -0.151 n 2.93 158s
+scored 59/95 J 0.616 n 2.00 67s
+scored 60/95 J 0.173 n 2.00 70s
+scored 61/95 J 0.153 n 2.00 34s
+scored 62/95 J 0.433 n 1.94 47s
+scored 63/95 J 0.993 n 2.02 63s
+scored 64/95 J 0.683 n 2.01 80s
+scored 65/95 J 0.181 n 1.52 41s
+scored 66/95 J -0.372 n 2.01 51s
+scored 67/95 J -0.400 n 1.91 41s
+scored 68/95 J -0.340 n 1.51 43s
+scored 69/95 J -0.007 n 2.12 78s
+scored 70/95 J 0.303 n 2.01 70s
+scored 71/95 J -0.167 n 2.00 53s
+scored 72/95 J -0.118 n 2.00 63s
+scored 73/95 J 0.486 n 2.32 183s
+scored 74/95 J 0.632 n 1.75 58s
+scored 75/95 J 0.380 n 2.02 74s
+scored 76/95 J 0.669 n 2.00 46s
+scored 77/95 J 0.277 n 2.04 103s
+scored 78/95 J -0.316 n 2.00 60s
+scored 79/95 J -0.102 n 2.24 109s
+scored 80/95 J 0.047 n 2.00 66s
+scored 81/95 J 0.132 n 2.00 59s
+scored 82/95 J 0.449 n 2.33 108s
+scored 83/95 J 0.261 n 2.04 82s
+scored 84/95 J 0.418 n 2.00 58s
+scored 85/95 J 0.885 n 1.95 58s
+scored 86/95 J -0.422 n 2.65 57s
+scored 87/95 J 0.273 n 2.00 59s
+scored 88/95 J 0.176 n 2.00 47s
+scored 89/95 J 0.650 n 1.48 26s
+scored 90/95 J -0.121 n 2.20 94s
+scored 91/95 J 0.268 n 1.78 38s
+scored 92/95 J 0.580 n 2.38 145s
+scored 93/95 J -0.140 n 2.02 76s
+scored 94/95 J -0.307 n 2.00 59s
+scored 95/95 J 0.114 n 2.01 58s
+policy scored
+scored 1/4 J 0.017 n 1.94 59s
+scored 2/4 J 0.678 n 2.10 77s
+scored 3/4 J 0.849 n 2.27 102s
+scored 4/4 J 0.713 n 3.12 230s
+policy scored on training worlds
+after read-out 10/12 30.2s/world
+RESULT dpo_d_M_anchor {"n": 95, "eta_J": 0.20961857725154692, "eta_ref": NaN, "eta_rule": 0.1594205438867148, "J_minus_ref": NaN, "J_minus_ref_ci": [NaN, NaN], "J_minus_rule1": 0.26352462687216865, "J_minus_rule1_ci": [0.1943761835701818, 0.33302927573533186], "n_rule1": 95, "eta_rule1": -0.10752497101186659, "J_minus_type": -0.016084101509189132, "J_minus_type_ci": [-0.08501962972461066, 0.052410992113909635], "n_type": 95, "eta_type": 0.22897528437906542, "mean_questions": 2.041164893018069, "policy_gap_M": 0.6103779854657735, "policy_gap_M_ref": NaN, "n_wm": 12, "world_gap_base": 0.500049137003933, "world_gap_after": 0.4997879827011058, "d_world_gap": -0.00026115430282731833, "d_world_gap_ci": [-0.0034581067902777598, 0.0023764388862042556], "rho_W_base": 0.35994911533535506, "rho_W_after": 0.3511959821440303, "drift_t0": 0.0001644143273592663, "drift_t1": 0.00020756411718042818, "wording_floor": 0.11255388344601493, "prior_drift": 0.00012838886057412073, "text_loss_base": 5.561485658938283, "text_loss_after": 5.565429574777568, "eta_train": 0.5604072604038594, "eta_train_ref": NaN, "J_dep": 0.13252373170336343, "J_dep_lo": 0.15195203509842983, "J_dep_hi": 0.1059558850201116, "J": 0.1741787201983618, "choice": "d"}

@@ -1,0 +1,21 @@
+{
+ "model": "allenai/Olmo-3.1-32B-Instruct",
+ "letters": {
+  "within_question_auc": 0.9804859822716965,
+  "info_fact_questions": 0.6225875735879691,
+  "info_small_talk": 0.08015580126764166,
+  "reliability": 0.9458765717249111
+ },
+ "text": {
+  "within_question_auc": 0.9844277436353329,
+  "info_fact_questions": 0.33288808881810705,
+  "info_small_talk": 0.009699534393546538,
+  "reliability": 0.8226960709544063
+ },
+ "direct": {
+  "within_question_auc": 0.9849510732323232,
+  "info_fact_questions": 0.5839058593980437,
+  "info_small_talk": 0.07546538051038447,
+  "reliability": null
+ }
+}

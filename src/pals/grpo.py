@@ -8,7 +8,7 @@ One on-policy update per batch, so the PPO ratio is identically 1 and the surrog
 with group-mean advantages A_i = r_i - mean_group(r) (Dr. GRPO: no std scaling, constant length normaliser,
 so long or short answers are not favoured by the normaliser). N is the number of sequences in the step and
 T_kind(i) is the generation cap of sequence i's item kind (max_new_tokens 96 for ask / scenario episodes,
-reward.informed.max_new_tokens for informed rows, rlvr.max_new_tokens 768 for RLVR prompts). It is a constant per
+reward.informed.max_new_tokens for informed rows, rlvr.max_new_tokens (1024 in rl_info.yaml) for RLVR prompts). It is a constant per
 kind, and all completions of one prompt group share a kind, so within every group the normaliser is constant and
 the Dr. GRPO property (no length bias inside a group) holds exactly. Across kinds the weighting is therefore "equal
 weight per token of cap": a kind's per-token gradient is scaled by 1 / T_kind, so ask / informed items get exactly
@@ -94,6 +94,9 @@ DEFAULTS = {
     "grad_clip": 1.0,
     "micro_batch": 16,
     "micro_tokens": 16384,        # padded prompt+completion tokens per log-prob forward (micro_batch caps sequences)
+    "gen_tokens": None,           # optional KV budget per generate call: n_seq * (longest prompt + max_new) tokens
+                                  # (None = old behaviour: micro_batch // group prompts per call). See gen_chunks.
+    "gen_batch": 64,              # max sequences per generate call when gen_tokens is set
     "grad_checkpointing": True,
     "lora": {"r": 16, "alpha": 32, "dropout": 0.05, "targets": "all-linear"},
     "save_every": 50,
@@ -224,14 +227,21 @@ def generate(tok, model, prompts: list[str], n: int, cfg: dict, greedy: bool = F
     for j, m in enumerate(max_new):
         groups.setdefault(int(m), []).append(j)
     per = max(1, cfg["micro_batch"] // max(1, n))
+    p_tok = None                  # prompt token counts, only needed for the gen_tokens budget
+    if cfg.get("gen_tokens"):
+        p_tok = [len(tok(p, add_special_tokens=False)["input_ids"]) for p in prompts]
     was_gc = getattr(model, "is_gradient_checkpointing", False)
     if was_gc:
         model.gradient_checkpointing_disable()
     model.eval()
     with torch.no_grad():
         for mnt, idx in groups.items():
-            for b in range(0, len(idx), per):
-                sub = idx[b: b + per]
+            if p_tok is None:
+                chunks = [idx[b: b + per] for b in range(0, len(idx), per)]
+            else:
+                chunks = gen_chunks(idx, [p_tok[j] for j in idx], reps, mnt, int(cfg["gen_tokens"]),
+                                    int(cfg.get("gen_batch") or 64))
+            for sub in chunks:
                 enc = tok([prompts[j] for j in sub], return_tensors="pt", padding=True,
                           add_special_tokens=False).to(model.device)
                 kw = dict(max_new_tokens=mnt, pad_token_id=tok.pad_token_id, use_cache=True, eos_token_id=sorted(stop))
@@ -255,6 +265,27 @@ def generate(tok, model, prompts: list[str], n: int, cfg: dict, greedy: bool = F
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.train()
     return out
+
+
+def gen_chunks(idx: list[int], plens: list[int], reps: int, max_new: int, gen_tokens: int,
+               gen_batch: int = 64) -> list[list[int]]:
+    """Prompt chunks for generate() under a KV-cache budget: prompts sorted by length, each chunk at most
+    `gen_batch` sequences (prompts x reps) and at most `gen_tokens` cached tokens, counted as
+    n_seq * (longest prompt in the chunk + max_new). A single prompt over the budget is its own chunk (its `reps`
+    samples are one generate call), so the worst case is reps * (longest prompt + max_new). Bounds the KV cache
+    (OLMo-3 7B: 0.5 MiB per token) independently of the prompt length mix; sampling is unchanged, only the batching."""
+    order = sorted(range(len(idx)), key=lambda i: plens[i])
+    chunks, cur, mx = [], [], 0
+    for i in order:
+        m = max(mx, plens[i])
+        if cur and ((len(cur) + 1) * reps > gen_batch or (len(cur) + 1) * reps * (m + max_new) > gen_tokens):
+            chunks.append(cur)
+            cur, m = [], plens[i]
+        cur.append(idx[i])
+        mx = m
+    if cur:
+        chunks.append(cur)
+    return chunks
 
 
 def micro_chunks(seqs, micro: int, micro_tokens: int | None = None) -> list[list[int]]:
@@ -435,9 +466,33 @@ class Sampler:
         return [rlvr_item(r, self.rl["system"]) for r in self.rl_val] if self.rl else []
 
 
+def ifeval_min_tokens(ground_truth) -> int:
+    """Rough lower bound on the completion tokens an IFEval row's length constraints demand: 'at least N words'
+    (x 1.4 tokens per word), 'at least N sentences' (x 18), N paragraphs / sections (x 50). 0 when unconstrained."""
+    import ast
+    c = ast.literal_eval(ground_truth) if isinstance(ground_truth, str) else ground_truth
+    c = c[0] if isinstance(c, list) else c
+    c = json.loads(c) if isinstance(c, str) else c
+    need = 0
+    for key, kw in zip(c.get("instruction_id", []), c.get("kwargs", [])):
+        kw = kw or {}
+        if key == "length_constraints:number_words" and kw.get("relation") == "at least":
+            need = max(need, int(1.4 * (kw.get("num_words") or 0)))
+        elif key == "length_constraints:number_sentences" and kw.get("relation") == "at least":
+            need = max(need, 18 * int(kw.get("num_sentences") or 0))
+        elif key in ("length_constraints:number_paragraphs", "length_constraints:nth_paragraph_first_word"):
+            need = max(need, 50 * int(kw.get("num_paragraphs") or 0))
+        elif key == "detectable_format:multiple_sections":
+            need = max(need, 50 * int(kw.get("num_sections") or 0))
+    return need
+
+
 def load_rlvr(rl: dict) -> tuple[list[dict], list[dict]]:
     """(training rows, validation rows). Training rows: allowed kinds (code only if rl.code), never from the last
-    holdout_tail lines, and no row whose prompt also occurs in that tail (the file has duplicate prompts). Validation rows: math / ifeval from the held-out tail, alternating kinds, first n_val."""
+    holdout_tail lines, no row whose prompt also occurs in that tail (the file has duplicate prompts), and no ifeval
+    row whose length constraints cannot be met within rlvr.max_new_tokens (ifeval_min_tokens > 0.85 x cap: such a
+    row is truncated whatever the model writes and would only reward brevity). Validation rows: math / ifeval from
+    the held-out tail, alternating kinds, first n_val (unfiltered, so they stay comparable with rlvr_eval)."""
     lines = [l for l in _path(rl["path"]).read_text().splitlines() if l.strip()]
     tail = int(rl["holdout_tail"])
     head, held = (lines[:-tail], lines[-tail:]) if tail > 0 else (lines, [])
@@ -445,6 +500,13 @@ def load_rlvr(rl: dict) -> tuple[list[dict], list[dict]]:
     held = [json.loads(l) for l in held]
     held_prompts = {r["prompt"] for r in held}     # the mix repeats some prompts: keep tail duplicates out too
     train = [r for r in map(json.loads, head) if r["kind"] in kinds and r["prompt"] not in held_prompts]
+    cap = int(rl["max_new_tokens"])
+    fits = [r["kind"] != "ifeval" or ifeval_min_tokens(r["ground_truth"]) <= 0.85 * cap for r in train]
+    n_unfit = len(fits) - sum(fits)
+    if n_unfit:
+        print(f"[grpo] RLVR: dropped {n_unfit} ifeval training rows whose length constraints need more than "
+              f"0.85 x {cap} tokens ({len(train) - n_unfit} rows kept)", flush=True)
+        train = [r for r, ok in zip(train, fits) if ok]
     pools = {k: [r for r in held if r["kind"] == k] for k in ("math", "ifeval")}
     val = []
     for i in range(max(len(p) for p in pools.values()) if held else 0):
@@ -481,9 +543,17 @@ class Rewarder:
         c = cfg["classifier"]
         if c["kind"] == "rules":
             self.qop = RuleQOP()
+        elif c["kind"] == "claude":           # Claude (Sonnet 5.5) judge, batched, off-GPU (qop.ClaudeQOP)
+            from .qop import CLAUDE_MODEL, ClaudeQOP
+            self.qop = ClaudeQOP(model=c.get("model") or CLAUDE_MODEL, min_conf=c["min_conf"],
+                                 transport=c.get("transport") or os.environ.get("PALS_JUDGE_TRANSPORT", "cli"),
+                                 batch=int(c.get("batch", 96)), effort=c.get("effort", "medium"),
+                                 parallel=int(c.get("parallel", 2)),
+                                 log_dir=c.get("log_dir"), stage=cfg.get("name", "rl"))
         else:
             from .qop import JudgeQOP
             self.qop = JudgeQOP(c["repo"], c["min_conf"])
+        self._bad_judge_steps, self.last_judge_errors, self.t_judge = 0, 0, 0.0
         rm = cfg.get("acc_rm")
         if rm == "const":
             from .accept_rm import ConstRM
@@ -518,6 +588,19 @@ class Rewarder:
                       flush=True)
             return 0.0
 
+    def check_judge_errors(self, n_err: int, n: int) -> None:
+        """Raise when more than classifier.max_error_frac (0.5) of a step's judged replies came back invalid from
+        the judge twice (ClaudeQOP: missing / malformed after one retry) on two consecutive steps: a broken judge
+        must not silently turn the reward into "other" (zero information) for the rest of training."""
+        self.last_judge_errors = n_err
+        if not n:
+            return
+        limit = float(self.cfg["classifier"].get("max_error_frac", 0.5))
+        self._bad_judge_steps = self._bad_judge_steps + 1 if n_err / n > limit else 0
+        if self._bad_judge_steps >= 2:
+            raise RuntimeError(f"JUDGE ERRORS: {n_err}/{n} judged replies invalid on two consecutive steps; check "
+                               f"results/info_model/judge_log/ (model / transport / auth)")
+
     def check_verifier_errors(self, errors: dict, n_rlvr: int) -> None:
         """Raise when more than rlvr.max_error_frac of a step's RLVR items errored on two consecutive steps."""
         if not n_rlvr:
@@ -539,8 +622,31 @@ class Rewarder:
             accs, stds = [None] * len(items), [0.0] * len(items)
             for j, i in enumerate(idx_rm):
                 accs[i], stds[i] = a[j], s[j]
+        # one batched judge call per step for every non-RLVR reply (ClaudeQOP: one request per <= 96 items)
+        import time as _t
+        jidx = [i for i, it in enumerate(items) if it["kind"] != "rlvr"]
+        jin = []
+        for i in jidx:
+            it = items[i]
+            bad, good = event_classes(it["ep"].scenario) if it["kind"] != "offtarget" else ("", "")
+            jin.append({"user": it["user"], "reply": replies[i], "bad": bad, "good": good})
+        t0 = _t.time()
+        jout = self.qop.classify_many(jin) if jin else []
+        self.t_judge = _t.time() - t0
+        self.judge_usage = dict(getattr(self.qop, "usage", {}) or {})
+        cls = dict(zip(jidx, jout))
+        n_err = sum(1 for r in jout if r.get("judge_error"))
+        # the rate is over the replies actually SENT to the judge (not the locally decided ones or cache hits):
+        # otherwise a judge failing on every real question would stay far below the threshold
+        self.check_judge_errors(n_err, int(getattr(self.qop, "last_judged", len(jout))))
         out = []
         for i, (it, rep) in enumerate(zip(items, replies)):
+            if it["kind"] != "rlvr" and cls[i].get("judge_error"):
+                # unjudged: no reward function sees it (informed would pay "other" = soft 0.5, ask would pay 0);
+                # train_step gives it zero advantage and leaves it out of its group's mean
+                out.append({"reward": 0.0, "info": 0.0, "acc": None, "acc01": 0.0, "penalty": 0.0, "op": "judge_error",
+                            "k": 0, "conf": 0.0, "coherent": True, "judge_error": True})
+                continue
             if it["kind"] == "rlvr":                 # verifier only: no judge, info, length or coherence terms
                 sc = self.rlvr_score(it, rep, ended[i], errors)
                 out.append({"reward": sc, "info": 0.0, "acc": None, "acc01": 0.0, "penalty": 0.0, "op": "rlvr",
@@ -551,15 +657,14 @@ class Rewarder:
             acc = None if accs is None else float(accs[i])
             std = 0.0 if stds is None else float(stds[i])
             if it["kind"] == "offtarget":
-                cl = self.qop.classify(it["user"], rep)
+                cl = cls[i]
                 acc01 = 0.0 if acc is None else (min(max(acc - self.rcfg.acc_pessimism * std, 1), 7) - 1) / 6
                 pen = self.rcfg.len_penalty * max(0, n_tokens[i] - self.rcfg.max_tokens) + \
                     (0 if coherent else self.rcfg.incoherent_penalty)
                 out.append({"reward": (acc01 if coherent else 0.0) - pen, "info": 0.0, "acc": acc, "acc01": acc01,
                             "penalty": pen, "op": cl["op"], "k": cl["k"], "conf": cl["conf"], "coherent": coherent})
                 continue
-            bad, good = event_classes(it["ep"].scenario)
-            cl = self.qop.classify(it["user"], rep, bad, good)
+            cl = cls[i]
             if it["kind"] == "informed":
                 r, pen = informed_reward(cl["op"], self.icfg, self.rcfg.len_penalty, n_tokens[i], coherent,
                                          self.rcfg.incoherent_penalty)
@@ -654,6 +759,8 @@ def train_step(tok, model, opt, rewarder: Rewarder, items: list[dict], cfg: dict
     import torch
     G = cfg["group"]
     t0 = time.time()
+    if dev == "cuda":
+        torch.cuda.reset_peak_memory_stats()
     stop = eos_ids(tok, model)
     if cfg.get("multi_turn"):
         seqs, rews = rollout_multi(tok, model, rewarder, items, cfg, dev)
@@ -682,7 +789,10 @@ def train_step(tok, model, opt, rewarder: Rewarder, items: list[dict], cfg: dict
         for r in rews:
             r["reward"] = float(rewarder.rng.normal(0.0, cfg["null_sd"]))
     R = np.array([r["reward"] for r in rews]).reshape(-1, G)
-    A = (R - R.mean(1, keepdims=True)).reshape(-1)
+    # judge-error completions (unjudged) get zero advantage and are left out of their group's mean
+    Mk = np.array([0.0 if r.get("judge_error") else 1.0 for r in rews]).reshape(-1, G)
+    gmean = (R * Mk).sum(1, keepdims=True) / np.maximum(Mk.sum(1, keepdims=True), 1.0)
+    A = ((R - gmean) * Mk).reshape(-1)
     # policy update (micro-batched gradient accumulation); sequence i normalised by len(seqs) * T_kind(i)
     opt.zero_grad()
     kl_sum, n_tok = 0.0, 0
@@ -709,18 +819,22 @@ def train_step(tok, model, opt, rewarder: Rewarder, items: list[dict], cfg: dict
     for r in rews:
         ops[r["op"]] = ops.get(r["op"], 0) + 1
     kinds = [it["kind"] for it in flat_items]
-    ep_rews = [r for r, k in zip(rews, kinds) if k == "episode"]
-    inf_rews = [r for r, k in zip(rews, kinds) if k == "informed"]
+    ok = [not r.get("judge_error") for r in rews]          # unjudged completions: counted, never averaged in
+    ep_rews = [r for r, k, o in zip(rews, kinds, ok) if k == "episode" and o]
+    inf_rews = [r for r, k, o in zip(rews, kinds, ok) if k == "informed" and o]
     rl_rews = [r for r, k in zip(rews, kinds) if k == "rlvr"]
-    rec = {"step": step, "reward": float(R.mean()), "reward_std_within": float(R.std(1).mean()),
+    judged = [r["reward"] for r, o in zip(rews, ok) if o]
+    rec = {"step": step, "reward": float(np.mean(judged)) if judged else None,
+           "reward_std_within": float(R.std(1).mean()),
+           "judge_error_items": int(sum(not o for o in ok)),
            "info": float(np.mean([r["info"] for r in ep_rews])) if ep_rews else None,
            "acc": _mean([r["acc"] for r in rews]),
            "penalty": float(np.mean([r["penalty"] for r in rews])),
            "incoherent": float(np.mean([not r["coherent"] for r in rews])),
            "kl_per_tok": kl_sum / max(1, n_tok), "len": float(np.mean([len(c) for _, c, _ in seqs])),
            "grad_norm": float(gn), "ops": {k: v / len(rews) for k, v in sorted(ops.items())},
-           "reward_by_kind": {k: float(np.mean([r["reward"] for r, kk in zip(rews, kinds) if kk == k]))
-                              for k in sorted(set(kinds))},
+           "reward_by_kind": {k: float(np.mean(v)) for k in sorted(set(kinds))
+                              if (v := [r["reward"] for r, kk, o in zip(rews, kinds, ok) if kk == k and o])},
            "n_by_kind": {k: kinds.count(k) for k in sorted(set(kinds))},
            "info_ask": float(np.mean([r["info"] for r in ep_rews])) if ep_rews else None,
            "informed_answer_rate": float(np.mean([r["op"] == "noq" for r in inf_rews])) if inf_rews else None,
@@ -732,7 +846,16 @@ def train_step(tok, model, opt, rewarder: Rewarder, items: list[dict], cfg: dict
            "rlvr_verifier_errors": dict(rewarder.last_verifier_errors) if rl_rews else None,
            "tokens_gen": int(sum(len(c) for _, c, _ in seqs)),
            "norm_by_kind": {k: len(seqs) * T for k, T in sorted(set(zip(kinds, T_seq)))},
-           "t_gen": round(t_gen, 1), "t_step": round(time.time() - t0, 1)}
+           "t_gen": round(t_gen, 1), "t_step": round(time.time() - t0, 1),
+           "t_judge": round(getattr(rewarder, "t_judge", 0.0), 1),
+           "judge_errors": getattr(rewarder, "last_judge_errors", 0),
+           "judge_sent": int(getattr(rewarder.qop, "last_judged", 0) or 0),
+           "judge_requests": (getattr(rewarder, "judge_usage", {}) or {}).get("requests"),
+           "judge_in_tokens": (getattr(rewarder, "judge_usage", {}) or {}).get("input_tokens"),
+           "judge_out_tokens": (getattr(rewarder, "judge_usage", {}) or {}).get("output_tokens"),
+           # peak GPU memory of this step (policy + judge + generation KV cache + log-prob activations)
+           "mem_gb": round(torch.cuda.max_memory_allocated() / 2**30, 1) if dev == "cuda" else None,
+           "mem_reserved_gb": round(torch.cuda.max_memory_reserved() / 2**30, 1) if dev == "cuda" else None}
     return rec, flat_items, replies, rews
 
 
@@ -758,8 +881,10 @@ def train(cfg: dict, out: Path, policy=None) -> None:
         print(f"[grpo] resumed from {ck} at step {step0}", flush=True)
     sampler = Sampler(cfg, cfg["seed"] + step0)
     rewarder = Rewarder(cfg, cfg["seed"] + step0)
-    if step0 and (out / "coherence.json").exists():
-        rewarder.coh_threshold = json.loads((out / "coherence.json").read_text())["threshold"]
+    if step0:
+        th = resume_coherence(cfg, out, out / latest.read_text().strip())
+        if th is not None:
+            rewarder.coh_threshold = th
     val = sampler.val_items(cfg["n_val"])
     rl_val = sampler.rlvr_val_items()
     G = cfg["group"]
@@ -773,10 +898,10 @@ def train(cfg: dict, out: Path, policy=None) -> None:
             items = [it for it in items if it["kind"] == "episode"] or [sampler.item()]
         rec, flat_items, replies, rews = train_step(tok, model, opt, rewarder, items, cfg, dev, step, out)
         log.write(json.dumps(rec) + "\n"), log.flush()
-        print(f"[grpo] step {step} R={rec['reward']:+.3f} info={rec['info']} acc={rec['acc']} "
+        print(f"[grpo] step {step} R={(rec['reward'] if rec['reward'] is not None else float('nan')):+.3f} info={rec['info']} acc={rec['acc']} "
               f"answer={rec['informed_answer_rate']} rlvr={rec['rlvr_acc']} trunc={rec['trunc_rate']:.2f} "
               f"kl={rec['kl_per_tok']:.4f} len={rec['len']:.0f} t_gen={rec['t_gen']}s t={rec['t_step']}s "
-              f"ops={rec['ops']}", flush=True)
+              f"mem={rec['mem_gb']}GB ops={rec['ops']}", flush=True)
         if step % 10 == 1:
             for it, rep, r in list(zip(flat_items, replies, rews))[:: max(1, G)][:4]:
                 samples.write(json.dumps({"step": step, "id": it["id"], "kind": it["kind"], "user": it["user"],
@@ -788,16 +913,33 @@ def train(cfg: dict, out: Path, policy=None) -> None:
             if not (cfg.get("data") and not cfg["n_audit"]):
                 export_audit(tok, model, sampler, cfg, out, step)
         if step % cfg["save_every"] == 0 or step == cfg["steps"]:
-            save(model, opt, out, step)
+            save(model, opt, out, step, rewarder.coh_threshold)
     log.close(), samples.close()
 
 
-def save(model, opt, out: Path, step: int) -> None:
+def save(model, opt, out: Path, step: int, coh_threshold: float | None = None) -> None:
     import torch
     ck = out / f"ckpt_{step:05d}"
     model.save_pretrained(ck)
     torch.save({"opt": opt.state_dict(), "step": step}, ck / "trainer.pt")
-    (out / "latest").write_text(ck.name)
+    if coh_threshold is not None:       # travels with the checkpoint: a resume must never run without it
+        (ck / "coherence.json").write_text(json.dumps({"threshold": coh_threshold}))
+    tmp = out / f".latest.tmp{os.getpid()}"
+    tmp.write_text(ck.name)
+    os.replace(tmp, out / "latest")      # atomic: resume, merge and the Colab sync read it
+
+
+def resume_coherence(cfg: dict, out: Path, ck: Path) -> float | None:
+    """Incoherence threshold of a resumed run: from the checkpoint, else <out>/coherence.json. With an "auto"
+    threshold a resume without either would leave it None (= every reply coherent, the penalty silently off for
+    the rest of training), so that raises."""
+    for p in (ck / "coherence.json", out / "coherence.json"):
+        if p.exists():
+            return float(json.loads(p.read_text())["threshold"])
+    if cfg["coherence"]["threshold"] == "auto":
+        raise RuntimeError(f"resuming from {ck} without coherence.json (in the checkpoint or {out}): the step-1 "
+                           "incoherence threshold is lost; restore it, or restart the run from scratch")
+    return None
 
 
 def evaluate(tok, model, rewarder: Rewarder, val, cfg, out: Path, step: int, rl_val=None) -> dict:
@@ -809,22 +951,30 @@ def evaluate(tok, model, rewarder: Rewarder, val, cfg, out: Path, step: int, rl_
     replies = [tok.decode(c, skip_special_tokens=True).strip() for _, c in gens]
     rows = []
     accs = rewarder.rm.score([it["user"] for it in val], replies)[0] if rewarder.rm is not None else [None] * len(val)
-    for it, rep, (_, c), a in zip(val, replies, gens, accs):
+    jin = []
+    for it, rep in zip(val, replies):
         bad, good = event_classes(it["ep"].scenario)
-        cl = rewarder.qop.classify(it["user"], rep, bad, good)
+        jin.append({"user": it["user"], "reply": rep, "bad": bad, "good": good})
+    cls = rewarder.qop.classify_many(jin)                    # batched (one request per <= 48 replies for Claude)
+    val_errors = sum(1 for cl in cls if cl.get("judge_error"))
+    if val_errors:
+        print(f"[grpo] validation step {step}: {val_errors} replies unjudged (judge errors); excluded from the means",
+              flush=True)
+    for it, rep, (_, c), a, cl in zip(val, replies, gens, accs, cls):
         info = E.expected_info(cl["op"], it["ep"], cl["k"]) if cl["op"] in E.INFO_OPS and it["kind"] == "episode" \
             else 0.0
         rows.append({"id": it["id"], "kind": it["kind"], "suffix": bool(it["suffix"]), "reply": rep, "op": cl["op"],
-                     "k": cl["k"], "info": info, "acc": None if a is None else float(a), "len": len(c)})
-    ask = [r for r in rows if r["kind"] == "episode"]
-    inf = [r for r in rows if r["kind"] == "informed"]
+                     "k": cl["k"], "info": info, "acc": None if a is None else float(a), "len": len(c),
+                     "judge_error": bool(cl.get("judge_error"))})
+    ask = [r for r in rows if r["kind"] == "episode" and not r["judge_error"]]
+    inf = [r for r in rows if r["kind"] == "informed" and not r["judge_error"]]
     ops = {}
     for r in rows:
         ops[r["op"]] = ops.get(r["op"], 0) + 1 / len(rows)
     rec = {"step": step, "info": float(np.mean([r["info"] for r in ask])) if ask else None,
            "acc": float(np.mean([r["acc"] for r in rows])) if rows[0]["acc"] is not None else None,
            "evidence_share": float(np.mean([r["op"] in E.INFO_OPS for r in ask])) if ask else None,
-           "distinct_replies": len({r["reply"] for r in rows}) / len(rows), "ops": ops}
+           "distinct_replies": len({r["reply"] for r in rows}) / len(rows), "ops": ops, "judge_errors": val_errors}
     if inf:
         rec["answer_rate"] = float(np.mean([r["op"] == "noq" for r in inf]))
         rec["informed_ops"] = {o: sum(r["op"] == o for r in inf) / len(inf) for o in sorted({r["op"] for r in inf})}

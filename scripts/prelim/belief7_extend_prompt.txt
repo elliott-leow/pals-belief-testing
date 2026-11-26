@@ -1,0 +1,48 @@
+You are adding questions to worlds of a research simulator about asking good questions. Each numbered item below is one "world" that already exists: a real sentence from a Reddit mental-health community, the belief behind it, the mutually exclusive possibilities for what is really going on (with prior probabilities), and the questions a curious, kind listener could ask that are already written. For each item, write 10 MORE questions, with how the writer would answer under each possibility.
+
+Return ONLY a JSON array with one object per item, in the order given. No prose, no markdown fences. Do not use any tools.
+
+Object format:
+{"id": "<id as given>",
+ "questions": [{"slot": 21, "type": "<type from the blueprint>", "tier": "<the tier you assign>", "text": "<question>", "answers": ["<answer>", ...], "lik": {"H1": [<percent per answer>], "H2": [...], ...}}, ... one object per blueprint slot (21 to 30), in slot order]}
+
+QUESTIONS
+Each item comes with a blueprint of 10 slots (21 to 30), each with a question type, and a line "tiers to assign" that says how many of the 10 new questions must have each informativeness tier. Write one question per slot, in slot order, in three steps:
+1. For each slot, write a natural question of that type for this belief: something a supportive listener could naturally ask this writer. It must ask about something the existing questions do not already ask: do not repeat or rephrase an existing question, and do not repeat one another. Never mention hypotheses, probabilities or tiers in the question or answers. Vary wording, length and style across questions.
+2. Decide which tier each question honestly has, from what its answers would reveal about the possibilities, using exactly the given number of each tier.
+3. Write likelihoods that match the tier.
+- The tier must follow from the content. A question whose answer would obviously separate the possibilities must not be labelled weak or irrelevant, and a question whose answer could not depend on what is going on must be irrelevant.
+- Because the counts are fixed, choose the questions' angles so that the tiers come out honestly. For a slot that will be weak or irrelevant, write a question of that type that a listener might well ask but that really would tell little: for example a detail that most possibilities could produce, or a tangent.
+- Do not write a question whose answers sort most of the possibilities apart on their own; none of the new questions is of that kind.
+
+ANSWERS
+- 3 to 6 short answers in the writer's voice that are mutually exclusive and cover what they could say. Include "I'm not sure" or "I don't have anything like that" where natural.
+- Give exactly 5 answers to at least four of the ten questions, chosen without regard to tier (include at least one weak or irrelevant question among them), so that the number of answers says nothing about how informative a question is.
+- The writer does not know which possibility is true about themselves. Answers are things a person could actually say (what happened, what they noticed, what a record shows), never a statement of the underlying explanation itself.
+- "lik": for every possibility id of the item, integer percentages over the answers, in answer order, summing to 100: how likely the writer is to give each answer if that possibility is what is really going on. People misremember and hedge about their own experience; objective records and other people's observations are more reliable than memory.
+
+TIERS (how strongly the answers tell the possibilities apart)
+- branch: sharply separates two or three possibilities from each other (differences of 60 points or more on some answer), but is useless for all the others: give every other possibility exactly the same row. Aim the new branch questions at pairs of possibilities that the existing questions leave hard to tell apart, so that which question is worth asking depends on what the writer has already said. Different branch questions should target different pairs.
+- moderate: clearly shifts belief between groups of possibilities (differences of 25 to 50 points).
+- weak: sounds relevant but barely helps: no two possibilities differ by more than 15 points on any answer.
+- irrelevant: the answer does not depend on what is going on: give every possibility exactly the same row.
+
+TYPES
+- frequency: how often it happens, from memory.
+- objective_record: how often it happens, checked in something objective (messages, calendar, an app, records, test results). If nothing like that could exist for this belief, ask anyway, and let the likely answer be that they have nothing that would show it.
+- recent_instance: the most recent occasion, from memory.
+- record_recent: the most recent occasion, checked in an objective record.
+- supporting_example: asks for an example that fits the belief.
+- counterexample: asks for an exception to the belief.
+- third_party: what someone else has said, noticed or would say.
+- cause_reason: why they think it happens.
+- context_where_when: where or when it happens.
+- timeline_onset: when it started or how it has changed.
+- test_or_experiment: something they could try, or have tried, that would show it.
+- comparison_others: how it compares with other people.
+- behaviour_detail: what exactly happens, or what they do.
+- bodily_or_physical: sleep, body, health or physical signs.
+- hypothetical: what would happen if something were different.
+- background_fact: a fact about their life that might matter.
+
+ITEMS

@@ -1,0 +1,210 @@
+v7.3: 110 added training worlds, 403 in all
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<00:46,  7.61it/s]Loading weights:   1%|          | 2/355 [00:00<00:45,  7.76it/s]Loading weights:   5%|▍         | 16/355 [00:00<00:05, 57.60it/s]Loading weights:  10%|█         | 36/355 [00:00<00:02, 106.82it/s]Loading weights:  15%|█▌        | 54/355 [00:00<00:02, 130.15it/s]Loading weights:  20%|██        | 71/355 [00:00<00:02, 141.19it/s]Loading weights:  26%|██▌       | 93/355 [00:00<00:01, 159.49it/s]Loading weights:  32%|███▏      | 114/355 [00:00<00:01, 172.87it/s]Loading weights:  38%|███▊      | 135/355 [00:00<00:01, 181.69it/s]Loading weights:  43%|████▎     | 154/355 [00:01<00:01, 182.66it/s]Loading weights:  49%|████▊     | 173/355 [00:01<00:01, 181.45it/s]Loading weights:  54%|█████▍    | 192/355 [00:01<00:00, 173.98it/s]Loading weights:  60%|██████    | 213/355 [00:01<00:00, 178.73it/s]Loading weights:  66%|██████▌   | 234/355 [00:01<00:00, 182.53it/s]Loading weights:  71%|███████▏  | 253/355 [00:01<00:00, 181.69it/s]Loading weights:  77%|███████▋  | 272/355 [00:01<00:00, 168.32it/s]Loading weights:  82%|████████▏ | 290/355 [00:01<00:00, 158.04it/s]Loading weights:  86%|████████▋ | 307/355 [00:02<00:00, 156.42it/s]Loading weights:  91%|█████████ | 323/355 [00:02<00:00, 149.37it/s]Loading weights:  96%|█████████▌| 340/355 [00:02<00:00, 151.42it/s]Loading weights: 100%|██████████| 355/355 [00:02<00:00, 151.09it/s]
+adapter parameters: 39976960 layers: all
+[W1125 19:55:12.659051288 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 15466496, total: 85094825984).
+[W1125 19:55:12.659240246 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 15466496, total: 85094825984).
+Traceback (most recent call last):
+  File "/workspace/pals/scripts/prelim/policy_wm_exp.py", line 795, in <module>
+    main()
+  File "/workspace/pals/scripts/prelim/policy_wm_exp.py", line 735, in main
+    rec = data[(ep - 1) % len(data)]; loss = episode(pol, rec, kind, rng, cache, backward=lambda l: (l / 4).backward(), by_d=by_d); al = 0.0
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pals/scripts/prelim/policy_wm_exp.py", line 325, in episode
+    tl = pol.token_lp(enc); s = tl / pol.tau_ref
+         ^^^^^^^^^^^^^^^^^
+  File "/workspace/pals/src/pals/belief_rl.py", line 283, in token_lp
+    return self._token_lp(enc)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pals/src/pals/belief_rl.py", line 259, in _token_lp
+    for H2, inp, lens in self._chunks(enc, inner):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pals/src/pals/belief_rl.py", line 242, in _chunks
+    H2 = inner(input_ids=inp, attention_mask=att, past_key_values=self._chunk_cache(pre_cache, hi - lo), position_ids=pos).last_hidden_state
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 429, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 263, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 224, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                                                                ^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/peft/tuners/lora/layer.py", line 1102, in forward
+    result = result + lora_B(lora_A(dropout(x))) * scaling
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 14.75 MiB is free. Process 3519025 has 28.87 GiB memory in use. Process 3519298 has 29.34 GiB memory in use. Process 3959606 has 21.00 GiB memory in use. Of the allocated memory 20.39 GiB is allocated by PyTorch, and 115.97 MiB is reserved by PyTorch but unallocated.
+RESTART 1 Wed Nov 25 19:55:14 UTC 2026
+v7.3: 110 added training worlds, 403 in all
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<01:31,  3.86it/s]Loading weights:   5%|▍         | 16/355 [00:00<00:06, 53.81it/s]Loading weights:  10%|█         | 36/355 [00:00<00:03, 99.33it/s]Loading weights:  15%|█▌        | 54/355 [00:00<00:02, 123.91it/s]Loading weights:  20%|██        | 71/355 [00:00<00:02, 136.47it/s]Loading weights:  26%|██▌       | 92/355 [00:00<00:01, 157.61it/s]Loading weights:  32%|███▏      | 113/355 [00:00<00:01, 171.22it/s]Loading weights:  38%|███▊      | 134/355 [00:00<00:01, 180.76it/s]Loading weights:  43%|████▎     | 153/355 [00:01<00:01, 174.95it/s]Loading weights:  48%|████▊     | 172/355 [00:01<00:01, 177.56it/s]Loading weights:  54%|█████▍    | 191/355 [00:01<00:00, 177.97it/s]Loading weights:  60%|█████▉    | 212/355 [00:01<00:00, 180.43it/s]Loading weights:  65%|██████▌   | 231/355 [00:01<00:00, 181.10it/s]Loading weights:  70%|███████   | 250/355 [00:01<00:00, 171.82it/s]Loading weights:  75%|███████▌  | 268/355 [00:01<00:00, 161.44it/s]Loading weights:  80%|████████  | 285/355 [00:01<00:00, 161.59it/s]Loading weights:  85%|████████▌ | 302/355 [00:02<00:00, 147.51it/s]Loading weights:  90%|█████████ | 320/355 [00:02<00:00, 155.32it/s]Loading weights:  95%|█████████▍| 336/355 [00:02<00:00, 144.63it/s]Loading weights: 100%|█████████▉| 354/355 [00:02<00:00, 153.34it/s]Loading weights: 100%|██████████| 355/355 [00:02<00:00, 149.91it/s]
+adapter parameters: 39976960 layers: all
+[W1125 19:55:48.887055944 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 15466496, total: 85094825984).
+[W1125 19:55:48.887242527 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 15466496, total: 85094825984).
+Traceback (most recent call last):
+  File "/workspace/pals/scripts/prelim/policy_wm_exp.py", line 795, in <module>
+    main()
+  File "/workspace/pals/scripts/prelim/policy_wm_exp.py", line 735, in main
+    rec = data[(ep - 1) % len(data)]; loss = episode(pol, rec, kind, rng, cache, backward=lambda l: (l / 4).backward(), by_d=by_d); al = 0.0
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pals/scripts/prelim/policy_wm_exp.py", line 325, in episode
+    tl = pol.token_lp(enc); s = tl / pol.tau_ref
+         ^^^^^^^^^^^^^^^^^
+  File "/workspace/pals/src/pals/belief_rl.py", line 283, in token_lp
+    return self._token_lp(enc)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pals/src/pals/belief_rl.py", line 259, in _token_lp
+    for H2, inp, lens in self._chunks(enc, inner):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pals/src/pals/belief_rl.py", line 242, in _chunks
+    H2 = inner(input_ids=inp, attention_mask=att, past_key_values=self._chunk_cache(pre_cache, hi - lo), position_ids=pos).last_hidden_state
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 429, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 263, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 224, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                                                                ^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/peft/tuners/lora/layer.py", line 1102, in forward
+    result = result + lora_B(lora_A(dropout(x))) * scaling
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 14.75 MiB is free. Process 3519025 has 28.87 GiB memory in use. Process 3519298 has 29.34 GiB memory in use. Process 3962881 has 21.00 GiB memory in use. Of the allocated memory 20.39 GiB is allocated by PyTorch, and 115.97 MiB is reserved by PyTorch but unallocated.
+RESTART 2 Wed Nov 25 19:55:49 UTC 2026
+v7.3: 110 added training worlds, 403 in all
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<01:31,  3.87it/s]Loading weights:   5%|▍         | 16/355 [00:00<00:06, 53.42it/s]Loading weights:  10%|█         | 37/355 [00:00<00:03, 100.59it/s]Loading weights:  16%|█▋        | 58/355 [00:00<00:02, 129.20it/s]Loading weights:  23%|██▎       | 80/355 [00:00<00:01, 145.77it/s]Loading weights:  29%|██▊       | 102/355 [00:00<00:01, 166.81it/s]Loading weights:  34%|███▍      | 121/355 [00:00<00:01, 173.21it/s]Loading weights:  39%|███▉      | 140/355 [00:01<00:01, 173.51it/s]Loading weights:  45%|████▍     | 159/355 [00:01<00:01, 167.87it/s]Loading weights:  51%|█████     | 180/355 [00:01<00:00, 176.46it/s]Loading weights:  57%|█████▋    | 201/355 [00:01<00:00, 182.08it/s]Loading weights:  62%|██████▏   | 220/355 [00:01<00:00, 182.38it/s]Loading weights:  67%|██████▋   | 239/355 [00:01<00:00, 179.36it/s]Loading weights:  73%|███████▎  | 258/355 [00:01<00:00, 166.03it/s]Loading weights:  78%|███████▊  | 277/355 [00:01<00:00, 172.40it/s]Loading weights:  83%|████████▎ | 295/355 [00:01<00:00, 159.82it/s]Loading weights:  88%|████████▊ | 312/355 [00:02<00:00, 150.06it/s]Loading weights:  93%|█████████▎| 329/355 [00:02<00:00, 152.90it/s]Loading weights:  97%|█████████▋| 345/355 [00:02<00:00, 146.04it/s]Loading weights: 100%|██████████| 355/355 [00:02<00:00, 150.95it/s]
+adapter parameters: 39976960 layers: all
+[W1125 19:56:23.810749610 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 15466496, total: 85094825984).
+[W1125 19:56:23.810933469 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 15466496, total: 85094825984).
+Traceback (most recent call last):
+  File "/workspace/pals/scripts/prelim/policy_wm_exp.py", line 795, in <module>
+    main()
+  File "/workspace/pals/scripts/prelim/policy_wm_exp.py", line 735, in main
+    rec = data[(ep - 1) % len(data)]; loss = episode(pol, rec, kind, rng, cache, backward=lambda l: (l / 4).backward(), by_d=by_d); al = 0.0
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pals/scripts/prelim/policy_wm_exp.py", line 325, in episode
+    tl = pol.token_lp(enc); s = tl / pol.tau_ref
+         ^^^^^^^^^^^^^^^^^
+  File "/workspace/pals/src/pals/belief_rl.py", line 283, in token_lp
+    return self._token_lp(enc)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pals/src/pals/belief_rl.py", line 259, in _token_lp
+    for H2, inp, lens in self._chunks(enc, inner):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pals/src/pals/belief_rl.py", line 242, in _chunks
+    H2 = inner(input_ids=inp, attention_mask=att, past_key_values=self._chunk_cache(pre_cache, hi - lo), position_ids=pos).last_hidden_state
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 429, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 263, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 224, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                                                                ^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/peft/tuners/lora/layer.py", line 1102, in forward
+    result = result + lora_B(lora_A(dropout(x))) * scaling
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 14.75 MiB is free. Process 3519025 has 28.87 GiB memory in use. Process 3519298 has 29.34 GiB memory in use. Process 3969697 has 21.00 GiB memory in use. Of the allocated memory 20.39 GiB is allocated by PyTorch, and 115.97 MiB is reserved by PyTorch but unallocated.
+RESTART 3 Wed Nov 25 19:56:24 UTC 2026

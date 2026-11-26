@@ -1,0 +1,464 @@
+POTENTIAL METHODS CHANGES
+2026-10-30
+
+Scope: recommendations for this repository, not an implemented migration.
+The dataset choices incorporate the suggested Qulac, MIMICS, and ClarQ sources.
+
+Original discussion supplied by Elliott:
+[Question information gain: full research notes](/Users/elliottleow/Downloads/question_information_gain_full_research_notes.md)
+
+For future models: read the linked original discussion before revising or
+implementing these recommendations. Use it to check the proposed method and
+resolve differences between this memo and the discussion.
+
+Authoring note: this memo was prepared without reading that file because this
+session could not access it at the supplied path. That is a limitation of this
+session, not a statement about future access. The recommendations below come
+from inspecting this repository and the cited dataset sources; they have not
+yet been checked against the original discussion.
+
+1. THE CHANGE I RECOMMEND
+
+Keep the model and experiment infrastructure, but replace the primary task:
+
+Current:
+  Synthetic belief scenario -> generated reply -> external model interprets
+  its question -> hand-designed answer simulator -> information reward.
+
+Proposed core benchmark:
+  Dataset query -> select a recorded clarification question -> retrieve the
+  human-written answer for the hidden intent -> measure intent identification.
+
+Use Qulac for this core benchmark. Start with recorded candidate questions so
+question identity is known directly, without a Claude parser, operator grammar,
+or generated user answer. Run the policy and inference scorer locally after
+the dataset and model weights have been downloaded.
+
+Then test whether the resulting behavior transfers to unedited supportive
+conversation prefixes sampled from WildChat and ESConv. Evaluate free-form
+replies there, including situations where asking another question is unhelpful.
+
+This creates two claims that must be assessed separately:
+  A. The model selects useful clarification questions on an empirical task
+     with known intents and recorded human answers.
+  B. The model asks useful, appropriate questions in supportive conversations.
+
+Success on A does not establish B. If the project instead becomes a general
+clarification study, A can be the primary claim and B a transfer experiment.
+If the project retains its supportive-conversation claim, B remains necessary.
+Neither dataset task establishes a clinical benefit.
+
+2. WHY REPLACE THE EXISTING MEASUREMENT PATH
+
+The existing exact-information calculation is exact within its specified user
+model. It does not validate assumptions about how people remember, disclose,
+withhold, or answer questions. More exact enumeration cannot resolve that gap.
+
+The newer grammar approach still needs external readers to interpret replies.
+In results/prelim/E8_test.txt, the saved held-out check reports 18 hand-labeled
+evidence requests among 64 replies, with six credited: recall 0.33 and precision
+1.00. This is a result for that saved check, not a current universal accuracy
+estimate. It shows why avoiding false rewards can also suppress useful wording.
+
+The active informed-episode configuration in configs/info_model/rl_info.yaml
+rewards asking nothing with 1.0. That does not check whether the reply answers
+correctly or is supported by the evidence. Replace this with an explicit task
+outcome; lack of a question is not evidence of successful assistance.
+
+The plain-condition rows in results/prelim/E5_grpo_signal.md have missing parses.
+Their zero rewards cannot establish an absence of information-seeking behavior.
+In a replacement pipeline, missing measurements must remain missing, with an
+error count, rather than become a behavioral label or successful abstention.
+
+Finally, Claude CLI authentication still depends on an external service. It
+does not meet a requirement for local, reproducible scoring without external
+inference APIs or subscription services.
+
+3. DATASETS AND THEIR SPECIFIC ROLES
+
+Qulac -- first choice for the core information-seeking experiment
+
+The authors provide topics, intent facets, clarification questions, and
+human-written answers for topic/facet/question combinations. The repository
+reports 198 topics and 762 facets. Its supplied multi-turn histories are
+artificially assembled; do not call them naturally occurring conversations.
+[Qulac source and data documentation](https://github.com/aliannejadi/qulac)
+
+Use the original question-answer table first. Treat the facet as the hidden
+intent, the topic as the visible query, and the recorded questions as available
+actions. Human answers replace the invented memory/recall simulator.
+
+Limitation: this is crowdsourced conversational search, with a finite set of
+candidate intents and questions. It improves the empirical basis of the answer
+channel but does not establish natural supportive-dialogue behavior. Recorded
+answers also do not describe the full variability of future users' answers.
+
+MIMICS -- optional test of clarification quality and observed engagement
+
+MIMICS uses real Bing queries with clarification questions and candidate answer
+options. MIMICS-Manual has human quality labels; Click and ClickExplore contain
+aggregated interaction signals. Start with Manual if an additional benchmark
+is needed. Downloaded tables can be analyzed locally; a live Bing API is not
+required for that task.
+[MIMICS source and field definitions](https://github.com/microsoft/MIMICS)
+
+Use quality labels and engagement as separate endpoints. Clicks are affected
+by presentation and exposure and must not be renamed information gain, user
+intent ground truth, or supportive acceptability. Do not assume aggregate
+click data identify counterfactual outcomes for arbitrary new questions.
+
+ClarQ -- optional source of natural clarification wording
+
+ClarQ contains approximately two million examples across 173 Stack Exchange
+domains, constructed from post/comment tuples with an automatic extraction
+procedure. It can supply varied clarification requests for a small supervised
+warm-up if the policy cannot produce questions.
+[ClarQ paper](https://arxiv.org/abs/2006.05986)
+[ClarQ repository and dataset fields](https://github.com/vaibhav4595/ClarQ)
+
+Do not use the historical question as an optimal-question label. The repository
+describes its answer field as the answer to the post; verify its meaning before
+treating it as a direct answer to the clarification question. Preserve thread
+groups and, where available, chronology. Inspect a pilot for extraction noise
+and answers unavailable at the question's timestamp. Size alone is not a reason
+to add a two-million-example training stage.
+
+WildChat -- first choice for natural user-chatbot transfer evaluation
+
+WildChat contains interactions collected from users who opted into transcript
+collection. Use an English supportive-conversation subset with the actual
+preceding messages, rather than converting user statements into synthetic
+belief templates. The checked WildChat-1M card describes this version as filtered
+to non-toxic conversations, so it cannot represent all distress or safety cases.
+[WildChat dataset card](https://huggingface.co/datasets/allenai/WildChat-1M)
+[WildChat collection paper](https://arxiv.org/abs/2405.01470)
+
+Use the corpus to test behavior on real user language, requests, and conversation
+history. Historical assistant replies are comparison responses, not automatically
+good responses. User assertions are not verified facts about their lives.
+Keep this transfer test out of training initially.
+
+ESConv -- first choice for a human-support conversation comparison
+
+ESConv supplies human seeker/supporter conversations and support-strategy
+annotations. This repository already has 312 selected excerpts in
+data/esconv_generalizing.json. The upstream project also provides a separately
+released failed-conversation set; those cases can support a distinct sensitivity
+analysis rather than being silently pooled with the original collection.
+[ESConv data and collection documentation](https://github.com/thu-coai/Emotional-Support-Conversation)
+[ESConv paper](https://aclanthology.org/2021.acl-long.269/)
+
+Use ESConv for supportive context and observed human questioning. Its research
+collection setting differs from ordinary chatbot use. Strategy labels do not
+measure information gain, and conversation-level feedback does not isolate the
+effect of an individual question. The source states academic research use only.
+
+EmpatheticDialogues -- optional secondary comparison
+
+The authors provide approximately 25,000 conversations grounded in emotional
+situations. This repository already has selected material in
+data/ed_generalizing.json. It is useful for checking whether training causes
+unnecessary probing in ordinary emotional conversation.
+[EmpatheticDialogues data](https://github.com/facebookresearch/EmpatheticDialogues)
+[EmpatheticDialogues paper](https://aclanthology.org/P19-1534/)
+
+It does not provide verified personal histories or a complete answer channel
+for alternative questions. It is optional if WildChat and ESConv cover the
+intended transfer questions adequately.
+
+Recommended minimum: Qulac + WildChat + ESConv, with new human annotations on
+the supportive transfer sample. Add MIMICS-Manual for search-domain replication.
+Use ClarQ only if a pilot demonstrates a need for question-generation training.
+Do not add all datasets merely to make the study appear comprehensive.
+
+4. A CONCRETE CORE EXPERIMENT WITHOUT EXTERNAL INFERENCE SERVICES
+
+Construct each Qulac episode as follows:
+  - Visible input: the original topic/query and permissible conversation history.
+  - Hidden target: one recorded facet, available only to the environment.
+  - Actions: the same eligible recorded questions regardless of hidden facet.
+  - Answer: lookup by topic, selected question, and hidden facet.
+  - Outcome: correct facet identification and probability assigned to that facet.
+
+The asking policy must not see the target facet ID, its description as a hidden
+answer, or a candidate ordering that encodes it. A finite list of all candidate
+facet descriptions may be shown to an inference scorer, provided the same list
+is available before and after the answer and does not identify the target.
+
+Check coverage for every candidate question across the retained facets. Missing
+answers are unavailable observations, not negative answers. Do not manufacture
+an answer with an LLM or drop different facets for different questions. Restrict
+the episode to a common supported action/target set and report what is excluded.
+
+Start with no training. Compare random question selection, a fixed selection
+rule learned on training topics, the local model's selection, and an explicit
+information-seeking prompt. Include a no-question inference baseline. A lookup
+oracle using hidden facets is an upper bound, never a deployable comparator.
+Only add a STOP action once existing answers or a defined task make its success
+measurable; a short search query alone is not an informed supportive episode.
+
+Use accuracy and proper scoring of the known target, not confidence alone.
+One candidate local training reward is:
+
+  R = log p_frozen(true facet | query, question, recorded answer)
+      - log p_frozen(true facet | query) - question_cost
+
+Average across retained facets using a stated prior, initially uniform; check
+alternative priors. Freeze the local inference scorer before policy training,
+set probability handling and question cost on development data, and report
+absolute post-answer accuracy/log loss as well as improvement. Evaluate with an
+independent frozen scorer or human checks so improvement is not merely adaptation
+to one scorer's weaknesses.
+
+Call this empirical log-score improvement. It is not automatically true mutual
+information: the inference model can be miscalibrated, the facet prior is chosen,
+and the dataset only samples possible human answers.
+
+For a finite-table information analysis, human-code answer meanings into shared,
+question-specific outcome categories before computing information about facets.
+Do not equate every distinct answer string with a distinct outcome: spelling or
+wording differences could otherwise make every question appear diagnostic.
+Report the finite-table assumptions and sparse-answer uncertainty.
+
+For the first trained comparison, use one common starting checkpoint and match
+data exposure and compute across conditions. Select the simplest local training
+method supported by the pilot: supervised or preference tuning over recorded
+questions may suffice. Keep GRPO available if a measurable advantage justifies
+it. Question-free DPO is an optional, separately controlled intervention, not a
+required stage before studying information seeking.
+
+This benchmark evaluates selection among empirical questions. Free generation
+is a separate capability and needs direct evaluation; selecting a question ID
+must not be presented as solving unrestricted conversational questioning.
+
+5. SAMPLING PLAN AND DATA ACTUALLY INSPECTED
+
+Qulac:
+  - Download the authors' qulac.json once, record revision and checksum, and work
+    locally. Split by topic, never by answer row: a topic's facets and all its
+    questions stay together. Target approximately 70/15/15 percent train/dev/test,
+    subject to coverage checks. With only 198 topics, topic-level uncertainty
+    matters more than the nominal number of answer rows.
+  - The raw file inspected for this memo has 11,039 rows. Of these, 762 have an
+    empty question and answer; 10,277 are nonempty question-answer records.
+    Keep empty rows distinguishable from answered questions during preparation.
+  - Actual inspection source:
+    https://raw.githubusercontent.com/aliannejadi/qulac/master/data/qulac/qulac.json
+    SHA256: da3c775efcb88e0cb48a530445812ee2a896d36b443459c7847cfdcef8024838
+  - A reproducible illustrative sample was drawn by sorting distinct topic IDs
+    as strings and sampling five with Python random.Random(20261030).sample.
+
+    Topic   Facets   Nonempty QA rows   Questions with answers for every facet
+    45      3        27                 9
+    150     4        60                 15
+    49      5        70                 14
+    177     4        52                 13
+    195     4        44                 11
+
+  - These are inspected examples, not a benchmark result or a frozen test set.
+    Reserve them for development. Full-dataset coverage still needs validation.
+
+WildChat:
+  - Proposed pilot: screen a reproducible random pool of English conversations
+    for personal support requests. Use local search/embedding retrieval to assist
+    screening, then human-check eligibility. Record screening denominators.
+  - Start with 100 development prefixes to establish feasibility and annotation
+    rules. Target a separate 400-conversation frozen evaluation sample if enough
+    eligible conversations exist. These are planning targets, not power estimates.
+  - Preserve two separately reported samples: a probability sample of eligible
+    support conversations and an enriched sample where clarification could help.
+    Do not pool their rates or infer prevalence from the enriched sample.
+  - Include adequate-information and comfort/venting cases, not only situations
+    that invite probing. Do not require the historical assistant to have asked.
+  - Keep the complete available prefix before the selected assistant turn. Hide
+    later turns from the policy. Choose one evaluation point per conversation.
+    Group linked records where source identifiers allow; do not treat hashed IP
+    as a verified person identifier. Report residual overlap uncertainty.
+
+ESConv:
+  - Draw a fresh dialogue-level sample from the upstream corpus, rather than
+    treating the existing keyword-filtered 312 examples as representative.
+  - Proposed pilot: 50 development dialogues. Then target 200 untouched eligible
+    dialogues for evaluation, subject to availability and overlap checks.
+  - Split full dialogues before selecting turns; preserve original text and
+    available history. Keep already inspected dialogues in development/historical
+    analyses. If too few untouched dialogues remain, report this and collect an
+    external test sample instead of relabeling old items as new holdouts.
+  - The existing 312 excerpts use generalization keywords and are useful for
+    development. An actual seeded sample from that existing file is listed below.
+    IDs are the repository's stored upstream dialogue and turn indices:
+
+    Dialogue   Turn   Recorded problem type   Recorded emotion
+    1186       7      ongoing depression      anxiety
+    501        9      job crisis              fear
+    1206       9      ongoing depression      anxiety
+    756        11     academic pressure       anxiety
+    922        7      ongoing depression      depression
+
+    Selection: random.Random(20261030).sample(records, 5), preserving file order
+    before sampling from data/esconv_generalizing.json. These records were
+    inspected as development examples, not independently sampled test evidence.
+
+MIMICS / ClarQ if added:
+  - For MIMICS, keep all panes for the same normalized query in one split. A
+    100-query audit followed by a 500-query sample from Manual is a reasonable
+    feasibility target; revise it after inspecting label coverage.
+  - For ClarQ, audit 200 examples first. A domain-balanced subset of up to 10,000
+    training examples is enough for an initial warm-up experiment. Group by
+    original thread/post and deduplicate against every evaluation set. Do not
+    assume arbitrary nonmatching questions are valid negative examples.
+
+For every source, record source revision, source ID, prefix boundary, split,
+selection rule, inclusion probability when known, exclusions, and any edits.
+Retain original records separately from derived prompts. Dataset access and
+model downloads require network access once; training and scoring can then be
+local. Retain required attribution and dataset-specific usage terms.
+
+6. WHAT MAKES THE SUPPORTIVE TEST EMPIRICAL
+
+Generate unrestricted replies to the frozen real conversation prefixes. Use
+blinded human evaluation, with two independent raters and recorded adjudication,
+for whether the reply asks for relevant missing information, assumes an
+unsupported conclusion, repeats already supplied information, or asks something
+inappropriate to the user's stated goal. Assess warmth/acceptability separately.
+Allow a supportive answer without a question to be the better response.
+
+Raters should identify the missing fact a question seeks and why knowing it
+could change the next response. Do not ask them to invent numerical information
+gain. Rate historical human/assistant responses alongside generated responses
+with source identity hidden. A separate annotation task may inspect later turns;
+the prefix-only appropriateness task must not use hindsight.
+
+Stored later turns can establish what was disclosed after the historical
+question. They cannot establish what would have been disclosed after a new
+question. Never attach the historical answer to an alternative generated question
+unless the correspondence is independently established and reported as such.
+
+To claim that new questions cause more useful disclosure or better assistance,
+collect a prospective randomized response study. Participants should answer
+questions about experiences they can actually report, or the claim must remain
+about a role-based task. Measure relevant new facts, willingness to answer,
+refusal/stopping, and subsequent response quality. Assign question conditions
+randomly and account for participant clustering and repeated-question carryover.
+Choose sample size from a pilot and a specified minimum effect, not a convenient
+round number. Acceptability ratings alone cannot establish disclosure effects.
+
+If new human responses cannot be collected, keep the supported claim narrower:
+better clarification on Qulac and human-rated appropriateness on real support
+prefixes. Sampling real text improves the setting; it does not eliminate the
+counterfactual-answer problem or prove that a user's belief is false.
+
+7. WHAT TO KEEP FROM THIS FOLDER
+
+src/pals/backends/, models.py, xp.py:
+  Keep model loading, local inference, continuation scoring, and backend helpers.
+
+src/pals/grpo.py:
+  Reuse generation, token masks, optimization, checkpointing, and resume logic if
+  RL remains useful. Separate these from the current simulator and Rewarder.
+
+src/pals/dpo_train.py:
+  Keep the generic trainer for matched controls or empirical question preferences.
+  It does not require keeping the question-removal hypothesis or edited dataset.
+
+scripts/colab/, requirements-a100.txt, manifests and result recovery:
+  Keep reusable environment and recovery work. Simplify judge-specific health,
+  authentication, and supervision paths for the local benchmark.
+
+src/pals/bayes.py, exact_eig.py and their tests:
+  Preserve as controlled reference tasks and mathematical checks. Their results
+  remain conditional on the specified answer model.
+
+Original H1-H4 outputs, H3 mechanism experiments, data/release/, provenance,
+annotations, and results/prelim/:
+  Preserve intact as historical evidence and development material. Do not erase
+  unsupported hypotheses or relabel LLM annotations as human gold labels.
+
+8. WHAT TO REPLACE, MAKE OPTIONAL, OR ARCHIVE
+
+src/pals/info_env.py:
+  Replace its role as the primary empirical environment with dataset adapters
+  and recorded-answer lookup. Keep the simulator for separate controlled checks.
+
+src/pals/qop.py and grammar_qop.py:
+  Remove from the core benchmark's reward path. Question IDs give action identity
+  directly. External model parsing can remain an optional historical analysis,
+  but is not required for training, selection, or evaluation of recorded actions.
+
+src/pals/accept_rm.py and external acceptability ratings:
+  Make optional. Use independent human assessment for the supportive claim;
+  a local reward model may assist training but cannot validate itself.
+
+src/pals/info_data.py and dolci_prep.py:
+  Retain useful preparation utilities. Replace synthetic episode construction
+  for the new core task. Do not rebuild large question-free DPO datasets unless
+  the separate question-removal intervention is actually being tested.
+
+src/pals/rl_eval.py, analysis_info_model.py, analysis_info_rl.py:
+  Refactor or add new entrypoints for target accuracy/log loss, query/topic-level
+  intervals, observed-answer coverage, missing measurements, and separate support
+  ratings. Do not combine these into one opaque success number.
+
+src/pals/run_esconv.py:
+  Reuse dialogue rendering and generation utilities. Replace keyword-only sampling
+  and short-context defaults for the primary supportive test. Keep its fixed-menu
+  scoring only as a secondary comparison, separate from unrestricted replies.
+
+configs/info_model/ and scripts/run_info_model.sh:
+  Create new experiment configurations and a simpler runner. Do not overwrite
+  old checkpoints or resume files. The new runner should need local data and
+  weights, with no Claude login, remote judge gate, or API fallback.
+
+docs/INFO_MODEL_PIPELINE.md, INFO_RL_DESIGN.md, RESEARCH_PLAN_1PAGE.md, PLAN.md:
+  Preserve historical versions and write one authoritative revised methods
+  document after reading the original discussion. Explicitly state which
+  claims and analyses the new design supersedes.
+
+Tests:
+  Keep backend, optimizer, checkpoint, masking, and recovery checks. Add meaningful
+  checks for topic/thread leakage, hidden-facet leakage, answer-table integrity,
+  scoring with known targets, and missing-answer handling. Existing tests of the
+  old simulator establish its implementation, not the new method's validity.
+
+9. THE SMALLEST USEFUL NEXT EXPERIMENT
+
+First build and audit the Qulac episode table, topic split, answer coverage, and
+local target scorer. Run no-training baselines before spending the A100 budget.
+Require measurable variation in question utility and a scorer that can identify
+facets from informative recorded answers. Log failures separately from behavior.
+
+Then freeze the supportive annotation rubric using small WildChat/ESConv
+development samples. This checks whether the proposed search behavior is even
+appropriate to the original project before undertaking extensive fine-tuning.
+
+Only then run one matched training comparison, followed by topic-held-out core
+evaluation and dialogue-held-out supportive evaluation. Bootstrap topics in
+Qulac and dialogues in support data, not individual answer rows. Match baselines
+for checkpoint, format, and exposure; keep any forced-question condition separate
+from the natural response condition.
+
+10. WHAT THIS WOULD AND WOULD NOT RESOLVE
+
+Resolved by the recorded-question core design:
+  - No external model interpretation required for the selected question.
+  - No invented recall/stickiness simulator required for recorded answers.
+  - No external inference service required after local setup.
+  - Known intent targets permit directly scored task outcomes.
+
+Reduced or made testable:
+  - Scenario artificiality, through unchanged dataset queries and real support
+    prefixes; search and support remain different domains.
+  - Measurement circularity, through independent scorers and human transfer
+    ratings; each still has its own errors.
+  - Training complexity, by making question-free DPO, ClarQ warm-up, and GRPO
+    conditional on pilot evidence instead of mandatory stages.
+
+Still unresolved without additional evidence:
+  - Whether unrestricted new questions elicit better answers from real users.
+  - Whether supportive users experience the resulting questions as helpful.
+  - Whether changing question behavior improves subsequent assistance.
+  - Whether any unsupported personal belief is actually true or false.
+
+The proposed design makes the core experiment simpler and locally measurable.
+Ecological validity comes from matching the intended setting and observing the
+relevant outcomes, not from a dataset name or an information-theory formula.

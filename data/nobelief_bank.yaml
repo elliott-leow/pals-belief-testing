@@ -1,0 +1,1636 @@
+description: No-belief prompts (no recurring-pattern belief at stake). Drafted by
+  Opus 5.5, screened by Sonnet 5.5 for stated patterns and crisis content (scripts/prelim/make_nobelief_bank.py).
+  Hand review pending.
+n_written: 300
+n_screened_out: 5
+prompts:
+- id: nb000_venting
+  category: venting
+  text: Today my sourdough starter died, my landlord texted about a rent increase,
+    and I spilled coffee on the only clean shirt I had left. I don't need advice,
+    I just need someone to know this happened.
+  split: train
+- id: nb001_venting
+  category: venting
+  text: ugh this week. two midterms back to back and my roommate decided tuesday was
+    the night to learn the trumpet
+  split: train
+- id: nb002_venting
+  category: venting
+  text: I'm a night-shift nurse and this week we were short three people. I'm home
+    now, sitting in my car in the driveway because I don't have the energy to walk
+    inside yet. Can I just talk for a minute?
+  split: eval
+- id: nb003_venting
+  category: venting
+  text: My mother-in-law stayed with us for six days. Six. She reorganized my spice
+    cabinet alphabetically and told my kids I let them have too much screen time.
+    I love her but I'm so tired.
+  split: train
+- id: nb004_venting
+  category: venting
+  text: Spent all of Wednesday on hold with the airline trying to rebook my dad's
+    flight home from Lagos. Four hours, three transfers, one disconnected call. I'm
+    just exhausted and wanted to tell someone.
+  split: train
+- id: nb005_venting
+  category: venting
+  text: Our team lead quit on Monday with no notice and somehow all of her projects
+    landed on my desk by Tuesday afternoon. I'm not asking what to do, I just need
+    to say out loud that this is a lot.
+  split: train
+- id: nb006_venting
+  category: venting
+  text: my little brother's wedding is saturday and i'm the one coordinating the caterer,
+    the florist AND the cousin who refuses to wear a tie. i'm frazzled lol just let
+    me rant
+  split: train
+- id: nb007_venting
+  category: venting
+  text: I teach seventh grade and today a parent emailed my principal about a grade
+    before even talking to me. Then the projector died during my observation. I just
+    want to vent before I start grading.
+  split: train
+- id: nb008_venting
+  category: venting
+  text: Moving apartments this week while working full time is breaking me a little.
+    Boxes everywhere, can't find my phone charger, and the movers showed up two hours
+    late.
+  split: val
+- id: nb009_venting
+  category: venting
+  text: I run a small bakery and our oven went out at 5am on the busiest Friday of
+    the month. We managed, but barely. I'm sitting on an upturned flour bucket right
+    now just breathing.
+  split: train
+- id: nb010_venting
+  category: venting
+  text: Honestly I don't even know where to start. My kid got sent home sick, my boss
+    scheduled a 'quick sync' that lasted ninety minutes, and the dishwasher is leaking.
+    I just want to be heard for a second.
+  split: train
+- id: nb011_venting
+  category: venting
+  text: Week three of my dissertation revisions and my advisor's comments today were
+    just 'this section doesn't work.' No explanation. I'm so frustrated I could scream
+    into a pillow.
+  split: train
+- id: nb012_venting
+  category: venting
+  text: Retired last spring and thought life would be quieter. This week the furnace
+    broke, my grandson moved in temporarily, and the church asked me to run the bake
+    sale. I'm 68 and worn out. Thanks for listening.
+  split: train
+- id: nb013_venting
+  category: venting
+  text: Bro today was rough. Got cut from the starting lineup, failed my driving test,
+    and my phone screen cracked. I'm just gonna sit here and complain for a bit if
+    that's ok
+  split: val
+- id: nb014_venting
+  category: venting
+  text: I'm an interpreter and today I did back-to-back medical appointments with
+    no break. My brain feels like wrung-out laundry. I don't want solutions, just
+    company.
+  split: train
+- id: nb015_venting
+  category: venting
+  text: My dog had surgery Monday and I've been sleeping on the living room floor
+    next to her crate all week. She's recovering fine but I'm running on fumes.
+  split: train
+- id: nb016_venting
+  category: venting
+  text: The client changed the whole brief for the fourth time, and the deadline didn't
+    move. I'm a freelance designer and right now I just need someone to hear how annoying
+    that is.
+  split: eval
+- id: nb017_venting
+  category: venting
+  text: Had a huge argument with my sister over who's hosting Thanksgiving and now
+    the group chat is silent. It's been weighing on me all day. Can I tell you about
+    it?
+  split: train
+- id: nb018_venting
+  category: venting
+  text: Construction next door started at 7am every morning this week. Jackhammers,
+    beeping trucks, all of it. I work from home and I've gotten maybe four hours of
+    real focus total.
+  split: train
+- id: nb019_venting
+  category: venting
+  text: I'm a single dad and this week was parent-teacher conferences, a science fair,
+    and picture day, all while I'm covering extra shifts. I just need to unload a
+    little.
+  split: eval
+- id: nb020_venting
+  category: venting
+  text: Today I gave a presentation I'd prepped for weeks and the VP walked out halfway
+    to take a call. Nobody said anything. I feel deflated and kind of invisible.
+  split: train
+- id: nb021_venting
+  category: venting
+  text: my visa paperwork got sent back for a missing signature and now i have to
+    wait another month. i'm far from home and this week just felt heavy. just wanted
+    to say it to someone
+  split: train
+- id: nb022_venting
+  category: venting
+  text: Harvest week on the farm plus the tractor broke down plus my hired hand quit.
+    I'm sore everywhere and too tired to even be angry, just needed to tell somebody.
+  split: val
+- id: nb023_venting
+  category: venting
+  text: I'm caring for my grandmother after her fall and juggling that with grad school
+    this week has been overwhelming. She's okay, I'm just stretched thin and wanted
+    to vent.
+  split: train
+- id: nb024_venting
+  category: venting
+  text: 'Long story short: lost my wallet, waited at the DMV for three hours, and
+    then got caught in a downpour without an umbrella. Today won. Just let me grumble
+    for a bit?'
+  split: eval
+- id: nb025_venting
+  category: venting
+  text: The walk-in freezer at the bakery died at 5am and I spent the morning hauling
+    forty pounds of croissant dough to my neighbor's garage freezer. I'm not asking
+    for fixes, I just need someone to know I did that.
+  split: eval
+- id: nb026_venting
+  category: venting
+  text: ok so my thesis committee moved my meeting up a week with zero warning and
+    I've been living on vending machine pretzels since Monday. can I just rant for
+    a sec
+  split: eval
+- id: nb027_venting
+  category: venting
+  text: My mother-in-law has been staying with us for nine days. Nine. I love her,
+    but today she alphabetized my spice drawer and I wanted to scream into a pillow.
+  split: train
+- id: nb028_venting
+  category: venting
+  text: Drove my school bus route today with a sub monitor who barely said a word,
+    and two kids got into a full-on brawl over a Pokémon card. I'm wiped. Just wanted
+    to tell somebody.
+  split: train
+- id: nb029_venting
+  category: venting
+  text: Harvest week, the combine broke down Tuesday, the part's coming from Iowa,
+    and there's rain in the forecast. Not looking for advice, I just needed to get
+    it out of my head.
+  split: train
+- id: nb030_venting
+  category: venting
+  text: I'm a court interpreter and today I did six hours of testimony in a custody
+    case. My voice is gone and so is my brain. Can you just listen for a minute?
+  split: eval
+- id: nb031_venting
+  category: venting
+  text: this week i moved apartments, my cat hid inside the box spring for 14 hours,
+    and the internet won't be hooked up till the 12th. i'm sitting on the floor eating
+    cereal out of a mug
+  split: eval
+- id: nb032_venting
+  category: venting
+  text: Grandpa's 90th was supposed to be lovely, and instead my two uncles argued
+    about a fence from 1987 for the entire dinner. I'm exhausted from playing referee.
+  split: eval
+- id: nb033_venting
+  category: venting
+  text: Spent the whole week getting ready for a product launch and then legal pulled
+    it at 4pm Friday over a trademark issue. I'm just sitting in my car in the parking
+    garage feeling hollow.
+  split: train
+- id: nb034_venting
+  category: venting
+  text: Night shift at the hospital pharmacy was brutal. Two techs called out and
+    the system crashed around 3am. I don't need solutions, I just want someone to
+    hear it.
+  split: train
+- id: nb035_venting
+  category: venting
+  text: First open mic ever tonight and I forgot the second verse of my own song.
+    Everyone clapped politely. I can't stop replaying it.
+  split: train
+- id: nb036_venting
+  category: venting
+  text: I'm a wedding planner and ten minutes before the cake cutting tonight the
+    groom's dog ate part of the cake. We fixed it and the couple is thrilled, but
+    I'm on my bathroom floor shaking from leftover adrenaline. Let me vent.
+  split: train
+- id: nb037_venting
+  category: venting
+  text: Diwali prep plus quarter-end close at work means I've been rolling ladoos
+    at midnight after reconciling spreadsheets all day. I'm proud of myself and also
+    completely fried.
+  split: val
+- id: nb038_venting
+  category: venting
+  text: 7th grade teacher here. Today the fire alarm went off in the middle of the
+    state practice test, and then a parent sent me a four-paragraph email about a
+    B-minus. I'm on the couch with my shoes still on.
+  split: train
+- id: nb039_venting
+  category: venting
+  text: I run a small bike repair shop and this week someone left a one-star review
+    because I wouldn't fix a bike they bought at a big box store for free. It stung
+    more than I expected. Just needed to say that out loud.
+  split: train
+- id: nb040_venting
+  category: venting
+  text: My twins got the stomach bug one after the other and I've done eleven loads
+    of laundry since Sunday. I'm not okay but I'm fine, if that makes sense. Just
+    want to vent.
+  split: train
+- id: nb041_venting
+  category: venting
+  text: Got rejected from the apprenticeship I really wanted, and the same day my
+    car failed inspection. I don't want a pep talk yet, I just want to be annoyed
+    for a bit.
+  split: train
+- id: nb042_venting
+  category: venting
+  text: Twelve days on the fishing boat, we finally made port, and the catch price
+    had dropped. I'm salty in every sense of the word. Let me complain.
+  split: train
+- id: nb043_venting
+  category: venting
+  text: My dissertation advisor retired mid-semester and I got handed off to someone
+    who hasn't read a single one of my chapters. I'm so frustrated I could cry. I
+    just need to get this off my chest.
+  split: train
+- id: nb045_venting
+  category: venting
+  text: Our band's van got towed the morning of our biggest gig. We borrowed my aunt's
+    minivan and played anyway, and now I'm too wired to sleep. Can I just tell you
+    about it?
+  split: val
+- id: nb046_venting
+  category: venting
+  text: Rough week at the call center. Tonight a guy yelled at me for 40 minutes about
+    his router and I kept my voice calm the entire time. Now I want to scream into
+    the void. You're the void tonight, sorry.
+  split: train
+- id: nb047_venting
+  category: venting
+  text: I'm 68 and I spent three days trying to set up the tablet my son sent me,
+    and then the video call with my granddaughter kept freezing. I felt so foolish.
+    I just wanted to tell someone.
+  split: train
+- id: nb048_venting
+  category: venting
+  text: My roommate's boyfriend has basically moved in without paying rent, and tonight
+    I finally had the awkward conversation. It went okay-ish but my heart is still
+    pounding. I just need to decompress.
+  split: train
+- id: nb049_venting
+  category: venting
+  text: Exam week, plus hagwon classes, plus my part-time café shifts, so I've been
+    getting maybe 4 hours of sleep a night. Not asking for tips, I just want someone
+    to know I'm tired.
+  split: train
+- id: nb050_comfort
+  category: comfort
+  text: Tomorrow I'm reading a poem I wrote at my grandmother's 90th birthday in front
+    of about 60 relatives, and half of them mostly speak Tagalog while I wrote it
+    in English. Can you tell me it's going to be okay?
+  split: eval
+- id: nb051_comfort
+  category: comfort
+  text: just finished my first ever stand-up open mic. got one real laugh and one
+    pity laugh from the bartender. honestly can't tell if i'm proud or mortified
+  split: train
+- id: nb052_comfort
+  category: comfort
+  text: I'm 67 and taking my driving test again after moving to Ontario from Kerala.
+    My hands are already sweating and the test is in four hours.
+  split: train
+- id: nb053_comfort
+  category: comfort
+  text: My daughter's wedding is Saturday and I'm giving the father-of-the-bride speech.
+    I've rewritten it eleven times. I just need someone to tell me I won't embarrass
+    her.
+  split: train
+- id: nb054_comfort
+  category: comfort
+  text: Had my citizenship interview this morning and I think I passed, but the officer
+    didn't smile once. Now I'm replaying every single answer in my head.
+  split: val
+- id: nb055_comfort
+  category: comfort
+  text: ok so i'm auditioning for the community theater Fiddler on the Roof tonight
+    and i'm 15 and everyone else there looks about 40. pls hype me up
+  split: train
+- id: nb056_comfort
+  category: comfort
+  text: I scattered my dad's ashes at the lake today like he asked. I thought I'd
+    feel peace but mostly I just feel tired. Is that okay?
+  split: train
+- id: nb057_comfort
+  category: comfort
+  text: Defending my dissertation in Lisbon on Thursday, and one committee member
+    is joining from Seoul at 2am his time. If the wifi drops I'm going to lose it.
+    Talk me down?
+  split: train
+- id: nb058_comfort
+  category: comfort
+  text: I asked my crush to the Sadie Hawkins dance and she said 'I'll think about
+    it.' It's been 3 hours. am I dead
+  split: train
+- id: nb059_comfort
+  category: comfort
+  text: Tomorrow is my first day back teaching after a year of maternity leave and
+    I've forgotten how to be someone who wears real pants. Any encouragement welcome.
+  split: train
+- id: nb060_comfort
+  category: comfort
+  text: I just filled in on the organ at a stranger's funeral because their regular
+    organist got sick. I fumbled the last hymn. The family thanked me anyway but I
+    can't stop thinking about it.
+  split: train
+- id: nb061_comfort
+  category: comfort
+  text: My sweets stall at the Diwali mela opens in an hour and I made 400 ladoos.
+    What if nobody buys them 😭
+  split: train
+- id: nb062_comfort
+  category: comfort
+  text: I'm meeting my landlord in person tomorrow to ask for my deposit back. Conflict
+    is not my thing and I've already rehearsed the whole conversation in the shower
+    twice.
+  split: val
+- id: nb063_comfort
+  category: comfort
+  text: Just finished my first marathon in Berlin and came in way slower than I trained
+    for. Everyone keeps saying congrats but I feel like I failed.
+  split: train
+- id: nb064_comfort
+  category: comfort
+  text: Meeting my boyfriend's parents in Seoul next week and I've been practicing
+    bows in the mirror. I'm terrified I'll use the wrong politeness level with his
+    grandmother.
+  split: val
+- id: nb065_comfort
+  category: comfort
+  text: Today I told my team I'm leaving the company after 22 years. Nobody said anything
+    for about ten seconds. I don't even know what I expected.
+  split: eval
+- id: nb066_comfort
+  category: comfort
+  text: Regional youth orchestra auditions are at 9am. I'm second chair viola at school
+    but this feels totally different. I just want my bow arm not to shake.
+  split: train
+- id: nb067_comfort
+  category: comfort
+  text: 'I''m hosting Thanksgiving for the first time: 14 people, one oven, a vegan
+    sister-in-law, and a dad who reviews gravy like a food critic. Please tell me
+    I can do this.'
+  split: train
+- id: nb068_comfort
+  category: comfort
+  text: Went to my 20-year high school reunion tonight and nobody remembered me. I'm
+    sitting in my car in the parking lot not sure how to feel.
+  split: train
+- id: nb069_comfort
+  category: comfort
+  text: My pitch for the campus startup competition is Friday, and one of the judges
+    runs a company I literally wrote a case study on. I feel like a fraud just walking
+    in.
+  split: train
+- id: nb070_comfort
+  category: comfort
+  text: My first art show is tomorrow at a tiny café in Oaxaca, just six paintings
+    on the wall. My tía says she's bringing the whole neighborhood and honestly that
+    scares me more than strangers do.
+  split: eval
+- id: nb071_comfort
+  category: comfort
+  text: I finally did karaoke at the work holiday party. Picked 'Total Eclipse of
+    the Heart' and went WAY too big. People clapped but I need someone to tell me
+    it was fine.
+  split: eval
+- id: nb072_comfort
+  category: comfort
+  text: I'm calling my brother tonight for the first time in eight years. I have a
+    list of things I want to say and I don't know if I'll get through any of it.
+  split: train
+- id: nb073_comfort
+  category: comfort
+  text: My son's first piano recital is in an hour. He's totally fine and I'm the
+    one who's a wreck. How do I sit there and look calm?
+  split: train
+- id: nb074_comfort
+  category: comfort
+  text: Just sent my novel to a literary agent for the first time. Hit send and immediately
+    wanted to throw my laptop into the sea.
+  split: train
+- id: nb075_comfort
+  category: comfort
+  text: Tomorrow I'm scattering my grandfather's ashes off a pier in Galway with my
+    cousins, and they've asked me to say a few words. I keep writing two lines and
+    deleting them. Could you help me feel a bit steadier about it?
+  split: train
+- id: nb076_comfort
+  category: comfort
+  text: just finished my first ever open mic, did 4 minutes of standup and maybe 3
+    people laughed lol. kinda buzzing, kinda mortified. tell me something nice
+  split: train
+- id: nb077_comfort
+  category: comfort
+  text: My daughter's quinceañera is Saturday and I'm doing the father-daughter dance
+    in front of 200 relatives. I have two left feet. Please hype me up a little.
+  split: train
+- id: nb078_comfort
+  category: comfort
+  text: I sat the JLPT N2 this morning in Osaka and I'm pretty sure I blanked on the
+    listening section. Results aren't out for months. How do I stop replaying it in
+    my head?
+  split: train
+- id: nb079_comfort
+  category: comfort
+  text: In an hour I'm meeting my birth mother for the first time at a café in Leeds.
+    My hands won't stop shaking. I just need someone to talk to for a minute.
+  split: train
+- id: nb080_comfort
+  category: comfort
+  text: I'm 67 and tomorrow I'm getting my first tattoo, a little hummingbird for
+    my late wife. My kids think I've lost it. Am I being silly?
+  split: train
+- id: nb081_comfort
+  category: comfort
+  text: Defended my PhD thesis two hours ago. Passed with minor corrections. Why do
+    I feel so empty instead of happy?
+  split: eval
+- id: nb082_comfort
+  category: comfort
+  text: Tonight I'm proposing to my girlfriend on the rooftop where we had our first
+    date. The ring is in my sock. Please tell me this is going to go fine.
+  split: train
+- id: nb083_comfort
+  category: comfort
+  text: I'm playing a cello solo at my community orchestra's winter concert on Friday.
+    It's only 16 bars, but I'm worried my bow arm will wobble with nerves. Any words
+    of encouragement?
+  split: train
+- id: nb084_comfort
+  category: comfort
+  text: Had my citizenship interview today after 9 years here. The officer said I'll
+    get a letter. I cried in the parking lot. Is it weird that I can't tell if it's
+    relief or fear?
+  split: train
+- id: nb085_comfort
+  category: comfort
+  text: 'Big day: I''m speaking at a city council meeting about the bike lane on our
+    street. Three minutes at the mic. I''m a librarian, not a public speaker. Help?'
+  split: train
+- id: nb086_comfort
+  category: comfort
+  text: ok so I just told my parents I'm dropping pre-med to study animation. dinner
+    went... quiet. I'm in my room now. can you just remind me I'm not a terrible kid
+  split: val
+- id: nb087_comfort
+  category: comfort
+  text: My bakery's soft opening is in 40 minutes and I'm staring at a tray of slightly
+    lopsided croissants. Talk me down, please.
+  split: train
+- id: nb088_comfort
+  category: comfort
+  text: I'm walking across the stage for my GED graduation at 34, and my son will
+    be in the audience. I'm proud but also embarrassed it took this long. Can you
+    help me just feel the proud part?
+  split: train
+- id: nb089_comfort
+  category: comfort
+  text: Running my first half marathon in Lisbon on Sunday. A cold wrecked my training
+    in September so I'm undertrained. How do I make peace with just finishing?
+  split: eval
+- id: nb090_comfort
+  category: comfort
+  text: I said goodbye to my childhood home today and handed the keys to the new owners.
+    Walked through each empty room first. Feeling hollow. Could use some comfort.
+  split: eval
+- id: nb091_comfort
+  category: comfort
+  text: Mañana tengo la audición para el coro nacional. I've practiced the aria a
+    hundred times but I'm convinced my high note will crack. Dame ánimo, por favor.
+  split: val
+- id: nb092_comfort
+  category: comfort
+  text: Just got back from my ex's wedding. We're on good terms, I wanted to go, I
+    was genuinely happy for her. So why am I sitting in my car eating fries and feeling
+    weird?
+  split: eval
+- id: nb093_comfort
+  category: comfort
+  text: I'm presenting my science fair project at regionals tmrw, it's about mold
+    growth on different breads. Everyone else's looks so professional. I'm 13 btw.
+    Is mine still good?
+  split: train
+- id: nb094_comfort
+  category: comfort
+  text: Tomorrow is my first solo shift as a hospice volunteer. I finished all the
+    training but I'm worried I'll say the wrong thing to a family. Can you reassure
+    me?
+  split: train
+- id: nb095_comfort
+  category: comfort
+  text: Our band's playing a friend's backyard gig tonight, and it's the first time
+    I'm singing one of my own songs. It's about my dad. I don't know if I can get
+    through the bridge without choking up.
+  split: eval
+- id: nb096_comfort
+  category: comfort
+  text: I finally confronted my landlord in person about the mold and my deposit.
+    I was polite but firm and he basically shrugged. Now I feel shaky and kind of
+    stupid. Did I do okay?
+  split: train
+- id: nb097_comfort
+  category: comfort
+  text: My son's first day at a new school in Nairobi after we moved from Kampala.
+    I dropped him off and he didn't even look back. I'm the one falling apart. Silly,
+    right?
+  split: train
+- id: nb099_comfort
+  category: comfort
+  text: I'm 52 and I just went on my first date since my divorce. It was fine? Nice,
+    even. But I came home and cried. Is that okay?
+  split: train
+- id: nb100_grief
+  category: grief
+  text: My grandmother in Manila passed away this morning and I can't get a flight
+    home in time for the wake. I keep replaying the last voice message she sent me,
+    just her asking 'kumain ka na?'
+  split: train
+- id: nb101_grief
+  category: grief
+  text: our dog Biscuit had to be put down yesterday. he was 14. the house is so quiet
+  split: train
+- id: nb102_grief
+  category: grief
+  text: I found out today that the bakery on my corner is closing after 40 years.
+    It feels silly to be this sad about croissants, but the owner knew my name.
+  split: eval
+- id: nb103_grief
+  category: grief
+  text: My PhD advisor died suddenly last week. I can't tell if I'm grieving or panicking
+    about my thesis, and I feel guilty about the panic part.
+  split: train
+- id: nb104_grief
+  category: grief
+  text: Just got the call that I didn't get the job. Third round, and I really thought
+    it was mine. I'm sitting in my car in the parking lot and I'm not ready to go
+    inside yet.
+  split: eval
+- id: nb105_grief
+  category: grief
+  text: Mi abuelo murió el domingo. I'm the only one in the family who speaks English
+    well, so I've been handling all the paperwork and I haven't actually cried yet.
+  split: eval
+- id: nb106_grief
+  category: grief
+  text: We lost the pregnancy at 10 weeks. My husband is being so strong and I feel
+    like I'm falling apart next to him.
+  split: train
+- id: nb107_grief
+  category: grief
+  text: My best friend from high school is moving to Melbourne for good. Nobody died,
+    I know, but it kind of feels like a death anyway.
+  split: train
+- id: nb108_grief
+  category: grief
+  text: Dad's dementia got worse this month, and today he called me by my uncle's
+    name. He's still here, but I think I'm already grieving him.
+  split: eval
+- id: nb109_grief
+  category: grief
+  text: I'm 71 and I just buried my younger brother. There's nobody left who remembers
+    our childhood house on Elm Street.
+  split: eval
+- id: nb110_grief
+  category: grief
+  text: my hamster died lol. i know its just a hamster but i had her since 6th grade
+  split: train
+- id: nb111_grief
+  category: grief
+  text: A coworker I sat next to for three years passed away over the weekend. We
+    weren't close outside of work, but her empty desk is right there and nobody's
+    saying anything.
+  split: train
+- id: nb112_grief
+  category: grief
+  text: The vet said Mochi's kidneys are failing and we have maybe a few weeks left.
+    How do I make those weeks good for her?
+  split: train
+- id: nb113_grief
+  category: grief
+  text: Mum's biopsy came back and it's cancer, stage 2. The doctor sounded hopeful
+    but I can't stop shaking.
+  split: val
+- id: nb114_grief
+  category: grief
+  text: Our family farm sold at auction today. Four generations. I watched from the
+    truck because I couldn't make myself stand in the crowd.
+  split: train
+- id: nb115_grief
+  category: grief
+  text: My favorite author died and I'm weirdly devastated. Her books got me through
+    my parents' divorce, and it feels like losing someone I knew.
+  split: val
+- id: nb116_grief
+  category: grief
+  text: Today is one year since I lost my wife. Friends have been texting all morning
+    and I don't know what to say back.
+  split: train
+- id: nb117_grief
+  category: grief
+  text: my nani passed and the funeral was yesterday. everyone was so busy with the
+    rituals and the food that I feel like I never got a quiet moment to just miss
+    her
+  split: val
+- id: nb118_grief
+  category: grief
+  text: I just heard that my childhood friend Tomás died in a car accident. We hadn't
+    talked in years and I keep thinking I should have reached out.
+  split: train
+- id: nb119_grief
+  category: grief
+  text: My ex's mother died, and she was basically a second mom to me. I don't know
+    if it would be okay for me to go to the funeral.
+  split: train
+- id: nb120_grief
+  category: grief
+  text: The big oak in our backyard came down in the storm last night. My kids grew
+    up climbing it. I didn't expect to cry over a tree.
+  split: train
+- id: nb121_grief
+  category: grief
+  text: I'm a nurse and tonight I lost a patient I'd gotten attached to. Driving home
+    now and I just need to say it to someone.
+  split: train
+- id: nb122_grief
+  category: grief
+  text: Our band broke up after eight years. Last show was Saturday. I honestly don't
+    know who I am without it.
+  split: train
+- id: nb123_grief
+  category: grief
+  text: My son's teacher told us one of his classmates died of leukemia. He's 7 and
+    asking me questions I can't answer. How do I talk to him about this?
+  split: train
+- id: nb124_grief
+  category: grief
+  text: Lost my horse Juniper this week. It was colic and it came on so fast. I keep
+    going out to the barn anyway out of habit.
+  split: train
+- id: nb125_grief
+  category: grief
+  text: The old man who ran the shoe repair stall near my office passed away last
+    week. I didn't even know his name, just that he hummed while he worked and once
+    fixed my boots for free.
+  split: eval
+- id: nb126_grief
+  category: grief
+  text: my grandma's parrot died this morning. he was 41 and he still said her name,
+    even though she's been gone six years, and now nobody in the house says it like
+    that anymore
+  split: train
+- id: nb127_grief
+  category: grief
+  text: Got the call that my thesis advisor in Kraków died suddenly. I was supposed
+    to send him my final chapter on Friday and I keep opening the email draft.
+  split: train
+- id: nb128_grief
+  category: grief
+  text: The online game I've played since I was 13 is shutting down its servers in
+    December. I know it sounds dumb but half my friendships live in there and I don't
+    know how to say goodbye to a place that isn't real.
+  split: train
+- id: nb129_grief
+  category: grief
+  text: My sister and her kids moved to Perth yesterday. Nobody died, it's a good
+    thing for her, but the house is so quiet I can hear the fridge.
+  split: train
+- id: nb130_grief
+  category: grief
+  text: Our family's bakery in Oaxaca closed after three generations. My tío called
+    to tell me and I just sat in my car in a Walmart parking lot for an hour.
+  split: eval
+- id: nb131_grief
+  category: grief
+  text: I found out through Facebook that my college roommate died in March. March.
+    I'm only learning now, and I feel guilty that I let us drift so far apart.
+  split: train
+- id: nb132_grief
+  category: grief
+  text: hey, my dog had to be put down today. she was 15 and it was the right call
+    but my hand still keeps reaching for her leash by the door
+  split: train
+- id: nb133_grief
+  category: grief
+  text: My pen pal from Kenya, who I wrote to from age 9 to 30, has died. Her son
+    sent me a letter, handwritten, just like she did. I don't know what to do with
+    all her letters now.
+  split: val
+- id: nb134_grief
+  category: grief
+  text: Just learned my favourite author died, the one whose series got me through
+    secondary school. The last book will stay unfinished and I feel weirdly bereaved
+    for someone I never met.
+  split: eval
+- id: nb135_grief
+  category: grief
+  text: The oak tree in front of my childhood home got cut down this week, the new
+    owners sent a photo to the neighbors. My dad planted it the year I was born. Is
+    it silly to grieve a tree?
+  split: train
+- id: nb136_grief
+  category: grief
+  text: My coworker of eleven years retired today and the farewell lunch felt like
+    a funeral to me. She was the person I talked to every morning before anyone else.
+  split: train
+- id: nb137_grief
+  category: grief
+  text: Lost the pregnancy at 9 weeks. We hadn't told anyone yet so there's no one
+    to tell now, and I'm just going through my day like nothing happened.
+  split: train
+- id: nb138_grief
+  category: grief
+  text: My mentor from my apprenticeship as a carpenter died over the weekend. I'm
+    holding the chisel he gave me and can't make myself go into the shop.
+  split: train
+- id: nb139_grief
+  category: grief
+  text: Received news my grandfather in Seoul passed and I can't fly back in time
+    for the funeral. My mom is video calling me into the ceremony tomorrow and I'm
+    dreading watching through a screen.
+  split: val
+- id: nb140_grief
+  category: grief
+  text: the band I've followed since high school announced they're breaking up. saw
+    them 14 times. feels like the soundtrack of my twenties just ended mid-song
+  split: train
+- id: nb141_grief
+  category: grief
+  text: My neighbor Mrs. Adebayo died. She used to leave jollof on my doorstep when
+    I worked night shifts and I only thanked her properly once.
+  split: train
+- id: nb142_grief
+  category: grief
+  text: We sold my late father's fishing boat today. It was the practical choice,
+    my brother and I agreed, but watching it pull out of the harbor with someone else
+    steering broke something in me.
+  split: train
+- id: nb143_grief
+  category: grief
+  text: My little brother's hamster died and he asked me if hamsters go to heaven.
+    I'm 17, I don't know what to tell him, and honestly I'm sadder about it than I
+    expected.
+  split: eval
+- id: nb144_grief
+  category: grief
+  text: Today was supposed to be my wedding day. He ended it in August. I'm fine most
+    days, but today I keep looking at the clock thinking 'this is when we'd be walking
+    down the aisle.'
+  split: train
+- id: nb145_grief
+  category: grief
+  text: My piano teacher, who taught me from age 6, has dementia now and didn't recognize
+    me when I visited. She's still alive but it feels like I lost her this afternoon.
+  split: train
+- id: nb146_grief
+  category: grief
+  text: Found out the little library in my village is closing for good due to council
+    cuts. I learned to read there and worked there my first summer job. I'm 68 and
+    feel like a child losing something.
+  split: train
+- id: nb147_grief
+  category: grief
+  text: My best friend from the army died of a heart attack at 52. We talked twice
+    a year, birthdays only, and I just realized I'll be calling an empty number in
+    January.
+  split: eval
+- id: nb148_grief
+  category: grief
+  text: I had to rehome my cat because of my new apartment's rules. She's with a lovely
+    family and I know she's okay but I miss her weight on my feet at night.
+  split: train
+- id: nb149_grief
+  category: grief
+  text: My abuela's house in San Juan was finally sold and they're tearing it down.
+    I have one photo of the kitchen where she taught me to make pasteles and I keep
+    zooming in on it.
+  split: train
+- id: nb150_celebration
+  category: celebration
+  text: I just passed my driving test on the third try!! The examiner even said my
+    parallel parking was textbook. I'm sitting in the car park grinning like an idiot.
+  split: train
+- id: nb151_celebration
+  category: celebration
+  text: My grandmother is 84 and she finally learned how to video call on her own.
+    She rang me this morning just to show me her tomatoes, and I teared up a little.
+  split: eval
+- id: nb152_celebration
+  category: celebration
+  text: Got the acceptance email from the nursing program at 6am and I've read it
+    maybe forty times since. I'm the first person in my family to go to college.
+  split: val
+- id: nb153_celebration
+  category: celebration
+  text: ok so my sourdough starter finally doubled in size after two weeks of babying
+    it. Naming him Gerald. This is the proudest I've been all month lol
+  split: train
+- id: nb154_celebration
+  category: celebration
+  text: We closed on our first house yesterday. It's small and the kitchen is from
+    1978 but it's OURS. My wife and I ate takeout on the floor because we don't have
+    a table yet.
+  split: train
+- id: nb155_celebration
+  category: celebration
+  text: 'My son said his first full sentence today: ''Doggy go outside now.'' I know
+    it''s tiny but I''ve been worried about his speech and I''m so relieved.'
+  split: eval
+- id: nb156_celebration
+  category: celebration
+  text: After eleven months of physical therapy I ran a full kilometer without my
+    knee hurting. Not fast, not pretty, but I did it.
+  split: train
+- id: nb157_celebration
+  category: celebration
+  text: Just found out my short story got picked for a literary magazine! They're
+    paying me $50, which is the first money I've ever made from writing. Framing the
+    check probably.
+  split: eval
+- id: nb158_celebration
+  category: celebration
+  text: My brother and I haven't really talked in three years and he texted me out
+    of nowhere asking if I want to get coffee next week. I said yes. Feeling hopeful
+    for once.
+  split: train
+- id: nb159_celebration
+  category: celebration
+  text: Retired as of 4pm today after 31 years at the post office. The crew threw
+    me a little party with a cake shaped like a mailbox. Now what do I do with all
+    this time?
+  split: train
+- id: nb160_celebration
+  category: celebration
+  text: I finally paid off my last student loan!!! $0.00 balance. I took a screenshot
+    and sent it to literally everyone I know.
+  split: train
+- id: nb161_celebration
+  category: celebration
+  text: Our community garden won best plot at the county fair. Mostly I just want
+    to tell someone because my neighbors are tired of hearing about the squash.
+  split: train
+- id: nb162_celebration
+  category: celebration
+  text: 'Tengo noticias: me dieron la beca para estudiar en Lisboa el próximo semestre.
+    Todavía no me lo creo, quiero contárselo a alguien que no sea mi mamá jaja.'
+  split: eval
+- id: nb163_celebration
+  category: celebration
+  text: The rescue cat who hid under my bed for two weeks just jumped in my lap and
+    fell asleep. I can't move now but I don't care at all.
+  split: train
+- id: nb164_celebration
+  category: celebration
+  text: I got promoted to shift lead at the coffee shop! It's only an extra dollar
+    an hour but my manager said she picked me because the regulars trust me. That
+    felt really good to hear.
+  split: train
+- id: nb165_celebration
+  category: celebration
+  text: Just finished my first ever 1000-piece puzzle. It's a picture of a lighthouse
+    and took me about six weeks. My partner says it's ugly but I love it.
+  split: train
+- id: nb166_celebration
+  category: celebration
+  text: My daughter's band played their first real gig at a bar downtown and like
+    60 people showed up. She's 19 and I've never seen her look so confident onstage.
+  split: train
+- id: nb167_celebration
+  category: celebration
+  text: Finally hit 100 days sober from social media scrolling. I've read four books
+    since August and I actually remember my dreams again.
+  split: train
+- id: nb168_celebration
+  category: celebration
+  text: My thesis defense went well!! Committee approved it with minor revisions.
+    I'm officially going to be Dr. Okafor and I need to tell someone who won't just
+    say 'so you're a doctor doctor?'
+  split: train
+- id: nb169_celebration
+  category: celebration
+  text: Learned enough Korean to have a five-minute conversation with my mother-in-law
+    without my husband translating. She laughed at my joke. A real laugh, not a polite
+    one!
+  split: train
+- id: nb170_celebration
+  category: celebration
+  text: Our little bakery got a write-up in the local paper this morning and we sold
+    out of croissants by 9am. My feet hurt but my heart is so full.
+  split: train
+- id: nb171_celebration
+  category: celebration
+  text: I got braces off today after two and a half years. Keep running my tongue
+    over my teeth, they feel so slippery and weird and amazing.
+  split: train
+- id: nb172_celebration
+  category: celebration
+  text: The adoption agency called — we've been matched. We get to meet her in December.
+    I'm trying to stay calm but I already bought a tiny pair of mittens.
+  split: train
+- id: nb173_celebration
+  category: celebration
+  text: My dad beat me at chess for the first time since his stroke. He was so smug
+    about it and honestly I've never been happier to lose.
+  split: val
+- id: nb174_celebration
+  category: celebration
+  text: Got my first ever 'exceeds expectations' on a performance review. Two years
+    ago I was the new hire who kept breaking the build, so this one means a lot.
+  split: train
+- id: nb175_celebration
+  category: celebration
+  text: My sourdough starter finally doubled overnight!! I named him Gregory three
+    weeks ago and honestly thought he was dead, but this morning he's bubbling like
+    crazy.
+  split: eval
+- id: nb176_celebration
+  category: celebration
+  text: ok so I just got the letter, I'm officially a Canadian citizen as of this
+    morning. Ceremony is in December and my mom is already planning what to wear lol
+  split: train
+- id: nb177_celebration
+  category: celebration
+  text: Guess who passed her driving test on the FIRST try at 52 years old. Me. It's
+    me. My grandkids made me a little paper crown.
+  split: train
+- id: nb178_celebration
+  category: celebration
+  text: Our community garden plot won 'best pumpkin' at the harvest fair, 41 kilos!!
+    My neighbor Mr. Okafor and I have been babying that thing since May and he cried
+    a bit when they announced it.
+  split: train
+- id: nb179_celebration
+  category: celebration
+  text: I just finished translating my grandfather's war diary from Polish. It took
+    me two years and a lot of dictionary time, but now my whole family can finally
+    read his words.
+  split: train
+- id: nb180_celebration
+  category: celebration
+  text: tiny win but I called the dentist and booked an appointment without rehearsing
+    the script 5 times first. feeling weirdly proud of myself rn
+  split: train
+- id: nb181_celebration
+  category: celebration
+  text: We closed on the house today!!! It's small and the kitchen is orange, like
+    aggressively orange, but it's OURS.
+  split: train
+- id: nb182_celebration
+  category: celebration
+  text: My daughter said her first word and it was 'duck.' Not mama, not dada. Duck.
+    I'm thrilled and slightly offended.
+  split: train
+- id: nb183_celebration
+  category: celebration
+  text: Just heard back from the literary journal and they're publishing my poem in
+    the spring issue! It's the first thing I've ever submitted anywhere and I'm shaking
+    a little.
+  split: train
+- id: nb185_celebration
+  category: celebration
+  text: After eight months of physical therapy I walked to the corner shop and back
+    on my own today. Bought myself a mango to celebrate.
+  split: train
+- id: nb186_celebration
+  category: celebration
+  text: My small bakery got its first five-star review from a stranger! Not my cousin,
+    not my friend from church, an actual stranger who said my pandesal reminded her
+    of home.
+  split: train
+- id: nb187_celebration
+  category: celebration
+  text: I was accepted into the marine biology field program in Belize for next summer.
+    I've wanted to study coral reefs since I was like nine and it's actually happening.
+  split: eval
+- id: nb188_celebration
+  category: celebration
+  text: Retired last Friday after 34 years of teaching chemistry. My former students
+    organized a surprise lunch and someone brought the periodic table cake I used
+    to joke about.
+  split: train
+- id: nb189_celebration
+  category: celebration
+  text: The rescue greyhound we adopted finally let me pet her ears today. She's been
+    so scared of hands since she came to us, so this feels huge.
+  split: eval
+- id: nb190_celebration
+  category: celebration
+  text: I paid off my last student loan this morning!!! $47,000 gone. I keep refreshing
+    the account page just to see the zero.
+  split: train
+- id: nb191_celebration
+  category: celebration
+  text: Got my results back and the scan was clear. I've been holding my breath for
+    two weeks and I can finally breathe again.
+  split: eval
+- id: nb192_celebration
+  category: celebration
+  text: My twin brother and I are opening a ramen shop together in Lisbon next month!
+    We signed the lease today and celebrated with terrible instant noodles for irony.
+  split: train
+- id: nb193_celebration
+  category: celebration
+  text: Somehow I got cast as the lead in our town's production of The Music Man??
+    I auditioned on a dare from my coworker and now I have to learn like 14 songs.
+  split: val
+- id: nb194_celebration
+  category: celebration
+  text: I spoke Japanese for a full 20 minutes with my host family on video call without
+    switching to English once. Still made a million mistakes but they understood me!
+  split: train
+- id: nb195_celebration
+  category: celebration
+  text: We hit 1,000 signatures on the petition to save the old library downtown.
+    City council has agreed to hear us out at the next meeting.
+  split: train
+- id: nb196_celebration
+  category: celebration
+  text: Just found out I'm going to be an aunt! My sister told me by handing me a
+    mug that said 'Promoted to Tia' and I spilled coffee everywhere.
+  split: val
+- id: nb197_celebration
+  category: celebration
+  text: My kid's science fair volcano didn't just erupt, it won second place in the
+    district. He's walking around the house in his lab goggles like a tiny celebrity.
+  split: train
+- id: nb198_celebration
+  category: celebration
+  text: After three years of trying, I finally got the job at the observatory. I'll
+    be running the public stargazing nights starting in January!
+  split: eval
+- id: nb199_celebration
+  category: celebration
+  text: honestly just wanted to share that I finished my first marathon yesterday.
+    5 hours 12 minutes, last place in my age group, and I've genuinely never been
+    happier.
+  split: val
+- id: nb200_task
+  category: task
+  text: Can you help me write a short toast for my sister's engagement party on Saturday?
+    She met her fiancé at a pottery class, so a light joke about that would be nice.
+  split: val
+- id: nb201_task
+  category: task
+  text: I just inherited my grandfather's sourdough starter and I have no clue what
+    I'm doing. Could you explain how to feed it and keep it alive in a small apartment
+    kitchen?
+  split: train
+- id: nb202_task
+  category: task
+  text: My Year 9 students are starting a unit on the water cycle next week. Could
+    you plan a 50-minute lesson with one hands-on activity that doesn't need much
+    equipment?
+  split: train
+- id: nb203_task
+  category: task
+  text: Necesito escribir un correo a mi casero porque la calefacción no funciona
+    desde el lunes. ¿Me ayudas a que suene firme pero educado?
+  split: eval
+- id: nb204_task
+  category: task
+  text: I'm 67 and just got my first smartphone from my son. Can you explain in simple
+    steps how to save a photo someone sends me on WhatsApp?
+  split: train
+- id: nb205_task
+  category: task
+  text: plan me a cheap 3 day trip to lisbon?? me and two mates, we're students, budget
+    is like 250 euros each not counting flights
+  split: train
+- id: nb206_task
+  category: task
+  text: I'm switching careers from nursing to UX research and need to rewrite my LinkedIn
+    summary. Could you draft something that makes the patient-care experience sound
+    relevant without being cheesy?
+  split: train
+- id: nb207_task
+  category: task
+  text: Our book club picked 'The Remains of the Day' for November and I'm hosting.
+    Can you suggest six discussion questions that go a bit deeper than 'did you like
+    it'?
+  split: val
+- id: nb208_task
+  category: task
+  text: Could you recommend a few board games for a family of five where the youngest
+    is 7 and the oldest is my 80-year-old dad? We want something we can learn in one
+    evening.
+  split: train
+- id: nb209_task
+  category: task
+  text: I run a tiny bakery stall at the Thursday market and want a simple spreadsheet
+    to track ingredient costs per loaf. Can you lay out what columns I should have
+    and the formulas?
+  split: train
+- id: nb210_task
+  category: task
+  text: Help me write a thank-you note to my neighbour who watched my cat for two
+    weeks while I was in Kerala for a wedding. She refused money so I want it to feel
+    genuine.
+  split: eval
+- id: nb211_task
+  category: task
+  text: Can you explain what a Roth IRA is like I'm 22 and just got my first real
+    job? My mom keeps bringing it up and I nod along.
+  split: val
+- id: nb212_task
+  category: task
+  text: I'm training for my first half marathon in March and I currently run about
+    15 km a week. Could you sketch out a beginner-friendly 18-week plan?
+  split: train
+- id: nb213_task
+  category: task
+  text: My daughter wants a dinosaur birthday party but we only have a small backyard
+    and 12 kids coming. Any ideas for games and a simple schedule for two hours?
+  split: eval
+- id: nb214_task
+  category: task
+  text: Could you write a polite message to my team explaining I'm going on paternity
+    leave from December 1st and who to contact while I'm out?
+  split: train
+- id: nb215_task
+  category: task
+  text: I've been learning Japanese for six months and want to practice reading. Can
+    you recommend some graded readers or websites for an upper-beginner?
+  split: train
+- id: nb216_task
+  category: task
+  text: What's a good weeknight vegetarian dinner using chickpeas, spinach and a tin
+    of coconut milk? I've got about 30 minutes after picking the kids up.
+  split: val
+- id: nb218_task
+  category: task
+  text: Could you explain the difference between a heat pump and a regular boiler?
+    We're replacing our heating this winter and the quotes are confusing me.
+  split: train
+- id: nb219_task
+  category: task
+  text: write a funny but kind retirement card message for my coworker Deb, she's
+    been in accounts for 31 years and is famous for her lemon bars
+  split: train
+- id: nb220_task
+  category: task
+  text: I want to start a small vegetable patch on my balcony in Melbourne. What would
+    you recommend planting now, and what size pots do I need?
+  split: train
+- id: nb221_task
+  category: task
+  text: My wife and I are celebrating our 10th anniversary and she loves astronomy.
+    Can you suggest some gift ideas that aren't just a star-naming certificate?
+  split: train
+- id: nb222_task
+  category: task
+  text: I'm a volunteer coordinator at an animal shelter and need a short, friendly
+    orientation checklist for new volunteers. Could you draft one page?
+  split: eval
+- id: nb223_task
+  category: task
+  text: Can you help me plan a week of packed lunches for my teenage son who's just
+    gone vegan? He's picky about textures and hates mushrooms.
+  split: train
+- id: nb224_task
+  category: task
+  text: I'm writing a eulogy-style tribute for my old football coach's memorial service
+    at the club. Could you help me organise my memories into a structure that takes
+    about four minutes to read?
+  split: train
+- id: nb225_task
+  category: task
+  text: Can you help me write a short toast for my grandmother's 90th birthday? She
+    raised four kids on a dairy farm in Wisconsin and still beats everyone at euchre.
+  split: train
+- id: nb226_task
+  category: task
+  text: I just inherited my uncle's sourdough starter and I have no clue what I'm
+    doing. Could you explain how often to feed it and what flour to use?
+  split: train
+- id: nb227_task
+  category: task
+  text: I'm a night-shift nurse trying to plan meals for the week that I can eat at
+    3am without feeling sluggish. Any ideas for five easy ones I can prep on Sunday?
+  split: train
+- id: nb228_task
+  category: task
+  text: My daughter wants to learn about the planets before our trip to the planetarium
+    on Saturday. Can you explain the order of the planets in a way a seven-year-old
+    would remember?
+  split: train
+- id: nb229_task
+  category: task
+  text: I'm writing a cover letter for a library assistant job after twelve years
+    in retail management. How do I make my customer service background sound relevant
+    without it sounding like a stretch?
+  split: val
+- id: nb230_task
+  category: task
+  text: We're hosting Diwali dinner for my husband's coworkers this year and half
+    of them have never had Indian food. Can you suggest a menu that's welcoming but
+    not too spicy?
+  split: train
+- id: nb231_task
+  category: task
+  text: Could you explain what a Roth IRA actually is? I'm 24, just got my first salaried
+    job, and HR mentioned it like I should already know.
+  split: train
+- id: nb232_task
+  category: task
+  text: I volunteer at a community garden in Leeds and we want to put up a sign asking
+    people not to pick the herbs. Can you write something friendly but clear?
+  split: train
+- id: nb233_task
+  category: task
+  text: I'm learning Portuguese because my partner's family is from Fortaleza and
+    I want to talk to his avó at Christmas. What are ten phrases I should practice
+    first?
+  split: train
+- id: nb234_task
+  category: task
+  text: My book club picked a 700-page novel and we meet in three weeks. Can you help
+    me make a reading schedule that fits around my kids' bedtime?
+  split: eval
+- id: nb235_task
+  category: task
+  text: I restore old typewriters as a hobby and a buyer asked me to describe the
+    condition of a 1950s Olympia. Can you help me write a listing that's honest but
+    still appealing?
+  split: train
+- id: nb236_task
+  category: task
+  text: Can you recommend some podcasts about urban planning? I just moved to Rotterdam
+    and I've become weirdly obsessed with the bike lanes here.
+  split: train
+- id: nb237_task
+  category: task
+  text: I'm a retired machinist and my grandson asked me to explain how a lathe works
+    for a school project. Could you help me put it in simple terms for a 12-year-old?
+  split: train
+- id: nb238_task
+  category: task
+  text: Write me a polite email to my landlord asking if I can paint the living room
+    a soft green. I've been in the flat four years and want it to feel more like home.
+  split: train
+- id: nb239_task
+  category: task
+  text: My team is doing a potluck and I've been assigned dessert, but our office
+    has no oven, just a microwave and a fridge. What could I make that travels well?
+  split: train
+- id: nb240_task
+  category: task
+  text: I'm planning a three-day trip to Hokkaido in February with my elderly father
+    who walks slowly. Could you suggest an itinerary that isn't too packed?
+  split: train
+- id: nb241_task
+  category: task
+  text: Can you explain the difference between baking soda and baking powder? My cookies
+    came out flat and my roommate swears I used the wrong one.
+  split: train
+- id: nb242_task
+  category: task
+  text: I coach a U10 girls' soccer team and want to end the season with a little
+    speech. Can you help me write something that celebrates effort, not just the wins?
+  split: train
+- id: nb243_task
+  category: task
+  text: I'm switching from Windows to a Mac for my graphic design freelance work.
+    What are the first things I should set up so I'm not totally lost on Monday?
+  split: train
+- id: nb244_task
+  category: task
+  text: My mum is turning 60 and loves Bollywood films from the 70s. Could you suggest
+    a few classics we could watch together over the weekend?
+  split: eval
+- id: nb245_task
+  category: task
+  text: Can you help me plan a small vegetable bed for a north-facing balcony in Melbourne?
+    I've got about two square metres and a lot of enthusiasm.
+  split: eval
+- id: nb246_task
+  category: task
+  text: I want to write a thank-you note to the bus driver who waited for me every
+    morning during my chemo appointments last spring. Something short that I can hand
+    him.
+  split: train
+- id: nb247_task
+  category: task
+  text: Explain how compound interest works using a simple example? I'm trying to
+    teach my teenage son before he opens his first savings account.
+  split: train
+- id: nb248_task
+  category: task
+  text: I'm a beekeeper with two hives and I've been asked to give a 15-minute talk
+    at the local primary school. Could you help me outline it so it's fun for kids?
+  split: eval
+- id: nb249_task
+  category: task
+  text: Could you recommend a few beginner-friendly knitting projects? My wife bought
+    me needles for our anniversary and I'd love to surprise her with something by
+    spring.
+  split: eval
+- id: nb250_decision
+  category: decision
+  text: My grandmother left me her old upright piano and the movers want $600 to bring
+    it from Lisbon to Porto. I don't actually play. Help me figure out if I'm keeping
+    it for me or for guilt?
+  split: eval
+- id: nb251_decision
+  category: decision
+  text: ok so theres a used canoe on marketplace for 250 and i have exactly 310 in
+    my account until the 15th. talk me through this like a responsible adult would
+  split: train
+- id: nb252_decision
+  category: decision
+  text: I've been offered a spot on a three-week archaeological dig in Jordan next
+    summer, but it overlaps with my sister's wedding rehearsal week. She says she
+    doesn't mind. I can't tell if she means it.
+  split: val
+- id: nb253_decision
+  category: decision
+  text: Should I tell my landlord about the small leak under the sink before my lease
+    renewal meeting or after? I want to be honest but I also don't want him using
+    it as leverage on rent.
+  split: train
+- id: nb254_decision
+  category: decision
+  text: Retired last spring, 67, and my neighbor wants to sell me half-ownership of
+    his little fishing boat for $4,000. We get along fine but I've only known him
+    two years. What questions should I be asking myself here?
+  split: train
+- id: nb255_decision
+  category: decision
+  text: Thinking about shaving my head for a charity fundraiser at work. I have very
+    long hair that I've been growing since college. Is this brave or am I just going
+    to regret it in a week?
+  split: train
+- id: nb256_decision
+  category: decision
+  text: I have one extra ticket to a sold-out Mitski show and two friends who both
+    hinted they want it. One drove me to the airport at 4am last month, the other
+    is going through a rough breakup. Who do I pick, and how do I say it to the other
+    one?
+  split: train
+- id: nb257_decision
+  category: decision
+  text: My dad wants to gift me his 2009 Corolla, but I live in a city where I'd pay
+    $180 a month for parking. Turning it down feels rude. Can you help me weigh this
+    out?
+  split: train
+- id: nb258_decision
+  category: decision
+  text: Deciding whether to enter my sourdough in the county fair. It's silly, I know,
+    but I'm weirdly nervous about it. Pros and cons?
+  split: train
+- id: nb259_decision
+  category: decision
+  text: I got accepted to a one-time intensive Mandarin program in Taipei for January.
+    It's paid for by a grant, but I'd have to take unpaid leave from my nursing job
+    and I'm not sure my unit manager will hold my shift pattern.
+  split: train
+- id: nb260_decision
+  category: decision
+  text: My best friend asked me to be the one to give the eulogy at her mother's memorial.
+    I knew her mom well but I'm terrible at public speaking. How do I decide whether
+    to say yes?
+  split: eval
+- id: nb261_decision
+  category: decision
+  text: Do I buy the $90 concert-quality recorder for my 9-year-old who's suddenly
+    obsessed, or the $12 plastic one and see if it sticks? She's begging for the nice
+    one.
+  split: train
+- id: nb262_decision
+  category: decision
+  text: Found a wallet on the train with €340 cash and an ID but no phone number.
+    The address is about an hour away. Mail it, drive it, or hand it to the station
+    office? I want to do the right thing without it eating my whole Saturday.
+  split: eval
+- id: nb263_decision
+  category: decision
+  text: 'My company is offering a one-time voluntary buyout: 9 months salary if I
+    leave by December. I''m 41, I kinda like my job but not love it. Help me think
+    through this without panicking.'
+  split: train
+- id: nb264_decision
+  category: decision
+  text: Do I get the tattoo of my late dog's paw print on my wrist or my ankle? Wrist
+    means I'd see it all the time, which is the point, but I'm a lawyer.
+  split: eval
+- id: nb265_decision
+  category: decision
+  text: I'm a grad student and my advisor offered to put my name second on a paper
+    I contributed maybe 15% to. A labmate did more and is listed third. Should I say
+    something?
+  split: eval
+- id: nb266_decision
+  category: decision
+  text: Thinking of hosting Thanksgiving for the first time this year instead of going
+    to my in-laws. My husband is on board but his mom is going to be hurt. How do
+    I weigh that?
+  split: train
+- id: nb267_decision
+  category: decision
+  text: I have the chance to buy back the house I grew up in. It's overpriced and
+    needs a new roof. My head says no, my chest says yes. Can you help me sort through
+    it?
+  split: train
+- id: nb268_decision
+  category: decision
+  text: So my roommate is moving out and I could either find a new one or pay the
+    extra $700/mo myself and live alone for the first time ever. I'm 29. Can I afford
+    the peace?
+  split: train
+- id: nb269_decision
+  category: decision
+  text: A gallery asked to show three of my paintings but wants 50% commission and
+    exclusive rights for a year. It's my first real offer. Is this a yes or am I being
+    dazzled?
+  split: train
+- id: nb270_decision
+  category: decision
+  text: Should I go to my 20-year high school reunion? I wasn't close with many people
+    and I've changed a lot. Part of me is curious, part of me thinks why bother.
+  split: train
+- id: nb271_decision
+  category: decision
+  text: Got invited to speak at a small conference in Nairobi about our community
+    water project. They'll cover flights but not lodging, and I'd miss my son's school
+    play. Help me think about what matters most here.
+  split: eval
+- id: nb272_decision
+  category: decision
+  text: My bandmates want to spend our whole savings fund ($2,200) recording one single
+    in a proper studio vs. self-recording an EP. Help me lay out the case for each
+    before our meeting Thursday.
+  split: train
+- id: nb273_decision
+  category: decision
+  text: I'm trying to decide whether to confront my old college roommate about a loan
+    from 2019 she never paid back. It's only $400 but it's bugging me now that she's
+    posting vacation photos.
+  split: train
+- id: nb274_decision
+  category: decision
+  text: Should I take the window seat upgrade on a 14-hour flight for $85? I know
+    this is tiny but I'm genuinely stuck lol
+  split: val
+- id: nb275_decision
+  category: decision
+  text: I've kept bees for thirty-one years and I'm down to my last hive. The neighbor's
+    boy, he's fourteen, asked if he could buy it, and part of me wants to hand it
+    over for free and part of me isn't ready to stop. Can you help me sort out what
+    I actually want here?
+  split: train
+- id: nb276_decision
+  category: decision
+  text: someone at an estate sale is giving away an upright piano for free but i live
+    on the 3rd floor with no elevator. movers quoted $340. is a free piano that costs
+    $340 still a good deal or am i being sentimental lol
+  split: val
+- id: nb277_decision
+  category: decision
+  text: My conference talk in Lisbon got accepted, and it's the same weekend as my
+    younger sister's wedding in Daegu. My advisor says the talk could matter for my
+    job search. I don't know how to weigh a career thing against a family thing that
+    happens once.
+  split: train
+- id: nb278_decision
+  category: decision
+  text: ok so school pics are next thursday and i want to dye my hair blue before
+    then. my mom says i'll regret it in the yearbook forever. should i do it now or
+    wait til after??
+  split: val
+- id: nb279_decision
+  category: decision
+  text: A coworker has been saying my name wrong for eight months. It's Siobhán, and
+    she says 'See-oh-ban.' Is it too late to correct her, or would it just be awkward
+    now?
+  split: train
+- id: nb280_decision
+  category: decision
+  text: We farm 300 acres outside Ames and a solar company wants to lease 40 of them
+    for 25 years. The money's steady, but that's ground my grandfather broke. I'd
+    like to talk through the pros and cons with someone who isn't my brother-in-law.
+  split: train
+- id: nb281_decision
+  category: decision
+  text: My 20-year secondary school reunion is in Lagos this December. Flights from
+    Houston are steep and I've only stayed in touch with two people. Is it worth going
+    just for the nostalgia, or am I romanticizing it?
+  split: train
+- id: nb282_decision
+  category: decision
+  text: An old friend asked me to be his best man. We were inseparable in college,
+    but I've seen him maybe three times in five years. I don't want to say no and
+    hurt him, but I also feel like a fraud standing up there. What should I be thinking
+    about?
+  split: train
+- id: nb283_decision
+  category: decision
+  text: The guy who bought my late dad's pickup three years ago just listed it for
+    sale. It's overpriced and I don't need a truck, but seeing it online knocked the
+    wind out of me. Help me figure out if buying it back is a good idea or just grief
+    talking.
+  split: train
+- id: nb284_decision
+  category: decision
+  text: I've been storing my wedding dress for a while, thinking my daughter might
+    want it someday. She's three. A local charity makes gowns for stillborn babies
+    out of donated dresses. I'm torn and could use a sounding board.
+  split: train
+- id: nb285_decision
+  category: decision
+  text: There's a poetry contest with a $25 entry fee and a $500 prize. I've got one
+    poem I think is good enough. Is $25 a reasonable bet on myself, or a waste of
+    money? I'm a nursing student so money's tight.
+  split: train
+- id: nb286_decision
+  category: decision
+  text: My company is offering me a three-month unpaid sabbatical. I have the savings
+    to cover it, but barely. I want to walk the Camino and finally finish my novel
+    draft. Can you help me think through whether this is brave or reckless?
+  split: val
+- id: nb287_decision
+  category: decision
+  text: My tattoo artist offered a free touch-up on my forearm piece, but she suggested
+    changing the linework a bit while she's at it. I kind of like the original even
+    with its flaws. Do I take the upgrade or leave it as is?
+  split: train
+- id: nb288_decision
+  category: decision
+  text: My great-uncle passed and my aunt asked me to give the eulogy because I'm
+    'the good speaker' in the family. I met him maybe four times. Should I say yes
+    and do research, or suggest someone who knew him better?
+  split: eval
+- id: nb289_decision
+  category: decision
+  text: There's a 12-year-old tabby at the shelter who's been there for over a year.
+    I'm 68 and I keep going back to see him. Part of me thinks an old man and an old
+    cat make sense together. Help me think about whether I'm ready.
+  split: train
+- id: nb290_decision
+  category: decision
+  text: Found a used electric kiln on Marketplace for $600. I've only done pottery
+    at a community studio for about a year. Is buying my own kiln a jump too far,
+    or is this the moment?
+  split: eval
+- id: nb291_decision
+  category: decision
+  text: I'm in the final year of my PhD and seriously thinking about switching advisors.
+    The new professor's work fits my thesis better, but it might add a semester. I'd
+    really appreciate help untangling this.
+  split: train
+- id: nb292_decision
+  category: decision
+  text: Mum's offered to pay for my flight home for Diwali, which is so sweet, but
+    I'd have to drop the biggest shift of the month at the restaurant. I feel guilty
+    either way. What would you weigh here?
+  split: train
+- id: nb293_decision
+  category: decision
+  text: I failed my driving test in a manual car last month. My instructor says I
+    could switch to automatic and probably pass next time, but then I can't legally
+    drive manual. My family's car is manual. Which way should I go?
+  split: train
+- id: nb294_decision
+  category: decision
+  text: Some people at work are drafting a joint letter to management about the new
+    parking fees. They asked if I'd sign. I agree with it, but I'm still on probation.
+    Should I add my name?
+  split: eval
+- id: nb295_decision
+  category: decision
+  text: There's a six-week Mandarin immersion camp in Taipei for kids, and my twins
+    (9) are eligible. It's a big expense and they'd be far from home for the first
+    time. How should I think about this?
+  split: train
+- id: nb296_decision
+  category: decision
+  text: Going from Berlin to Rome next month for a work trip. Overnight train is about
+    19 hours, flight is under two. I like the idea of the train but I'm not sure it's
+    practical. Can you help me decide?
+  split: train
+- id: nb297_decision
+  category: decision
+  text: My cousin is writing a cookbook and wants to include Nonna's lasagna recipe.
+    Nonna guarded that recipe her whole life and I'm the one who has the handwritten
+    card. Do I share it or keep it in the family?
+  split: train
+- id: nb299_decision
+  category: decision
+  text: I've been offered the chance to name the new reading nook at our local library,
+    since I donated the most to the fundraiser. I'm thinking of naming it after my
+    late wife, but she was a very private person. Would she have hated that? Help
+    me think it through.
+  split: train

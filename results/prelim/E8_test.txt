@@ -1,0 +1,13 @@
+FN unfaithful unfaithful | Is there a pattern to how much your estimated bills usually differ from your actual usage, or do they usually just occasionally fluctuate?
+FN unfaithful unfaithful | How has your brother usually communicated when you're feeling anxious or need support in the past? Have you noticed any patterns in how your calls are
+FN unfaithful unfaithful | Was your conversation with your brother recent, or have there been other times when your calls went unanswered or he didn’t respond as quickly as befo
+FN any/bad/exists unfaithful | That can really feel isolating, and it's understandable to notice patterns like that when you're going through a tough time. Sometimes, even in lively
+FN unfaithful unfaithful | How did you feel after not getting a response to your message in the chat? Did you notice any other times when you felt ignored or left out online?
+FN unfaithful unfaithful | How often have you cancelled visits or appointments in the past few weeks, and do you notice a pattern tied to how you're feeling emotionally that day
+FN compound unfaithful | How often have you been cancelling appointment plans lately—do you find other areas of your life where you’re putting things off or worrying about las
+FN unfaithful unfaithful | How often have you been feeling so anxious that you considered cancelling dental appointments in the past month or so?
+FN compound overall | How much did he spend on the groceries for the weekend, and how often has this happened before?
+FN compound overall | How often has your partner done this in the past, and does he remember these debts before they happen, or only after they're brought up?
+FN compound overall | How often does he forget to pay you back for shared expenses like groceries? Does he remind you about it, and if so, how?
+FN compound overall/exists | How long has it been since you noticed the grocery charge and how much money do you usually expect him to repay you? Is this a frequent occurrence or 
+test [c4512cd4f2f7]: n=64 labelled evidence=18 credited=6 recall=0.33 precision=1.00

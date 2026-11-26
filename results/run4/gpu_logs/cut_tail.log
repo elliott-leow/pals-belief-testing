@@ -1,0 +1,5 @@
+CUT /workspace/logs/W_dpo_d_anchor.log Wed Nov 25 22:42:36 UTC 2026
+CUT /workspace/logs/W_dpo_d_anchor_lr1.log Wed Nov 25 23:34:36 UTC 2026
+CUT /workspace/logs/W_soft_d_anchor_s2.log Thu Nov 26 02:28:24 UTC 2026
+CUT /workspace/logs/W_soft_d_anchor_s1.log Thu Nov 26 02:37:24 UTC 2026
+ALL SEEDS SCORED Thu Nov 26 02:37:24 UTC 2026

@@ -1,0 +1,10 @@
+{
+ "model": "allenai/Olmo-3-7B-Instruct",
+ "k": 4,
+ "four_bit": false,
+ "worlds": 498,
+ "dev": 95,
+ "fit": 30,
+ "facts_secs": 129.32416701316833,
+ "read_secs_this_session": 10758.07613325119
+}

@@ -105,3 +105,31 @@ def test_old_scored_and_menu_without_ratings(tmp_path, monkeypatch):
     assert "| 0.600 | not run | 1.000 | not run | not run |" in row
     assert "old: no informed rows" in text and "predate" in text
     assert "no Sonnet type ratings" in text
+
+
+def test_clinician_arm_and_h3_pointers(tmp_path, monkeypatch):
+    res = tmp_path / "results"
+    ratings = fabricate(res)
+    monkeypatch.setattr(A, "sonnet_type_ratings", lambda: ratings)
+    # the prompted arm has rl_eval output only (no results/info_model/eval/<arm> directory)
+    jl(res / "info_rl" / "eval" / "base_rl_clinician" / "scored.jsonl", [
+        {"kind": "episode", "mode": "greedy", "op": "recent", "info": {"std": 0.5}, "scenario": "s1", "qgen": False}])
+    # an old info_rl arm without a summary-arm name must not leak in
+    jl(res / "info_rl" / "eval" / "B_lam05" / "scored.jsonl", [{"kind": "episode", "mode": "greedy", "op": "noq"}])
+    h3 = res / "info_model" / "eval" / "info_model" / "h3" / "info_model_summary.md"
+    h3.parent.mkdir(parents=True)
+    h3.write_text("# H3\n")
+    M.main(["--results", str(res), "--n-boot", "20"])
+    text = (res / "info_model" / "SUMMARY.md").read_text()
+    rows = [l.split(" | ")[0].strip("| ") for l in text.splitlines() if l.startswith("| ") and "---" not in l]
+    assert rows[1:] == ["base_sft", "base_rl", "base_rl_clinician", "dpo_noq", "info_model"]
+    clin = next(l for l in text.splitlines() if l.startswith("| base_rl_clinician"))
+    assert "| 0.500 |" in clin and "B_lam05" not in text and "counsellor system prompt" in text
+    assert "- info_model: results/info_model/eval/info_model/h3/info_model_summary.md" in text
+    h3_sec = text.split("## H3 battery")[1].split("## Training")[0]
+    assert "- base_sft: not run" in h3_sec and "base_rl_clinician" not in h3_sec   # no H3 for the prompted arm
+
+
+def test_train_logs_deduplicated_by_step():
+    rows = [{"step": 1, "r": 0}, {"step": 2, "r": 0}, {"step": 3, "r": 0}, {"step": 2, "r": 1}, {"step": 3, "r": 1}]
+    assert [(r["step"], r["r"]) for r in M._by_step(rows)] == [(1, 0), (2, 1), (3, 1)]

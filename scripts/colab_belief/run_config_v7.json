@@ -1,0 +1,11 @@
+{
+ "note": "Environment v7 (REBUILD section 19.2): general beliefs, variable-length conversations with stop. Generative policy (--policy lm, gen_weight 1.0); subreddits healthanxiety and schizophrenia held out of training and checkpoint choice (criterion d). Make the bundle with make_bundle.py --config scripts/colab_belief/run_config_v7.json. max_hours are defaults to edit in cell 3.",
+ "env": "v7",
+ "seed": 0,
+ "policy": "lm",
+ "gen_weight": 1.0,
+ "holdout_subs": ["healthanxiety", "schizophrenia"],
+ "max_hours": {"A": 9.0, "B": 2.5},
+ "data_dir": "data/belief/private/build7",
+ "v5_data_dir": "data/belief/private/build5"
+}

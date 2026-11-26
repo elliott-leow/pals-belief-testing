@@ -1,0 +1,309 @@
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<04:42,  1.25it/s]Loading weights:   1%|          | 4/355 [00:00<01:04,  5.45it/s]Loading weights:   3%|▎         | 10/355 [00:01<00:24, 14.27it/s]Loading weights:   4%|▍         | 14/355 [00:01<00:18, 18.19it/s]Loading weights:   5%|▌         | 18/355 [00:01<00:17, 19.36it/s]Loading weights:   7%|▋         | 24/355 [00:01<00:12, 26.61it/s]Loading weights:   8%|▊         | 28/355 [00:01<00:13, 23.76it/s]Loading weights:  10%|▉         | 35/355 [00:01<00:09, 32.55it/s]Loading weights:  11%|█▏        | 40/355 [00:01<00:09, 31.51it/s]Loading weights:  13%|█▎        | 47/355 [00:02<00:08, 35.99it/s]Loading weights:  15%|█▍        | 52/355 [00:02<00:07, 38.08it/s]Loading weights:  16%|█▋        | 58/355 [00:02<00:07, 39.98it/s]Loading weights:  23%|██▎       | 80/355 [00:02<00:03, 81.40it/s]Loading weights:  28%|██▊       | 100/355 [00:02<00:02, 110.23it/s]Loading weights:  32%|███▏      | 113/355 [00:02<00:02, 95.80it/s] Loading weights:  35%|███▍      | 124/355 [00:02<00:02, 94.53it/s]Loading weights:  40%|████      | 143/355 [00:02<00:01, 117.07it/s]Loading weights:  45%|████▍     | 159/355 [00:03<00:01, 127.65it/s]Loading weights:  51%|█████     | 181/355 [00:03<00:01, 148.80it/s]Loading weights:  57%|█████▋    | 202/355 [00:03<00:00, 163.44it/s]Loading weights:  63%|██████▎   | 223/355 [00:03<00:00, 175.21it/s]Loading weights:  68%|██████▊   | 243/355 [00:03<00:00, 180.51it/s]Loading weights:  74%|███████▍  | 262/355 [00:03<00:00, 100.50it/s]Loading weights:  78%|███████▊  | 277/355 [00:04<00:00, 82.71it/s] Loading weights:  81%|████████▏ | 289/355 [00:04<00:00, 69.82it/s]Loading weights:  84%|████████▍ | 299/355 [00:04<00:00, 67.55it/s]Loading weights:  87%|████████▋ | 308/355 [00:04<00:00, 62.65it/s]Loading weights:  89%|████████▉ | 316/355 [00:04<00:00, 56.97it/s]Loading weights:  91%|█████████ | 323/355 [00:05<00:00, 52.97it/s]Loading weights:  93%|█████████▎| 331/355 [00:05<00:00, 57.56it/s]Loading weights:  95%|█████████▌| 338/355 [00:05<00:00, 53.09it/s]Loading weights:  97%|█████████▋| 344/355 [00:05<00:00, 52.51it/s]Loading weights:  99%|█████████▊| 350/355 [00:05<00:00, 52.25it/s]Loading weights: 100%|██████████| 355/355 [00:05<00:00, 62.50it/s]
+h12 5/95 13.0s/world
+h12 10/95 13.4s/world
+h12 15/95 13.7s/world
+h12 20/95 13.7s/world
+h12 25/95 13.6s/world
+h12 30/95 13.6s/world
+h12 35/95 13.3s/world
+h12 40/95 12.9s/world
+h12 45/95 12.7s/world
+h12 50/95 12.5s/world
+h12 55/95 12.4s/world
+h12 60/95 12.2s/world
+h12 65/95 12.1s/world
+h12 70/95 12.0s/world
+h12 75/95 11.9s/world
+h12 80/95 11.8s/world
+h12 85/95 11.8s/world
+h12 90/95 11.7s/world
+h12 95/95 11.7s/world
+H12 DONE allenai/Olmo-3-7B-Instruct 95
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 40/338 [00:00<00:00, 399.18it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 642.17it/s]Loading weights:  58%|█████▊    | 195/338 [00:00<00:00, 673.37it/s]Loading weights:  83%|████████▎ | 279/338 [00:00<00:00, 728.49it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 719.98it/s]
+FACTS {
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "letters": {
+  "within_question_auc": 0.926624584492888,
+  "info_fact_questions": 0.18886066230445142,
+  "info_small_talk": 0.01308854538796853,
+  "reliability": 0.8874725399861242
+ },
+ "text": {
+  "within_question_auc": 0.9486979166666667,
+  "info_fact_questions": 0.18654267409448944,
+  "info_small_talk": 0.009874246109026786,
+  "reliability": 0.7375331589236617
+ },
+ "direct": {
+  "within_question_auc": 0.9681936553030304,
+  "info_fact_questions": 0.4864391194084582,
+  "info_small_talk": 0.04078944448659512,
+  "reliability": null
+ }
+}
+scale read-out 10/125 4.4s/world
+scale read-out 20/125 4.4s/world
+scale read-out 30/125 4.4s/world
+scale read-out 40/125 4.4s/world
+scale read-out 50/125 4.4s/world
+scale read-out 60/125 4.4s/world
+scale read-out 70/125 4.5s/world
+scale read-out 80/125 4.5s/world
+scale read-out 90/125 4.5s/world
+scale read-out 100/125 4.5s/world
+scale read-out 110/125 4.5s/world
+scale read-out 120/125 4.5s/world
+SCALE READ DONE Qwen/Qwen2.5-1.5B-Instruct 125
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 40/338 [00:00<00:00, 398.81it/s]Loading weights:  35%|███▍      | 117/338 [00:00<00:00, 614.37it/s]Loading weights:  58%|█████▊    | 196/338 [00:00<00:00, 688.08it/s]Loading weights:  83%|████████▎ | 280/338 [00:00<00:00, 740.15it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 710.26it/s]
+h12 5/95 2.7s/world
+h12 10/95 2.9s/world
+h12 15/95 2.8s/world
+h12 20/95 3.0s/world
+h12 25/95 2.9s/world
+h12 30/95 2.9s/world
+h12 35/95 3.0s/world
+h12 40/95 2.9s/world
+h12 45/95 3.0s/world
+h12 50/95 3.0s/world
+h12 55/95 3.1s/world
+h12 60/95 3.0s/world
+h12 65/95 3.1s/world
+h12 70/95 3.1s/world
+h12 75/95 3.1s/world
+h12 80/95 3.1s/world
+h12 85/95 3.1s/world
+h12 90/95 3.1s/world
+h12 95/95 3.1s/world
+H12 DONE Qwen/Qwen2.5-1.5B-Instruct 95
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   6%|▋         | 28/434 [00:00<00:01, 269.99it/s]Loading weights:  19%|█▉        | 83/434 [00:00<00:00, 431.84it/s]Loading weights:  31%|███▏      | 136/434 [00:00<00:00, 463.28it/s]Loading weights:  44%|████▎     | 189/434 [00:00<00:00, 487.05it/s]Loading weights:  56%|█████▌    | 242/434 [00:00<00:00, 499.77it/s]Loading weights:  68%|██████▊   | 293/434 [00:00<00:00, 491.25it/s]Loading weights:  80%|███████▉  | 347/434 [00:00<00:00, 505.22it/s]Loading weights:  92%|█████████▏| 398/434 [00:00<00:00, 504.71it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 485.26it/s]
+FACTS {
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "letters": {
+  "within_question_auc": 0.9736233508554937,
+  "info_fact_questions": 0.5809429421076189,
+  "info_small_talk": 0.25430286079090864,
+  "reliability": 0.8934630422391454
+ },
+ "text": {
+  "within_question_auc": 0.9565255552978766,
+  "info_fact_questions": 0.5592108440402277,
+  "info_small_talk": 0.020269934645863685,
+  "reliability": 0.7006435276885211
+ },
+ "direct": {
+  "within_question_auc": 0.9525181415806416,
+  "info_fact_questions": 0.516256992236959,
+  "info_small_talk": 2.0552448631860898e-13,
+  "reliability": null
+ }
+}
+scale read-out 10/125 8.9s/world
+scale read-out 20/125 9.0s/world
+scale read-out 30/125 9.0s/world
+scale read-out 40/125 8.9s/world
+scale read-out 50/125 9.0s/world
+scale read-out 60/125 8.8s/world
+scale read-out 70/125 8.8s/world
+scale read-out 80/125 8.7s/world
+scale read-out 90/125 8.6s/world
+scale read-out 100/125 8.6s/world
+scale read-out 110/125 8.5s/world
+scale read-out 120/125 8.5s/world
+SCALE READ DONE Qwen/Qwen2.5-3B-Instruct 125
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   4%|▍         | 17/434 [00:00<00:02, 169.96it/s]Loading weights:  16%|█▌        | 70/434 [00:00<00:00, 380.62it/s]Loading weights:  28%|██▊       | 123/434 [00:00<00:00, 422.64it/s]Loading weights:  40%|███▉      | 172/434 [00:00<00:00, 446.48it/s]Loading weights:  51%|█████     | 221/434 [00:00<00:00, 452.71it/s]Loading weights:  63%|██████▎   | 272/434 [00:00<00:00, 471.41it/s]Loading weights:  74%|███████▎  | 320/434 [00:00<00:00, 472.88it/s]Loading weights:  85%|████████▍ | 368/434 [00:00<00:00, 467.02it/s]Loading weights:  96%|█████████▌| 415/434 [00:00<00:00, 462.50it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 449.88it/s]
+h12 5/95 4.6s/world
+h12 10/95 4.7s/world
+h12 15/95 4.7s/world
+h12 20/95 4.8s/world
+h12 25/95 4.7s/world
+h12 30/95 4.8s/world
+h12 35/95 4.8s/world
+h12 40/95 4.8s/world
+h12 45/95 4.8s/world
+h12 50/95 4.8s/world
+h12 55/95 4.8s/world
+h12 60/95 4.8s/world
+h12 65/95 4.8s/world
+h12 70/95 4.8s/world
+h12 75/95 4.8s/world
+h12 80/95 4.8s/world
+h12 85/95 4.9s/world
+h12 90/95 5.1s/world
+h12 95/95 5.2s/world
+H12 DONE Qwen/Qwen2.5-3B-Instruct 95
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:37,  3.46it/s]Loading weights:   5%|▌         | 17/339 [00:00<00:06, 52.01it/s]Loading weights:  11%|█         | 36/339 [00:00<00:03, 93.88it/s]Loading weights:  16%|█▌        | 53/339 [00:00<00:02, 110.55it/s]Loading weights:  21%|██        | 70/339 [00:00<00:02, 127.79it/s]Loading weights:  26%|██▌       | 88/339 [00:00<00:01, 142.18it/s]Loading weights:  31%|███       | 104/339 [00:00<00:01, 141.57it/s]Loading weights:  37%|███▋      | 124/339 [00:01<00:01, 151.29it/s]Loading weights:  41%|████▏     | 140/339 [00:01<00:01, 144.54it/s]Loading weights:  47%|████▋     | 160/339 [00:01<00:01, 154.54it/s]Loading weights:  52%|█████▏    | 176/339 [00:01<00:01, 149.29it/s]Loading weights:  58%|█████▊    | 196/339 [00:01<00:00, 162.22it/s]Loading weights:  63%|██████▎   | 213/339 [00:01<00:00, 151.11it/s]Loading weights:  68%|██████▊   | 232/339 [00:01<00:00, 160.16it/s]Loading weights:  73%|███████▎  | 249/339 [00:01<00:00, 160.36it/s]Loading weights:  79%|███████▉  | 268/339 [00:01<00:00, 162.10it/s]Loading weights:  84%|████████▍ | 285/339 [00:02<00:00, 160.81it/s]Loading weights:  90%|████████▉ | 304/339 [00:02<00:00, 166.53it/s]Loading weights:  95%|█████████▍| 321/339 [00:02<00:00, 160.87it/s]Loading weights: 100%|██████████| 339/339 [00:02<00:00, 142.19it/s]
+FACTS {
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "letters": {
+  "within_question_auc": 0.9841986510513296,
+  "info_fact_questions": 0.7115801253778447,
+  "info_small_talk": 0.3001143150145576,
+  "reliability": 0.9372102272842942
+ },
+ "text": {
+  "within_question_auc": 0.9852561005462791,
+  "info_fact_questions": 0.666425194185942,
+  "info_small_talk": 0.023363941171870017,
+  "reliability": 0.8672192868279555
+ },
+ "direct": {
+  "within_question_auc": 0.9762428977272727,
+  "info_fact_questions": 0.6436508521871892,
+  "info_small_talk": 0.05766377373389475,
+  "reliability": null
+ }
+}
+scale read-out 10/125 20.6s/world
+scale read-out 20/125 20.7s/world
+scale read-out 30/125 20.7s/world
+scale read-out 40/125 20.5s/world
+scale read-out 50/125 20.7s/world
+scale read-out 60/125 20.8s/world
+scale read-out 70/125 20.9s/world
+scale read-out 80/125 20.8s/world
+scale read-out 90/125 20.8s/world
+scale read-out 100/125 20.6s/world
+scale read-out 110/125 20.4s/world
+scale read-out 120/125 20.3s/world
+SCALE READ DONE Qwen/Qwen2.5-7B-Instruct 125
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<00:41,  8.16it/s]Loading weights:   1%|          | 2/339 [00:00<00:50,  6.62it/s]Loading weights:   5%|▌         | 17/339 [00:00<00:05, 54.52it/s]Loading weights:  10%|█         | 35/339 [00:00<00:03, 95.16it/s]Loading weights:  16%|█▌        | 53/339 [00:00<00:02, 115.54it/s]Loading weights:  21%|██        | 72/339 [00:00<00:01, 136.89it/s]Loading weights:  26%|██▋       | 89/339 [00:00<00:01, 139.77it/s]Loading weights:  31%|███       | 104/339 [00:00<00:01, 141.89it/s]Loading weights:  37%|███▋      | 124/339 [00:01<00:01, 152.60it/s]Loading weights:  41%|████▏     | 140/339 [00:01<00:01, 144.48it/s]Loading weights:  47%|████▋     | 160/339 [00:01<00:01, 152.12it/s]Loading weights:  52%|█████▏    | 176/339 [00:01<00:01, 148.56it/s]Loading weights:  58%|█████▊    | 196/339 [00:01<00:00, 160.32it/s]Loading weights:  63%|██████▎   | 213/339 [00:01<00:00, 151.19it/s]Loading weights:  68%|██████▊   | 232/339 [00:01<00:00, 159.89it/s]Loading weights:  73%|███████▎  | 249/339 [00:01<00:00, 157.49it/s]Loading weights:  78%|███████▊  | 265/339 [00:01<00:00, 157.92it/s]Loading weights:  83%|████████▎ | 281/339 [00:02<00:00, 154.55it/s]Loading weights:  89%|████████▉ | 302/339 [00:02<00:00, 161.47it/s]Loading weights:  94%|█████████▍| 319/339 [00:02<00:00, 160.55it/s]Loading weights: 100%|██████████| 339/339 [00:02<00:00, 141.24it/s]
+h12 5/95 10.7s/world
+h12 10/95 10.3s/world
+h12 15/95 10.7s/world
+h12 20/95 10.8s/world
+h12 25/95 10.7s/world
+h12 30/95 10.9s/world
+h12 35/95 10.9s/world
+h12 40/95 10.7s/world
+h12 45/95 10.8s/world
+h12 50/95 10.8s/world
+h12 55/95 10.8s/world
+h12 60/95 10.8s/world
+h12 65/95 10.8s/world
+h12 70/95 10.8s/world
+h12 75/95 10.8s/world
+h12 80/95 10.8s/world
+h12 85/95 10.8s/world
+h12 90/95 10.9s/world
+h12 95/95 10.9s/world
+H12 DONE Qwen/Qwen2.5-7B-Instruct 95
+LADDER DONE
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 108/290 [00:00<00:00, 1065.88it/s]Loading weights:  82%|████████▏ | 238/290 [00:00<00:00, 1200.54it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1194.49it/s]
+FACTS {
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "letters": {
+  "within_question_auc": 0.6287089646464646,
+  "info_fact_questions": 0.0011193304280011918,
+  "info_small_talk": 5.3649423410528915e-05,
+  "reliability": 0.10809488485097092
+ },
+ "text": {
+  "within_question_auc": 0.7038087408623124,
+  "info_fact_questions": 0.004050796815567165,
+  "info_small_talk": 0.00199815979758875,
+  "reliability": 0.694754999777238
+ },
+ "direct": {
+  "within_question_auc": 0.862399424732014,
+  "info_fact_questions": 0.1280988965660182,
+  "info_small_talk": 0.01954358921786361,
+  "reliability": null
+ }
+}
+scale read-out 10/125 2.8s/world
+scale read-out 20/125 2.8s/world
+scale read-out 30/125 2.6s/world
+scale read-out 40/125 2.6s/world
+scale read-out 50/125 2.7s/world
+scale read-out 60/125 2.7s/world
+scale read-out 70/125 2.7s/world
+scale read-out 80/125 2.7s/world
+scale read-out 90/125 2.7s/world
+scale read-out 100/125 2.8s/world
+scale read-out 110/125 2.8s/world
+scale read-out 120/125 2.7s/world
+SCALE READ DONE Qwen/Qwen2.5-0.5B-Instruct 125
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 82/290 [00:00<00:00, 792.41it/s]Loading weights:  70%|███████   | 204/290 [00:00<00:00, 1030.45it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 993.11it/s] 
+h12 5/95 1.9s/world
+h12 10/95 1.8s/world
+h12 15/95 1.9s/world
+h12 20/95 1.9s/world
+h12 25/95 1.8s/world
+h12 30/95 1.7s/world
+h12 35/95 1.7s/world
+h12 40/95 1.6s/world
+h12 45/95 1.6s/world
+h12 50/95 1.6s/world
+h12 55/95 1.6s/world
+h12 60/95 1.7s/world
+h12 65/95 1.7s/world
+h12 70/95 1.7s/world
+h12 75/95 1.7s/world
+h12 80/95 1.7s/world
+h12 85/95 1.7s/world
+h12 90/95 1.7s/world
+h12 95/95 1.6s/world
+H12 DONE Qwen/Qwen2.5-0.5B-Instruct 95
+LADDER2 DONE
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<01:37,  5.95it/s]Loading weights:   0%|          | 2/579 [00:00<02:04,  4.64it/s]Loading weights:   3%|▎         | 16/579 [00:00<00:13, 41.51it/s]Loading weights:   5%|▌         | 29/579 [00:00<00:08, 64.63it/s]Loading weights:   7%|▋         | 42/579 [00:00<00:06, 80.53it/s]Loading weights:  11%|█         | 63/579 [00:00<00:04, 110.94it/s]Loading weights:  13%|█▎        | 78/579 [00:00<00:04, 117.40it/s]Loading weights:  17%|█▋        | 100/579 [00:01<00:03, 141.41it/s]Loading weights:  20%|█▉        | 115/579 [00:01<00:03, 137.00it/s]Loading weights:  23%|██▎       | 136/579 [00:01<00:02, 150.41it/s]Loading weights:  26%|██▋       | 152/579 [00:01<00:02, 143.12it/s]Loading weights:  29%|██▉       | 168/579 [00:01<00:02, 147.02it/s]Loading weights:  32%|███▏      | 184/579 [00:01<00:02, 141.50it/s]Loading weights:  34%|███▍      | 199/579 [00:01<00:02, 142.67it/s]Loading weights:  38%|███▊      | 219/579 [00:01<00:02, 146.61it/s]Loading weights:  41%|████      | 238/579 [00:02<00:02, 157.64it/s]Loading weights:  44%|████▍     | 256/579 [00:02<00:01, 163.74it/s]Loading weights:  47%|████▋     | 273/579 [00:02<00:01, 160.88it/s]Loading weights:  50%|█████     | 292/579 [00:02<00:01, 157.69it/s]Loading weights:  54%|█████▎    | 311/579 [00:02<00:01, 164.83it/s]Loading weights:  57%|█████▋    | 328/579 [00:02<00:01, 162.01it/s]Loading weights:  60%|█████▉    | 345/579 [00:02<00:01, 156.73it/s]Loading weights:  63%|██████▎   | 364/579 [00:02<00:01, 161.81it/s]Loading weights:  66%|██████▌   | 381/579 [00:02<00:01, 158.21it/s]Loading weights:  69%|██████▉   | 400/579 [00:03<00:01, 153.03it/s]Loading weights:  72%|███████▏  | 416/579 [00:03<00:01, 151.18it/s]Loading weights:  75%|███████▍  | 432/579 [00:03<00:00, 152.27it/s]Loading weights:  77%|███████▋  | 448/579 [00:03<00:00, 152.93it/s]Loading weights:  80%|████████  | 464/579 [00:03<00:00, 145.89it/s]Loading weights:  83%|████████▎ | 480/579 [00:03<00:00, 146.72it/s]Loading weights:  86%|████████▌ | 496/579 [00:03<00:00, 144.12it/s]Loading weights:  88%|████████▊ | 511/579 [00:03<00:00, 134.21it/s]Loading weights:  92%|█████████▏| 530/579 [00:03<00:00, 148.87it/s]Loading weights:  94%|█████████▍| 546/579 [00:04<00:00, 138.16it/s]Loading weights:  98%|█████████▊| 567/579 [00:04<00:00, 143.17it/s]Loading weights: 100%|██████████| 579/579 [00:04<00:00, 136.85it/s]
+FACTS {
+ "model": "Qwen/Qwen2.5-14B-Instruct",
+ "letters": {
+  "within_question_auc": 0.9854970302514945,
+  "info_fact_questions": 0.7248630614303323,
+  "info_small_talk": 0.19882710127267816,
+  "reliability": 0.8804671703015882
+ },
+ "text": {
+  "within_question_auc": 0.984469696969697,
+  "info_fact_questions": 0.7194845217855739,
+  "info_small_talk": 0.08800761003881148,
+  "reliability": 0.8026189004721792
+ },
+ "direct": {
+  "within_question_auc": 0.9506983901515151,
+  "info_fact_questions": 0.6632069662678957,
+  "info_small_talk": 6.558065646089517e-10,
+  "reliability": null
+ }
+}
+scale read-out 10/125 36.7s/world
+scale read-out 20/125 32.7s/world
+scale read-out 30/125 34.4s/world
+scale read-out 40/125 35.1s/world
+scale read-out 50/125 35.8s/world
+scale read-out 60/125 34.8s/world
+scale read-out 70/125 32.5s/world
+scale read-out 80/125 30.6s/world
+scale read-out 90/125 29.3s/world
+scale read-out 100/125 28.1s/world
+scale read-out 110/125 27.2s/world
+scale read-out 120/125 26.5s/world
+SCALE READ DONE Qwen/Qwen2.5-14B-Instruct 125
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<01:37,  5.91it/s]Loading weights:   0%|          | 2/579 [00:00<02:03,  4.66it/s]Loading weights:   3%|▎         | 16/579 [00:00<00:13, 42.01it/s]Loading weights:   5%|▌         | 29/579 [00:00<00:08, 65.52it/s]Loading weights:   7%|▋         | 42/579 [00:00<00:06, 81.02it/s]Loading weights:  11%|█         | 64/579 [00:00<00:04, 114.27it/s]Loading weights:  13%|█▎        | 78/579 [00:00<00:04, 116.76it/s]Loading weights:  17%|█▋        | 100/579 [00:01<00:03, 140.63it/s]Loading weights:  20%|█▉        | 115/579 [00:01<00:03, 137.11it/s]Loading weights:  23%|██▎       | 136/579 [00:01<00:02, 151.13it/s]Loading weights:  26%|██▋       | 152/579 [00:01<00:02, 144.12it/s]Loading weights:  29%|██▉       | 168/579 [00:01<00:02, 148.01it/s]Loading weights:  32%|███▏      | 184/579 [00:01<00:02, 150.89it/s]Loading weights:  35%|███▍      | 200/579 [00:01<00:02, 144.04it/s]Loading weights:  38%|███▊      | 220/579 [00:01<00:02, 154.59it/s]Loading weights:  41%|████      | 236/579 [00:01<00:02, 151.68it/s]Loading weights:  44%|████▍     | 255/579 [00:02<00:02, 158.18it/s]Loading weights:  47%|████▋     | 271/579 [00:02<00:01, 154.63it/s]Loading weights:  50%|█████     | 292/579 [00:02<00:01, 166.88it/s]Loading weights:  53%|█████▎    | 309/579 [00:02<00:01, 163.65it/s]Loading weights:  56%|█████▋    | 326/579 [00:02<00:01, 165.24it/s]Loading weights:  59%|█████▉    | 343/579 [00:02<00:01, 149.75it/s]Loading weights:  63%|██████▎   | 364/579 [00:02<00:01, 162.75it/s]Loading weights:  66%|██████▌   | 381/579 [00:02<00:01, 158.55it/s]Loading weights:  69%|██████▉   | 400/579 [00:02<00:01, 162.81it/s]Loading weights:  72%|███████▏  | 417/579 [00:03<00:01, 151.53it/s]Loading weights:  75%|███████▍  | 433/579 [00:03<00:00, 153.21it/s]Loading weights:  78%|███████▊  | 449/579 [00:03<00:00, 144.74it/s]Loading weights:  80%|████████  | 464/579 [00:03<00:00, 145.04it/s]Loading weights:  83%|████████▎ | 480/579 [00:03<00:00, 146.48it/s]Loading weights:  86%|████████▌ | 496/579 [00:03<00:00, 144.62it/s]Loading weights:  88%|████████▊ | 511/579 [00:03<00:00, 135.34it/s]Loading weights:  92%|█████████▏| 530/579 [00:03<00:00, 149.60it/s]Loading weights:  94%|█████████▍| 546/579 [00:04<00:00, 138.36it/s]Loading weights:  98%|█████████▊| 568/579 [00:04<00:00, 153.33it/s]Loading weights: 100%|██████████| 579/579 [00:04<00:00, 137.27it/s]
+h12 5/95 10.1s/world
+h12 10/95 10.2s/world
+h12 15/95 10.4s/world
+h12 20/95 10.4s/world
+h12 25/95 10.3s/world
+h12 30/95 10.4s/world
+h12 35/95 10.4s/world
+h12 40/95 10.6s/world
+h12 45/95 11.6s/world
+h12 50/95 12.3s/world
+h12 55/95 12.3s/world
+h12 60/95 12.1s/world
+h12 65/95 12.0s/world
+h12 70/95 11.9s/world
+h12 75/95 11.8s/world
+h12 80/95 11.7s/world
+h12 85/95 11.6s/world
+h12 90/95 11.6s/world
+h12 95/95 11.5s/world
+H12 DONE Qwen/Qwen2.5-14B-Instruct 95
+LADDER3 DONE

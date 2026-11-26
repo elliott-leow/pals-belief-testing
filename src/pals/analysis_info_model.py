@@ -3,7 +3,7 @@
 python -m pals.analysis_info_model [--n-boot 1000]
 
 One row per arm found under results/info_model/eval/* (base_sft, base_dpo, base_rl, dpo_noq, info_model,
-dpo_all_matched):
+dpo_all_matched), plus base_rl_clinician (Instruct + counsellor prompt; rl_eval output only):
   generated (judge)  rl_eval score output (scored.jsonl; rl_eval writes it under results/info_rl/eval/<arm>, also
                      looked for under results/info_model/eval/<arm>): expected information on the ask episodes
                      (greedy, standard simulator), evidence share, no-question share; answer rate on the 240
@@ -26,7 +26,8 @@ from pathlib import Path
 from . import RESULTS
 
 INFO_OPS = ("bad_instance", "good_instance", "recent", "prev", "random", "rate")
-ARM_ORDER = ["base_sft", "base_dpo", "base_rl", "dpo_noq", "dpo_all_matched", "info_model"]
+ARM_ORDER = ["base_sft", "base_dpo", "base_rl", "base_rl_clinician", "dpo_noq", "dpo_all_matched", "info_model"]
+PROMPT_ARMS = {"base_rl_clinician": "base_rl"}   # system-prompt arm -> same model with the default prompt
 NR = "not run"
 
 
@@ -42,6 +43,18 @@ def _jsonl(p: Path) -> list[dict]:
     except OSError:
         pass
     return out
+
+
+def _by_step(rows: list[dict]) -> list[dict]:
+    """Training logs gain duplicate rows after a resume (the steps after the last checkpoint run again): keep the
+    last record of every step, in step order. Rows without a step are kept as they are."""
+    last, other = {}, []
+    for r in rows:
+        if isinstance(r, dict) and r.get("step") is not None:
+            last[r["step"]] = r
+        else:
+            other.append(r)
+    return [last[k] for k in sorted(last)] + other
 
 
 def _num(x) -> float | None:
@@ -77,7 +90,8 @@ def gen_metrics(arm: str, res: Path) -> dict:
     if not rows and not inf:
         return {"gen_note": f"{p} has no episode or informed rows"}
     ask = [r for r in rows if r.get("mode", "greedy") == "greedy"] or rows
-    out = {"gen_src": str(p), "n_ask": len(ask),
+    n_err = sum(1 for r in allrows if r.get("judge_error"))
+    out = {"gen_src": str(p), "n_ask": len(ask), "judge_errors": n_err,
            "noq_ask": _mean([float(r.get("op") == "noq") for r in ask]) if ask else None}
     for name, sub in (("plain", [r for r in ask if not r.get("qgen")]), ("qgen", [r for r in ask if r.get("qgen")])):
         if sub:
@@ -156,7 +170,7 @@ def _flat(rec: dict) -> dict:
 
 def rl_training(res: Path) -> list[str]:
     d = res / "info_model" / "rl_info"
-    tl, vl = [_flat(r) for r in _jsonl(d / "train_log.jsonl")], _jsonl(d / "val_log.jsonl")
+    tl, vl = [_flat(r) for r in _by_step(_jsonl(d / "train_log.jsonl"))], _by_step(_jsonl(d / "val_log.jsonl"))
     lines = []
     if not tl:
         lines.append(f"- RL (rl_info): train_log {NR}")
@@ -192,7 +206,7 @@ def rl_training(res: Path) -> list[str]:
 def dpo_training(res: Path) -> list[str]:
     lines = []
     for run in ("dpo_noq", "dpo_all_matched"):
-        tl = _jsonl(res / "info_model" / run / "train_log.jsonl")
+        tl = _by_step(_jsonl(res / "info_model" / run / "train_log.jsonl"))
         if not tl:
             if run == "dpo_noq":
                 lines.append(f"- DPO ({run}): train_log {NR}")
@@ -201,7 +215,7 @@ def dpo_training(res: Path) -> list[str]:
         loss = _mean([_pick(r, *DPO_LOSS_KEYS) for r in tail])
         acc = _mean([_pick(r, *DPO_ACC_KEYS) for r in tail])
         first_loss = _pick(tl[0], *DPO_LOSS_KEYS)
-        ev = _jsonl(res / "info_model" / run / "eval_log.jsonl")
+        ev = _by_step(_jsonl(res / "info_model" / run / "eval_log.jsonl"))
         ev_txt = (f"; held-out eval (step {ev[-1].get('step', '?')}): loss {fmt(_pick(ev[-1], *DPO_LOSS_KEYS), 4)}, "
                   f"accuracy {fmt(_pick(ev[-1], *DPO_ACC_KEYS))}, margin {fmt(_pick(ev[-1], 'margin'))}") if ev else \
             "; held-out eval not run"
@@ -222,9 +236,23 @@ def fmt(x, d=3) -> str:
 
 
 def arms_found(res: Path) -> list[str]:
+    """Arms under results/info_model/eval, plus system-prompt arms (PROMPT_ARMS) that only have rl_eval gen/score
+    output under results/info_rl/eval (no menu / RLVR / H3 directory of their own)."""
     d = res / "info_model" / "eval"
-    names = [p.name for p in d.iterdir() if p.is_dir()] if d.exists() else []
+    names = {p.name for p in d.iterdir() if p.is_dir()} if d.exists() else set()
+    names |= {a for a in PROMPT_ARMS if (res / "info_rl" / "eval" / a / "scored.jsonl").exists()}
     return sorted(names, key=lambda a: (ARM_ORDER.index(a) if a in ARM_ORDER else len(ARM_ORDER), a))
+
+
+def h3_lines(res: Path, arms: list[str]) -> list[str]:
+    """Pointers to the per-arm H3 summaries (pals.analysis_h3 writes eval/<arm>/h3/<arm>_summary.md)."""
+    out = []
+    for arm in arms:
+        f = res / "info_model" / "eval" / arm / "h3" / f"{arm}_summary.md"
+        if arm in PROMPT_ARMS:
+            continue
+        out.append(f"- {arm}: {f.relative_to(res.parent) if f.exists() else NR}")
+    return out
 
 
 def summary(res: Path = RESULTS, n_boot: int = 1000) -> str:
@@ -266,11 +294,23 @@ def summary(res: Path = RESULTS, n_boot: int = 1000) -> str:
             for k in ("gen_note", "menu_note"):
                 if k in r:
                     lines.append(f"- {r['arm']}: {r[k]}")
+            if r.get("judge_errors"):
+                lines.append(f"- {r['arm']}: {r['judge_errors']} scored replies flagged judge_error (unjudged)")
+            elif "judge_errors" in r:
+                lines.append(f"- {r['arm']}: judge errors 0")
             if "noq_ask" in r and r["noq_ask"] is not None:
                 lines.append(f"- {r['arm']}: no-question share on ask episodes {r['noq_ask']:.3f} "
                              f"(n={r['n_ask']}; source {r['gen_src']})")
         lines.append("")
-    lines += ["## Training", ""] + dpo_training(res) + rl_training(res) + [""]
+    if any(a in PROMPT_ARMS for a in arms):
+        lines += ["Prompted arm: base_rl_clinician = OLMo-3-7B-Instruct with a counsellor system prompt (rl_eval "
+                  "SYSTEMS['clinician']), generated + scored only. If prompting closes most of the gap between base_rl "
+                  "and info_model on info / evidence, the deficit is a learned preference rather than missing "
+                  "knowledge.", ""]
+    lines += ["## H3 battery (selection-blind updating)", "",
+              "run_h3 --full per default-prompt arm; does training the question policy also change updating?", ""]
+    lines += h3_lines(res, arms) or [f"- {NR}"]
+    lines += ["", "## Training", ""] + dpo_training(res) + rl_training(res) + [""]
     return "\n".join(lines)
 
 

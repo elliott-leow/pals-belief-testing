@@ -16,6 +16,13 @@ Usage: belief_rl_train.py --model PATH --arm {A,B,A_contrast,A_belief,belief} --
   - H1, H3 contrasts and H2 pairs.
   Results go to OUT/test_results.json.
 - --smoke runs a few episodes with 4 validation and test records, to check the pipeline on a new machine.
+- --env v7 (REBUILD section 19.2): variable-length conversations with stop; arms A and B only.
+  - --policy lm (the v7 default): the score of a question is the LoRA model's own mean token log-prob; --gen-weight
+    sets the generation term (belief_rl7.episode_loss7). --policy head is the v5.1 form (the v5 default, locked).
+  - --holdout-subs / --holdout-domains: records in those subreddits or domains are left out of training and of
+    checkpoint choice; they are the held-out subset of the final evaluation (criterion d).
+  - After the final evaluation: OUT/free_generation.jsonl (greedy generations, base and trained; --free-gen records)
+    and, with --v5-data-dir, the same checkpoint scored zero-shot on the v5.1 test file (results["v5_zero_shot"]).
 """
 import argparse
 import json
@@ -43,7 +50,7 @@ TEST_FILES = ["v5_test.jsonl", "v5_test_structure.jsonl", "v5_test_reliability.j
               "v5_test_reporter_shift.jsonl", "v5_test_nowhere_shift.jsonl"]
 
 
-def build(path, device, dtype, belief, seed):
+def build(path, device, dtype, belief, seed, mode="head"):
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer
     torch.manual_seed(seed)
@@ -54,7 +61,33 @@ def build(path, device, dtype, belief, seed):
     m = m if kw else m.to(device)
     m = get_peft_model(m, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0,
                                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
-    return B.Policy(m, tok, device, belief=belief)
+    return B.Policy(m, tok, device, belief=belief, mode=mode)
+
+
+def head_records(path, n):
+    """The first n records of a JSON-lines file, without reading the rest."""
+    out = []
+    with open(path) as f:
+        for line in f:
+            if len(out) >= n:
+                break
+            out.append(json.loads(line))
+    return out
+
+
+def v5_zero_shot(pol, recs, n_boot=2000):
+    """The v7-trained checkpoint on v5.1 records (two questions, no stop, the v5 prompt): belief_rl.evaluate's summary
+    plus (sum J - sum J_ref) / sum J* with a 95% cluster-bootstrap interval."""
+    ev = B.evaluate(pol, recs, n_boot=n_boot); rows = ev.pop("rows"); cl = [x["post"] for x in rows]
+    f = lambda xs: float((sum(x["J"] for x in xs) - sum(x["J_ref"] for x in xs)) / sum(x["J_star"] for x in xs))  # noqa: E731
+    return {**ev, "J_minus_ref": f(rows), "J_minus_ref_ci": B.cluster_ci(rows, cl, f, n_boot)}
+
+
+def val_score(pol, val, a, posts):
+    """Checkpoint score: validation eta (v7: J only, without the extra policies of the final evaluation) or -belief KL."""
+    if a.arm == "belief":
+        return -belief_kl(pol, val, posts)
+    return (R7.evaluate7(pol, val, n_boot=200, full=False) if a.env == "v7" else B.evaluate(pol, val, n_boot=200))["eta_J"]
 
 
 def contrast_episode_loss(pol, rec, rng, cache, a_update="spi"):
@@ -167,24 +200,31 @@ def main():
     ap.add_argument("--data-dir", default=str(PRIV), help="built episodes (v5.1: build5; v5.2: build52)")
     ap.add_argument("--novelty", default=str(ROOT / "data/belief/novelty_v5_1.json"), help="unseen-problem flags for the test files")
     ap.add_argument("--env", choices=["v5", "v7"], default="v5", help="v7: general beliefs (REBUILD section 19), rehearsal only so far")
-    ap.add_argument("--holdout-domains", default="", help="v7: comma-separated domains left out of training; the unseen subset")
+    ap.add_argument("--holdout-domains", default="", help="v7: comma-separated domains left out of training and checkpoint choice")
+    ap.add_argument("--holdout-subs", default="", help="v7: comma-separated subreddits left out of training and checkpoint choice")
+    ap.add_argument("--policy", choices=["head", "lm"], default=None, help="policy form (default: lm for --env v7, head for v5)")
+    ap.add_argument("--gen-weight", type=float, default=1.0, help="v7, lm policy: weight of the generation term")
+    ap.add_argument("--free-gen", type=int, default=None, help="v7: records for free_generation.jsonl (default 200; 20 rehearsal; 4 smoke)")
+    ap.add_argument("--v5-data-dir", default=None, help="v7: also score the best checkpoint zero-shot on DIR/v5_test.jsonl")
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    a.policy = a.policy or ("lm" if a.env == "v7" else "head")
     data = Path(a.data_dir) if Path(a.data_dir).is_absolute() else ROOT / a.data_dir                 # relative to the repo
     novelty = Path(a.novelty) if Path(a.novelty).is_absolute() else ROOT / a.novelty
-    held = {d for d in a.holdout_domains.split(",") if d}
+    held = {d for d in a.holdout_domains.split(",") if d}; subs = {s for s in a.holdout_subs.split(",") if s}
     if a.env == "v7":
         assert a.arm in ("A", "B"), "v7: arms A and B only"
-        train = [r for r in B.load_records(data / "v7_train.jsonl") if r["domain"] not in held]
-        val, dropped = B.load_records(data / "v7_val.jsonl"), 0
+        train = [r for r in B.load_records(data / "v7_train.jsonl") if not R7.is_held(r, held, subs)]
+        val_all, dropped = B.load_records(data / "v7_val.jsonl"), 0
+        val = [r for r in val_all if not R7.is_held(r, held, subs)]          # checkpoint choice never sees the held-out set
     else:
         train, val, dropped = B.split_train_val(B.load_records(data / "v5_train.jsonl"), ROOT / "data/belief/openings_index.json")
-    val_all = list(val)
+        val_all = list(val)
     if a.smoke:
         val = val[:4]
     elif a.rehearsal:
         val = random.Random(a.seed).sample(val, min(60, len(val)))      # checkpoint scoring subset; final uses val_all
     belief = a.arm in ("A_belief", "belief")
-    pol = build(a.model, a.device, a.dtype, belief, a.seed); pol.cand_chunk = a.cand_chunk
+    pol = build(a.model, a.device, a.dtype, belief, a.seed, a.policy); pol.cand_chunk = a.cand_chunk
     pol.enc_max = a.enc_cache or default_enc_cache(a.device)
     assert a.save_every % 4 == 0, "--save-every must be a multiple of the 4-episode accumulation"
     last = next((d for d in (out / "last", out / "last.old") if (d / "state.json").exists()), None)
@@ -194,14 +234,15 @@ def main():
     elif a.tau_ref is not None:
         pol.tau_ref = tau = a.tau_ref
     else:
-        tau, ent, target = B.set_tau_ref(pol, train)                 # every training root (protocol rule)
+        tau, ent, target = B.set_tau_ref(pol, train, encode=R7.encode7 if a.env == "v7" else None)   # every training root (v7: + stop)
     episodes = a.max_episodes or int(a.passes * len(train))
     meta = {"args": vars(a), "train": len(train), "val": len(val), "dropped_lead_in": dropped, "tau_ref": tau, "episodes": episodes,
-            "code_sha": B.file_sha(B.__file__), "resumed_from": str(last) if resuming else None, "start_utc": time.time()}
+            "code_sha": B.file_sha(B.__file__), "code_sha7": B.file_sha(R7.__file__), "resumed_from": str(last) if resuming else None,
+            "start_utc": time.time()}
     json.dump(meta, open(out / ("meta.json" if not resuming else f"meta_resume_{int(time.time())}.json"), "w"), indent=1)
     print(json.dumps(meta), flush=True)
-    groups = [{"params": [p for p in pol.model.parameters() if p.requires_grad], "lr": 2e-4},
-              {"params": list(pol.head.parameters()) + (list(pol.belief_head.parameters()) if belief else []), "lr": 1e-3}]
+    heads = (list(pol.head.parameters()) if a.policy == "head" else []) + (list(pol.belief_head.parameters()) if belief else [])
+    groups = [{"params": [p for p in pol.model.parameters() if p.requires_grad], "lr": 2e-4}] + ([{"params": heads, "lr": 1e-3}] if heads else [])
     opt = torch.optim.AdamW(groups, weight_decay=0.0); rng = np.random.default_rng(a.seed); cache = B.RefCache()
     posts = B.Posteriors() if belief else None; best = None; opt.zero_grad()
     order = [train[i] for i in rng.permutation(len(train))]
@@ -220,7 +261,8 @@ def main():
             print(f"TIME LIMIT reached at episode {ep - 1}", flush=True); episodes = ep - 1; break
         rec = order[(ep - 1) % len(order)]
         if a.env == "v7":                                              # variable length with stop (REBUILD 19.2)
-            loss, st = R7.episode_loss7(pol, rec, "distill" if a.arm == "B" else a.a_update, rng, cache)
+            loss, st = R7.episode_loss7(pol, rec, "distill" if a.arm == "B" else a.a_update, rng, cache, gen_weight=a.gen_weight,
+                                        backward=lambda l: (l / 4).backward())   # one state's graph at a time (memory)
         elif a.arm == "A_contrast" and rng.random() < 0.10:
             loss = contrast_episode_loss(pol, rec, rng, cache, a.a_update); st = {"contrast": True}
             if loss is None:
@@ -236,11 +278,12 @@ def main():
         if a.device == "mps":
             free_pool(a.device)                     # the MPS pool otherwise grows to many times the live memory
         if ep % (4 if a.smoke else 50) == 0:
+            sts = {k: round(float(v), 4) for k, v in st.items() if isinstance(v, (int, float)) and k != "loss"}
             print(f"ep {ep}/{episodes} {(time.time() - t0) / ep:.2f}s/ep loss {st.get('loss', float(loss.detach())):.4f} "
-                  f"{json.dumps(mem_mb(a.device))}", flush=True)
+                  f"{json.dumps(sts)} {json.dumps(mem_mb(a.device))}", flush=True)
         if ep % a.ckpt_every == 0 or ep == episodes:
             pol.train(False)
-            score = -belief_kl(pol, val, posts) if a.arm == "belief" else (R7.evaluate7 if a.env == "v7" else B.evaluate)(pol, val, n_boot=200)["eta_J"]
+            score = val_score(pol, val, a, posts)
             pol.train(True); free_pool(a.device)
             with open(out / "checkpoints.jsonl", "a") as f:
                 f.write(json.dumps({"episode": ep, "val_score": score, "secs": time.time() - t0, **mem_mb(a.device)}) + "\n")
@@ -255,7 +298,7 @@ def main():
         pass
     elif best is None or not (out / "checkpoints.jsonl").exists() or json.loads(open(out / "checkpoints.jsonl").read().splitlines()[-1])["episode"] != episodes:
         pol.train(False)                                        # make sure the final weights were scored too
-        score = -belief_kl(pol, val, posts) if a.arm == "belief" else (R7.evaluate7 if a.env == "v7" else B.evaluate)(pol, val, n_boot=200)["eta_J"]
+        score = val_score(pol, val, a, posts)
         with open(out / "checkpoints.jsonl", "a") as f:
             f.write(json.dumps({"episode": episodes, "val_score": score, "secs": time.time() - t0}) + "\n")
         if best is None or score > best:
@@ -266,15 +309,32 @@ def main():
     load(pol, out / "best"); pol.train(False)
     if a.env == "v7":                                   # rehearsal: validation; otherwise the test file, once
         recs = val_all if a.rehearsal else B.load_records(data / "v7_test.jsonl")[:4 if a.smoke else None]
-        ev = R7.evaluate7(pol, recs); nov = [r for r in recs if r["domain"] in held]; nev = R7.evaluate7(pol, nov) if nov else None
-        res = {"best_val": best, "n": len(recs), "held_out_domains": sorted(held), "held_out_n": len(nov),
-               "summary": {k: v for k, v in ev.items() if k != "rows"}, "held_out_summary": {k: v for k, v in nev.items() if k != "rows"} if nev else None,
-               "criteria": R7.criteria7(ev, nev), "rows": [{k: v for k, v in x.items()} for x in ev["rows"]],
+        ev = R7.evaluate7(pol, recs); hrows = [x for x in ev["rows"] if R7.is_held(x, held, subs)]
+        hev = R7.summarize7(hrows) if hrows else None             # held-out subset: the same rows, not scored twice
+        res = {"best_val": best, "n": len(recs), "policy": a.policy, "gen_weight": a.gen_weight, "held_out_domains": sorted(held),
+               "held_out_subreddits": sorted(subs), "held_out_n": len(hrows),
+               "summary": {k: v for k, v in ev.items() if k != "rows"}, "held_out_summary": hev,
+               "criteria": R7.criteria7(ev, hev), "rows": [{k: v for k, v in x.items()} for x in ev["rows"]],
                "contrasts_model": B.contrast_summary(R7.contrast_points7(pol, recs)),
                "contrasts_ref": B.contrast_summary(R7.contrast_points7(pol, recs, use_ref=True))}
         fn = "rehearsal_results.json" if a.rehearsal else "test_results.json"
         json.dump(res, open(out / fn, "w"), indent=1, default=float)
-        print("V7 RESULTS", fn, json.dumps(res["criteria"], default=float), flush=True); return
+        print("V7 RESULTS", fn, json.dumps(res["criteria"], default=float), flush=True)
+        nfree = a.free_gen if a.free_gen is not None else 4 if a.smoke else 20 if a.rehearsal else 200
+        if nfree:                                       # free generation: exact string checks only (no parser, no judge)
+            rows, res["free_generation"] = R7.free_generation7(pol, recs, nfree, np.random.default_rng(a.seed))
+            with open(out / "free_generation.jsonl", "w") as f:
+                f.writelines(json.dumps(x) + "\n" for x in rows)
+            json.dump(res, open(out / fn, "w"), indent=1, default=float)
+            print("FREE GENERATION", json.dumps(res["free_generation"]), flush=True)
+        if a.v5_data_dir and (a.smoke or not a.rehearsal):          # zero-shot on the hand-built v5.1 environment
+            d5 = Path(a.v5_data_dir) if Path(a.v5_data_dir).is_absolute() else ROOT / a.v5_data_dir
+            r5 = head_records(d5 / "v5_train.jsonl", 4) if a.smoke else B.load_records(d5 / "v5_test.jsonl")   # smoke: never the test file
+            res["v5_zero_shot"] = {"file": "v5_train.jsonl[:4]" if a.smoke else "v5_test.jsonl", **v5_zero_shot(pol, r5)}
+            json.dump(res, open(out / fn, "w"), indent=1, default=float)
+            print("V5 ZERO-SHOT", json.dumps({k: res["v5_zero_shot"][k] for k in ("eta_J", "eta_J_ref", "J_minus_ref", "J_minus_ref_ci")}),
+                  flush=True)
+        return
     if a.rehearsal:                                                   # dress rehearsal: whole validation split, test untouched
         ev = B.evaluate(pol, val_all); flags = B.novelty_flags(val_all, train); nov = [r for r, fl in zip(val_all, flags) if fl]
         nev = B.evaluate(pol, nov) if nov else None

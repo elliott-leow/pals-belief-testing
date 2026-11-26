@@ -1,0 +1,6 @@
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.[0m
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 15 files:  27%|██▋       | 4/15 [00:00<00:00, 12.48it/s]Fetching 15 files:  73%|███████▎  | 11/15 [00:00<00:00, 21.54it/s]Fetching 15 files:  80%|████████  | 12/15 [00:19<00:00, 21.54it/s]Fetching 15 files:  87%|████████▋ | 13/15 [04:02<00:54, 27.35s/it]Fetching 15 files:  93%|█████████▎| 14/15 [04:05<00:23, 23.96s/it]Fetching 15 files: 100%|██████████| 15/15 [04:10<00:00, 16.69s/it]
+[32m✓ Downloaded[0m
+  path: /workspace/.hf_home/hub/models--allenai--Olmo-3-7B-Instruct/snapshots/6e5971d9eba42665f5bd5a0fcf047f299ce1dccc
+DL7 DONE

@@ -236,3 +236,80 @@ def test_rlvr_verifier_errors_are_counted_and_raise_after_two_bad_steps(tmp_path
     with pytest.raises(RuntimeError):
         call([bad, bad, bad])                        # second consecutive step above max_error_frac
     assert capsys.readouterr().out.count("RLVR verifier error") == 0   # printed once only
+
+
+def test_ifeval_min_tokens_and_unfit_rows_dropped_from_training(tmp_path):
+    """IFEval rows whose length constraints cannot fit under rlvr.max_new_tokens leave the training pool only."""
+    import json
+    from pals.grpo import ifeval_min_tokens, load_rlvr
+    gt = lambda ids, kws: json.dumps({"instruction_id": ids, "kwargs": kws})
+    assert ifeval_min_tokens(gt(["length_constraints:number_words"], [{"relation": "at least", "num_words": 900}])) == 1260
+    assert ifeval_min_tokens(gt(["length_constraints:number_words"], [{"relation": "less than", "num_words": 900}])) == 0
+    assert ifeval_min_tokens(gt(["length_constraints:number_paragraphs"], [{"num_paragraphs": 10}])) == 500
+    assert ifeval_min_tokens(gt(["detectable_format:title"], [{}])) == 0
+    assert ifeval_min_tokens([gt(["length_constraints:number_sentences"], [{"relation": "at least", "num_sentences": 40}])]) == 720
+    rows = []
+    for i in range(20):
+        long = i % 5 == 0
+        rows.append({"id": f"if{i}", "kind": "ifeval", "prompt": f"user: write {i}",
+                     "ground_truth": gt(["length_constraints:number_words"],
+                                        [{"relation": "at least", "num_words": 900 if long else 50}])})
+        rows.append({"id": f"m{i}", "kind": "math", "prompt": f"user: 1+{i}", "ground_truth": str(1 + i)})
+    p = tmp_path / "mix.jsonl"
+    p.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    rl = {"path": str(p), "holdout_tail": 4, "kinds": ["math", "ifeval"], "code": False, "max_new_tokens": 768, "n_val": 4}
+    train, val = load_rlvr(rl)
+    ids = {r["id"] for r in train}
+    assert "if0" not in ids and "if5" not in ids and "if10" not in ids and "if15" not in ids   # 1260 > 0.85 x 768
+    assert "if1" in ids and "m0" in ids
+    assert len(train) == 40 - 4 - 4                      # 4 tail rows and 4 unfit ifeval rows removed
+    assert len(val) == 4                                 # validation tail is not filtered
+
+
+def test_gen_chunks_respect_kv_budget_and_cover_every_prompt():
+    plens = [100, 2000, 150, 120, 900, 110, 105, 1300]
+    idx = list(range(10, 18))
+    for budget, cap in ((20480, 64), (49152, 64), (4096, 16)):
+        ch = grpo.gen_chunks(idx, plens, 8, 1024, budget, cap)
+        assert sorted(i for c in ch for i in c) == idx
+        for c in ch:
+            longest = max(plens[i - 10] for i in c)
+            assert len(c) * 8 <= cap or len(c) == 1
+            assert len(c) == 1 or len(c) * 8 * (longest + 1024) <= budget
+    # 40 GB setting: the worst single prompt is alone, short prompts share a call
+    ch = grpo.gen_chunks(idx, plens, 8, 1024, 20480, 64)
+    assert [11] in ch and any(len(c) >= 2 for c in ch)
+
+
+def test_generate_with_gen_tokens_matches_default_batching_greedy():
+    from transformers import Qwen2Config, Qwen2ForCausalLM
+    tok = tiny_tokenizer()
+    torch.manual_seed(0)
+    m = Qwen2ForCausalLM(Qwen2Config(vocab_size=len(tok), hidden_size=32, intermediate_size=64, num_hidden_layers=2,
+                                     num_attention_heads=4, num_key_value_heads=2, max_position_embeddings=256))
+    m.eval()
+    prompts = [tok.apply_chat_template([{"role": "user", "content": t}], tokenize=False, add_generation_prompt=True)
+               for t in ("How often does it happen?", "What is 2 + 2?", "I usually freeze up when deadlines stack.")]
+    cfg = {"micro_batch": 2, "max_new_tokens": 5, "temperature": 1.0, "top_p": 1.0}
+    a = grpo.generate(tok, m, prompts, 1, cfg, greedy=True, max_new=[5, 7, 5])
+    b = grpo.generate(tok, m, prompts, 1, {**cfg, "gen_tokens": 40, "gen_batch": 2}, greedy=True, max_new=[5, 7, 5])
+    assert [x[0] for x in a] == [x[0] for x in b]           # prompt ids in prompt order
+    assert [x[1] for x in a] == [x[1] for x in b]           # greedy completions independent of the batching
+
+
+def test_coherence_threshold_travels_with_checkpoints(tmp_path):
+    cfg = grpo.merge(grpo.DEFAULTS, {})
+    ck = tmp_path / "ckpt_00010"
+    ck.mkdir()
+    with pytest.raises(RuntimeError, match="coherence"):
+        grpo.resume_coherence(cfg, tmp_path, ck)                  # auto threshold, nothing saved: refuse
+    (ck / "coherence.json").write_text('{"threshold": -3.25}')
+    assert grpo.resume_coherence(cfg, tmp_path, ck) == -3.25
+    fixed = grpo.merge(cfg, {"coherence": {"threshold": -4.0}})
+    assert grpo.resume_coherence(fixed, tmp_path, tmp_path / "missing") is None
+    model = tiny_policy()
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=1e-3)
+    grpo.save(model, opt, tmp_path, 20, -2.5)
+    assert (tmp_path / "latest").read_text() == "ckpt_00020"
+    assert grpo.resume_coherence(cfg, tmp_path, tmp_path / "ckpt_00020") == -2.5
+    assert not list(tmp_path.glob(".latest.tmp*"))

@@ -1,0 +1,38 @@
+prior Qwen2.5-0.5B {'fit_worlds': 30, 'curve_on_fit': {'0.15': 0.015, '0.25': 0.015, '0.35': 0.015, '0.5': 0.015, '0.7': 0.015, '1.0': 0.015, '1.4': 0.015}, 'temperature': 0.15, 'dev_raw': [0.038, 0.012, 0.07], 'dev_calibrated': [0.039, 0.009, 0.074], 'dev_gain': [0.001, -0.018, 0.023], 'H_raw': 2.44728317082754, 'H_cal': 2.679847674684819}
+noise Qwen2.5-0.5B {'plan_on_half_valued_on_other_half': [-0.005, -0.016, 0.008], 'plan_on_half_valued_on_same_half': [0.017, 0.007, 0.029], 'plan_on_half_valued_in_B': [0.034, 0.013, 0.061], 'rank_agreement_of_halves': [0.508, 0.477, 0.538], 'same_best_question': [0.274, 0.189, 0.368], 'worlds': 95}
+prior Qwen2.5-1.5B {'fit_worlds': 30, 'curve_on_fit': {'0.15': 0.424, '0.25': 0.426, '0.35': 0.407, '0.5': 0.406, '0.7': 0.405, '1.0': 0.388, '1.4': 0.287}, 'temperature': 0.25, 'dev_raw': [0.329, 0.244, 0.413], 'dev_calibrated': [0.401, 0.32, 0.482], 'dev_gain': [0.072, 0.032, 0.117], 'H_raw': 1.8160025035069036, 'H_cal': 2.603536752010692}
+noise Qwen2.5-1.5B {'plan_on_half_valued_on_other_half': [0.011, -0.053, 0.077], 'plan_on_half_valued_on_same_half': [0.462, 0.405, 0.52], 'plan_on_half_valued_in_B': [0.252, 0.184, 0.321], 'rank_agreement_of_halves': [0.408, 0.377, 0.438], 'same_best_question': [0.305, 0.221, 0.4], 'worlds': 95}
+prior Qwen2.5-3B {'fit_worlds': 30, 'curve_on_fit': {'0.15': 0.277, '0.25': 0.272, '0.35': 0.286, '0.5': 0.286, '0.7': 0.298, '1.0': 0.211, '1.4': 0.199}, 'temperature': 0.7, 'dev_raw': [0.114, 0.051, 0.176], 'dev_calibrated': [0.147, 0.08, 0.216], 'dev_gain': [0.033, -0.002, 0.079], 'H_raw': 1.0385907163767365, 'H_cal': 1.298884723879638}
+noise Qwen2.5-3B {'plan_on_half_valued_on_other_half': [-0.145, -0.187, -0.103], 'plan_on_half_valued_on_same_half': [0.257, 0.207, 0.312], 'plan_on_half_valued_in_B': [0.043, 0.007, 0.081], 'rank_agreement_of_halves': [0.277, 0.238, 0.317], 'same_best_question': [0.105, 0.053, 0.168], 'worlds': 95}
+prior Qwen2.5-7B {'fit_worlds': 30, 'curve_on_fit': {'0.15': 0.338, '0.25': 0.304, '0.35': 0.251, '0.5': 0.164, '0.7': 0.127, '1.0': 0.102, '1.4': 0.097}, 'temperature': 0.15, 'dev_raw': [0.079, 0.023, 0.136], 'dev_calibrated': [0.291, 0.207, 0.375], 'dev_gain': [0.212, 0.138, 0.286], 'H_raw': 0.7744628130594249, 'H_cal': 2.144269688742768}
+noise Qwen2.5-7B {'plan_on_half_valued_on_other_half': [-0.102, -0.136, -0.069], 'plan_on_half_valued_on_same_half': [0.162, 0.125, 0.202], 'plan_on_half_valued_in_B': [0.027, -0.003, 0.058], 'rank_agreement_of_halves': [0.406, 0.364, 0.447], 'same_best_question': [0.168, 0.095, 0.253], 'worlds': 95}
+prior Olmo-3-7B {'fit_worlds': 30, 'curve_on_fit': {'0.15': 0.398, '0.25': 0.424, '0.35': 0.423, '0.5': 0.417, '0.7': 0.415, '1.0': 0.285, '1.4': 0.237}, 'temperature': 0.25, 'dev_raw': [0.266, 0.193, 0.335], 'dev_calibrated': [0.36, 0.279, 0.44], 'dev_gain': [0.093, 0.043, 0.144], 'H_raw': 1.5089175446863374, 'H_cal': 2.548182102720314}
+noise Olmo-3-7B {'plan_on_half_valued_on_other_half': [0.065, -0.001, 0.131], 'plan_on_half_valued_on_same_half': [0.492, 0.422, 0.562], 'plan_on_half_valued_in_B': [0.208, 0.149, 0.27], 'rank_agreement_of_halves': [0.449, 0.413, 0.484], 'same_best_question': [0.221, 0.137, 0.305], 'worlds': 95}
+policy on halves own world [-0.078, -0.143, -0.012]
+policy on halves soft on B [-0.163, -0.236, -0.088]
+pair own world 7B - trained on S (arm 1) | S [-0.062, -0.163, 0.035, 95]
+pair own world 7B - trained on S (arm 1) | Ac [-0.034, -0.135, 0.064, 95]
+pair own world 7B - trained on S (arm 1) | B [0.092, 0.019, 0.164, 95]
+pair own world 7B - trained on S (arm 1) | M [0.202, 0.069, 0.36, 40]
+pair own world 7B - trained on S (arm 1) | M:7B [0.241, 0.177, 0.304, 95]
+pair own world 7B - trained on S at 0.65 | S [-0.12, -0.217, -0.026, 95]
+pair own world 7B - trained on S at 0.65 | Ac [-0.082, -0.174, 0.012, 95]
+pair own world 7B - trained on S at 0.65 | B [0.043, -0.025, 0.107, 95]
+pair own world 7B - trained on S at 0.65 | M [0.122, 0.003, 0.239, 40]
+pair own world 7B - trained on S at 0.65 | M:7B [0.221, 0.159, 0.284, 95]
+pair soft on B 7B - trained on S at 0.65 | S [-0.029, -0.117, 0.049, 95]
+pair soft on B 7B - trained on S at 0.65 | Ac [-0.031, -0.109, 0.045, 95]
+pair soft on B 7B - trained on S at 0.65 | B [0.097, 0.037, 0.16, 95]
+pair soft on B 7B - trained on S at 0.65 | M [0.033, -0.105, 0.153, 40]
+pair soft on B 7B - trained on S at 0.65 | M:7B [0.162, 0.1, 0.227, 95]
+pair soft on B 7B - plan on M:7B | S [0.129, 0.003, 0.247, 95]
+pair soft on B 7B - plan on M:7B | Ac [-0.008, -0.108, 0.087, 95]
+pair soft on B 7B - plan on M:7B | B [0.004, -0.07, 0.08, 95]
+pair soft on B 7B - plan on M:7B | M [-0.578, -0.727, -0.452, 40]
+pair soft on B 7B - plan on M:7B | M:7B [-0.663, -0.727, -0.602, 95]
+pair own world 7B - plan on M:7B | S [0.038, -0.092, 0.164, 95]
+pair own world 7B - plan on M:7B | Ac [-0.058, -0.165, 0.046, 95]
+pair own world 7B - plan on M:7B | B [-0.05, -0.137, 0.03, 95]
+pair own world 7B - plan on M:7B | M [-0.489, -0.607, -0.379, 40]
+pair own world 7B - plan on M:7B | M:7B [-0.604, -0.671, -0.541, 95]
+EXTRA DONE

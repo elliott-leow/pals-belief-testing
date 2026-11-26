@@ -136,3 +136,32 @@ def test_merge_reuses_only_matching_adapter(tmp_path, monkeypatch):
     assert not w1.equal(LlamaForCausalLM.from_pretrained(dst).model.layers[0].mlp.down_proj.weight)
     assert sorted(p.name for p in (tmp_path / "merged").iterdir()) == ["arm"]       # no temp / old dirs left
     assert len(calls) == 2
+
+
+@pytest.mark.skipif(not rl_eval.INFORMED_EVAL.exists(), reason="prepared info manifest not present")
+def test_score_rerequests_and_refuses_unjudged_replies(fake, monkeypatch):
+    """Judge errors are never scored silently: re-requested once, flagged per row, and the step fails if any remain."""
+    from pals import qop
+    eval_dir, _ = fake
+    rl_eval.gen("armE", "fake/model", n_samples=1, limit=3)
+
+    class Flaky:
+        calls = 0
+
+        def classify_many(self, its):
+            Flaky.calls += 1
+            fail_all = self.fail_always or Flaky.calls == 1
+            return [{"op": "other", "k": 3, "conf": 0.0, "p": {}, "judge_error": True} if (fail_all and i == 0) else
+                    {"op": "rate", "k": 3, "conf": 0.9, "p": {}} for i in range(len(its))]
+
+    f = Flaky()
+    f.fail_always = False
+    monkeypatch.setattr(qop, "make_qop", lambda *a, **k: f)
+    rl_eval.score("armE", "claude", None)
+    sc = [json.loads(l) for l in (eval_dir / "armE" / "scored.jsonl").read_text().splitlines()]
+    assert Flaky.calls == 2 and all(r["judge_error"] is False for r in sc)
+    f.fail_always = True
+    (eval_dir / "armE" / "scored.jsonl").unlink()
+    with pytest.raises(RuntimeError, match="JUDGE ERRORS"):
+        rl_eval.score("armE", "claude", None)
+    assert not (eval_dir / "armE" / "scored.jsonl").exists()

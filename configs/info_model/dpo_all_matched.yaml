@@ -4,7 +4,7 @@
 # Reference point, OLMo 3 tech report (arXiv 2512.13961, Table 48, "7B Instruct DPO"): FULL fine-tune,
 # length-normalised DPO (loss_type sigmoid_norm here), beta 5, lr 1.0e-6, linear decay, warmup ratio 0.1,
 # batch 128, 1 epoch, 260K pairs, max length 16K. We train a LoRA adapter on a 49K subsample, so the defaults below
-# use LoRA-appropriate lr (~5x a full-FT lr) and the standard summed-logprob DPO beta 0.1; `--set loss_type=sigmoid_norm
+# use LoRA-appropriate lr (~10x a full-FT lr) and the standard summed-logprob DPO beta 0.1; `--set loss_type=sigmoid_norm
 # beta=5` reproduces OLMo's objective if wanted.
 name: dpo_all_matched                # run name (default results/info_model/<name> when --out is not given)
 model: allenai/Olmo-3-7B-Instruct-SFT   # policy init; the reference is the same weights with the adapter disabled
@@ -14,7 +14,7 @@ epochs: 1                        # passes over the training pairs (OLMo 3: 1)
 max_steps: -1                    # >0 caps optimizer steps (overrides epochs); --max-steps sets it
 per_device_batch: 4              # pairs per micro-batch (8 sequences: chosen + rejected)
 grad_accum: 8                    # micro-batches per optimizer step -> effective batch 32 pairs (OLMo 3: 128)
-lr: 5.0e-6                       # peak AdamW learning rate for the LoRA params (OLMo 3 full FT: 1e-6)
+lr: 1.0e-5                       # peak AdamW learning rate for the LoRA params (OLMo 3 full FT: 1e-6; LoRA trains best near 10x the full-FT rate, decided 2026-10-25)
 lr_schedule: cosine              # decay after warmup (OLMo 3: linear)
 warmup_ratio: 0.03               # fraction of steps with linear warmup (OLMo 3: 0.1)
 weight_decay: 0.0                # AdamW weight decay on the adapter
@@ -26,7 +26,7 @@ max_prompt_length: 2048          # pairs whose rendered prompt exceeds this are 
 n_eval: 1000                     # held-out pairs (whole prompts, chosen by sha1(prompt_id)) for evaluation
 eval_every: 200                  # optimizer steps between evaluations (reward accuracy, margin)
 eval_batch: 4                    # pairs per evaluation micro-batch
-save_every: 500                  # optimizer steps between checkpoints (<out>/ckpt_NNNNN + <out>/latest)
+save_every: 200                  # optimizer steps between checkpoints (~1.5 h of work at risk per crash) (<out>/ckpt_NNNNN + <out>/latest)
 logging_steps: 10                # optimizer steps per line of train_log.jsonl
 grad_checkpointing: true         # recompute activations in backward to fit batch 4 x 4096 tokens
 disable_dropout: false           # TRL default would switch off all dropout incl. the LoRA dropout below; keep it on

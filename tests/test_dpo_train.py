@@ -187,3 +187,52 @@ def test_length_sampler_seeded_and_groups_lengths():
     batches = [[lengths[i] for i in order[k:k + 8]] for k in range(0, 400, 8)]
     padded = sum(max(x) * 8 for x in batches)
     assert padded < 1.3 * sum(lengths)                                # random batches would pad ~1.7x here
+
+
+def _lrs(out):
+    return {r["step"]: r["lr"] for r in map(json.loads, (out / "train_log.jsonl").read_text().splitlines())}
+
+
+def test_stop_cap_keeps_the_lr_schedule_on_resume(tmp_path, tok):
+    """Colab budget squeeze: ending a resumed DPO run early must not change its LR schedule. --stop-at ends the run on
+    the original cosine horizon; lowering max_steps on resume rebuilds the schedule (LR collapse, the bug)."""
+    data = write(tmp_path / "d.jsonl", [pair(i, chosen=f"Paris {i}.", rejected=f"Lyon {i}.") for i in range(16)])
+    cfg = cfg_for(tmp_path, data, max_steps=6, lr_schedule="cosine")
+    full = tmp_path / "full"
+    D.train(cfg, full, tok=tok, model=tiny_model(tok))
+    ref = _lrs(full)
+    assert len(ref) == 6 and ref[5] < ref[2]                       # a decaying schedule
+    # interrupted at 3 by the stop cap, then resumed with a stop cap at 5: same LR at every step
+    cut = tmp_path / "cut"
+    t = D.train(D.merge(cfg, {"stop_at": 3}), cut, tok=tok, model=tiny_model(tok))
+    assert t.state.global_step == 3 and (cut / "latest").read_text().strip() == "ckpt_00003"
+    t = D.train(D.merge(cfg, {"stop_at": 5}), cut, tok=tok, model=tiny_model(tok))
+    assert t.state.global_step == 5 and (cut / "latest").read_text().strip() == "ckpt_00005"
+    got = _lrs(cut)
+    assert sorted(got) == [1, 2, 3, 4, 5]
+    for s in got:
+        assert got[s] == pytest.approx(ref[s], rel=1e-9, abs=1e-15)
+    # the bug the cap avoids: resuming with a shorter max_steps gives a different LR at the resumed step
+    bad = tmp_path / "bad"
+    D.train(D.merge(cfg, {"stop_at": 3}), bad, tok=tok, model=tiny_model(tok))
+    D.train(D.merge(cfg, {"max_steps": 5}), bad, tok=tok, model=tiny_model(tok))
+    assert _lrs(bad)[5] < 0.5 * ref[5]          # the first step on the rebuilt (shorter) schedule: LR collapses
+
+
+def test_stop_at_cli_and_env(monkeypatch):
+    cfg, _, _ = D.parse_cfg(["--config", "configs/info_model/dpo_noq.yaml", "--stop-at", "700"])
+    assert cfg["stop_at"] == 700 and cfg["max_steps"] == -1
+    monkeypatch.setenv("PALS_DPO_STOP", "900")
+    cfg, _, _ = D.parse_cfg(["--config", "configs/info_model/dpo_noq.yaml"])
+    assert cfg["stop_at"] == 900
+
+
+def test_stop_at_equal_to_the_resumed_checkpoint_trains_nothing(tmp_path, tok):
+    data = write(tmp_path / "d.jsonl", [pair(i, chosen=f"Paris {i}.", rejected=f"Lyon {i}.") for i in range(16)])
+    cfg = cfg_for(tmp_path, data, max_steps=6, stop_at=3)
+    out = tmp_path / "run"
+    D.train(cfg, out, tok=tok, model=tiny_model(tok))
+    before = (out / "train_log.jsonl").read_text()
+    t = D.train(cfg, out, tok=tok, model=tiny_model(tok))           # same stop: a no-op resume
+    assert t.state.global_step == 3 and (out / "latest").read_text().strip() == "ckpt_00003"
+    assert (out / "train_log.jsonl").read_text() == before and not (out / "ckpt_00004").exists()

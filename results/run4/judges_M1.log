@@ -1,0 +1,111 @@
+read-out 7B: 498 worlds, 293 training worlds, exponent 1.0, development worlds 95
+agreement of each model's first-question values with each writer's (rank correlation, same best question, worlds): {'M': {'S': [0.212, 0.2, 40], 'Ac': [0.195, 0.175, 40], 'B': [0.234, 0.25, 40]}, 'M:7B': {'S': [0.329, 0.263, 95], 'Ac': [0.316, 0.242, 95], 'B': [0.362, 0.274, 95]}}
+== all
+best plan (this judge)           S 1.720 [1.65,1.80] n2.12  Ac 1.038 [0.93,1.15] n2.0  B 0.822 [0.76,0.88] n2.02  M 0.977 [0.82,1.13] n1.58  M:7B 0.633 [0.55,0.72] n1.48
+rule: open_then_cause            S 0.176 [0.10,0.26] n2.0  Ac -0.180 [-0.24,-0.12] n2.0  B -0.089 [-0.15,-0.02] n2.0  M 0.206 [0.06,0.36] n2.0  M:7B -0.115 [-0.19,-0.04] n2.0
+rule: count_then_counter         S 0.108 [0.04,0.17] n2.0  Ac -0.166 [-0.21,-0.12] n2.0  B -0.185 [-0.22,-0.15] n2.0  M -0.042 [-0.17,0.09] n2.0  M:7B -0.317 [-0.37,-0.26] n2.0
+rule: record_then_others         S 0.422 [0.32,0.52] n2.0  Ac 0.061 [-0.03,0.16] n2.0  B -0.090 [-0.16,-0.02] n2.0  M 0.045 [-0.10,0.19] n2.0  M:7B -0.165 [-0.23,-0.10] n2.0
+plan on S                        S 1.720 [1.64,1.79] n2.12  Ac 0.971 [0.86,1.08] n2.24  B 0.521 [0.42,0.61] n2.37  M 0.267 [0.09,0.44] n2.53  M:7B 0.011 [-0.08,0.11] n2.37
+plan on Ac                       S 1.614 [1.52,1.71] n2.04  Ac 1.038 [0.93,1.15] n2.0  B 0.556 [0.47,0.65] n2.19  M 0.330 [0.17,0.48] n2.33  M:7B 0.014 [-0.08,0.11] n2.23
+plan on B                        S 1.284 [1.18,1.39] n2.08  Ac 0.755 [0.64,0.87] n2.07  B 0.822 [0.76,0.89] n2.02  M 0.336 [0.17,0.50] n2.19  M:7B 0.104 [0.02,0.19] n2.19
+plan on M                        S 0.594 [0.46,0.74] n2.3  Ac 0.160 [0.04,0.29] n2.31  B 0.174 [0.06,0.30] n2.37  M 0.977 [0.82,1.13] n1.58  M:7B 0.500 [0.34,0.66] n1.93
+plan on M:7B                     S 0.640 [0.54,0.74] n2.01  Ac 0.233 [0.15,0.32] n2.02  B 0.266 [0.20,0.34] n2.04  M 0.798 [0.65,0.95] n1.46  M:7B 0.633 [0.55,0.72] n1.48
+trained on S (arm 1)             S 0.740 [0.65,0.83] n3.0  Ac 0.209 [0.12,0.31] n3.0  B 0.125 [0.05,0.20] n3.0  M 0.106 [-0.06,0.27] n3.01  M:7B -0.211 [-0.29,-0.12] n3.0
+trained on S at 0.65             S 0.798 [0.71,0.88] n3.11  Ac 0.257 [0.16,0.35] n3.11  B 0.174 [0.10,0.24] n3.14  M 0.186 [0.02,0.35] n3.08  M:7B -0.192 [-0.28,-0.10] n3.1
+trained on S, wording term       S 0.647 [0.56,0.74] n2.12  Ac 0.192 [0.11,0.28] n2.12  B 0.142 [0.07,0.21] n2.16  M 0.145 [0.01,0.28] n2.03  M:7B -0.109 [-0.18,-0.03] n2.1
+own world 7B                     S 0.678 [0.59,0.76] n1.84  Ac 0.175 [0.11,0.25] n1.84  B 0.216 [0.15,0.29] n1.83  M 0.309 [0.15,0.47] n1.74  M:7B 0.029 [-0.05,0.11] n1.82
+   rule: open_then_cause - rule: record_then_others | S [-0.247, -0.394, -0.103, 95]
+   rule: open_then_cause - rule: record_then_others | Ac [-0.241, -0.353, -0.131, 95]
+   rule: open_then_cause - rule: record_then_others | B [0.001, -0.094, 0.092, 95]
+   rule: open_then_cause - rule: record_then_others | M [0.161, -0.003, 0.318, 40]
+   rule: open_then_cause - rule: record_then_others | M:7B [0.05, -0.034, 0.134, 95]
+   rule: count_then_counter - rule: record_then_others | S [-0.314, -0.429, -0.2, 95]
+   rule: count_then_counter - rule: record_then_others | Ac [-0.227, -0.327, -0.134, 95]
+   rule: count_then_counter - rule: record_then_others | B [-0.095, -0.174, -0.016, 95]
+   rule: count_then_counter - rule: record_then_others | M [-0.087, -0.208, 0.037, 40]
+   rule: count_then_counter - rule: record_then_others | M:7B [-0.152, -0.21, -0.093, 95]
+   trained on S (arm 1) - rule: record_then_others | S [0.318, 0.197, 0.44, 95]
+   trained on S (arm 1) - rule: record_then_others | Ac [0.148, 0.034, 0.257, 95]
+   trained on S (arm 1) - rule: record_then_others | B [0.215, 0.13, 0.303, 95]
+   trained on S (arm 1) - rule: record_then_others | M [0.061, -0.094, 0.215, 40]
+   trained on S (arm 1) - rule: record_then_others | M:7B [-0.047, -0.119, 0.028, 95]
+   trained on S at 0.65 - rule: record_then_others | S [0.375, 0.251, 0.501, 95]
+   trained on S at 0.65 - rule: record_then_others | Ac [0.196, 0.089, 0.306, 95]
+   trained on S at 0.65 - rule: record_then_others | B [0.264, 0.186, 0.346, 95]
+   trained on S at 0.65 - rule: record_then_others | M [0.141, -0.007, 0.292, 40]
+   trained on S at 0.65 - rule: record_then_others | M:7B [-0.028, -0.096, 0.044, 95]
+   trained on S, wording term - rule: record_then_others | S [0.224, 0.109, 0.342, 95]
+   trained on S, wording term - rule: record_then_others | Ac [0.131, 0.034, 0.227, 95]
+   trained on S, wording term - rule: record_then_others | B [0.233, 0.154, 0.316, 95]
+   trained on S, wording term - rule: record_then_others | M [0.1, -0.041, 0.26, 40]
+   trained on S, wording term - rule: record_then_others | M:7B [0.056, -0.017, 0.132, 95]
+   own world 7B - rule: record_then_others | S [0.256, 0.123, 0.381, 95]
+   own world 7B - rule: record_then_others | Ac [0.114, 0.005, 0.221, 95]
+   own world 7B - rule: record_then_others | B [0.307, 0.215, 0.398, 95]
+   own world 7B - rule: record_then_others | M [0.264, 0.098, 0.432, 40]
+   own world 7B - rule: record_then_others | M:7B [0.194, 0.114, 0.277, 95]
+   own world 7B - plan on M | S [0.097, -0.041, 0.244, 40]
+   own world 7B - plan on M | Ac [0.026, -0.085, 0.137, 40]
+   own world 7B - plan on M | B [0.102, 0.011, 0.199, 40]
+   own world 7B - plan on M | M [-0.668, -0.796, -0.549, 40]
+   own world 7B - plan on M | M:7B [-0.397, -0.5, -0.29, 40]
+   own world 7B - plan on M:7B | S [0.038, -0.09, 0.163, 95]
+   own world 7B - plan on M:7B | Ac [-0.058, -0.158, 0.042, 95]
+   own world 7B - plan on M:7B | B [-0.05, -0.135, 0.034, 95]
+   own world 7B - plan on M:7B | M [-0.489, -0.606, -0.378, 40]
+   own world 7B - plan on M:7B | M:7B [-0.604, -0.67, -0.543, 95]
+== with_M
+best plan (this judge)           S 1.685 [1.56,1.81] n2.21  Ac 1.008 [0.84,1.19] n2.02  B 0.801 [0.69,0.91] n1.97  M 0.977 [0.81,1.13] n1.58  M:7B 0.711 [0.56,0.85] n1.45
+rule: open_then_cause            S 0.259 [0.14,0.40] n2.0  Ac -0.123 [-0.22,-0.00] n2.0  B -0.035 [-0.13,0.07] n2.0  M 0.206 [0.06,0.36] n2.0  M:7B 0.005 [-0.13,0.15] n2.0
+rule: count_then_counter         S 0.117 [0.02,0.21] n2.0  Ac -0.156 [-0.23,-0.08] n2.0  B -0.162 [-0.22,-0.10] n2.0  M -0.042 [-0.18,0.09] n2.0  M:7B -0.276 [-0.37,-0.17] n2.0
+rule: record_then_others         S 0.414 [0.28,0.56] n2.0  Ac 0.061 [-0.06,0.20] n2.0  B -0.100 [-0.21,0.02] n2.0  M 0.045 [-0.10,0.19] n2.0  M:7B -0.198 [-0.29,-0.10] n2.0
+plan on S                        S 1.685 [1.56,1.81] n2.21  Ac 0.935 [0.74,1.12] n2.34  B 0.495 [0.35,0.64] n2.48  M 0.267 [0.09,0.44] n2.53  M:7B 0.023 [-0.13,0.17] n2.51
+plan on Ac                       S 1.555 [1.40,1.71] n2.06  Ac 1.008 [0.83,1.18] n2.02  B 0.503 [0.35,0.65] n2.25  M 0.330 [0.16,0.48] n2.33  M:7B 0.064 [-0.09,0.22] n2.38
+plan on B                        S 1.236 [1.09,1.40] n2.06  Ac 0.713 [0.54,0.90] n2.05  B 0.801 [0.69,0.90] n1.97  M 0.336 [0.17,0.51] n2.19  M:7B 0.166 [0.03,0.30] n2.17
+plan on M                        S 0.594 [0.45,0.74] n2.3  Ac 0.160 [0.04,0.28] n2.31  B 0.174 [0.06,0.29] n2.37  M 0.977 [0.82,1.12] n1.58  M:7B 0.500 [0.34,0.66] n1.93
+plan on M:7B                     S 0.609 [0.47,0.76] n2.0  Ac 0.216 [0.09,0.36] n2.0  B 0.257 [0.14,0.38] n2.03  M 0.798 [0.65,0.95] n1.46  M:7B 0.711 [0.57,0.86] n1.45
+trained on S (arm 1)             S 0.768 [0.64,0.91] n3.0  Ac 0.231 [0.09,0.38] n3.0  B 0.149 [0.04,0.26] n3.0  M 0.106 [-0.05,0.27] n3.01  M:7B -0.149 [-0.29,-0.01] n3.01
+trained on S at 0.65             S 0.806 [0.67,0.95] n3.09  Ac 0.279 [0.12,0.43] n3.1  B 0.205 [0.09,0.32] n3.11  M 0.186 [0.02,0.35] n3.08  M:7B -0.116 [-0.25,0.03] n3.06
+trained on S, wording term       S 0.642 [0.52,0.78] n2.05  Ac 0.194 [0.08,0.33] n2.04  B 0.160 [0.06,0.27] n2.07  M 0.145 [0.01,0.28] n2.03  M:7B -0.058 [-0.18,0.07] n2.03
+own world 7B                     S 0.691 [0.56,0.83] n1.79  Ac 0.186 [0.07,0.31] n1.79  B 0.276 [0.17,0.38] n1.78  M 0.309 [0.15,0.47] n1.74  M:7B 0.104 [-0.04,0.25] n1.74
+   rule: open_then_cause - rule: record_then_others | S [-0.155, -0.373, 0.05, 40]
+   rule: open_then_cause - rule: record_then_others | Ac [-0.184, -0.353, -0.022, 40]
+   rule: open_then_cause - rule: record_then_others | B [0.065, -0.082, 0.204, 40]
+   rule: open_then_cause - rule: record_then_others | M [0.161, 0.008, 0.325, 40]
+   rule: open_then_cause - rule: record_then_others | M:7B [0.203, 0.061, 0.35, 40]
+   rule: count_then_counter - rule: record_then_others | S [-0.298, -0.473, -0.133, 40]
+   rule: count_then_counter - rule: record_then_others | Ac [-0.217, -0.358, -0.088, 40]
+   rule: count_then_counter - rule: record_then_others | B [-0.062, -0.19, 0.06, 40]
+   rule: count_then_counter - rule: record_then_others | M [-0.087, -0.212, 0.04, 40]
+   rule: count_then_counter - rule: record_then_others | M:7B [-0.078, -0.162, 0.012, 40]
+   trained on S (arm 1) - rule: record_then_others | S [0.354, 0.17, 0.533, 40]
+   trained on S (arm 1) - rule: record_then_others | Ac [0.17, -0.012, 0.348, 40]
+   trained on S (arm 1) - rule: record_then_others | B [0.249, 0.124, 0.371, 40]
+   trained on S (arm 1) - rule: record_then_others | M [0.061, -0.086, 0.215, 40]
+   trained on S (arm 1) - rule: record_then_others | M:7B [0.049, -0.086, 0.187, 40]
+   trained on S at 0.65 - rule: record_then_others | S [0.392, 0.215, 0.577, 40]
+   trained on S at 0.65 - rule: record_then_others | Ac [0.218, 0.057, 0.386, 40]
+   trained on S at 0.65 - rule: record_then_others | B [0.305, 0.196, 0.415, 40]
+   trained on S at 0.65 - rule: record_then_others | M [0.141, -0.011, 0.29, 40]
+   trained on S at 0.65 - rule: record_then_others | M:7B [0.082, -0.038, 0.203, 40]
+   trained on S, wording term - rule: record_then_others | S [0.228, 0.076, 0.388, 40]
+   trained on S, wording term - rule: record_then_others | Ac [0.134, 0.007, 0.27, 40]
+   trained on S, wording term - rule: record_then_others | B [0.259, 0.144, 0.379, 40]
+   trained on S, wording term - rule: record_then_others | M [0.1, -0.049, 0.253, 40]
+   trained on S, wording term - rule: record_then_others | M:7B [0.14, 0.015, 0.273, 40]
+   own world 7B - rule: record_then_others | S [0.277, 0.117, 0.437, 40]
+   own world 7B - rule: record_then_others | Ac [0.126, -0.003, 0.242, 40]
+   own world 7B - rule: record_then_others | B [0.376, 0.256, 0.489, 40]
+   own world 7B - rule: record_then_others | M [0.264, 0.095, 0.437, 40]
+   own world 7B - rule: record_then_others | M:7B [0.301, 0.171, 0.435, 40]
+   own world 7B - plan on M | S [0.097, -0.042, 0.241, 40]
+   own world 7B - plan on M | Ac [0.026, -0.085, 0.135, 40]
+   own world 7B - plan on M | B [0.102, 0.007, 0.194, 40]
+   own world 7B - plan on M | M [-0.668, -0.793, -0.549, 40]
+   own world 7B - plan on M | M:7B [-0.397, -0.502, -0.292, 40]
+   own world 7B - plan on M:7B | S [0.082, -0.103, 0.263, 40]
+   own world 7B - plan on M:7B | Ac [-0.029, -0.164, 0.106, 40]
+   own world 7B - plan on M:7B | B [0.018, -0.096, 0.138, 40]
+   own world 7B - plan on M:7B | M [-0.489, -0.602, -0.378, 40]
+   own world 7B - plan on M:7B | M:7B [-0.607, -0.715, -0.506, 40]
+JUDGES TABLE DONE

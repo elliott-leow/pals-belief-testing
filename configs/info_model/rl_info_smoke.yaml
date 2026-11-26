@@ -6,7 +6,7 @@ prompts_per_step: 4                          # prompts per update (1 of them RLV
 group: 2                                     # completions per prompt
 max_new_tokens: 40                           # generation cap for ask episodes
 micro_batch: 8                               # max sequences per forward
-micro_tokens: 16384                          # max padded tokens per log-prob forward
+micro_tokens: 1024                           # max padded tokens per log-prob forward (16384 OOMs on Metal: the 0.8B Qwen smoke model runs reference delta-net kernels in fp32; A100 config keeps 16384)
 grad_checkpointing: false                    # not needed at this size
 save_every: 2                                # checkpoint at the end
 eval_every: 1                                # validate every step

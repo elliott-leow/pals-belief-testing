@@ -46,9 +46,10 @@ DEFAULTS = {
     "seed": 0,
     "epochs": 1,
     "max_steps": -1,
+    "stop_at": None,          # stop (and checkpoint) at this optimizer step WITHOUT changing the LR schedule's horizon
     "per_device_batch": 4,
     "grad_accum": 8,
-    "lr": 5.0e-6,
+    "lr": 1.0e-5,
     "lr_schedule": "cosine",
     "warmup_ratio": 0.03,
     "weight_decay": 0.0,
@@ -289,7 +290,7 @@ def _trainer_cls():
             if dst.exists():
                 shutil.rmtree(dst)
             os.replace(src, dst)
-            (out / "latest").write_text(dst.name)
+            _atomic_write(out / "latest", dst.name)
             if self._pals_keep_optimizer == "latest":     # adapters kept for every ckpt, optimizer only for newest
                 for old in out.glob("ckpt_*"):
                     if old != dst and (old / "optimizer.pt").exists():
@@ -323,6 +324,38 @@ class SeededLengthSampler:
         return iter(get_length_grouped_indices(self.lengths, self.batch_size, generator=g))
 
 
+def _atomic_write(path: Path, text: str) -> None:
+    """`latest` is read by resume, merge and the Colab sync: never leave it half-written."""
+    tmp = path.with_name(f".{path.name}.tmp{os.getpid()}")
+    tmp.write_text(text)
+    os.replace(tmp, path)
+
+
+def _stop_callback(stop_at: int):
+    """Stop at optimizer step `stop_at` and checkpoint there. Unlike lowering max_steps on a resumed run (which
+    rebuilds the cosine schedule with the new horizon: the restored LambdaLR keeps only last_epoch, so the LR
+    collapses), the schedule stays the one the run started with; the run simply ends early on it."""
+    from transformers import TrainerCallback
+
+    class StopAt(TrainerCallback):
+        def on_step_end(self, args, state, control, **kw):
+            if state.global_step >= stop_at:
+                control.should_training_stop = True
+                control.should_save = True
+            return control
+
+    return StopAt()
+
+
+def _peak_mem_gb():
+    """Peak GPU memory allocated so far (GiB; the DPO memory guard in run_info_model.sh reads it), None off CUDA."""
+    try:
+        import torch
+        return round(torch.cuda.max_memory_allocated() / 2**30, 1) if torch.cuda.is_available() else None
+    except Exception:
+        return None
+
+
 def _log_callback(out: Path):
     from transformers import TrainerCallback
 
@@ -348,7 +381,7 @@ def _log_callback(out: Path):
                        "margin": logs.get("rewards/margins"), "accuracy": logs.get("rewards/accuracies"),
                        "lr": logs.get("learning_rate"), "grad_norm": logs.get("grad_norm"),
                        "tokens": logs.get("num_tokens"), "t_step": round((now - self.t) / ds, 3),
-                       "epoch": logs.get("epoch")}
+                       "epoch": logs.get("epoch"), "mem_gb": _peak_mem_gb()}
                 self.t, self.step = now, state.global_step
                 with (out / "train_log.jsonl").open("a") as f:
                     f.write(json.dumps(rec) + "\n")
@@ -412,8 +445,9 @@ def build_trainer(cfg: dict, out: Path, tok, model, train_ds, eval_ds):
     lc = cfg["lora"]
     peft_cfg = LoraConfig(r=lc["r"], lora_alpha=lc["alpha"], lora_dropout=lc["dropout"],
                           target_modules=lc["targets"], task_type="CAUSAL_LM")
+    cbs = [_log_callback(out)] + ([_stop_callback(int(cfg["stop_at"]))] if cfg.get("stop_at") else [])
     tr = _trainer_cls()(model=model, args=dpo_args(cfg, out), train_dataset=train_ds, eval_dataset=eval_ds,
-                        processing_class=tok, peft_config=peft_cfg, callbacks=[_log_callback(out)])
+                        processing_class=tok, peft_config=peft_cfg, callbacks=cbs)
     tr._pals_keep_optimizer = cfg.get("keep_optimizer", "latest")
     for cb in tr.callback_handler.callbacks:
         if hasattr(cb, "trainer") and type(cb).__name__ == "JsonlLog":
@@ -474,6 +508,7 @@ def train(cfg: dict, out: Path, limit: int | None = None, tok=None, model=None):
     train_ds, eval_ds, stats = prepare(cfg, tok, limit)
     print(f"[dpo] data: train {stats['n_train']} eval {stats['n_eval']} dropped {stats['dropped_by_reason']}",
           flush=True)
+    (out / "data_stats.json").write_text(json.dumps(stats, indent=1))   # run_info_model.sh projects the epoch from it
     write_report(out, cfg, stats, None)
     if model is None:
         _, model = load_model(cfg)
@@ -485,7 +520,18 @@ def train(cfg: dict, out: Path, limit: int | None = None, tok=None, model=None):
             resume = str(ck)
             print(f"[dpo] resuming from {ck}", flush=True)
     t0 = time.time()
-    trainer.train(resume_from_checkpoint=resume)
+    done_at = None
+    if resume and cfg.get("stop_at"):
+        from transformers import TrainerState
+        st = TrainerState.load_from_json(str(Path(resume) / "trainer_state.json"))
+        if st.global_step >= int(cfg["stop_at"]):
+            done_at = st                          # already at (or past) the stop: train nothing, not one more step
+    if done_at is not None:
+        print(f"[dpo] checkpoint step {done_at.global_step} >= stop_at {cfg['stop_at']}: no training", flush=True)
+        trainer._load_from_checkpoint(resume)     # the adapter weights, for the final evaluation below
+        trainer.state = done_at
+    else:
+        trainer.train(resume_from_checkpoint=resume)
     wall = time.time() - t0
     step = trainer.state.global_step
     if not (out / f"ckpt_{step:05d}").exists():
@@ -496,7 +542,7 @@ def train(cfg: dict, out: Path, limit: int | None = None, tok=None, model=None):
     if final is None:
         trainer.evaluate()
         final = json.loads(ev_log.read_text().splitlines()[-1])
-    summary = {"steps": step, "resumed_from": resume, "wall_time_s": round(wall, 1),
+    summary = {"steps": step, "stop_at": cfg.get("stop_at"), "resumed_from": resume, "wall_time_s": round(wall, 1),
                "wall_time_h": round(wall / 3600, 2), "latest": (out / "latest").read_text().strip(),
                "final_eval": {k: round(v, 4) if isinstance(v, float) else v for k, v in final.items()},
                "train_log": "train_log.jsonl (tokens = cumulative trained tokens)"}
@@ -510,7 +556,10 @@ def parse_cfg(argv=None):
     ap.add_argument("--config", default=None)
     ap.add_argument("--out", default=None)
     ap.add_argument("--limit", type=int, default=None, help="read only the first N pairs of the data file")
-    ap.add_argument("--max-steps", type=int, default=None)
+    ap.add_argument("--max-steps", type=int, default=None,
+                    help="LR-schedule horizon: set it BEFORE the run starts, never on a resumed run (use --stop-at)")
+    ap.add_argument("--stop-at", type=int, default=None,
+                    help="end the run at this step on its original schedule (safe on resume; env PALS_DPO_STOP)")
     ap.add_argument("--smoke", action="store_true", help="Qwen3.5-0.8B, 16 pairs, 2 steps, CPU (laptop)")
     ap.add_argument("--set", nargs="*", default=[], help="overrides, e.g. beta=0.2 lora.r=32")
     args = ap.parse_args(argv)
@@ -528,6 +577,9 @@ def parse_cfg(argv=None):
         d[last] = yaml.safe_load(v)
     if args.max_steps:
         cfg["max_steps"] = args.max_steps
+    stop = args.stop_at or int(os.environ.get("PALS_DPO_STOP") or 0)
+    if stop:
+        cfg["stop_at"] = stop
     if 0 < (cfg["max_steps"] or 0) <= 50:   # short runs (preflight) log every step so report.md can project t_step
         cfg["logging_steps"] = 1
     if limit and not args.smoke:     # a small --limit must still leave pairs to train on

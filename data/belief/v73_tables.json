@@ -1,0 +1,6 @@
+{
+ "version": "7.3t",
+ "tables": "data/belief/private/v73/tables2.json",
+ "prior": 2.8,
+ "extra_train": "data/belief/private/v73/new/build/v7_train.jsonl"
+}

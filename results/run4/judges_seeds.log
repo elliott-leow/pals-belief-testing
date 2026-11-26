@@ -1,0 +1,144 @@
+agreement of each model's first-question values with each writer's (rank correlation, same best question, worlds): {'M': {'S': [0.212, 0.2, 40], 'Ac': [0.195, 0.175, 40], 'B': [0.234, 0.25, 40]}}
+== all
+best plan (this judge)           S 1.720 [1.65,1.80] n2.12  Ac 1.038 [0.93,1.15] n2.0  B 0.822 [0.76,0.88] n2.02  M 0.977 [0.82,1.13] n1.58
+rule: open_then_cause            S 0.176 [0.09,0.26] n2.0  Ac -0.180 [-0.24,-0.12] n2.0  B -0.089 [-0.15,-0.03] n2.0  M 0.206 [0.06,0.36] n2.0
+rule: count_then_counter         S 0.108 [0.04,0.17] n2.0  Ac -0.166 [-0.21,-0.12] n2.0  B -0.185 [-0.22,-0.15] n2.0  M -0.042 [-0.18,0.09] n2.0
+rule: record_then_others         S 0.422 [0.32,0.53] n2.0  Ac 0.061 [-0.03,0.16] n2.0  B -0.090 [-0.16,-0.02] n2.0  M 0.045 [-0.10,0.18] n2.0
+plan on S                        S 1.720 [1.64,1.79] n2.12  Ac 0.971 [0.85,1.09] n2.24  B 0.521 [0.43,0.61] n2.37  M 0.267 [0.09,0.44] n2.53
+plan on Ac                       S 1.614 [1.52,1.71] n2.04  Ac 1.038 [0.93,1.15] n2.0  B 0.556 [0.47,0.65] n2.19  M 0.330 [0.17,0.49] n2.33
+plan on B                        S 1.284 [1.18,1.39] n2.08  Ac 0.755 [0.64,0.87] n2.07  B 0.822 [0.76,0.89] n2.02  M 0.336 [0.16,0.50] n2.19
+plan on M                        S 0.594 [0.45,0.74] n2.3  Ac 0.160 [0.04,0.29] n2.31  B 0.174 [0.06,0.30] n2.37  M 0.977 [0.82,1.12] n1.58
+trained on S (arm 1)             S 0.740 [0.65,0.83] n3.0  Ac 0.209 [0.11,0.31] n3.0  B 0.125 [0.05,0.20] n3.0  M 0.106 [-0.05,0.27] n3.01
+trained on S at 0.65             S 0.798 [0.71,0.88] n3.11  Ac 0.257 [0.17,0.35] n3.11  B 0.174 [0.10,0.25] n3.14  M 0.186 [0.02,0.35] n3.08
+trained on S, wording term       S 0.647 [0.55,0.74] n2.12  Ac 0.192 [0.10,0.28] n2.12  B 0.142 [0.07,0.21] n2.16  M 0.145 [0.01,0.29] n2.03
+soft seed 0                      S 0.769 [0.69,0.85] n2.39  Ac 0.226 [0.14,0.31] n2.4  B 0.271 [0.20,0.34] n2.4  M 0.220 [0.05,0.39] n2.38
+soft seed 1                      S 0.801 [0.71,0.89] n2.87  Ac 0.278 [0.18,0.39] n2.87  B 0.241 [0.17,0.31] n2.89  M 0.144 [-0.01,0.29] n2.9
+soft seed 2                      S 0.822 [0.73,0.91] n2.12  Ac 0.289 [0.20,0.38] n2.13  B 0.302 [0.23,0.37] n2.14  M 0.308 [0.16,0.46] n2.1
+   rule: open_then_cause - rule: record_then_others | S [-0.247, -0.395, -0.1, 95]
+   rule: open_then_cause - rule: record_then_others | Ac [-0.241, -0.355, -0.133, 95]
+   rule: open_then_cause - rule: record_then_others | B [0.001, -0.096, 0.093, 95]
+   rule: open_then_cause - rule: record_then_others | M [0.161, 0.003, 0.321, 40]
+   rule: count_then_counter - rule: record_then_others | S [-0.314, -0.426, -0.199, 95]
+   rule: count_then_counter - rule: record_then_others | Ac [-0.227, -0.326, -0.133, 95]
+   rule: count_then_counter - rule: record_then_others | B [-0.095, -0.174, -0.016, 95]
+   rule: count_then_counter - rule: record_then_others | M [-0.087, -0.213, 0.037, 40]
+   trained on S (arm 1) - rule: record_then_others | S [0.318, 0.198, 0.44, 95]
+   trained on S (arm 1) - rule: record_then_others | Ac [0.148, 0.037, 0.26, 95]
+   trained on S (arm 1) - rule: record_then_others | B [0.215, 0.128, 0.301, 95]
+   trained on S (arm 1) - rule: record_then_others | M [0.061, -0.091, 0.206, 40]
+   trained on S at 0.65 - rule: record_then_others | S [0.375, 0.254, 0.504, 95]
+   trained on S at 0.65 - rule: record_then_others | Ac [0.196, 0.087, 0.306, 95]
+   trained on S at 0.65 - rule: record_then_others | B [0.264, 0.185, 0.344, 95]
+   trained on S at 0.65 - rule: record_then_others | M [0.141, -0.013, 0.294, 40]
+   trained on S, wording term - rule: record_then_others | S [0.224, 0.108, 0.34, 95]
+   trained on S, wording term - rule: record_then_others | Ac [0.131, 0.036, 0.233, 95]
+   trained on S, wording term - rule: record_then_others | B [0.233, 0.155, 0.31, 95]
+   trained on S, wording term - rule: record_then_others | M [0.1, -0.049, 0.249, 40]
+   soft seed 0 - rule: record_then_others | S [0.346, 0.219, 0.474, 95]
+   soft seed 0 - rule: record_then_others | Ac [0.165, 0.045, 0.281, 95]
+   soft seed 0 - rule: record_then_others | B [0.361, 0.269, 0.451, 95]
+   soft seed 0 - rule: record_then_others | M [0.175, -0.009, 0.359, 40]
+   soft seed 1 - rule: record_then_others | S [0.379, 0.25, 0.503, 95]
+   soft seed 1 - rule: record_then_others | Ac [0.217, 0.106, 0.331, 95]
+   soft seed 1 - rule: record_then_others | B [0.331, 0.24, 0.422, 95]
+   soft seed 1 - rule: record_then_others | M [0.099, -0.064, 0.263, 40]
+   soft seed 2 - rule: record_then_others | S [0.399, 0.267, 0.537, 95]
+   soft seed 2 - rule: record_then_others | Ac [0.228, 0.105, 0.35, 95]
+   soft seed 2 - rule: record_then_others | B [0.392, 0.304, 0.481, 95]
+   soft seed 2 - rule: record_then_others | M [0.263, 0.083, 0.443, 40]
+   soft seed 0 - plan on M | S [0.238, 0.07, 0.399, 40]
+   soft seed 0 - plan on M | Ac [0.099, -0.058, 0.257, 40]
+   soft seed 0 - plan on M | B [0.134, 0.013, 0.254, 40]
+   soft seed 0 - plan on M | M [-0.757, -0.897, -0.628, 40]
+   soft seed 1 - soft seed 0 | S [0.032, -0.046, 0.116, 95]
+   soft seed 1 - soft seed 0 | Ac [0.053, -0.019, 0.13, 95]
+   soft seed 1 - soft seed 0 | B [-0.03, -0.072, 0.015, 95]
+   soft seed 1 - soft seed 0 | M [-0.075, -0.174, 0.029, 40]
+   soft seed 1 - plan on M | S [0.241, 0.074, 0.415, 40]
+   soft seed 1 - plan on M | Ac [0.127, -0.037, 0.293, 40]
+   soft seed 1 - plan on M | B [0.094, -0.015, 0.206, 40]
+   soft seed 1 - plan on M | M [-0.833, -0.943, -0.733, 40]
+   soft seed 2 - soft seed 0 | S [0.053, -0.02, 0.129, 95]
+   soft seed 2 - soft seed 0 | Ac [0.063, -0.003, 0.128, 95]
+   soft seed 2 - soft seed 0 | B [0.031, -0.016, 0.075, 95]
+   soft seed 2 - soft seed 0 | M [0.089, -0.006, 0.178, 40]
+   soft seed 2 - soft seed 1 | S [0.021, -0.06, 0.1, 95]
+   soft seed 2 - soft seed 1 | Ac [0.011, -0.065, 0.082, 95]
+   soft seed 2 - soft seed 1 | B [0.061, 0.01, 0.111, 95]
+   soft seed 2 - soft seed 1 | M [0.164, 0.079, 0.249, 40]
+   soft seed 2 - plan on M | S [0.221, 0.059, 0.391, 40]
+   soft seed 2 - plan on M | Ac [0.138, -0.015, 0.297, 40]
+   soft seed 2 - plan on M | B [0.168, 0.057, 0.283, 40]
+   soft seed 2 - plan on M | M [-0.669, -0.791, -0.554, 40]
+== with_M
+best plan (this judge)           S 1.685 [1.56,1.81] n2.21  Ac 1.008 [0.83,1.19] n2.02  B 0.801 [0.69,0.91] n1.97  M 0.977 [0.82,1.13] n1.58
+rule: open_then_cause            S 0.259 [0.13,0.40] n2.0  Ac -0.123 [-0.22,0.01] n2.0  B -0.035 [-0.13,0.07] n2.0  M 0.206 [0.06,0.36] n2.0
+rule: count_then_counter         S 0.117 [0.02,0.21] n2.0  Ac -0.156 [-0.23,-0.08] n2.0  B -0.162 [-0.22,-0.10] n2.0  M -0.042 [-0.18,0.09] n2.0
+rule: record_then_others         S 0.414 [0.28,0.56] n2.0  Ac 0.061 [-0.06,0.19] n2.0  B -0.100 [-0.21,0.02] n2.0  M 0.045 [-0.09,0.18] n2.0
+plan on S                        S 1.685 [1.56,1.81] n2.21  Ac 0.935 [0.74,1.13] n2.34  B 0.495 [0.35,0.64] n2.48  M 0.267 [0.09,0.44] n2.53
+plan on Ac                       S 1.555 [1.40,1.71] n2.06  Ac 1.008 [0.83,1.19] n2.02  B 0.503 [0.34,0.65] n2.25  M 0.330 [0.17,0.49] n2.33
+plan on B                        S 1.236 [1.09,1.38] n2.06  Ac 0.713 [0.54,0.89] n2.05  B 0.801 [0.69,0.91] n1.97  M 0.336 [0.16,0.50] n2.19
+plan on M                        S 0.594 [0.45,0.74] n2.3  Ac 0.160 [0.04,0.30] n2.31  B 0.174 [0.06,0.30] n2.37  M 0.977 [0.82,1.13] n1.58
+trained on S (arm 1)             S 0.768 [0.64,0.90] n3.0  Ac 0.231 [0.09,0.38] n3.0  B 0.149 [0.04,0.26] n3.0  M 0.106 [-0.05,0.27] n3.01
+trained on S at 0.65             S 0.806 [0.67,0.95] n3.09  Ac 0.279 [0.14,0.43] n3.1  B 0.205 [0.09,0.32] n3.11  M 0.186 [0.02,0.35] n3.08
+trained on S, wording term       S 0.642 [0.52,0.78] n2.05  Ac 0.194 [0.08,0.33] n2.04  B 0.160 [0.06,0.27] n2.07  M 0.145 [0.01,0.28] n2.03
+soft seed 0                      S 0.832 [0.71,0.95] n2.4  Ac 0.259 [0.13,0.40] n2.4  B 0.308 [0.21,0.41] n2.4  M 0.220 [0.05,0.39] n2.38
+soft seed 1                      S 0.835 [0.70,0.97] n2.91  Ac 0.287 [0.13,0.46] n2.91  B 0.268 [0.17,0.37] n2.94  M 0.144 [-0.01,0.30] n2.9
+soft seed 2                      S 0.815 [0.68,0.96] n2.1  Ac 0.298 [0.15,0.46] n2.11  B 0.342 [0.24,0.44] n2.11  M 0.308 [0.16,0.46] n2.1
+   rule: open_then_cause - rule: record_then_others | S [-0.155, -0.378, 0.058, 40]
+   rule: open_then_cause - rule: record_then_others | Ac [-0.184, -0.35, -0.012, 40]
+   rule: open_then_cause - rule: record_then_others | B [0.065, -0.088, 0.205, 40]
+   rule: open_then_cause - rule: record_then_others | M [0.161, 0.01, 0.321, 40]
+   rule: count_then_counter - rule: record_then_others | S [-0.298, -0.471, -0.13, 40]
+   rule: count_then_counter - rule: record_then_others | Ac [-0.217, -0.353, -0.086, 40]
+   rule: count_then_counter - rule: record_then_others | B [-0.062, -0.189, 0.056, 40]
+   rule: count_then_counter - rule: record_then_others | M [-0.087, -0.209, 0.037, 40]
+   trained on S (arm 1) - rule: record_then_others | S [0.354, 0.165, 0.533, 40]
+   trained on S (arm 1) - rule: record_then_others | Ac [0.17, 0.004, 0.346, 40]
+   trained on S (arm 1) - rule: record_then_others | B [0.249, 0.128, 0.374, 40]
+   trained on S (arm 1) - rule: record_then_others | M [0.061, -0.087, 0.212, 40]
+   trained on S at 0.65 - rule: record_then_others | S [0.392, 0.212, 0.578, 40]
+   trained on S at 0.65 - rule: record_then_others | Ac [0.218, 0.053, 0.386, 40]
+   trained on S at 0.65 - rule: record_then_others | B [0.305, 0.193, 0.414, 40]
+   trained on S at 0.65 - rule: record_then_others | M [0.141, -0.008, 0.298, 40]
+   trained on S, wording term - rule: record_then_others | S [0.228, 0.082, 0.384, 40]
+   trained on S, wording term - rule: record_then_others | Ac [0.134, 0.005, 0.269, 40]
+   trained on S, wording term - rule: record_then_others | B [0.259, 0.139, 0.376, 40]
+   trained on S, wording term - rule: record_then_others | M [0.1, -0.046, 0.252, 40]
+   soft seed 0 - rule: record_then_others | S [0.418, 0.209, 0.612, 40]
+   soft seed 0 - rule: record_then_others | Ac [0.198, 0.015, 0.381, 40]
+   soft seed 0 - rule: record_then_others | B [0.408, 0.265, 0.544, 40]
+   soft seed 0 - rule: record_then_others | M [0.175, -0.008, 0.357, 40]
+   soft seed 1 - rule: record_then_others | S [0.42, 0.233, 0.603, 40]
+   soft seed 1 - rule: record_then_others | Ac [0.226, 0.055, 0.403, 40]
+   soft seed 1 - rule: record_then_others | B [0.368, 0.227, 0.5, 40]
+   soft seed 1 - rule: record_then_others | M [0.099, -0.063, 0.267, 40]
+   soft seed 2 - rule: record_then_others | S [0.401, 0.192, 0.61, 40]
+   soft seed 2 - rule: record_then_others | Ac [0.237, 0.052, 0.429, 40]
+   soft seed 2 - rule: record_then_others | B [0.442, 0.302, 0.581, 40]
+   soft seed 2 - rule: record_then_others | M [0.263, 0.09, 0.448, 40]
+   soft seed 0 - plan on M | S [0.238, 0.065, 0.406, 40]
+   soft seed 0 - plan on M | Ac [0.099, -0.063, 0.25, 40]
+   soft seed 0 - plan on M | B [0.134, 0.017, 0.256, 40]
+   soft seed 0 - plan on M | M [-0.757, -0.899, -0.625, 40]
+   soft seed 1 - soft seed 0 | S [0.003, -0.088, 0.098, 40]
+   soft seed 1 - soft seed 0 | Ac [0.028, -0.067, 0.129, 40]
+   soft seed 1 - soft seed 0 | B [-0.04, -0.1, 0.024, 40]
+   soft seed 1 - soft seed 0 | M [-0.075, -0.171, 0.024, 40]
+   soft seed 1 - plan on M | S [0.241, 0.077, 0.411, 40]
+   soft seed 1 - plan on M | Ac [0.127, -0.032, 0.293, 40]
+   soft seed 1 - plan on M | B [0.094, -0.02, 0.205, 40]
+   soft seed 1 - plan on M | M [-0.833, -0.94, -0.738, 40]
+   soft seed 2 - soft seed 0 | S [-0.017, -0.082, 0.048, 40]
+   soft seed 2 - soft seed 0 | Ac [0.04, -0.013, 0.095, 40]
+   soft seed 2 - soft seed 0 | B [0.034, -0.012, 0.079, 40]
+   soft seed 2 - soft seed 0 | M [0.089, -0.001, 0.179, 40]
+   soft seed 2 - soft seed 1 | S [-0.02, -0.124, 0.085, 40]
+   soft seed 2 - soft seed 1 | Ac [0.011, -0.095, 0.115, 40]
+   soft seed 2 - soft seed 1 | B [0.074, 0.001, 0.145, 40]
+   soft seed 2 - soft seed 1 | M [0.164, 0.079, 0.247, 40]
+   soft seed 2 - plan on M | S [0.221, 0.057, 0.393, 40]
+   soft seed 2 - plan on M | Ac [0.138, -0.014, 0.295, 40]
+   soft seed 2 - plan on M | B [0.168, 0.054, 0.287, 40]
+   soft seed 2 - plan on M | M [-0.669, -0.793, -0.558, 40]
+JUDGES TABLE DONE

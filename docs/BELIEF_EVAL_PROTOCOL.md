@@ -227,3 +227,17 @@ Evidence: the pre-GPU dress rehearsal (docs/BELIEF_REBUILD.md §17.3). It used v
 - These settings are in `scripts/colab_belief/run_config.json`.
 
 **6. Environment v5.2 was considered and not adopted (2026-11-10).** At the author's request, settings our data cannot ground were moved to the ends of their documented ranges, to make adapting worth more. A selection rule was fixed before the development sweep: adopt a setting only if it at least doubles the gap between J* and the best fixed pair, while keeping the other gates. No setting met the rule: the best eligible gap was 9.8%, against the 14.1% needed (docs/BELIEF_REBUILD.md §18). The GPU run therefore uses v5.1, unchanged, and the v5.1 test files remain unread.
+
+## 14. Amendment 7, 2026-11-11, before any v7.1 world was built or any GPU run: environment v7.1
+Design and reasons: docs/BELIEF_REBUILD.md §20. The v7.1 test split has not been read.
+- **Environment:** v7.1 worlds, variable length (λ = 0.3 bits, at most 4 questions).
+- **Policy:** the model's own likelihood of each question (`--policy lm`), with the generation term (weight 1). π_ref is `allenai/Olmo-3-7B-Instruct`.
+- **Arms:** A (primary; `spi`, kl 0.05, entropy 0.01, scale 50, control-variate estimate), then B (distillation, τ = 0.02) if time remains. One seed.
+- **Data:** training and validation exclude the held-out subreddits (healthanxiety, schizophrenia). The checkpoint with the best validation η is scored once on the test file.
+- **Success criteria** (95% cluster-bootstrap interval, lower bound above 0):
+  - (a) J(model) − J(π_ref);
+  - (a2) J(model) − J(model with the opening hidden);
+  - (c) J(model) − J(answer-blind follow-up);
+  - (d) (a) and (c) on the held-out subreddits.
+- **Reported, no pass rule:** the fixed rules, the best fixed set, greedy, root top-1 and regret, free-generation samples, H1/H3 contrasts, and the zero-shot score on `v5_test.jsonl`. That zero-shot score reads the v5.1 test file with a v7-trained model; the v5.1 arms of §2 are not run in this session.
+- **Wording:** "learned to choose informative questions" = (a) and (a2); "adapts to answers" = (c); "on unseen communities" = (d). Informative means informative under the writer's model of each belief; the tier-blind agreement is reported beside every result.

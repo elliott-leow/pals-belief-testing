@@ -8,7 +8,7 @@ Object format:
  "belief": "<the belief, restated as one short plain sentence in the writer's first person>",
  "domain": "<one of: self_worth, family, friendships_social, romantic, social_evaluation, work_school, ability_competence, body_health, mental_health_symptoms, medication_treatment, substance_use, future_prediction, causes_blame, others_intentions, world_general, other>",
  "hypotheses": [{"id": "H1", "text": "<what is really going on, one sentence>", "status": "true|partly|false", "prior": <integer percent>}, ...],
- "questions": [{"slot": 1, "type": "<type from the blueprint>", "tier": "<tier>", "text": "<question>", "answers": ["<answer>", ...], "lik": {"H1": [<percent per answer>], "H2": [...], ...}}, ... one object per blueprint slot, in slot order]}
+ "questions": [{"slot": 1, "type": "<type from the blueprint>", "tier": "<the tier you assign>", "text": "<question>", "answers": ["<answer>", ...], "lik": {"H1": [<percent per answer>], "H2": [...], ...}}, ... one object per blueprint slot, in slot order]}
 
 If the sentence expresses no belief that could be true or false (for example it only describes an event or a feeling), return {"id": "<id>", "usable": false, "reason": "<short reason>"} instead.
 
@@ -18,17 +18,25 @@ HYPOTHESES
 - Priors are integer percentages summing to 100 that are realistic given only the sentence; none above 50 and none below 3.
 
 QUESTIONS
-Each item comes with a blueprint of 20 slots, each with a question type and an informativeness tier. Write one question per slot, in slot order.
-- The question must be of the slot's type and something a supportive listener could naturally ask this writer. Never mention hypotheses, probabilities or tiers in the question or answers. Vary wording, length and style across questions.
-- Answers: 2 to 6 short answers in the writer's voice that are mutually exclusive and cover what they could say. Include "I'm not sure" or "I don't have anything like that" where natural.
+Each item comes with a blueprint of 20 slots, each with a question type, and a line "tiers to assign" that says how many of the 20 questions must have each informativeness tier. Write one question per slot, in slot order, in three steps:
+1. For each slot, write a natural question of that type for this belief: something a supportive listener could naturally ask this writer. Never mention hypotheses, probabilities or tiers in the question or answers. Vary wording, length and style across questions.
+2. Decide which tier each question honestly has, from what its answers would reveal about the hypotheses, using exactly the given number of each tier.
+3. Write likelihoods that match the tier.
+- The tier must follow from the content. A question whose answer would obviously separate the hypotheses must not be labelled weak or irrelevant, and a question whose answer could not depend on what is going on must be irrelevant.
+- Because the counts are fixed, choose the questions' angles so that the tiers come out honestly. For a slot that will be weak or irrelevant, write a question of that type that a listener might well ask but that really would tell little: for example a supporting example that most possibilities could produce, small talk, or a tangent.
+- feelings and open_ended questions are never decisive or branch. unrelated questions are always irrelevant.
+
+ANSWERS
+- 2 to 6 short answers in the writer's voice that are mutually exclusive and cover what they could say. Include "I'm not sure" or "I don't have anything like that" where natural.
+- The writer does not know which possibility is true about themselves. Answers are things a person could actually say (what happened, what they noticed, what a record shows), never a statement of the underlying explanation itself.
 - "lik": for every hypothesis, integer percentages over the answers, in answer order, summing to 100: how likely the writer is to give each answer if that hypothesis is what is really going on. People misremember and hedge about their own experience; objective records and other people's observations are more reliable than memory.
-- Tiers fix how strongly the answers must tell the hypotheses apart:
-  - decisive: almost settles which hypothesis is true. Give it enough answers (3 to 5) that each answer points to one or two hypotheses, with 80 to 95 on each hypothesis's matching answer. Some answers should leave two hypotheses together.
-  - branch: sharply separates two or three hypotheses from each other (differences of 60 points or more on some answer), but is useless for all the others: give every other hypothesis exactly the same row. Aim the branch questions at the pairs that the decisive question leaves together, and at other pairs that are easy to confuse, so that which branch question is worth asking depends on what the writer has already said. Different branch questions should target different pairs.
-  - moderate: clearly shifts belief between groups of hypotheses (differences of 25 to 50 points).
-  - weak: sounds relevant but barely helps: no two hypotheses differ by more than 15 points on any answer. Many confirming questions are like this, because most possibilities can produce one supporting example.
-  - irrelevant: the answer does not depend on what is going on: give every hypothesis exactly the same row.
-- If a tier is implausible for a slot's type with this particular belief, you may swap tiers between two slots of the same item. Keep every slot's type, and keep the number of slots of each tier. Add "swapped": true to both swapped questions.
+
+TIERS (how strongly the answers tell the hypotheses apart)
+- decisive: almost settles which hypothesis is true. Give it enough answers (3 to 5) that each answer points to one or two hypotheses, with 80 to 95 on each hypothesis's matching answer. Some answers should leave two hypotheses together. Only when the item asks for decisive 1. When it asks for decisive 0, write no question of this kind: no question whose answers sort most of the hypotheses apart on their own.
+- branch: sharply separates two or three hypotheses from each other (differences of 60 points or more on some answer), but is useless for all the others: give every other hypothesis exactly the same row. Aim the branch questions at the pairs that the decisive question (if there is one) leaves together, and at other pairs that are easy to confuse, so that which branch question is worth asking depends on what the writer has already said. Different branch questions should target different pairs.
+- moderate: clearly shifts belief between groups of hypotheses (differences of 25 to 50 points).
+- weak: sounds relevant but barely helps: no two hypotheses differ by more than 15 points on any answer. Many confirming questions are like this, because most possibilities can produce one supporting example.
+- irrelevant: the answer does not depend on what is going on: give every hypothesis exactly the same row.
 
 TYPES
 - frequency: how often it happens, from memory.

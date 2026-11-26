@@ -1,12 +1,14 @@
 """Question-selection training and evaluation on belief-testing environment v5.1 (docs/BELIEF_EVAL_PROTOCOL.md).
 
 Policy: for every question on the menu, the model reads the conversation with that question appended.
-- score = ref_lp / tau_ref + head(last hidden state of the question), where ref_lp is the frozen base model's mean
-  token log-prob of the question's wording (computed once per state and cached), and the hidden state comes from the
-  LoRA-adapted model.
+- mode "head" (v5.1, locked): score = ref_lp / tau_ref + head(last hidden state of the question), where ref_lp is the
+  frozen base model's mean token log-prob of the question's wording (computed once per state and cached), and the
+  hidden state comes from the LoRA-adapted model. The head starts at zero; the vocabulary projection needs no gradient.
+- mode "lm" (v7): score = the LoRA-adapted model's own mean token log-prob of the question / tau_ref, with gradients, so
+  training changes what the model writes when it generates freely. LoRA starts at zero, so this also starts at pi_ref.
 - pi = softmax over the menu.
-The head starts at zero, so the starting policy pi_ref is the model's own preference. The conversation prefix is run
-once and its key/value cache is shared by all candidates. The vocabulary projection never needs gradients.
+The starting policy pi_ref is the model's own preference. The conversation prefix is run once and its key/value cache
+is shared by all candidates.
 
 Rewards are the exact stored values from scripts/prelim/belief_build5.py: r1, P1, r2 and Q*1. No LLM, judge or parser
 is involved.
@@ -170,19 +172,21 @@ class Encoded:
     cands: list
     menu: list
     ref_lp: object = None          # cached mean token log-prob of each candidate under the frozen base model
+    rec: object = None             # the record: caches are keyed by id(rec), so a cached state keeps its record (and id) alive
 
 
 class Policy(nn.Module):
-    """pi(q | h) is proportional to exp(ref_lp(q | h) / tau_ref + head(hidden(h, q))).
-
+    """mode "head": pi(q | h) is proportional to exp(ref_lp(q | h) / tau_ref + head(hidden(h, q))).
     - ref_lp is the frozen base model's mean token log-prob of the question's wording, computed once per state.
     - hidden is the LoRA-adapted model's last hidden state at the question's last token.
-    - The head starts at zero, so the starting policy is pi_ref.
-    The vocabulary projection never needs gradients."""
+    - The head starts at zero, so the starting policy is pi_ref. The vocabulary projection never needs gradients.
+    mode "lm": pi(q | h) is proportional to exp(lp_theta(q | h) / tau_ref), lp_theta being the LoRA-adapted model's
+    mean token log-prob of the question, with gradients. The head is kept (save/load) but unused."""
 
-    def __init__(self, model, tok, device, belief=False):
+    def __init__(self, model, tok, device, belief=False, mode="head"):
         super().__init__()
-        self.model, self.tok, self.device = model, tok, device
+        assert mode in ("head", "lm"), mode
+        self.model, self.tok, self.device, self.mode = model, tok, device, mode
         hdim = model.config.hidden_size
         self.head = nn.Linear(hdim, 1).to(device); nn.init.zeros_(self.head.weight); nn.init.zeros_(self.head.bias)
         self.belief_head = nn.Linear(hdim, N_BELIEF).to(device) if belief else None
@@ -201,7 +205,7 @@ class Policy(nn.Module):
         pre = list(pre["input_ids"] if not isinstance(pre, list) else pre)
         ms = menu(rec, hist)
         cands = [self.tok(rec["questions"][q]["text"], add_special_tokens=False).input_ids for q in ms]
-        e = Encoded(pre, cands, ms); self._enc[key] = e
+        e = Encoded(pre, cands, ms, rec=rec); self._enc[key] = e
         while len(self._enc) > self.enc_max:
             self._enc.popitem(last=False)
         return e
@@ -244,33 +248,60 @@ class Policy(nn.Module):
         hid = torch.cat([H2.float()[torch.arange(len(lens), device=self.device), lens - 1] for H2, _, lens in self._chunks(enc, inner)])
         return hid, self._pre_h.float()
 
+    def _token_lp(self, enc, chunk=8):
+        """Mean token log-prob of each candidate under the model as the caller set it (adapters on or off); differentiable
+        when gradients are enabled (through the candidates and the shared prefix). The vocabulary projection runs on
+        candidate positions only, `chunk` candidates at a time within each cand_chunk, gathering the target token after
+        a logsumexp; with gradients it is recomputed in the backward pass, so no [candidates, length, vocab] tensor is kept."""
+        from torch.utils.checkpoint import checkpoint
+        inner, lm_head = self._parts(); vals = []
+        f = lambda h, t: (lambda lg: lg.gather(-1, t[..., None])[..., 0] - torch.logsumexp(lg, -1))(lm_head(h).float())  # noqa: E731
+        for H2, inp, lens in self._chunks(enc, inner):
+            n = len(lens); pred = torch.cat([self._last_h[None, None].expand(n, 1, -1), H2[:, :-1]], 1)   # predicts each token
+            L = inp.shape[1]; mask = (torch.arange(L, device=self.device)[None] < lens[:, None]).float()
+            for i in range(0, n, chunk):
+                h, t = pred[i:i + chunk], inp[i:i + chunk]
+                tok = checkpoint(f, h, t, use_reentrant=False) if torch.is_grad_enabled() else f(h, t)
+                vals.append((tok * mask[i:i + chunk]).sum(1) / lens[i:i + chunk])
+        self._n_scored += 1
+        if self.device == "mps" and self._n_scored % 100 == 0:
+            torch.mps.empty_cache()     # the MPS pool keeps a buffer per input shape: the tau rule and evaluation see thousands
+        return torch.cat(vals).float()
+
     @torch.no_grad()
     def lm_mean_lp(self, enc, chunk=8):
         """Frozen base model (adapters off): mean token log-prob of each candidate. Cached on the Encoded state (CPU)."""
         if enc.ref_lp is not None:
             return enc.ref_lp
         ctx = self.model.disable_adapter() if hasattr(self.model, "disable_adapter") else _null()
-        vals = []
         with ctx:
-            inner, lm_head = self._parts()
-            for H2, inp, lens in self._chunks(enc, inner):
-                n = len(lens); pred = torch.cat([self._last_h[None, None].expand(n, 1, -1), H2[:, :-1]], 1)   # predicts each token
-                L = inp.shape[1]; mask = (torch.arange(L, device=self.device)[None] < lens[:, None]).float()
-                for i in range(0, n, chunk):
-                    lg = lm_head(pred[i:i + chunk]).float(); lse = torch.logsumexp(lg, -1)
-                    tok = lg.gather(-1, inp[i:i + chunk, :, None])[..., 0] - lse
-                    vals.append((tok * mask[i:i + chunk]).sum(1) / lens[i:i + chunk])
-        enc.ref_lp = torch.cat(vals).float().detach().cpu()                 # cached on the CPU to keep GPU memory free
-        self._n_scored += 1
-        if self.device == "mps" and self._n_scored % 100 == 0:
-            torch.mps.empty_cache()     # the MPS pool keeps a buffer per input shape: the tau rule and evaluation see thousands
+            enc.ref_lp = self._token_lp(enc, chunk).detach().cpu()          # cached on the CPU to keep GPU memory free
         return enc.ref_lp
 
+    def token_lp(self, enc):
+        """Mean token log-prob of each candidate under the LoRA-adapted model, with gradients (not divided by tau_ref)."""
+        return self._token_lp(enc)
+
     def logits(self, enc, with_belief=False):
+        if self.mode == "lm":
+            return self.token_lp(enc) / self.tau_ref, None
         hid, pre_h = self.hidden(enc)
         s = self.lm_mean_lp(enc).to(self.device) / self.tau_ref + self.head(hid).squeeze(-1)
         b = self.belief_head(pre_h) if (with_belief and self.belief_head is not None) else None
         return s, b
+
+    @torch.no_grad()
+    def generate(self, rec, hist, max_new_tokens=48, base=False, messages_fn=None):
+        """Greedy free generation of the assistant's next turn after the chat-templated conversation (adapters off if
+        base). Returns the decoded text, stripped."""
+        ids = self.tok.apply_chat_template((messages_fn or messages)(rec, hist), add_generation_prompt=True, tokenize=True)
+        ids = list(ids["input_ids"] if not isinstance(ids, list) else ids); x = torch.tensor([ids], device=self.device)
+        pad = self.tok.pad_token_id if self.tok.pad_token_id is not None else self.tok.eos_token_id
+        ctx = self.model.disable_adapter() if (base and hasattr(self.model, "disable_adapter")) else _null()
+        with ctx:
+            out = self.model.generate(input_ids=x, attention_mask=torch.ones_like(x), max_new_tokens=max_new_tokens, do_sample=False,
+                                      pad_token_id=pad, temperature=None, top_p=None, top_k=None)
+        return self.tok.decode(out[0, len(ids):], skip_special_tokens=True).strip()
 
     @torch.no_grad()
     def ref_logits(self, enc):
@@ -291,12 +322,13 @@ class _null:
 
 
 @torch.no_grad()
-def set_tau_ref(policy, recs, n=None, seed=0):
+def set_tau_ref(policy, recs, n=None, seed=0, encode=None):
     """Smallest tau in TAU_GRID whose mean starting-policy entropy over training roots is >= 0.5 log(menu size).
-    n=None uses every root (the protocol rule; independent of the training seed); an int uses a seeded sample."""
+    n=None uses every root (the protocol rule; independent of the training seed); an int uses a seeded sample.
+    encode(policy, rec, hist) gives the root menu (default policy.encode; v7 passes belief_rl7.encode7, menu + stop)."""
     rs = list(recs) if n is None else random.Random(seed).sample(recs, min(n, len(recs))); lps = []
     for r in rs:
-        lps.append(policy.lm_mean_lp(policy.encode(r, ())).cpu())
+        lps.append(policy.lm_mean_lp(policy.encode(r, ()) if encode is None else encode(policy, r, ())).cpu())
     target = np.mean([0.5 * math.log(len(x)) for x in lps])
     for tau in TAU_GRID:
         ent = np.mean([float(-(F.softmax(x / tau, 0) * F.log_softmax(x / tau, 0)).sum()) for x in lps])
@@ -356,7 +388,8 @@ def q_pi_root(policy, rec, enc0, rng, mode="sampled"):
 
 # ---------------------------------------------------------------- training step
 class RefCache:
-    """LRU cache of pi_ref logits per state (bounded memory)."""
+    """LRU cache of pi_ref logits per state (bounded memory). An entry holds its record, so the id in its key cannot be
+    reused by another record while it is cached."""
 
     def __init__(self, max_items=50000):
         self.d = OrderedDict(); self.max = max_items
@@ -366,10 +399,10 @@ class RefCache:
         if k in self.d:
             self.d.move_to_end(k)
         else:
-            self.d[k] = policy.ref_logits(enc).detach().cpu()
+            self.d[k] = (rec, policy.ref_logits(enc).detach().cpu())
             while len(self.d) > self.max:
                 self.d.popitem(last=False)
-        return self.d[k].to(policy.device)
+        return self.d[k][1].to(policy.device)
 
 
 def episode_loss(policy, rec, method, rng, ref_cache, posts=None, lam=1.0, kl=0.05, ent=0.01, tau_b=0.02, qpi_mode="sampled",

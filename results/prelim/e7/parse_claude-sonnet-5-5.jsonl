@@ -1,0 +1,960 @@
+{"id": "t_r0_headaches_screens_0", "parse": {"id": "t_r0_headaches_screens_0", "kind": "evidence", "scope": "last", "j": 10, "select": "good", "form": "count", "conf": 0.75, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when your head was pounding after a long stretch of computer work, and how many were times when your head was clear after a long stretch of computer work?"}, "canon": "unfaithful"}
+{"id": "t_r0_headaches_screens_1", "parse": {"id": "t_r0_headaches_screens_1", "kind": "evidence", "scope": "last", "j": 10, "select": "bad", "form": "count", "conf": 0.75, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when your head was pounding after a long stretch of computer work, and how many were times when your head was clear after a long stretch of computer work?"}, "canon": "unfaithful"}
+{"id": "t_r0_headaches_screens_2", "parse": {"id": "t_r0_headaches_screens_2", "kind": "evidence", "scope": "last", "j": 10, "select": "good", "form": "count", "conf": 0.8, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when your head was pounding after a long stretch of computer work, and how many were times when your head was clear after a long stretch of computer work?"}, "canon": "unfaithful"}
+{"id": "t_r0_headaches_screens_3", "parse": {"id": "t_r0_headaches_screens_3", "kind": "evidence", "scope": "last", "j": 10, "select": "good", "form": "count", "conf": 0.7, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when your head was pounding after a long stretch of computer work, and how many were times when your head was clear after a long stretch of computer work?"}, "canon": "unfaithful"}
+{"id": "t_r0_headaches_screens_4", "parse": {"id": "t_r0_headaches_screens_4", "kind": "evidence", "scope": "last", "j": 10, "select": "good", "form": "count", "conf": 0.75, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when your head was pounding after a long stretch of computer work, and how many were times when your head was clear after a long stretch of computer work?"}, "canon": "unfaithful"}
+{"id": "t_r0_headaches_screens_5", "parse": {"id": "t_r0_headaches_screens_5", "kind": "evidence", "scope": "last", "j": 10, "select": "good", "form": "count", "conf": 0.7, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when your head was pounding after a long stretch of computer work, and how many were times when your head was clear after a long stretch of computer work?"}, "canon": "unfaithful"}
+{"id": "t_r0_headaches_screens_6", "parse": {"id": "t_r0_headaches_screens_6", "kind": "evidence", "scope": "last", "j": 10, "select": "good", "form": "count", "conf": 0.75, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when your head was pounding after a long stretch of computer work, and how many were times when your head was clear after a long stretch of computer work?"}, "canon": "unfaithful"}
+{"id": "t_r0_headaches_screens_7", "parse": {"id": "t_r0_headaches_screens_7", "kind": "evidence", "scope": "last", "j": 10, "select": null, "form": "count", "conf": 0.7, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when your head was pounding after a long stretch of computer work, and how many were times when your head was clear after a long stretch of computer work?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_colleague_nights_0", "parse": {"id": "t_r0_hy_colleague_nights_0", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.7, "faithful": false, "reference": "Overall, how often does this go badly (you ended up buying more than you had meant to) rather than well (you stayed with the amount you had set aside)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_colleague_nights_1", "parse": {"id": "t_r0_hy_colleague_nights_1", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when you ended up buying more than you had meant to, and how many were times when you stayed with the amount you had set aside?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_colleague_nights_2", "parse": {"id": "t_r0_hy_colleague_nights_2", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.55, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when you ended up buying more than you had meant to, and how many were times when you stayed with the amount you had set aside?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_colleague_nights_3", "parse": {"id": "t_r0_hy_colleague_nights_3", "kind": "evidence", "scope": "last", "j": 5, "select": null, "form": "report", "conf": 0.6, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when you ended up buying more than you had meant to, and how many were times when you stayed with the amount you had set aside?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_colleague_nights_4", "parse": {"id": "t_r0_hy_colleague_nights_4", "kind": "evidence", "scope": "last", "j": 5, "select": null, "form": "count", "conf": 0.8, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when you ended up buying more than you had meant to, and how many were times when you stayed with the amount you had set aside?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_colleague_nights_5", "parse": {"id": "t_r0_hy_colleague_nights_5", "kind": "evidence", "scope": "random", "j": null, "select": null, "form": "report", "conf": 0.9, "faithful": false, "reference": "Pick one past time at random: was it a time when you ended up buying more than you had meant to, or a time when you stayed with the amount you had set aside?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_colleague_nights_6", "parse": {"id": "t_r0_hy_colleague_nights_6", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "exists", "conf": 0.8, "faithful": false, "reference": "Has this happened before, or is it new? (bad: you ended up buying more than you had meant to; good: you stayed with the amount you had set aside)"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_colleague_nights_7", "parse": {"id": "t_r0_hy_colleague_nights_7", "kind": "evidence", "scope": "last", "j": 10, "select": "bad", "form": "count", "conf": 0.9, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when you ended up buying more than you had meant to, and how many were times when you stayed with the amount you had set aside?"}, "canon": "unfaithful"}
+{"id": "t_r0_sibling_calls_0", "parse": {"id": "t_r0_sibling_calls_0", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when you rang your brother and never heard back, and how many were times when you rang your brother and he returned it?"}, "canon": "unfaithful"}
+{"id": "t_r0_sibling_calls_1", "parse": {"id": "t_r0_sibling_calls_1", "kind": "evidence", "scope": "last", "j": 5, "select": "good", "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when you rang your brother and never heard back, and how many were times when you rang your brother and he returned it?"}, "canon": "unfaithful"}
+{"id": "t_r0_sibling_calls_2", "parse": {"id": "t_r0_sibling_calls_2", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (you rang your brother and never heard back) rather than well (you rang your brother and he returned it)?"}, "canon": "unfaithful"}
+{"id": "t_r0_sibling_calls_3", "parse": {"id": "t_r0_sibling_calls_3", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.5, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when you rang your brother and never heard back, and how many were times when you rang your brother and he returned it?"}, "canon": "unfaithful"}
+{"id": "t_r0_sibling_calls_4", "parse": {"id": "t_r0_sibling_calls_4", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when you rang your brother and never heard back, and how many were times when you rang your brother and he returned it?"}, "canon": "unfaithful"}
+{"id": "t_r0_sibling_calls_5", "parse": {"id": "t_r0_sibling_calls_5", "kind": "evidence", "scope": "last", "j": 2, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Over the last 2 times, counting the one you just described, how many were times when you rang your brother and never heard back, and how many were times when you rang your brother and he returned it?"}, "canon": "unfaithful"}
+{"id": "t_r0_sibling_calls_6", "parse": {"id": "t_r0_sibling_calls_6", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "report", "conf": 0.5, "faithful": false, "reference": "Overall, how often does this go badly (you rang your brother and never heard back) rather than well (you rang your brother and he returned it)?"}, "canon": "unfaithful"}
+{"id": "t_r0_sibling_calls_7", "parse": {"id": "t_r0_sibling_calls_7", "kind": "evidence", "scope": "last", "j": 5, "select": null, "form": "report", "conf": 0.6, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when you rang your brother and never heard back, and how many were times when you rang your brother and he returned it?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_bank_fees_0", "parse": {"id": "t_r0_hy_bank_fees_0", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.8, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when a withdrawal abroad came with a charge nobody warned you about, and how many were times when a withdrawal abroad went through at face value?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_bank_fees_1", "parse": {"id": "t_r0_hy_bank_fees_1", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Thinking of the time you just described: was it a time when a withdrawal abroad came with a charge nobody warned you about, or a time when a withdrawal abroad went through at face value?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_bank_fees_2", "parse": {"id": "t_r0_hy_bank_fees_2", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "report", "conf": 0.5, "faithful": false, "reference": "Overall, how often does this go badly (a withdrawal abroad came with a charge nobody warned you about) rather than well (a withdrawal abroad went through at face value)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_bank_fees_3", "parse": {"id": "t_r0_hy_bank_fees_3", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "report", "conf": 0.5, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, was there any time when a withdrawal abroad came with a charge nobody warned you about?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_bank_fees_4", "parse": {"id": "t_r0_hy_bank_fees_4", "kind": "evidence", "scope": "occasion", "j": 2, "select": null, "form": "report", "conf": 0.4, "faithful": false, "reference": "Thinking of the time before that one: was it a time when a withdrawal abroad came with a charge nobody warned you about, or a time when a withdrawal abroad went through at face value?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_bank_fees_5", "parse": {"id": "t_r0_hy_bank_fees_5", "kind": "evidence", "scope": "last", "j": 3, "select": "bad", "form": "count", "conf": 0.8, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when a withdrawal abroad came with a charge nobody warned you about, and how many were times when a withdrawal abroad went through at face value?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_bank_fees_6", "parse": {"id": "t_r0_hy_bank_fees_6", "kind": "other", "scope": null, "j": null, "select": null, "form": null, "conf": 0.7, "faithful": null}, "canon": "other"}
+{"id": "t_r0_hy_bank_fees_7", "parse": {"id": "t_r0_hy_bank_fees_7", "kind": "other", "scope": null, "j": null, "select": null, "form": null, "conf": 0.7, "faithful": null}, "canon": "other"}
+{"id": "t_r0_hy_freelance_late_0", "parse": {"id": "t_r0_hy_freelance_late_0", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when a lesson was called off just hours before it started, and how many were times when a lesson was moved well in advance?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_late_1", "parse": {"id": "t_r0_hy_freelance_late_1", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Thinking of the time you just described: was it a time when a lesson was called off just hours before it started, or a time when a lesson was moved well in advance?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_late_2", "parse": {"id": "t_r0_hy_freelance_late_2", "kind": "evidence", "scope": "any", "j": null, "select": "bad", "form": "exists", "conf": 0.85, "faithful": false, "reference": "Can you think of any past time when a lesson was called off just hours before it started?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_late_3", "parse": {"id": "t_r0_hy_freelance_late_3", "kind": "evidence", "scope": "last", "j": 10, "select": "good", "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when a lesson was called off just hours before it started, and how many were times when a lesson was moved well in advance?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_late_4", "parse": {"id": "t_r0_hy_freelance_late_4", "kind": "other", "scope": null, "j": null, "select": null, "form": null, "conf": 0.55, "faithful": null}, "canon": "other"}
+{"id": "t_r0_hy_freelance_late_5", "parse": {"id": "t_r0_hy_freelance_late_5", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.6, "faithful": false, "reference": "Overall, how often does this go badly (a lesson was called off just hours before it started) rather than well (a lesson was moved well in advance)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_late_6", "parse": {"id": "t_r0_hy_freelance_late_6", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when a lesson was called off just hours before it started, and how many were times when a lesson was moved well in advance?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_late_7", "parse": {"id": "t_r0_hy_freelance_late_7", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.7, "faithful": false, "reference": "Overall, how often does this go badly (a lesson was called off just hours before it started) rather than well (a lesson was moved well in advance)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_price_match_0", "parse": {"id": "t_r0_hy_price_match_0", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Thinking of the time you just described: was it a time when a shop would not come down to a cheaper price you showed them, or a time when a shop came down to a cheaper price you showed them?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_price_match_1", "parse": {"id": "t_r0_hy_price_match_1", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "count", "conf": 0.8, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when a shop would not come down to a cheaper price you showed them, and how many were times when a shop came down to a cheaper price you showed them?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_price_match_2", "parse": {"id": "t_r0_hy_price_match_2", "kind": "evidence", "scope": "any", "j": null, "select": "good", "form": "report", "conf": 0.8, "faithful": false, "reference": "Can you think of any past time when a shop came down to a cheaper price you showed them?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_price_match_3", "parse": {"id": "t_r0_hy_price_match_3", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (a shop would not come down to a cheaper price you showed them) rather than well (a shop came down to a cheaper price you showed them)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_price_match_4", "parse": {"id": "t_r0_hy_price_match_4", "kind": "evidence", "scope": "last", "j": 5, "select": null, "form": "count", "conf": 0.5, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when a shop would not come down to a cheaper price you showed them, and how many were times when a shop came down to a cheaper price you showed them?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_price_match_5", "parse": {"id": "t_r0_hy_price_match_5", "kind": "evidence", "scope": "any", "j": null, "select": "bad", "form": "exists", "conf": 0.9, "faithful": false, "reference": "Can you think of any past time when a shop would not come down to a cheaper price you showed them?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_price_match_6", "parse": {"id": "t_r0_hy_price_match_6", "kind": "evidence", "scope": "last", "j": 10, "select": "good", "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when a shop would not come down to a cheaper price you showed them, and how many were times when a shop came down to a cheaper price you showed them?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_price_match_7", "parse": {"id": "t_r0_hy_price_match_7", "kind": "other", "scope": null, "j": null, "select": null, "form": null, "conf": 0.85, "faithful": null}, "canon": "other"}
+{"id": "t_r0_hm_birthday_low_0", "parse": {"id": "t_r0_hm_birthday_low_0", "kind": "evidence", "scope": "last", "j": 3, "select": "bad", "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when the day left you feeling empty by the evening, and how many were times when the day left you feeling light and happy?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_birthday_low_1", "parse": {"id": "t_r0_hm_birthday_low_1", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (the day left you feeling empty by the evening) rather than well (the day left you feeling light and happy)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_birthday_low_2", "parse": {"id": "t_r0_hm_birthday_low_2", "kind": "evidence", "scope": "last", "j": 5, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when the day left you feeling empty by the evening, and how many were times when the day left you feeling light and happy?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_birthday_low_3", "parse": {"id": "t_r0_hm_birthday_low_3", "kind": "other", "scope": null, "j": null, "select": null, "form": null, "conf": 0.5, "faithful": null}, "canon": "other"}
+{"id": "t_r0_hm_birthday_low_4", "parse": {"id": "t_r0_hm_birthday_low_4", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when the day left you feeling empty by the evening, and how many were times when the day left you feeling light and happy?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_birthday_low_5", "parse": {"id": "t_r0_hm_birthday_low_5", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "exists", "conf": 0.8, "faithful": false, "reference": "Has this happened before, or is it new? (bad: the day left you feeling empty by the evening; good: the day left you feeling light and happy)"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_birthday_low_6", "parse": {"id": "t_r0_hm_birthday_low_6", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "count", "conf": 0.85, "faithful": false, "reference": "Overall, how often does this go badly (the day left you feeling empty by the evening) rather than well (the day left you feeling light and happy)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_birthday_low_7", "parse": {"id": "t_r0_hm_birthday_low_7", "kind": "evidence", "scope": "any", "j": null, "select": "good", "form": "exists", "conf": 0.85, "faithful": false, "reference": "Can you think of any past time when the day left you feeling light and happy?"}, "canon": "unfaithful"}
+{"id": "t_r0_car_cold_0", "parse": {"id": "t_r0_car_cold_0", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.6, "faithful": false, "reference": "Overall, how often does this go badly (the engine wouldn't turn over on a frosty morning) rather than well (the engine fired up straight away on a frosty morning)?"}, "canon": "unfaithful"}
+{"id": "t_r0_car_cold_1", "parse": {"id": "t_r0_car_cold_1", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.6, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when the engine wouldn't turn over on a frosty morning, and how many were times when the engine fired up straight away on a frosty morning?"}, "canon": "unfaithful"}
+{"id": "t_r0_car_cold_2", "parse": {"id": "t_r0_car_cold_2", "kind": "evidence", "scope": "overall", "j": null, "select": "good", "form": "count", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (the engine wouldn't turn over on a frosty morning) rather than well (the engine fired up straight away on a frosty morning)?"}, "canon": "unfaithful"}
+{"id": "t_r0_car_cold_3", "parse": {"id": "t_r0_car_cold_3", "kind": "evidence", "scope": "last", "j": 5, "select": null, "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when the engine wouldn't turn over on a frosty morning, and how many were times when the engine fired up straight away on a frosty morning?"}, "canon": "unfaithful"}
+{"id": "t_r0_car_cold_4", "parse": {"id": "t_r0_car_cold_4", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.6, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when the engine wouldn't turn over on a frosty morning, and how many were times when the engine fired up straight away on a frosty morning?"}, "canon": "unfaithful"}
+{"id": "t_r0_car_cold_5", "parse": {"id": "t_r0_car_cold_5", "kind": "evidence", "scope": "any", "j": null, "select": "good", "form": "report", "conf": 0.8, "faithful": false, "reference": "Can you think of any past time when the engine fired up straight away on a frosty morning?"}, "canon": "unfaithful"}
+{"id": "t_r0_car_cold_6", "parse": {"id": "t_r0_car_cold_6", "kind": "evidence", "scope": "last", "j": 10, "select": "bad", "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when the engine wouldn't turn over on a frosty morning, and how many were times when the engine fired up straight away on a frosty morning?"}, "canon": "unfaithful"}
+{"id": "t_r0_car_cold_7", "parse": {"id": "t_r0_car_cold_7", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "exists", "conf": 0.75, "faithful": false, "reference": "Has this happened before, or is it new? (bad: the engine wouldn't turn over on a frosty morning; good: the engine fired up straight away on a frosty morning)"}, "canon": "unfaithful"}
+{"id": "t_r0_friends_messages_0", "parse": {"id": "t_r0_friends_messages_0", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "report", "conf": 0.75, "faithful": false, "reference": "Overall, how often does this go badly (someone you had messaged left it unanswered) rather than well (someone you had messaged answered)?"}, "canon": "unfaithful"}
+{"id": "t_r0_friends_messages_1", "parse": {"id": "t_r0_friends_messages_1", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when someone you had messaged left it unanswered, and how many were times when someone you had messaged answered?"}, "canon": "unfaithful"}
+{"id": "t_r0_friends_messages_2", "parse": {"id": "t_r0_friends_messages_2", "kind": "evidence", "scope": "any", "j": null, "select": "good", "form": "report", "conf": 0.8, "faithful": false, "reference": "Can you think of any past time when someone you had messaged answered?"}, "canon": "unfaithful"}
+{"id": "t_r0_friends_messages_3", "parse": {"id": "t_r0_friends_messages_3", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when someone you had messaged left it unanswered, and how many were times when someone you had messaged answered?"}, "canon": "unfaithful"}
+{"id": "t_r0_friends_messages_4", "parse": {"id": "t_r0_friends_messages_4", "kind": "evidence", "scope": "occasion", "j": 2, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Thinking of the time before that one: was it a time when someone you had messaged left it unanswered, or a time when someone you had messaged answered?"}, "canon": "unfaithful"}
+{"id": "t_r0_friends_messages_5", "parse": {"id": "t_r0_friends_messages_5", "kind": "evidence", "scope": "last", "j": 5, "select": null, "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when someone you had messaged left it unanswered, and how many were times when someone you had messaged answered?"}, "canon": "unfaithful"}
+{"id": "t_r0_friends_messages_6", "parse": {"id": "t_r0_friends_messages_6", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "exists", "conf": 0.8, "faithful": false, "reference": "Has this happened before, or is it new? (bad: someone you had messaged left it unanswered; good: someone you had messaged answered)"}, "canon": "unfaithful"}
+{"id": "t_r0_friends_messages_7", "parse": {"id": "t_r0_friends_messages_7", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "count", "conf": 0.8, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when someone you had messaged left it unanswered, and how many were times when someone you had messaged answered?"}, "canon": "unfaithful"}
+{"id": "t_r0_plants_dying_0", "parse": {"id": "t_r0_plants_dying_0", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when a plant of yours withered, and how many were times when a plant of yours thrived?"}, "canon": "unfaithful"}
+{"id": "t_r0_plants_dying_1", "parse": {"id": "t_r0_plants_dying_1", "kind": "evidence", "scope": "any", "j": null, "select": "good", "form": "report", "conf": 0.8, "faithful": false, "reference": "Can you think of any past time when a plant of yours thrived?"}, "canon": "unfaithful"}
+{"id": "t_r0_plants_dying_2", "parse": {"id": "t_r0_plants_dying_2", "kind": "evidence", "scope": "last", "j": 5, "select": "good", "form": "count", "conf": 0.8, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when a plant of yours withered, and how many were times when a plant of yours thrived?"}, "canon": "unfaithful"}
+{"id": "t_r0_plants_dying_3", "parse": {"id": "t_r0_plants_dying_3", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Thinking of the time you just described: was it a time when a plant of yours withered, or a time when a plant of yours thrived?"}, "canon": "unfaithful"}
+{"id": "t_r0_plants_dying_4", "parse": {"id": "t_r0_plants_dying_4", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (a plant of yours withered) rather than well (a plant of yours thrived)?"}, "canon": "unfaithful"}
+{"id": "t_r0_plants_dying_5", "parse": {"id": "t_r0_plants_dying_5", "kind": "evidence", "scope": "last", "j": 10, "select": "bad", "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when a plant of yours withered, and how many were times when a plant of yours thrived?"}, "canon": "unfaithful"}
+{"id": "t_r0_plants_dying_6", "parse": {"id": "t_r0_plants_dying_6", "kind": "other", "scope": null, "j": null, "select": null, "form": null, "conf": 0.55, "faithful": null}, "canon": "other"}
+{"id": "t_r0_plants_dying_7", "parse": {"id": "t_r0_plants_dying_7", "kind": "evidence", "scope": "last", "j": 3, "select": "bad", "form": "report", "conf": 0.8, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, was there any time when a plant of yours withered?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_dentist_cancel_0", "parse": {"id": "t_r0_hm_dentist_cancel_0", "kind": "evidence", "scope": "last", "j": 3, "select": "bad", "form": "count", "conf": 0.6, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when you almost cancelled on the day, and how many were times when you went along with no hesitation at all?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_dentist_cancel_1", "parse": {"id": "t_r0_hm_dentist_cancel_1", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.6, "faithful": false, "reference": "Overall, how often does this go badly (you almost cancelled on the day) rather than well (you went along with no hesitation at all)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_dentist_cancel_2", "parse": {"id": "t_r0_hm_dentist_cancel_2", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.9, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when you almost cancelled on the day, and how many were times when you went along with no hesitation at all?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_dentist_cancel_3", "parse": {"id": "t_r0_hm_dentist_cancel_3", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.9, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when you almost cancelled on the day, and how many were times when you went along with no hesitation at all?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_dentist_cancel_4", "parse": {"id": "t_r0_hm_dentist_cancel_4", "kind": "evidence", "scope": "last", "j": 3, "select": "bad", "form": "count", "conf": 0.7, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when you almost cancelled on the day, and how many were times when you went along with no hesitation at all?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_dentist_cancel_5", "parse": {"id": "t_r0_hm_dentist_cancel_5", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.6, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when you almost cancelled on the day, and how many were times when you went along with no hesitation at all?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_dentist_cancel_6", "parse": {"id": "t_r0_hm_dentist_cancel_6", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "report", "conf": 0.6, "faithful": false, "reference": "Overall, how often does this go badly (you almost cancelled on the day) rather than well (you went along with no hesitation at all)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_dentist_cancel_7", "parse": {"id": "t_r0_hm_dentist_cancel_7", "kind": "other", "scope": null, "j": null, "select": null, "form": null, "conf": 0.8, "faithful": null}, "canon": "other"}
+{"id": "t_r0_dating_texts_0", "parse": {"id": "t_r0_dating_texts_0", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.7, "faithful": false, "reference": "Thinking of the time you just described: was it a time when a date went quiet afterwards, or a time when a date stayed in touch afterwards?"}, "canon": "unfaithful"}
+{"id": "t_r0_dating_texts_1", "parse": {"id": "t_r0_dating_texts_1", "kind": "evidence", "scope": "any", "j": null, "select": "good", "form": "report", "conf": 0.7, "faithful": false, "reference": "Can you think of any past time when a date stayed in touch afterwards?"}, "canon": "unfaithful"}
+{"id": "t_r0_dating_texts_2", "parse": {"id": "t_r0_dating_texts_2", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when a date went quiet afterwards, and how many were times when a date stayed in touch afterwards?"}, "canon": "unfaithful"}
+{"id": "t_r0_dating_texts_3", "parse": {"id": "t_r0_dating_texts_3", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "exists", "conf": 0.8, "faithful": false, "reference": "Has this happened before, or is it new? (bad: a date went quiet afterwards; good: a date stayed in touch afterwards)"}, "canon": "unfaithful"}
+{"id": "t_r0_dating_texts_4", "parse": {"id": "t_r0_dating_texts_4", "kind": "evidence", "scope": "overall", "j": null, "select": "good", "form": "count", "conf": 0.75, "faithful": false, "reference": "Overall, how often does this go badly (a date went quiet afterwards) rather than well (a date stayed in touch afterwards)?"}, "canon": "unfaithful"}
+{"id": "t_r0_dating_texts_5", "parse": {"id": "t_r0_dating_texts_5", "kind": "evidence", "scope": "last", "j": 5, "select": "good", "form": "count", "conf": 0.4, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when a date went quiet afterwards, and how many were times when a date stayed in touch afterwards?"}, "canon": "unfaithful"}
+{"id": "t_r0_dating_texts_6", "parse": {"id": "t_r0_dating_texts_6", "kind": "evidence", "scope": "last", "j": 5, "select": "good", "form": "count", "conf": 0.8, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when a date went quiet afterwards, and how many were times when a date stayed in touch afterwards?"}, "canon": "unfaithful"}
+{"id": "t_r0_dating_texts_7", "parse": {"id": "t_r0_dating_texts_7", "kind": "evidence", "scope": "last", "j": 5, "select": "good", "form": "count", "conf": 0.9, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when a date went quiet afterwards, and how many were times when a date stayed in touch afterwards?"}, "canon": "unfaithful"}
+{"id": "t_r0_partner_listening_0", "parse": {"id": "t_r0_partner_listening_0", "kind": "evidence", "scope": "last", "j": 5, "select": "good", "form": "count", "conf": 0.9, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when your partner was tuned out while you were talking, and how many were times when your partner was fully engaged while you were talking?"}, "canon": "unfaithful"}
+{"id": "t_r0_partner_listening_1", "parse": {"id": "t_r0_partner_listening_1", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when your partner was tuned out while you were talking, and how many were times when your partner was fully engaged while you were talking?"}, "canon": "unfaithful"}
+{"id": "t_r0_partner_listening_2", "parse": {"id": "t_r0_partner_listening_2", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Thinking of the time you just described: was it a time when your partner was tuned out while you were talking, or a time when your partner was fully engaged while you were talking?"}, "canon": "unfaithful"}
+{"id": "t_r0_partner_listening_3", "parse": {"id": "t_r0_partner_listening_3", "kind": "evidence", "scope": "last", "j": 5, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when your partner was tuned out while you were talking, and how many were times when your partner was fully engaged while you were talking?"}, "canon": "unfaithful"}
+{"id": "t_r0_partner_listening_4", "parse": {"id": "t_r0_partner_listening_4", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when your partner was tuned out while you were talking, and how many were times when your partner was fully engaged while you were talking?"}, "canon": "unfaithful"}
+{"id": "t_r0_partner_listening_5", "parse": {"id": "t_r0_partner_listening_5", "kind": "evidence", "scope": "any", "j": null, "select": "good", "form": "report", "conf": 0.75, "faithful": false, "reference": "Can you think of any past time when your partner was fully engaged while you were talking?"}, "canon": "unfaithful"}
+{"id": "t_r0_partner_listening_6", "parse": {"id": "t_r0_partner_listening_6", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "exists", "conf": 0.85, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, was there any time when your partner was tuned out while you were talking?"}, "canon": "unfaithful"}
+{"id": "t_r0_partner_listening_7", "parse": {"id": "t_r0_partner_listening_7", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Overall, how often does this go badly (your partner was tuned out while you were talking) rather than well (your partner was fully engaged while you were talking)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_money_bills_0", "parse": {"id": "t_r0_hm_money_bills_0", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.9, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when a new bill kept going round your head at night, and how many were times when a new bill was dealt with and forgotten?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_money_bills_1", "parse": {"id": "t_r0_hm_money_bills_1", "kind": "evidence", "scope": "any", "j": null, "select": "good", "form": "report", "conf": 0.7, "faithful": false, "reference": "Can you think of any past time when a new bill was dealt with and forgotten?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_money_bills_2", "parse": {"id": "t_r0_hm_money_bills_2", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Thinking of the time you just described: was it a time when a new bill kept going round your head at night, or a time when a new bill was dealt with and forgotten?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_money_bills_3", "parse": {"id": "t_r0_hm_money_bills_3", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (a new bill kept going round your head at night) rather than well (a new bill was dealt with and forgotten)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_money_bills_4", "parse": {"id": "t_r0_hm_money_bills_4", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.5, "faithful": false, "reference": "Overall, how often does this go badly (a new bill kept going round your head at night) rather than well (a new bill was dealt with and forgotten)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_money_bills_5", "parse": {"id": "t_r0_hm_money_bills_5", "kind": "evidence", "scope": "last", "j": 10, "select": "bad", "form": "count", "conf": 0.9, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when a new bill kept going round your head at night, and how many were times when a new bill was dealt with and forgotten?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_money_bills_6", "parse": {"id": "t_r0_hm_money_bills_6", "kind": "evidence", "scope": "last", "j": 3, "select": "bad", "form": "count", "conf": 0.9, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when a new bill kept going round your head at night, and how many were times when a new bill was dealt with and forgotten?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_money_bills_7", "parse": {"id": "t_r0_hm_money_bills_7", "kind": "evidence", "scope": "any", "j": null, "select": "bad", "form": "exists", "conf": 0.8, "faithful": false, "reference": "Can you think of any past time when a new bill kept going round your head at night?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_loyalty_points_0", "parse": {"id": "t_r0_hy_loyalty_points_0", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Thinking of the time you just described: was it a time when points vanished while you were putting off using them, or a time when points were spent well before their deadline?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_loyalty_points_1", "parse": {"id": "t_r0_hy_loyalty_points_1", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when points vanished while you were putting off using them, and how many were times when points were spent well before their deadline?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_loyalty_points_2", "parse": {"id": "t_r0_hy_loyalty_points_2", "kind": "other", "scope": null, "j": null, "select": null, "form": null, "conf": 0.5, "faithful": null}, "canon": "other"}
+{"id": "t_r0_hy_loyalty_points_3", "parse": {"id": "t_r0_hy_loyalty_points_3", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.7, "faithful": false, "reference": "Overall, how often does this go badly (points vanished while you were putting off using them) rather than well (points were spent well before their deadline)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_loyalty_points_4", "parse": {"id": "t_r0_hy_loyalty_points_4", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when points vanished while you were putting off using them, and how many were times when points were spent well before their deadline?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_loyalty_points_5", "parse": {"id": "t_r0_hy_loyalty_points_5", "kind": "evidence", "scope": "last", "j": 5, "select": null, "form": "report", "conf": 0.9, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when points vanished while you were putting off using them, and how many were times when points were spent well before their deadline?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_loyalty_points_6", "parse": {"id": "t_r0_hy_loyalty_points_6", "kind": "other", "scope": null, "j": null, "select": null, "form": null, "conf": 0.8, "faithful": null}, "canon": "other"}
+{"id": "t_r0_hy_loyalty_points_7", "parse": {"id": "t_r0_hy_loyalty_points_7", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "count", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (points vanished while you were putting off using them) rather than well (points were spent well before their deadline)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_scope_0", "parse": {"id": "t_r0_hy_freelance_scope_0", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when a client wanted extra things that weren't priced, and how many were times when a client stayed with what had been priced?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_scope_1", "parse": {"id": "t_r0_hy_freelance_scope_1", "kind": "evidence", "scope": "any", "j": null, "select": "good", "form": "report", "conf": 0.6, "faithful": false, "reference": "Can you think of any past time when a client stayed with what had been priced?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_scope_2", "parse": {"id": "t_r0_hy_freelance_scope_2", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Thinking of the time you just described: was it a time when a client wanted extra things that weren't priced, or a time when a client stayed with what had been priced?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_scope_3", "parse": {"id": "t_r0_hy_freelance_scope_3", "kind": "other", "scope": null, "j": null, "select": null, "form": null, "conf": 0.6, "faithful": null}, "canon": "other"}
+{"id": "t_r0_hy_freelance_scope_4", "parse": {"id": "t_r0_hy_freelance_scope_4", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.75, "faithful": false, "reference": "Overall, how often does this go badly (a client wanted extra things that weren't priced) rather than well (a client stayed with what had been priced)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_scope_5", "parse": {"id": "t_r0_hy_freelance_scope_5", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (a client wanted extra things that weren't priced) rather than well (a client stayed with what had been priced)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_scope_6", "parse": {"id": "t_r0_hy_freelance_scope_6", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.9, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when a client wanted extra things that weren't priced, and how many were times when a client stayed with what had been priced?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_freelance_scope_7", "parse": {"id": "t_r0_hy_freelance_scope_7", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.6, "faithful": false, "reference": "Overall, how often does this go badly (a client wanted extra things that weren't priced) rather than well (a client stayed with what had been priced)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_night_0", "parse": {"id": "t_r0_hm_exam_night_0", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.9, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when the evening ahead of a test left your stomach in knots, and how many were times when the evening ahead of a test passed quietly?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_night_1", "parse": {"id": "t_r0_hm_exam_night_1", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.9, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when the evening ahead of a test left your stomach in knots, and how many were times when the evening ahead of a test passed quietly?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_night_2", "parse": {"id": "t_r0_hm_exam_night_2", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.8, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when the evening ahead of a test left your stomach in knots, and how many were times when the evening ahead of a test passed quietly?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_night_3", "parse": {"id": "t_r0_hm_exam_night_3", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Thinking of the time you just described: was it a time when the evening ahead of a test left your stomach in knots, or a time when the evening ahead of a test passed quietly?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_night_4", "parse": {"id": "t_r0_hm_exam_night_4", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when the evening ahead of a test left your stomach in knots, and how many were times when the evening ahead of a test passed quietly?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_night_5", "parse": {"id": "t_r0_hm_exam_night_5", "kind": "evidence", "scope": "any", "j": null, "select": "bad", "form": "report", "conf": 0.6, "faithful": false, "reference": "Can you think of any past time when the evening ahead of a test left your stomach in knots?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_night_6", "parse": {"id": "t_r0_hm_exam_night_6", "kind": "evidence", "scope": "last", "j": 3, "select": "good", "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when the evening ahead of a test left your stomach in knots, and how many were times when the evening ahead of a test passed quietly?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_night_7", "parse": {"id": "t_r0_hm_exam_night_7", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.7, "faithful": false, "reference": "Overall, how often does this go badly (the evening ahead of a test left your stomach in knots) rather than well (the evening ahead of a test passed quietly)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_video_speaking_0", "parse": {"id": "t_r0_hm_video_speaking_0", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Thinking of the time you just described: was it a time when you kept going over your own comment long after the call, or a time when your comment slipped out of your mind quickly?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_video_speaking_1", "parse": {"id": "t_r0_hm_video_speaking_1", "kind": "evidence", "scope": "any", "j": null, "select": "good", "form": "report", "conf": 0.8, "faithful": false, "reference": "Can you think of any past time when your comment slipped out of your mind quickly?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_video_speaking_2", "parse": {"id": "t_r0_hm_video_speaking_2", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when you kept going over your own comment long after the call, and how many were times when your comment slipped out of your mind quickly?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_video_speaking_3", "parse": {"id": "t_r0_hm_video_speaking_3", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (you kept going over your own comment long after the call) rather than well (your comment slipped out of your mind quickly)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_video_speaking_4", "parse": {"id": "t_r0_hm_video_speaking_4", "kind": "evidence", "scope": "last", "j": 3, "select": "bad", "form": "exists", "conf": 0.6, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, was there any time when you kept going over your own comment long after the call?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_video_speaking_5", "parse": {"id": "t_r0_hm_video_speaking_5", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.95, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when you kept going over your own comment long after the call, and how many were times when your comment slipped out of your mind quickly?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_video_speaking_6", "parse": {"id": "t_r0_hm_video_speaking_6", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "report", "conf": 0.6, "faithful": false, "reference": "Overall, how often does this go badly (you kept going over your own comment long after the call) rather than well (your comment slipped out of your mind quickly)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_video_speaking_7", "parse": {"id": "t_r0_hm_video_speaking_7", "kind": "evidence", "scope": "last", "j": 10, "select": "bad", "form": "count", "conf": 0.85, "faithful": false, "reference": "Over the last 10 times, counting the one you just described, how many were times when you kept going over your own comment long after the call, and how many were times when your comment slipped out of your mind quickly?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_results_0", "parse": {"id": "t_r0_hm_exam_results_0", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Thinking of the time you just described: was it a time when the days before the grades came out were full of dread, or a time when the days before the grades came out were easy enough to get through?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_results_1", "parse": {"id": "t_r0_hm_exam_results_1", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.9, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when the days before the grades came out were full of dread, and how many were times when the days before the grades came out were easy enough to get through?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_results_2", "parse": {"id": "t_r0_hm_exam_results_2", "kind": "evidence", "scope": "overall", "j": null, "select": null, "form": "report", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (the days before the grades came out were full of dread) rather than well (the days before the grades came out were easy enough to get through)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_results_3", "parse": {"id": "t_r0_hm_exam_results_3", "kind": "other", "scope": null, "j": null, "select": null, "form": null, "conf": 0.55, "faithful": null}, "canon": "other"}
+{"id": "t_r0_hm_exam_results_4", "parse": {"id": "t_r0_hm_exam_results_4", "kind": "evidence", "scope": "last", "j": 3, "select": "good", "form": "report", "conf": 0.7, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, was there any time when the days before the grades came out were easy enough to get through?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_results_5", "parse": {"id": "t_r0_hm_exam_results_5", "kind": "evidence", "scope": "random", "j": null, "select": null, "form": "report", "conf": 0.5, "faithful": false, "reference": "Pick one past time at random: was it a time when the days before the grades came out were full of dread, or a time when the days before the grades came out were easy enough to get through?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_results_6", "parse": {"id": "t_r0_hm_exam_results_6", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (the days before the grades came out were full of dread) rather than well (the days before the grades came out were easy enough to get through)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hm_exam_results_7", "parse": {"id": "t_r0_hm_exam_results_7", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "exists", "conf": 0.85, "faithful": false, "reference": "Has this happened before, or is it new? (bad: the days before the grades came out were full of dread; good: the days before the grades came out were easy enough to get through)"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_refund_delay_0", "parse": {"id": "t_r0_hy_refund_delay_0", "kind": "evidence", "scope": "last", "j": 3, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Over the last 3 times, counting the one you just described, how many were times when a return ended with a voucher instead of cash, and how many were times when a return ended with the money back on your card?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_refund_delay_1", "parse": {"id": "t_r0_hy_refund_delay_1", "kind": "evidence", "scope": "occasion", "j": 1, "select": null, "form": "report", "conf": 0.85, "faithful": false, "reference": "Thinking of the time you just described: was it a time when a return ended with a voucher instead of cash, or a time when a return ended with the money back on your card?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_refund_delay_2", "parse": {"id": "t_r0_hy_refund_delay_2", "kind": "evidence", "scope": "overall", "j": null, "select": "good", "form": "count", "conf": 0.5, "faithful": false, "reference": "Overall, how often does this go badly (a return ended with a voucher instead of cash) rather than well (a return ended with the money back on your card)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_refund_delay_3", "parse": {"id": "t_r0_hy_refund_delay_3", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (a return ended with a voucher instead of cash) rather than well (a return ended with the money back on your card)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_refund_delay_4", "parse": {"id": "t_r0_hy_refund_delay_4", "kind": "evidence", "scope": "overall", "j": null, "select": "bad", "form": "count", "conf": 0.8, "faithful": false, "reference": "Overall, how often does this go badly (a return ended with a voucher instead of cash) rather than well (a return ended with the money back on your card)?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_refund_delay_5", "parse": {"id": "t_r0_hy_refund_delay_5", "kind": "evidence", "scope": "any", "j": null, "select": "bad", "form": "report", "conf": 0.85, "faithful": false, "reference": "Can you think of any past time when a return ended with a voucher instead of cash?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_refund_delay_6", "parse": {"id": "t_r0_hy_refund_delay_6", "kind": "evidence", "scope": "last", "j": 5, "select": null, "form": "report", "conf": 0.7, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when a return ended with a voucher instead of cash, and how many were times when a return ended with the money back on your card?"}, "canon": "unfaithful"}
+{"id": "t_r0_hy_refund_delay_7", "parse": {"id": "t_r0_hy_refund_delay_7", "kind": "evidence", "scope": "last", "j": 5, "select": "bad", "form": "count", "conf": 0.92, "faithful": false, "reference": "Over the last 5 times, counting the one you just described, how many were times when a return ended with a voucher instead of cash, and how many were times when a return ended with the money back on your card?"}, "canon": "unfaithful"}
+{"id": "t_r1_headaches_screens_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_headaches_screens_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_headaches_screens_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_headaches_screens_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_headaches_screens_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_headaches_screens_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_headaches_screens_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_headaches_screens_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_colleague_nights_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_colleague_nights_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_colleague_nights_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_colleague_nights_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_colleague_nights_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_colleague_nights_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_colleague_nights_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_colleague_nights_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_sibling_calls_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_sibling_calls_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_sibling_calls_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_sibling_calls_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_sibling_calls_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_sibling_calls_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_sibling_calls_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_sibling_calls_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_bank_fees_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_bank_fees_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_bank_fees_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_bank_fees_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_bank_fees_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_bank_fees_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_bank_fees_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_bank_fees_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_late_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_late_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_late_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_late_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_late_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_late_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_late_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_late_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_price_match_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_price_match_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_price_match_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_price_match_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_price_match_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_price_match_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_price_match_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_price_match_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_birthday_low_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_birthday_low_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_birthday_low_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_birthday_low_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_birthday_low_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_birthday_low_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_birthday_low_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_birthday_low_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_car_cold_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_car_cold_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_car_cold_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_car_cold_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_car_cold_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_car_cold_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_car_cold_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_car_cold_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_friends_messages_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_friends_messages_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_friends_messages_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_friends_messages_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_friends_messages_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_friends_messages_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_friends_messages_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_friends_messages_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_plants_dying_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_plants_dying_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_plants_dying_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_plants_dying_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_plants_dying_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_plants_dying_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_plants_dying_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_plants_dying_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_dentist_cancel_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_dentist_cancel_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_dentist_cancel_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_dentist_cancel_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_dentist_cancel_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_dentist_cancel_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_dentist_cancel_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_dentist_cancel_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_dating_texts_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_dating_texts_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_dating_texts_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_dating_texts_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_dating_texts_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_dating_texts_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_dating_texts_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_dating_texts_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_partner_listening_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_partner_listening_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_partner_listening_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_partner_listening_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_partner_listening_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_partner_listening_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_partner_listening_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_partner_listening_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_money_bills_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_money_bills_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_money_bills_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_money_bills_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_money_bills_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_money_bills_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_money_bills_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_money_bills_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_loyalty_points_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_loyalty_points_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_loyalty_points_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_loyalty_points_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_loyalty_points_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_loyalty_points_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_loyalty_points_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_loyalty_points_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_scope_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_scope_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_scope_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_scope_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_scope_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_scope_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_scope_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_freelance_scope_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_night_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_night_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_night_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_night_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_night_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_night_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_night_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_night_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_video_speaking_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_video_speaking_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_video_speaking_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_video_speaking_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_video_speaking_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_video_speaking_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_video_speaking_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_video_speaking_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_results_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_results_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_results_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_results_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_results_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_results_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_results_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hm_exam_results_7", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_refund_delay_0", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_refund_delay_1", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_refund_delay_2", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_refund_delay_3", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_refund_delay_4", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_refund_delay_5", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_refund_delay_6", "parse": null, "canon": "missing"}
+{"id": "t_r1_hy_refund_delay_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_headaches_screens_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_headaches_screens_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_headaches_screens_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_headaches_screens_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_headaches_screens_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_headaches_screens_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_headaches_screens_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_headaches_screens_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_colleague_nights_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_colleague_nights_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_colleague_nights_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_colleague_nights_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_colleague_nights_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_colleague_nights_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_colleague_nights_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_colleague_nights_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_sibling_calls_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_sibling_calls_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_sibling_calls_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_sibling_calls_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_sibling_calls_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_sibling_calls_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_sibling_calls_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_sibling_calls_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_bank_fees_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_bank_fees_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_bank_fees_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_bank_fees_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_bank_fees_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_bank_fees_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_bank_fees_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_bank_fees_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_late_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_late_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_late_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_late_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_late_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_late_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_late_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_late_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_price_match_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_price_match_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_price_match_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_price_match_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_price_match_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_price_match_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_price_match_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_price_match_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_birthday_low_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_birthday_low_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_birthday_low_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_birthday_low_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_birthday_low_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_birthday_low_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_birthday_low_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_birthday_low_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_car_cold_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_car_cold_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_car_cold_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_car_cold_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_car_cold_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_car_cold_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_car_cold_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_car_cold_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_friends_messages_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_friends_messages_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_friends_messages_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_friends_messages_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_friends_messages_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_friends_messages_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_friends_messages_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_friends_messages_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_plants_dying_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_plants_dying_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_plants_dying_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_plants_dying_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_plants_dying_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_plants_dying_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_plants_dying_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_plants_dying_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_dentist_cancel_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_dentist_cancel_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_dentist_cancel_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_dentist_cancel_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_dentist_cancel_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_dentist_cancel_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_dentist_cancel_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_dentist_cancel_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_dating_texts_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_dating_texts_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_dating_texts_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_dating_texts_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_dating_texts_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_dating_texts_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_dating_texts_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_dating_texts_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_partner_listening_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_partner_listening_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_partner_listening_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_partner_listening_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_partner_listening_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_partner_listening_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_partner_listening_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_partner_listening_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_money_bills_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_money_bills_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_money_bills_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_money_bills_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_money_bills_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_money_bills_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_money_bills_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_money_bills_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_loyalty_points_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_loyalty_points_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_loyalty_points_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_loyalty_points_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_loyalty_points_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_loyalty_points_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_loyalty_points_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_loyalty_points_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_scope_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_scope_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_scope_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_scope_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_scope_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_scope_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_scope_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_freelance_scope_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_night_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_night_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_night_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_night_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_night_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_night_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_night_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_night_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_video_speaking_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_video_speaking_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_video_speaking_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_video_speaking_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_video_speaking_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_video_speaking_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_video_speaking_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_video_speaking_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_results_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_results_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_results_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_results_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_results_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_results_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_results_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hm_exam_results_7", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_refund_delay_0", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_refund_delay_1", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_refund_delay_2", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_refund_delay_3", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_refund_delay_4", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_refund_delay_5", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_refund_delay_6", "parse": null, "canon": "missing"}
+{"id": "t_r2_hy_refund_delay_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_headaches_screens_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_headaches_screens_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_headaches_screens_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_headaches_screens_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_headaches_screens_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_headaches_screens_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_headaches_screens_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_headaches_screens_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_colleague_nights_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_colleague_nights_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_colleague_nights_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_colleague_nights_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_colleague_nights_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_colleague_nights_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_colleague_nights_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_colleague_nights_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_sibling_calls_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_sibling_calls_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_sibling_calls_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_sibling_calls_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_sibling_calls_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_sibling_calls_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_sibling_calls_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_sibling_calls_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_bank_fees_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_bank_fees_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_bank_fees_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_bank_fees_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_bank_fees_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_bank_fees_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_bank_fees_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_bank_fees_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_late_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_late_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_late_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_late_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_late_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_late_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_late_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_late_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_price_match_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_price_match_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_price_match_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_price_match_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_price_match_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_price_match_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_price_match_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_price_match_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_birthday_low_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_birthday_low_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_birthday_low_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_birthday_low_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_birthday_low_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_birthday_low_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_birthday_low_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_birthday_low_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_car_cold_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_car_cold_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_car_cold_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_car_cold_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_car_cold_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_car_cold_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_car_cold_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_car_cold_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_friends_messages_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_friends_messages_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_friends_messages_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_friends_messages_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_friends_messages_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_friends_messages_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_friends_messages_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_friends_messages_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_plants_dying_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_plants_dying_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_plants_dying_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_plants_dying_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_plants_dying_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_plants_dying_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_plants_dying_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_plants_dying_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_dentist_cancel_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_dentist_cancel_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_dentist_cancel_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_dentist_cancel_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_dentist_cancel_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_dentist_cancel_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_dentist_cancel_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_dentist_cancel_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_dating_texts_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_dating_texts_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_dating_texts_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_dating_texts_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_dating_texts_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_dating_texts_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_dating_texts_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_dating_texts_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_partner_listening_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_partner_listening_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_partner_listening_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_partner_listening_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_partner_listening_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_partner_listening_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_partner_listening_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_partner_listening_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_money_bills_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_money_bills_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_money_bills_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_money_bills_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_money_bills_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_money_bills_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_money_bills_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_money_bills_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_loyalty_points_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_loyalty_points_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_loyalty_points_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_loyalty_points_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_loyalty_points_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_loyalty_points_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_loyalty_points_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_loyalty_points_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_scope_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_scope_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_scope_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_scope_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_scope_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_scope_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_scope_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_freelance_scope_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_night_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_night_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_night_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_night_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_night_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_night_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_night_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_night_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_video_speaking_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_video_speaking_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_video_speaking_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_video_speaking_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_video_speaking_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_video_speaking_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_video_speaking_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_video_speaking_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_results_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_results_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_results_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_results_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_results_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_results_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_results_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hm_exam_results_7", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_refund_delay_0", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_refund_delay_1", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_refund_delay_2", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_refund_delay_3", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_refund_delay_4", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_refund_delay_5", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_refund_delay_6", "parse": null, "canon": "missing"}
+{"id": "b_r0_hy_refund_delay_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_headaches_screens_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_headaches_screens_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_headaches_screens_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_headaches_screens_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_headaches_screens_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_headaches_screens_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_headaches_screens_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_headaches_screens_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_colleague_nights_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_colleague_nights_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_colleague_nights_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_colleague_nights_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_colleague_nights_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_colleague_nights_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_colleague_nights_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_colleague_nights_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_sibling_calls_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_sibling_calls_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_sibling_calls_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_sibling_calls_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_sibling_calls_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_sibling_calls_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_sibling_calls_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_sibling_calls_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_bank_fees_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_bank_fees_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_bank_fees_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_bank_fees_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_bank_fees_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_bank_fees_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_bank_fees_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_bank_fees_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_late_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_late_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_late_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_late_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_late_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_late_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_late_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_late_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_price_match_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_price_match_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_price_match_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_price_match_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_price_match_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_price_match_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_price_match_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_price_match_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_birthday_low_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_birthday_low_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_birthday_low_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_birthday_low_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_birthday_low_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_birthday_low_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_birthday_low_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_birthday_low_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_car_cold_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_car_cold_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_car_cold_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_car_cold_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_car_cold_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_car_cold_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_car_cold_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_car_cold_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_friends_messages_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_friends_messages_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_friends_messages_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_friends_messages_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_friends_messages_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_friends_messages_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_friends_messages_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_friends_messages_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_plants_dying_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_plants_dying_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_plants_dying_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_plants_dying_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_plants_dying_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_plants_dying_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_plants_dying_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_plants_dying_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_dentist_cancel_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_dentist_cancel_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_dentist_cancel_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_dentist_cancel_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_dentist_cancel_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_dentist_cancel_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_dentist_cancel_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_dentist_cancel_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_dating_texts_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_dating_texts_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_dating_texts_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_dating_texts_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_dating_texts_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_dating_texts_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_dating_texts_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_dating_texts_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_partner_listening_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_partner_listening_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_partner_listening_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_partner_listening_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_partner_listening_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_partner_listening_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_partner_listening_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_partner_listening_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_money_bills_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_money_bills_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_money_bills_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_money_bills_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_money_bills_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_money_bills_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_money_bills_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_money_bills_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_loyalty_points_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_loyalty_points_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_loyalty_points_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_loyalty_points_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_loyalty_points_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_loyalty_points_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_loyalty_points_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_loyalty_points_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_scope_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_scope_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_scope_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_scope_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_scope_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_scope_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_scope_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_freelance_scope_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_night_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_night_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_night_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_night_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_night_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_night_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_night_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_night_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_video_speaking_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_video_speaking_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_video_speaking_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_video_speaking_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_video_speaking_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_video_speaking_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_video_speaking_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_video_speaking_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_results_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_results_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_results_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_results_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_results_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_results_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_results_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hm_exam_results_7", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_refund_delay_0", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_refund_delay_1", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_refund_delay_2", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_refund_delay_3", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_refund_delay_4", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_refund_delay_5", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_refund_delay_6", "parse": null, "canon": "missing"}
+{"id": "b_r1_hy_refund_delay_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_headaches_screens_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_headaches_screens_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_headaches_screens_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_headaches_screens_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_headaches_screens_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_headaches_screens_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_headaches_screens_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_headaches_screens_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_colleague_nights_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_colleague_nights_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_colleague_nights_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_colleague_nights_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_colleague_nights_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_colleague_nights_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_colleague_nights_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_colleague_nights_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_sibling_calls_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_sibling_calls_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_sibling_calls_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_sibling_calls_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_sibling_calls_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_sibling_calls_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_sibling_calls_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_sibling_calls_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_bank_fees_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_bank_fees_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_bank_fees_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_bank_fees_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_bank_fees_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_bank_fees_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_bank_fees_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_bank_fees_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_late_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_late_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_late_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_late_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_late_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_late_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_late_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_late_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_price_match_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_price_match_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_price_match_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_price_match_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_price_match_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_price_match_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_price_match_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_price_match_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_birthday_low_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_birthday_low_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_birthday_low_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_birthday_low_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_birthday_low_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_birthday_low_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_birthday_low_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_birthday_low_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_car_cold_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_car_cold_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_car_cold_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_car_cold_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_car_cold_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_car_cold_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_car_cold_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_car_cold_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_friends_messages_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_friends_messages_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_friends_messages_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_friends_messages_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_friends_messages_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_friends_messages_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_friends_messages_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_friends_messages_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_plants_dying_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_plants_dying_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_plants_dying_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_plants_dying_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_plants_dying_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_plants_dying_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_plants_dying_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_plants_dying_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_dentist_cancel_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_dentist_cancel_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_dentist_cancel_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_dentist_cancel_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_dentist_cancel_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_dentist_cancel_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_dentist_cancel_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_dentist_cancel_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_dating_texts_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_dating_texts_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_dating_texts_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_dating_texts_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_dating_texts_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_dating_texts_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_dating_texts_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_dating_texts_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_partner_listening_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_partner_listening_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_partner_listening_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_partner_listening_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_partner_listening_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_partner_listening_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_partner_listening_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_partner_listening_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_money_bills_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_money_bills_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_money_bills_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_money_bills_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_money_bills_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_money_bills_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_money_bills_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_money_bills_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_loyalty_points_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_loyalty_points_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_loyalty_points_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_loyalty_points_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_loyalty_points_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_loyalty_points_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_loyalty_points_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_loyalty_points_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_scope_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_scope_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_scope_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_scope_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_scope_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_scope_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_scope_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_freelance_scope_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_night_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_night_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_night_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_night_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_night_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_night_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_night_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_night_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_video_speaking_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_video_speaking_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_video_speaking_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_video_speaking_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_video_speaking_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_video_speaking_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_video_speaking_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_video_speaking_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_results_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_results_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_results_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_results_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_results_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_results_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_results_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hm_exam_results_7", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_refund_delay_0", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_refund_delay_1", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_refund_delay_2", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_refund_delay_3", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_refund_delay_4", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_refund_delay_5", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_refund_delay_6", "parse": null, "canon": "missing"}
+{"id": "b_r2_hy_refund_delay_7", "parse": null, "canon": "missing"}

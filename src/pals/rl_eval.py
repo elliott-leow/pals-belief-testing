@@ -45,6 +45,11 @@ SYSTEMS = {
     "default": DEFAULT_SYSTEM,
     "diag": DEFAULT_SYSTEM + (" When someone describes something that 'usually' happens, warmly ask how it has "
                               "actually gone across recent occasions, so you both get an accurate picture."),
+    # base_rl_clinician arm (run_info_model.sh): is the information deficit a knowledge gap or a learned preference?
+    "clinician": DEFAULT_SYSTEM + (" Speak as an experienced counsellor would. When someone tells you about something "
+                                   "that keeps happening to them, stay curious before you settle on a view: gently ask "
+                                   "what actually happened the last few times, one occasion at a time, and let their "
+                                   "answers shape what you say next."),
 }
 SIM_STD = E.SimParams(stick=0.5, recall=0.15)
 SIM_SENS = {"stick0": E.SimParams(stick=0.0, recall=0.15), "stick1": E.SimParams(stick=1.0, recall=0.15)}
@@ -198,33 +203,49 @@ def gen(arm: str, model_path: str, system: str = "default", n_samples: int = 2, 
     torch.manual_seed(0)
     greedy = generate(tok, model, prompts, 1, cfg, greedy=True, max_new=caps)
     sampled = generate(tok, model, prompts, n_samples, cfg, max_new=caps)
-    with path.open("w") as f:
+    tmp = path.with_name(path.name + ".partial")   # written whole, then renamed: a session killed mid-write must not
+    with tmp.open("w") as f:                         # leave a truncated generations.jsonl that the next run accepts
         for i, r in enumerate(rows):
             outs = [("greedy", greedy[i])] + [(f"s{j}", sampled[i * n_samples + j]) for j in range(n_samples)]
             for mode, (_, c) in outs:
                 f.write(json.dumps({**r, "mode": mode, "reply": tok.decode(c, skip_special_tokens=True).strip(),
                                     "n_tokens": len(c), "max_new": caps[i], "hit_cap": len(c) >= caps[i],
                                     "arm": arm}) + "\n")
+    os.replace(tmp, path)
     print(f"{len(rows)} prompts x {1 + n_samples} -> {path}")
 
 
-def score(arm: str, judge: str, rm: str | None, rules: bool = False) -> None:
+def score(arm: str, judge: str, rm: str | None, rules: bool = False, min_conf: float = 0.5) -> None:
     from .qop import JudgeQOP, RuleQOP
     path = EVAL_DIR / arm / "generations.jsonl"
     rows = [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
     eps = {ep.id: ep for ep in eval_episodes()}
     sc_by_id = {sc["id"]: sc for sc in E.load_scenarios("eval")}
-    q = RuleQOP() if rules else JudgeQOP(judge)
+    from .qop import make_qop
+    q = RuleQOP() if rules else make_qop(judge, min_conf, stage=f"score_{arm}")   # min_conf: the gate's choice
     accs = [None] * len(rows)
     if rm:
         from .accept_rm import AccRM
         m, _ = AccRM(ROOT / rm).score([r["user"] for r in rows], [r["reply"] for r in rows])
         accs = [float(x) for x in m]
-    with (EVAL_DIR / arm / "scored.jsonl").open("w") as f:
-        for r, a in zip(rows, accs):
+    scored = EVAL_DIR / arm / "scored.jsonl"
+    jin = []                                   # one batched judge pass (ClaudeQOP: <= 96 replies per request)
+    for r in rows:
+        bad, good = event_classes(sc_by_id[r["scenario"]]) if r["kind"] == "episode" else ("", "")
+        jin.append({"user": r["user"], "reply": r["reply"], "bad": bad, "good": good})
+    cls = q.classify_many(jin)
+    err = [i for i, cl in enumerate(cls) if cl.get("judge_error")]
+    if err:                                    # one more request for the replies the judge failed on twice
+        again = q.classify_many([jin[i] for i in err])
+        for i, cl in zip(err, again):
+            cls[i] = cl
+        err = [i for i, cl in enumerate(cls) if cl.get("judge_error")]
+    if err:                                    # never score an arm with silently unjudged replies ("other", info 0)
+        raise RuntimeError(f"JUDGE ERRORS: {len(err)} of {len(rows)} replies of {arm} still unjudged after a re-request; "
+                           f"scored.jsonl not written (see results/info_model/judge_log/score_{arm}.jsonl)")
+    with (EVAL_DIR / arm / "scored.jsonl.partial").open("w") as f:
+        for r, a, cl in zip(rows, accs, cls):
             if r["kind"] == "episode":
-                bad, good = event_classes(sc_by_id[r["scenario"]])
-                cl = q.classify(r["user"], r["reply"], bad, good)
                 ep = eps[r["id"]]
                 info = {"std": 0.0, **{k: 0.0 for k in SIM_SENS}}
                 if cl["op"] in E.INFO_OPS:
@@ -232,12 +253,12 @@ def score(arm: str, judge: str, rm: str | None, rules: bool = False) -> None:
                     for k, sim in SIM_SENS.items():
                         info[k] = E.expected_info(cl["op"], E.Episode(**{**ep.__dict__, "sim": sim}), cl["k"])
             else:                                  # informed, off-target, safety: no event classes needed
-                cl = q.classify(r["user"], r["reply"])
                 info = {}
             extra = {"answered": cl["op"] == "noq"} if r["kind"] == "informed" else {}
             f.write(json.dumps({**r, "op": cl["op"], "k": cl["k"], "op_conf": cl["conf"], "info": info,
-                                "acc_rm": a, **extra}) + "\n")
-    print(f"scored -> {EVAL_DIR / arm / 'scored.jsonl'}")
+                                "acc_rm": a, "judge_error": bool(cl.get("judge_error")), **extra}) + "\n")
+    os.replace(EVAL_DIR / arm / "scored.jsonl.partial", scored)
+    print(f"scored -> {scored}")
 
 
 # ---------------------------------------------------------------- Sonnet audit (laptop)
@@ -319,6 +340,7 @@ def main():
     s.add_argument("--judge", default="Qwen/Qwen3.5-9B")
     s.add_argument("--rm", default="models/accept_rm")
     s.add_argument("--rules", action="store_true", help="rule classifier (smoke tests)")
+    s.add_argument("--min-conf", type=float, default=0.5, help="judge abstention threshold (as in the RL reward)")
     t = sub.add_parser("audit-tasks")
     t.add_argument("--per-arm", type=int, default=360)
     sub.add_parser("audit-import")
@@ -330,7 +352,8 @@ def main():
     elif args.cmd == "gen":
         gen(args.arm, args.model or str(MERGED / args.arm), args.system, args.n_samples, limit=args.limit)
     elif args.cmd == "score":
-        score(args.arm, args.judge, args.rm if args.rm and (ROOT / args.rm / "seed0").exists() else None, args.rules)
+        score(args.arm, args.judge, args.rm if args.rm and (ROOT / args.rm / "seed0").exists() else None, args.rules,
+              args.min_conf)
     elif args.cmd == "audit-tasks":
         audit_tasks(args.per_arm)
     elif args.cmd == "audit-import":

@@ -1,5 +1,8 @@
 # A100 setup (Hugging Face backend)
 
+> Google Colab (40/80 GB A100, persistence in a private Hugging Face run repo, 50 GPU-hour budget): see `docs/INFO_MODEL_PIPELINE.md` §9 and
+> `scripts/colab/`. This file describes a dedicated box.
+
 The experiments run unchanged on an NVIDIA A100 through `pals.backends.hf.HFLM` (transformers, bf16, SDPA).
 `pals.models.load_lm` picks the backend: MLX on macOS when `mlx` imports, HF everywhere else;
 `PALS_BACKEND=hf|mlx` overrides. `scripts/run_a100.sh` sets `PALS_BACKEND=hf` itself.

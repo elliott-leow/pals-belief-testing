@@ -1,0 +1,16 @@
+usage: policy_wm_exp.py [-h] [--model MODEL] [--device DEVICE]
+                        [--arm {distill_W,dpo_W,distill_M,dpo_M,distill_W_anchor,dpo_W_anchor,head_frozen,dpo_d_anchor,top_d_anchor,topgen_d_anchor,dpo_d_M_anchor,soft_d_anchor,soft_d_M_anchor}]
+                        [--passes PASSES] [--seed SEED]
+                        [--world-set {v71,simple}] [--calib CALIB]
+                        [--sharp SHARP] [--readout {letters,text,direct,auto}]
+                        [--no-facts] [--limit LIMIT] [--select SELECT]
+                        [--accum ACCUM] [--patience PATIENCE]
+                        [--eval-chunk EVAL_CHUNK] [--gamma GAMMA]
+                        [--cand-chunk CAND_CHUNK] [--k K] [--lr LR]
+                        [--rank RANK] [--tag TAG] [--no-gate]
+                        [--run-tag RUN_TAG] [--ctx-n CTX_N]
+                        [--train-eval-n TRAIN_EVAL_N] [--base-fast] [--no-ref]
+                        [--no-gen] [--wm-n WM_N]
+                        {facts,preview,base,train,report,retree}
+policy_wm_exp.py: error: unrecognized arguments: --lora-top 21
+RESTART 1 Wed Nov 25 14:36:51 UTC 2026

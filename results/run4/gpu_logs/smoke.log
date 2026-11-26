@@ -1,0 +1,37 @@
+v7.3: 2 added training worlds, 5 in all
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<00:41,  8.57it/s]Loading weights:   1%|          | 2/355 [00:00<00:51,  6.83it/s]Loading weights:   4%|▍         | 15/355 [00:00<00:06, 51.31it/s]Loading weights:  10%|▉         | 34/355 [00:00<00:03, 96.90it/s]Loading weights:  14%|█▎        | 48/355 [00:00<00:02, 108.29it/s]Loading weights:  19%|█▉        | 68/355 [00:00<00:02, 128.43it/s]Loading weights:  25%|██▌       | 89/355 [00:00<00:01, 151.59it/s]Loading weights:  30%|██▉       | 105/355 [00:00<00:01, 149.30it/s]Loading weights:  35%|███▍      | 124/355 [00:01<00:01, 159.57it/s]Loading weights:  41%|████      | 144/355 [00:01<00:01, 169.09it/s]Loading weights:  46%|████▌     | 162/355 [00:01<00:01, 168.90it/s]Loading weights:  51%|█████     | 181/355 [00:01<00:01, 169.62it/s]Loading weights:  57%|█████▋    | 202/355 [00:01<00:00, 176.65it/s]Loading weights:  63%|██████▎   | 223/355 [00:01<00:00, 182.83it/s]Loading weights:  68%|██████▊   | 242/355 [00:01<00:00, 180.34it/s]Loading weights:  74%|███████▎  | 261/355 [00:01<00:00, 170.83it/s]Loading weights:  79%|███████▊  | 279/355 [00:01<00:00, 157.40it/s]Loading weights:  83%|████████▎ | 296/355 [00:02<00:00, 160.16it/s]Loading weights:  88%|████████▊ | 313/355 [00:02<00:00, 150.40it/s]Loading weights:  94%|█████████▎| 332/355 [00:02<00:00, 158.90it/s]Loading weights:  98%|█████████▊| 349/355 [00:02<00:00, 149.43it/s]Loading weights: 100%|██████████| 355/355 [00:02<00:00, 145.73it/s]
+{
+ "tau_ref": 0.5,
+ "train": 5,
+ "dev": 3,
+ "wm_worlds": 3,
+ "gamma": 4.0,
+ "gamma_given": true,
+ "gamma_target_bits": null,
+ "gamma_curve": null,
+ "dev_base_gamma1": {
+  "cell_agree": 0.41209921765477325,
+  "world_gap": 0.7005239414312768,
+  "JW_star": 0.874426924938175,
+  "JM_star": 0.9394650293536696,
+  "rho_W": 0.10275065666292572,
+  "H0_M": 2.005662200132912,
+  "best_frac": 0.4769933702141412,
+  "rel": 0.8219629598701172
+ },
+ "dev_base": {
+  "cell_agree": 0.41209921765477325,
+  "world_gap": 0.8218587658171342,
+  "JW_star": 0.874426924938175,
+  "JM_star": 1.227709835643838,
+  "rho_W": 0.0906453124449,
+  "H0_M": 2.005662200132912,
+  "best_frac": 0.5118897109743946,
+  "rel": 0.8219629598701172
+ }
+}
+v7.3: 2 added training worlds, 5 in all
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<01:21,  4.34it/s]Loading weights:   5%|▍         | 16/355 [00:00<00:05, 58.05it/s]Loading weights:  10%|█         | 37/355 [00:00<00:02, 106.15it/s]Loading weights:  16%|█▌        | 57/355 [00:00<00:02, 134.25it/s]Loading weights:  21%|██        | 75/355 [00:00<00:01, 147.38it/s]Loading weights:  26%|██▌       | 93/355 [00:00<00:01, 152.88it/s]Loading weights:  32%|███▏      | 114/355 [00:00<00:01, 165.73it/s]Loading weights:  38%|███▊      | 135/355 [00:00<00:01, 174.99it/s]Loading weights:  44%|████▎     | 155/355 [00:01<00:01, 180.30it/s]Loading weights:  49%|████▉     | 174/355 [00:01<00:01, 180.86it/s]Loading weights:  54%|█████▍    | 193/355 [00:01<00:00, 175.98it/s]Loading weights:  60%|██████    | 213/355 [00:01<00:00, 180.75it/s]Loading weights:  66%|██████▌   | 234/355 [00:01<00:00, 185.59it/s]Loading weights:  71%|███████▏  | 253/355 [00:01<00:00, 184.22it/s]Loading weights:  77%|███████▋  | 272/355 [00:01<00:00, 166.69it/s]Loading weights:  82%|████████▏ | 290/355 [00:01<00:00, 155.54it/s]Loading weights:  86%|████████▋ | 307/355 [00:01<00:00, 158.89it/s]Loading weights:  91%|█████████▏| 324/355 [00:02<00:00, 149.58it/s]Loading weights:  97%|█████████▋| 343/355 [00:02<00:00, 158.64it/s]Loading weights: 100%|██████████| 355/355 [00:02<00:00, 153.59it/s]
+CURVE soft_d_anchor {"ep": 4, "pass": 1.0, "select": [0.17739556413510177, 0.0], "train": [0.9947909958772527, 0.75], "dev": [0.1614226201494871, 0.0]}
+scored 1/3 J -0.133 n 3.98 401s
+Terminated
