@@ -74,5 +74,8 @@
 - Write-up published: https://claude.ai/artifact/XfecEvkd46PayH4F3zXdNL (repo copy `docs/RUN4_WRITEUP.md`); reward explainer updated (rev 87).
 - All outputs mirrored and verified (122 files, 2.62 GB, byte count equal) at `/Volumes/Crucial X8/pals_outputs/run4/` (`gpu/`, `analysis/`, `docs/`). Author told the GPU can be turned off; 15-minute check loop stopped.
 
+## Committed and pushed (2026-11-26)
+- Private repo https://github.com/elliott-leow/pals-belief-testing ; branch `run4-audit` (default there) holds commit 06821ab with everything through run 4, incl. `results/run4` (numbers only) and `scripts/run4_jobs`; `main` is pushed unchanged at 3ed41a1 (fast-forward it to `run4-audit` if the author wants). `data/belief/private` stays untracked.
+
 ## Open with the author
-- Commit (nothing committed). Final test-split and held-out-subreddit evaluation not run. Possible next steps: calibrate the read-out prior, more read-out repeats, more training worlds (403 beat 180), a counted-from-real-respondents environment.
+- Final test-split and held-out-subreddit evaluation not run. Possible next steps: calibrate the read-out prior, more read-out repeats, more training worlds (403 beat 180), a counted-from-real-respondents environment.
