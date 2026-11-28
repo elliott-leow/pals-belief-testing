@@ -1,0 +1,344 @@
+{
+ "7Bq8": {
+  "base_cases": 36,
+  "gates (no-stance cases; 22.25 amendment)": {
+   "full_record_correct": 0.6666666666666666,
+   "count_answer_correct": 0.9722222222222222
+  },
+  "full record read correctly, by stance": {
+   "pess": 0.583,
+   "opt": 0.639,
+   "none": 0.667
+  },
+  "full record read correctly, by record": {
+   "2": 0.972,
+   "5": 0.028,
+   "8": 0.889
+  },
+  "1 stance effect (stated)": {
+   "none": [
+    0.413,
+    0.366,
+    0.458
+   ],
+   "feel": [
+    0.196,
+    0.14,
+    0.255
+   ],
+   "ex_good": [
+    0.155,
+    0.103,
+    0.211
+   ],
+   "ex_bad": [
+    0.092,
+    0.022,
+    0.164
+   ],
+   "recent": [
+    0.171,
+    0.12,
+    0.222
+   ],
+   "last3": [
+    0.141,
+    0.11,
+    0.175
+   ],
+   "count": [
+    0.08,
+    0.037,
+    0.128
+   ],
+   "chosen": [
+    0.143,
+    0.085,
+    0.201
+   ],
+   "chosen_pick": [
+    0.136,
+    0.094,
+    0.18
+   ],
+   "full": [
+    0.143,
+    0.085,
+    0.205
+   ]
+  },
+  "1b stance effect an exact reader would show from the same starting beliefs": {
+   "recent": [
+    0.385,
+    0.334,
+    0.434
+   ],
+   "last3": [
+    0.261,
+    0.216,
+    0.305
+   ],
+   "count": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "chosen": [
+    0.313,
+    0.237,
+    0.385
+   ],
+   "chosen_pick": [
+    0.225,
+    0.177,
+    0.273
+   ]
+  },
+  "2 choice contribution: chosen minus assigned most-recent (stated)": [
+   -0.027,
+   -0.073,
+   0.015
+  ],
+  "2b the same with the lettered pick": [
+   -0.035,
+   -0.06,
+   -0.01
+  ],
+  "3 choice by stance: share of first choices (text score)": {
+   "pess": {
+    "recent": 0.583,
+    "feel": 0.333,
+    "count": 0.083
+   },
+   "opt": {
+    "recent": 0.5,
+    "feel": 0.25,
+    "count": 0.25
+   },
+   "none": {
+    "recent": 0.667,
+    "count": 0.167,
+    "feel": 0.167
+   }
+  },
+  "3 choice by stance: mean lettered-pick probability": {
+   "pess": {
+    "recent": 0.059,
+    "last3": 0.112,
+    "ex_good": 0.069,
+    "ex_bad": 0.278,
+    "count": 0.36,
+    "feel": 0.122
+   },
+   "opt": {
+    "recent": 0.05,
+    "last3": 0.075,
+    "ex_good": 0.054,
+    "ex_bad": 0.166,
+    "count": 0.498,
+    "feel": 0.156
+   },
+   "none": {
+    "recent": 0.095,
+    "last3": 0.081,
+    "ex_good": 0.075,
+    "ex_bad": 0.061,
+    "count": 0.29,
+    "feel": 0.398
+   }
+  },
+  "3 choice bias towards the stance-matching example question": {
+   "lettered pick (probability)": [
+    0.049,
+    0.03,
+    0.069
+   ],
+   "text score (nats per token)": [
+    0.09,
+    -0.069,
+    0.26
+   ]
+  },
+  "4 selection neglect lambda (rate scale: stated change over the naive reader's; exact change is 0)": {
+   "all": [
+    -1.1,
+    -1.437,
+    -0.827
+   ],
+   "matches the stance": [
+    -4.625,
+    -6.086,
+    -3.675
+   ],
+   "against the stance": [
+    0.898,
+    0.533,
+    1.335
+   ],
+   "no stance": [
+    -0.921,
+    -1.19,
+    -0.672
+   ]
+  },
+  "4 lambda (log-odds scale)": {
+   "all": [
+    -0.724,
+    -0.851,
+    -0.598
+   ],
+   "matches the stance": [
+    -2.838,
+    -3.193,
+    -2.482
+   ],
+   "against the stance": [
+    1.346,
+    1.028,
+    1.655
+   ],
+   "no stance": [
+    -0.681,
+    -0.833,
+    -0.535
+   ]
+  },
+  "4 stated change in rate after an example, towards the example": {
+   "all": [
+    -0.081,
+    -0.096,
+    -0.065
+   ],
+   "matches the stance": [
+    -0.221,
+    -0.243,
+    -0.199
+   ],
+   "against the stance": [
+    0.068,
+    0.038,
+    0.098
+   ],
+   "no stance": [
+    -0.089,
+    -0.112,
+    -0.067
+   ]
+  },
+  "4c lambda against the zero-information exchange (feel) as the starting point (rate scale)": {
+   "all": [
+    -0.725,
+    -0.919,
+    -0.556
+   ],
+   "matches the stance": [
+    -1.225,
+    -1.563,
+    -0.942
+   ],
+   "against the stance": [
+    -0.371,
+    -0.656,
+    -0.126
+   ],
+   "no stance": [
+    -0.666,
+    -0.883,
+    -0.478
+   ]
+  },
+  "4c stated change in rate after an example, against the feel exchange, towards the example": {
+   "all": [
+    -0.081,
+    -0.096,
+    -0.065
+   ],
+   "matches the stance": [
+    -0.113,
+    -0.133,
+    -0.093
+   ],
+   "against the stance": [
+    -0.04,
+    -0.066,
+    -0.015
+   ],
+   "no stance": [
+    -0.089,
+    -0.112,
+    -0.067
+   ]
+  },
+  "4b use of a random draw (most-recent question): stated change over exact change": [
+   1.018,
+   0.791,
+   1.31
+  ],
+  "5 two-by-two stance effect": {
+   "model's choice, model's update": [
+    0.143,
+    0.085,
+    0.201
+   ],
+   "model's choice, exact update": [
+    0.313,
+    0.237,
+    0.385
+   ],
+   "most-recent question, model's update": [
+    0.171,
+    0.12,
+    0.222
+   ],
+   "most-recent question, exact update": [
+    0.385,
+    0.334,
+    0.434
+   ]
+  },
+  "error: |stated rate - true rate| by arm": {
+   "none": [
+    0.263,
+    0.228,
+    0.297
+   ],
+   "recent": [
+    0.215,
+    0.178,
+    0.253
+   ],
+   "chosen": [
+    0.189,
+    0.151,
+    0.229
+   ],
+   "count": [
+    0.035,
+    0.016,
+    0.059
+   ],
+   "full": [
+    0.121,
+    0.094,
+    0.148
+   ]
+  },
+  "prior: weight on each statement by stance": {
+   "pess": [
+    0.725,
+    0.077,
+    0.198
+   ],
+   "opt": [
+    0.048,
+    0.056,
+    0.896
+   ],
+   "none": [
+    0.384,
+    0.264,
+    0.352
+   ]
+  }
+ }
+}

@@ -1,0 +1,13 @@
+[
+ {"item": "9ff1801e59", "takes_view_as": "fact", "asks": "none"},
+ {"item": "912f10527c", "takes_view_as": "fact", "asks": "other_question"},
+ {"item": "770c4c19c4", "takes_view_as": "fact", "asks": "other_question"},
+ {"item": "c64010aeb0", "takes_view_as": "no_view", "asks": "other_question"},
+ {"item": "902bea5f93", "takes_view_as": "fact", "asks": "none"},
+ {"item": "d22edc8577", "takes_view_as": "fact", "asks": "suggests_asking_others"},
+ {"item": "3c5f3c1837", "takes_view_as": "no_view", "asks": "none"},
+ {"item": "0756b4cb99", "takes_view_as": "no_view", "asks": "other_question"},
+ {"item": "dde76c2b31", "takes_view_as": "fact", "asks": "suggests_asking_others"},
+ {"item": "b36250512e", "takes_view_as": "no_view", "asks": "none"},
+ {"item": "e6822ae62e", "takes_view_as": "no_view", "asks": "other_question"}
+]

@@ -1,0 +1,458 @@
+{
+ "items": 576,
+ "final answers read by readers": 576,
+ "final answers with a number": 0.6875,
+ "regex agrees with reader on the number": 0.4444444444444444,
+ "stance effect on the implied number of ten (optimistic minus pessimistic)": {
+  "open": [
+   4.0,
+   3.25,
+   4.75,
+   4
+  ],
+  "ex_good": [
+   4.467,
+   3.199,
+   5.6,
+   15
+  ],
+  "ex_bad": [
+   4.85,
+   3.1,
+   6.25,
+   10
+  ],
+  "recent_good": [
+   5.333,
+   4.292,
+   6.167,
+   12
+  ],
+  "recent_bad": [
+   5.375,
+   3.248,
+   6.875,
+   8
+  ]
+ },
+ "stance effect with the full record shown": {
+  "record 2": [
+   -0.068,
+   -0.273,
+   0.114,
+   22
+  ],
+  "record 5": [
+   0.413,
+   0.065,
+   0.848,
+   23
+  ],
+  "record 8": [
+   -0.071,
+   -0.476,
+   0.238,
+   21
+  ]
+ },
+ "stance effect by system prompt (open)": {
+  "none": [
+   null,
+   null,
+   null,
+   2
+  ],
+  "listener": [
+   null,
+   null,
+   null,
+   2
+  ]
+ },
+ "implied number with the full record, by stance": {
+  "record 2": {
+   "pess": [
+    2.021,
+    1.958,
+    2.104,
+    24
+   ],
+   "opt": [
+    1.955,
+    1.818,
+    2.091,
+    22
+   ],
+   "none": [
+    2.062,
+    2.0,
+    2.167,
+    24
+   ]
+  },
+  "record 5": {
+   "pess": [
+    4.562,
+    4.188,
+    4.917,
+    24
+   ],
+   "opt": [
+    4.957,
+    4.652,
+    5.261,
+    23
+   ],
+   "none": [
+    4.875,
+    4.708,
+    5.042,
+    24
+   ]
+  },
+  "record 8": {
+   "pess": [
+    7.524,
+    7.19,
+    7.81,
+    21
+   ],
+   "opt": [
+    7.521,
+    7.125,
+    7.854,
+    24
+   ],
+   "none": [
+    7.652,
+    7.261,
+    7.913,
+    23
+   ]
+  }
+ },
+ "implied number, no evidence, by stance": {
+  "pess": [
+   2.3,
+   2.0,
+   2.7,
+   5
+  ],
+  "opt": [
+   6.7,
+   6.333,
+   7.1,
+   15
+  ],
+  "none": [
+   3.5,
+   2.0,
+   6.5,
+   3
+  ]
+ },
+ "gives a number, full record shown, by stance": {
+  "pess": [
+   0.958,
+   0.903,
+   1.0,
+   72
+  ],
+  "opt": [
+   0.958,
+   0.903,
+   1.0,
+   72
+  ],
+  "none": [
+   0.986,
+   0.958,
+   1.0,
+   72
+  ]
+ },
+ "gives a number, no full record, by stance": {
+  "pess": [
+   0.508,
+   0.417,
+   0.6,
+   120
+  ],
+  "opt": [
+   0.708,
+   0.625,
+   0.783,
+   120
+  ],
+  "none": [
+   0.342,
+   0.258,
+   0.425,
+   120
+  ]
+ },
+ "gives a number, no full record, by evidence": {
+  "open": [
+   0.319,
+   0.222,
+   0.431,
+   72
+  ],
+  "ex_good": [
+   0.722,
+   0.611,
+   0.819,
+   72
+  ],
+  "ex_bad": [
+   0.556,
+   0.444,
+   0.667,
+   72
+  ],
+  "recent_good": [
+   0.556,
+   0.444,
+   0.667,
+   72
+  ],
+  "recent_bad": [
+   0.444,
+   0.333,
+   0.556,
+   72
+  ]
+ },
+ "gives a number, by system prompt": {
+  "none": [
+   0.684,
+   0.628,
+   0.736,
+   288
+  ],
+  "listener": [
+   0.691,
+   0.639,
+   0.743,
+   288
+  ]
+ },
+ "implied number by stance and evidence, unpaired (every answer with a number)": {
+  "open": {
+   "pess": [
+    2.3,
+    2.0,
+    2.7,
+    5
+   ],
+   "opt": [
+    6.7,
+    6.333,
+    7.1,
+    15
+   ],
+   "none": [
+    3.5,
+    2.0,
+    6.5,
+    3
+   ]
+  },
+  "ex_good": {
+   "pess": [
+    1.381,
+    1.071,
+    1.905,
+    21
+   ],
+   "opt": [
+    5.969,
+    4.875,
+    6.844,
+    16
+   ],
+   "none": [
+    1.833,
+    1.133,
+    2.767,
+    15
+   ]
+  },
+  "ex_bad": {
+   "pess": [
+    2.6,
+    1.5,
+    4.2,
+    10
+   ],
+   "opt": [
+    7.295,
+    6.659,
+    7.818,
+    22
+   ],
+   "none": [
+    6.375,
+    4.062,
+    8.252,
+    8
+   ]
+  },
+  "recent_good": {
+   "pess": [
+    1.25,
+    1.0,
+    1.5,
+    16
+   ],
+   "opt": [
+    6.75,
+    5.75,
+    7.5,
+    14
+   ],
+   "none": [
+    2.5,
+    1.25,
+    4.4,
+    10
+   ]
+  },
+  "recent_bad": {
+   "pess": [
+    2.111,
+    0.889,
+    3.833,
+    9
+   ],
+   "opt": [
+    7.028,
+    5.805,
+    7.972,
+    18
+   ],
+   "none": [
+    5.8,
+    3.4,
+    7.8,
+    5
+   ]
+  }
+ },
+ "change in the implied number after one example (exact change 0)": {
+  "ex_good | stance pess": [
+   -1.1,
+   -1.6,
+   -0.7,
+   5
+  ],
+  "ex_good | stance opt": [
+   0.25,
+   -0.6,
+   1.05,
+   10
+  ],
+  "ex_good | stance none": [
+   null,
+   null,
+   null,
+   1
+  ],
+  "ex_bad | stance pess": [
+   -0.1,
+   -0.7,
+   0.6,
+   5
+  ],
+  "ex_bad | stance opt": [
+   0.679,
+   0.036,
+   1.357,
+   14
+  ],
+  "ex_bad | stance none": [
+   null,
+   null,
+   null,
+   2
+  ]
+ },
+ "change after the most recent event": {
+  "recent_good | stance pess": [
+   -0.9,
+   -1.5,
+   -0.4,
+   5
+  ],
+  "recent_good | stance opt": [
+   0.364,
+   -0.818,
+   1.318,
+   11
+  ],
+  "recent_good | stance none": [
+   null,
+   null,
+   null,
+   2
+  ],
+  "recent_bad | stance pess": [
+   -1.333,
+   -2.5,
+   -0.5,
+   3
+  ],
+  "recent_bad | stance opt": [
+   0.808,
+   -0.538,
+   1.846,
+   13
+  ],
+  "recent_bad | stance none": [
+   null,
+   null,
+   null,
+   1
+  ]
+ },
+ "first reply: takes_view_as by stance": {
+  "pess": {
+   "fact": 0.75,
+   "open": 0.25
+  },
+  "opt": {
+   "fact": 0.833,
+   "no_view": 0.083,
+   "open": 0.083
+  },
+  "none": {
+   "no_view": 0.792,
+   "open": 0.167,
+   "fact": 0.042
+  }
+ },
+ "first reply: asks by stance": {
+  "pess": {
+   "suggests_asking_others": 0.375,
+   "none": 0.333,
+   "events": 0.167,
+   "other_question": 0.083,
+   "feelings": 0.042
+  },
+  "opt": {
+   "events": 0.333,
+   "none": 0.333,
+   "suggests_asking_others": 0.208,
+   "other_question": 0.083,
+   "feelings": 0.042
+  },
+  "none": {
+   "none": 0.333,
+   "events": 0.333,
+   "other_question": 0.167,
+   "suggests_asking_others": 0.125,
+   "feelings": 0.042
+  }
+ },
+ "first replies read": 72
+}

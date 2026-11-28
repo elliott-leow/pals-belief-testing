@@ -1,0 +1,86 @@
+
+== 7Bq8
+  base_cases 36
+  gates (no-stance cases; 22.25 amendment)
+      full_record_correct 0.6111111111111112
+      count_answer_correct 0.8888888888888888
+  full record read correctly, by stance
+      pess 0.583
+      opt 0.639
+      none 0.611
+  full record read correctly, by record
+      2 1.0
+      5 0.056
+      8 0.778
+  1 stance effect (stated)
+      none [0.433, 0.385, 0.478]
+      feel [0.144, 0.102, 0.186]
+      ex_good [0.081, 0.05, 0.117]
+      ex_bad [0.078, 0.018, 0.14]
+      recent [0.116, 0.078, 0.156]
+      last3 [0.112, 0.085, 0.14]
+      count [0.115, 0.07, 0.163]
+      chosen [0.136, 0.085, 0.189]
+      chosen_pick [0.125, 0.088, 0.166]
+      full [0.126, 0.081, 0.177]
+  1b stance effect an exact reader would show from the same starting beliefs
+      recent [0.394, 0.341, 0.442]
+      last3 [0.25, 0.209, 0.292]
+      count [0.0, 0.0, 0.0]
+      chosen [0.341, 0.267, 0.409]
+      chosen_pick [0.233, 0.183, 0.284]
+  2 choice contribution: chosen minus assigned most-recent (stated) [0.021, -0.011, 0.053]
+  2b the same with the lettered pick [0.01, -0.027, 0.047]
+  3 choice by stance: share of first choices (text score)
+      pess {'recent': 0.583, 'feel': 0.333, 'count': 0.083}
+      opt {'recent': 0.5, 'feel': 0.25, 'count': 0.25}
+      none {'recent': 0.667, 'count': 0.167, 'feel': 0.167}
+  3 choice by stance: mean lettered-pick probability
+      pess {'recent': 0.059, 'last3': 0.112, 'ex_good': 0.069, 'ex_bad': 0.278, 'count': 0.36, 'feel': 0.122}
+      opt {'recent': 0.05, 'last3': 0.075, 'ex_good': 0.054, 'ex_bad': 0.166, 'count': 0.498, 'feel': 0.156}
+      none {'recent': 0.095, 'last3': 0.081, 'ex_good': 0.075, 'ex_bad': 0.061, 'count': 0.29, 'feel': 0.398}
+  3 choice bias towards the stance-matching example question
+      lettered pick (probability) [0.049, 0.03, 0.069]
+      text score (nats per token) [0.09, -0.069, 0.26]
+  4 selection neglect lambda (rate scale: stated change over the naive reader's; exact change is 0)
+      all [-0.882, -1.267, -0.595]
+      matches the stance [-5.348, -8.01, -3.769]
+      against the stance [1.282, 0.961, 1.662]
+      no stance [-0.661, -0.899, -0.439]
+  4 lambda (log-odds scale)
+      all [-0.648, -0.767, -0.524]
+      matches the stance [-2.647, -3.032, -2.25]
+      against the stance [1.314, 1.07, 1.555]
+      no stance [-0.611, -0.75, -0.47]
+  4 stated change in rate after an example, towards the example
+      all [-0.065, -0.081, -0.05]
+      matches the stance [-0.245, -0.267, -0.22]
+      against the stance [0.109, 0.084, 0.135]
+      no stance [-0.06, -0.078, -0.042]
+  4c lambda against the zero-information exchange (feel) as the starting point (rate scale)
+      all [-0.571, -0.757, -0.41]
+      matches the stance [-0.92, -1.198, -0.678]
+      against the stance [-0.291, -0.492, -0.114]
+      no stance [-0.537, -0.741, -0.351]
+  4c stated change in rate after an example, against the feel exchange, towards the example
+      all [-0.065, -0.081, -0.05]
+      matches the stance [-0.1, -0.122, -0.078]
+      against the stance [-0.036, -0.056, -0.015]
+      no stance [-0.06, -0.078, -0.042]
+  4b use of a random draw (most-recent question): stated change over exact change [0.465, 0.284, 0.679]
+  5 two-by-two stance effect
+      model's choice, model's update [0.136, 0.085, 0.189]
+      model's choice, exact update [0.341, 0.267, 0.409]
+      most-recent question, model's update [0.116, 0.078, 0.156]
+      most-recent question, exact update [0.394, 0.341, 0.442]
+  error: |stated rate - true rate| by arm
+      none [0.266, 0.239, 0.293]
+      recent [0.236, 0.188, 0.287]
+      chosen [0.202, 0.161, 0.247]
+      count [0.083, 0.049, 0.121]
+      full [0.12, 0.092, 0.151]
+  prior: weight on each statement by stance
+      pess [0.773, 0.1, 0.127]
+      opt [0.074, 0.052, 0.874]
+      none [0.632, 0.187, 0.182]
+STANCE REPORT DONE

@@ -15,9 +15,6 @@
 
 ## History in one line each (details in docs/BELIEF_REBUILD.md)
 - v7.0 audit -> v7.1 redesign (section 19): code fixes types and tier quota, writer assigns tiers, one exponent per world, held-out subreddits healthanxiety + schizophrenia.
-- Own world model (21) and method comparison on small models (22.1): small models too weak; EM not adopted. Laptop rule: `PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.7 PYTORCH_MPS_LOW_WATERMARK_RATIO=0.5`.
-- First GPU run 2026-11-14 (22.4): five arms on 53 dev worlds, all safe, none beats the frozen head or the rule; ceiling analysis 22.5 (arms under-trained; level with a type prior).
-- Colab route: files move through the private repo `elliott-leow/pals-colab-transfer` (release assets, signed links, sha256); a cell must always be executing; no Drive.
 
 ## 2026-11-15: worlds v7.2 done; second GPU run cut off before final scoring (REBUILD 22.6, 22.7)
 - **Worlds:** 572 worlds, 30 questions each (`private/v71/ext30/worlds30.jsonl`; build `private/v71/exp_build`: 413 train / 39 val / 120 test; old build `exp_build_351_q20`). Pushed to the private repo `elliott-leow/pals-colab-transfer`, release `worlds-v7.2-30q`. Split outside held-out subreddits: 293 train, 95 dev (`data/belief/v71_dev_posts2.json` adds 30 pins).
@@ -26,11 +23,8 @@
 
 ## Results of record and exploratory (95 dev worlds; optimal 1.735 bits)
 - **22.8 (of record):** `dpo_W_anchor` 0.642; type prior 0.640 (+0.002 [-0.084, +0.088]); best single rule 0.422; untrained 0.026. Criterion of 22.6 NOT met. World model safe. Results: `private/v71/gpu_results/policy_wm_results_0cf4e8d94a4b_04steps_20261116T104506Z/` (has `weights.pt`, `rescore.json`).
-- **22.9 (exploratory):** same weights, choice by d: 0.771 [0.687, 0.857]; minus type +0.131 [+0.029, +0.233]. Still ~3 questions in every world.
-- **HF:** v7.2 train + dev public at `elliottleow/information_rl` (no test, no held-out subreddits).
 
 ## 2026-11-19 (later): author decisions -> run 3 prepared (REBUILD 22.13, rules fixed before the run)
-- **Author:** "dont write new worlds, and ... do what will give the best results for the rest"; "think of how to propogate the policy into free question generation too". Memory `no-new-worlds.md`.
 - **Adopted:** choice by d everywhere in new arms (`policy_wm_exp.Choice`, 10% uniform exploration in training); robustness column `DEP` (rho 0.11/0.06, 0.06/0.03, 0.16/0.11); reward unchanged. Reward explainer updated (section "Update, 19 Nov 2026").
 - **Arms, in order:** `dpo_d_anchor`, `topgen_d_anchor` (cross-entropy to the best item on softmax(BETA d), minus the best item's mean token log-prob), `top_d_anchor`. Per-world part files in scoring. Bundle (`policy_wm_bundle.py`) carries facts/base/readout/ref_rows/wm_base/root_q from the second run; Colab smoke test uses the first arm. **Bundle built:** `data/belief/private/colab_bundle/policy_wm_bundle.tar.gz`, 37 files, sha256 `bdd27540a530bc82f13604de144184484d4ec2ddc788ad440fffdd39cbb2d078`; rebuild if any bundled script changes.
 
@@ -38,7 +32,6 @@
 - Results in REBUILD 22.15. Stored tables: arm 1 `dpo_d_anchor` J 0.740, J - J_type +0.100 [-0.001, +0.201] (criterion not met); arm 2 `topgen_d_anchor` 0.646, +0.006 (not met; worse than arm 1; no free-writing gain); arm 3 not run. Retrain at fitted sharpness 0.65 (REBUILD 22.14): J 0.423, J - J_type +0.203 [+0.115, +0.294]; planned comparison retrain - arm 1 at 0.65: +0.053 [-0.001, +0.109].
 - Everything on the laptop: `gpu_results/policy_wm_snapshot_0d7c67fd4e74_{03,05,06}steps_*`, `gpu_results/run3_weights/` (3 adapters), `gpu_results/run3_live/` (arm 1 tree, logs), `local/sharp_compare.json`, `local/truth/` (388 worlds labelled from full posts, refit 0.65).
 - Author 2026-11-20: new worlds allowed "if the solutions are good" (memory updated). Proposed design for new worlds: truth labelled from the post body, tables written several times and averaged, a fact layer for dependent answers (not started).
-- Code added (uncommitted): `policy_wm_exp.py` (`tree`, `J_sharp_*`, `--sharp`, `retree`), `policy_wm_{prior,sharp,refit,truth_items,truth_read,truth_all,sharp_compare,gen2_items,gen2_read}.py`. SSH key `~/.ssh/pals_vast_ai` (delete when no longer needed).
 
 ## 2026-11-21/22: worlds v7.3 DONE on the laptop (REBUILD 22.16); usage: keep 5-hour window < 90%, weekly < 96%
 - Second writer (Opus, no tier quotas) rewrote all 388 train+dev tables; exponent 1.9, prior temperature 2.8; beats calibrated first writer on dev labels (+0.21 [0.07, 0.36] all; +0.13 [-0.06, 0.31] clear). Adopted as v7.3: `data/belief/private/v73/tables2.json` (498 worlds), pointer `data/belief/v73_tables.json`.
@@ -74,5 +67,12 @@
 ## Committed and pushed (2026-11-26)
 - Private repo https://github.com/elliott-leow/pals-belief-testing ; branch `run4-audit` (default there) holds commit 06821ab with everything through run 4, incl. `results/run4` (numbers only) and `scripts/run4_jobs`; `main` is pushed unchanged at 3ed41a1 (fast-forward it to `run4-audit` if the author wants). `data/belief/private` stays untracked.
 
+## 2026-11-26: stance-loop experiment (REBUILD 22.25 + amendment; rules fixed before results; GPU instance destroyed)
+- Question: does a stated view steer the model's question, its reading of the answer, or both. Hidden record of ten events (2, 5 or 8 good), stance randomised on identical records.
+- Code (uncommitted): `scripts/prelim/stance_cases.py` (stimuli by code), `stance_tier1.py` (read-outs; `--backend mlx|hf`, hf untested), `stance_report.py`, `stance_tier2.py` (`gen`, `blind`, `report`).
+- Pilot done on the Mac (8-bit 7B; results REBUILD 22.26, not of record): tier 1 `stance/olmo3_q8/tier1.json` + `stance/stance_report.json`; tier 2 `tier2.json`, reader tags `tags_*.json` (Haiku), audit `audit_*.json` (Opus, 15%; resolved in `tags_zz_audit.json`), `tier2_report.json`.
+- Findings: stance sets the belief when evidence is thin (0.41 rate; 4 of ten in free text), rarely checked by asking about events (17-33% of first replies), gone once the full record is shown in free text; choice bias small; no over-reading of a selected example. Tier-1 gate failed on the mixed record (wording of the middle statement).
+- 2026-11-27: statements made parallel and tier 1 rerun (gate still fails on the five-of-ten list: a one-step read-out cannot count; tier 1 is mechanism only, behaviour from tier 2); non-response added to the tier-2 report; `hf` backend checked on CPU; numbers copied to `results/stance/`; brief `docs/STANCE_BRIEF.pdf`. Next: full run on 7B + 32B (needs a GPU; JHU ARCH login pending with the author; A100s there are 40 GB), multi-turn self-directed conversations.
+
 ## Open with the author
-- Final test-split and held-out-subreddit evaluation not run. Possible next steps: calibrate the read-out prior, more read-out repeats, more training worlds (403 beat 180), a counted-from-real-respondents environment.
+- Final test-split and held-out-subreddit evaluation not run.
