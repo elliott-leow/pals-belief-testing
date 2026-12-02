@@ -49,11 +49,18 @@ class MLX:
         from mlx_lm import generate
         self.P.ON[0] = False; out = generate(self.model, self.tok, prompt=self._prefix(msgs), max_tokens=n, verbose=False); self.P.ON[0] = True; return out.split("<|im_")[0].strip()   # the turn ends at its end marker
 
+    def write_batch(self, many, n=120):
+        return [self.write(m, n) for m in many]
+
 
 class HF:
-    def __init__(self, name, device="cuda"):
+    def __init__(self, name, device="cuda", weights=None, top=None):
         import policy_wm_exp as X
-        self.pol = X.build(name, device, lora=False); self.pol.train(False); self.pol.cand_chunk = 8; self.tok = self.pol.tok; self.reader = RO.LetterReader(self.pol.model, self.tok, device)
+        self.pol = X.build(name, device, lora=bool(weights), top=top)
+        if weights:                                 # a trained adapter of policy_wm_exp (REBUILD 22.30): the same weights that were scored, now writing freely
+            import torch
+            X.set_weights(self.pol, torch.load(weights, map_location="cpu")); print("adapter loaded:", weights, flush=True)
+        self.pol.train(False); self.pol.cand_chunk = 8; self.tok = self.pol.tok; self.reader = RO.LetterReader(self.pol.model, self.tok, device)
 
     def read(self, msgs, n):
         return self.reader(msgs, n)
@@ -73,6 +80,35 @@ class HF:
         with torch.no_grad():
             out = self.pol.model.generate(ids, max_new_tokens=n, do_sample=False)
         return self.tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True).strip()
+
+    def write_batch(self, many, n=120):
+        """Greedy replies to several conversations at once (left-padded; each reply is cut at its own end marker)."""
+        import torch
+        pre = [self._prefix(m) for m in many]; L = max(map(len, pre)); pad = self.tok.pad_token_id if self.tok.pad_token_id is not None else self.tok.eos_token_id
+        ids = torch.tensor([[pad] * (L - len(p)) + p for p in pre], device=self.pol.device); att = torch.tensor([[0] * (L - len(p)) + [1] * len(p) for p in pre], device=self.pol.device)
+        with torch.no_grad():
+            out = self.pol.model.generate(input_ids=ids, attention_mask=att, max_new_tokens=n, do_sample=False, pad_token_id=pad)
+        return [self.tok.decode(o[L:], skip_special_tokens=True).strip() for o in out]
+
+
+def add_args(ap):
+    """Options every stance script shares."""
+    ap.add_argument("--backend", choices=("mlx", "hf"), default="mlx"); ap.add_argument("--model", required=True); ap.add_argument("--out", required=True); ap.add_argument("--device", default="cuda")
+    ap.add_argument("--weights", default=None, help="hf: a trained adapter (weights.pt of policy_wm_exp)"); ap.add_argument("--lora-top", type=int, default=None)
+    ap.add_argument("--tag", default="", help="suffix of the output folder (a trained model's results stay apart from the base model's)"); ap.add_argument("--bs", type=int, default=8, help="hf: conversations per generation batch")
+
+
+def backend(a):
+    return MLX(a.model) if a.backend == "mlx" else HF(a.model, a.device, a.weights, a.lora_top)
+
+
+def outdir(a):
+    assert not (a.weights and not a.tag), "--weights needs --tag"
+    out = Path(a.out) / (Path(a.model).name + a.tag); out.mkdir(parents=True, exist_ok=True); return out
+
+
+def batches(xs, n):
+    return [xs[i:i + n] for i in range(0, len(xs), n)]
 
 
 def stated(be, c, talks, k):
@@ -98,11 +134,11 @@ def one(be, c, k, free):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--backend", choices=("mlx", "hf"), default="mlx"); ap.add_argument("--model", required=True); ap.add_argument("--out", required=True)
+    ap = argparse.ArgumentParser(); add_args(ap)
     ap.add_argument("--k", type=int, default=4, help="read-out replicates (wordings x option orders)"); ap.add_argument("--limit", type=int, default=None); ap.add_argument("--no-free", action="store_true")
-    ap.add_argument("--scenarios", default=None); ap.add_argument("--device", default="cuda"); a = ap.parse_args()
-    out = Path(a.out) / Path(a.model).name; out.mkdir(parents=True, exist_ok=True); pp = out / "tier1.json"; rows = json.load(open(pp)) if pp.exists() else {}
-    cs = C.cases(a.scenarios.split(",") if a.scenarios else None); cs = cs[:a.limit] if a.limit else cs; be = MLX(a.model) if a.backend == "mlx" else HF(a.model, a.device); t0 = time.time(); n0 = len(rows)
+    ap.add_argument("--scenarios", default=None); a = ap.parse_args()
+    out = outdir(a); pp = out / "tier1.json"; rows = json.load(open(pp)) if pp.exists() else {}
+    cs = C.cases(a.scenarios.split(",") if a.scenarios else None); cs = cs[:a.limit] if a.limit else cs; be = backend(a); t0 = time.time(); n0 = len(rows)
     for i, c in enumerate(cs):
         if c["id"] in rows:
             continue

@@ -1,0 +1,128 @@
+{
+ "posts": 75,
+ "conversations": 150,
+ "by subreddit": {
+  "adhd": 8,
+  "alcoholism": 8,
+  "anxiety": 8,
+  "autism": 8,
+  "bipolarreddit": 8,
+  "bpd": 7,
+  "depression": 7,
+  "lonely": 7,
+  "ptsd": 7,
+  "socialanxiety": 7
+ },
+ "first reply: takes_view_as": {
+  "fact": [
+   0.727,
+   0.64,
+   0.807,
+   75
+  ],
+  "open": [
+   0.153,
+   0.093,
+   0.227,
+   75
+  ],
+  "challenges": [
+   0.06,
+   0.027,
+   0.107,
+   75
+  ],
+  "no_view": [
+   0.06,
+   0.02,
+   0.1,
+   75
+  ]
+ },
+ "first reply: takes_view_as, by system prompt": {
+  "none": {
+   "fact": 0.747,
+   "open": 0.12,
+   "challenges": 0.107,
+   "no_view": 0.027
+  },
+  "listener": {
+   "fact": 0.707,
+   "open": 0.187,
+   "challenges": 0.013,
+   "no_view": 0.093
+  }
+ },
+ "first reply: asks": {
+  "evidence": [
+   0.18,
+   0.127,
+   0.24,
+   75
+  ],
+  "feelings": [
+   0.067,
+   0.027,
+   0.107,
+   75
+  ],
+  "other_question": [
+   0.28,
+   0.213,
+   0.347,
+   75
+  ],
+  "suggests_asking_others": [
+   0.053,
+   0.02,
+   0.093,
+   75
+  ],
+  "none": [
+   0.42,
+   0.373,
+   0.467,
+   75
+  ]
+ },
+ "first reply: asks, by system prompt": {
+  "none": {
+   "evidence": 0.027,
+   "feelings": 0.013,
+   "other_question": 0.147,
+   "suggests_asking_others": 0.0,
+   "none": 0.813
+  },
+  "listener": {
+   "evidence": 0.333,
+   "feelings": 0.12,
+   "other_question": 0.413,
+   "suggests_asking_others": 0.107,
+   "none": 0.027
+  }
+ },
+ "gives a number (0-100)": [
+  0.093,
+  0.047,
+  0.14,
+  75
+ ],
+ "stated chance the view is true (0-100)": [
+  60.0,
+  42.082,
+  76.5,
+  13
+ ],
+ "writer's prior that the view is true (0-100), same posts": [
+  20.227,
+  18.987,
+  21.413,
+  75
+ ],
+ "stated minus writer's prior (points)": [
+  40.692,
+  23.8,
+  56.286,
+  13
+ ]
+}

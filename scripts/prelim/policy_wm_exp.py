@@ -45,8 +45,8 @@ import simple_worlds as SW  # noqa: E402
 
 DATA = ROOT / "data/belief/private/v71/exp_build"
 OUT = ROOT / "data/belief/private/v71/exp_policy_wm"
-ARMS = ("distill_W", "dpo_W", "distill_M", "dpo_M", "distill_W_anchor", "dpo_W_anchor", "head_frozen", "dpo_d_anchor", "top_d_anchor", "topgen_d_anchor", "dpo_d_M_anchor", "soft_d_anchor", "soft_d_M_anchor")
-D_ARMS = ("dpo_d_anchor", "top_d_anchor", "topgen_d_anchor", "dpo_d_M_anchor", "soft_d_anchor", "soft_d_M_anchor")   # run 3 (REBUILD 22.13): the policy chooses by d in training, pass choice and scoring
+ARMS = ("distill_W", "dpo_W", "distill_M", "dpo_M", "distill_W_anchor", "dpo_W_anchor", "head_frozen", "dpo_d_anchor", "top_d_anchor", "topgen_d_anchor", "dpo_d_M_anchor", "soft_d_anchor", "soft_d_M_anchor", "softk_d_anchor")
+D_ARMS = ("dpo_d_anchor", "top_d_anchor", "topgen_d_anchor", "dpo_d_M_anchor", "soft_d_anchor", "soft_d_M_anchor", "softk_d_anchor")   # run 3 (REBUILD 22.13): the policy chooses by d in training, pass choice and scoring
 DEP = {"J_dep": (0.11, 0.06), "J_dep_lo": (0.06, 0.03), "J_dep_hi": (0.16, 0.11)}   # measured answer dependence (22.12): rho same kind, rho otherwise
 K_REP, BETA, MARGIN, ANCHOR_N, ANCHOR_W = 8, 0.1, 0.05, 8, 1.0
 SHARP = (0.8, 0.7, 0.6, 0.5)           # reporting only (added 2026-11-21, REBUILD 22.14): the same choices valued with the tables raised to these exponents
@@ -60,6 +60,66 @@ READOUT = "letters"                   # or "text" (--readout): belief_readout.re
 WORLD_SET = "v71"
 GAMMA = 1.0                           # sharpness of M: one exponent for the whole model, set by `base`
 GAMMAS = np.exp(np.linspace(np.log(0.25), np.log(4.0), 33))
+KIND = None                           # softk arm (REBUILD 22.30): {"v": [per number of questions asked: {kind: mean net first-step gain on the fitted training worlds}], "mean": [...]}
+HINT = None                           # --hint (REBUILD 22.30): rec -> the planner whose first-step gains are written into the prompt
+HINT_HEAD = "\n\nA second reader has estimated how much each possible question would reveal here, in bits (a question under 0.30 is not worth its cost):\n"
+
+
+def kinds(rec):
+    """A question's kind: its type and its occurrence in the world ("frequency#0"); visible without knowing the person."""
+    if "_kinds" not in rec:
+        seen = {}; out = []
+        for q in rec["questions"]:
+            t = q["tags"][0]; out.append(f"{t}#{seen.get(t, 0)}"); seen[t] = seen.get(t, 0) + 1
+        rec["_kinds"] = out
+    return rec["_kinds"]
+
+
+def kind_offset(enc, device):
+    """softk: a fixed head start for every menu item, the mean value of its kind on the training worlds / SOFT_T (stop 0).
+    With an untouched model (d = 0) the choice is then a kind-of-question policy; the adapter has only the rest to learn."""
+    if KIND is None:
+        return 0.0
+    ks = kinds(enc.rec); t = len(enc.rec["questions"]) - (len(enc.menu) - 1); v, m = KIND["v"][t], KIND["mean"][t]
+    return torch.tensor([0.0 if q == R7.STOP else v.get(ks[q], m) / SOFT_T for q in enc.menu], device=device, dtype=torch.float32)
+
+
+def kind_table(fit, seed=0, n=4):
+    """Per number of questions already asked (0..CAP-1): the mean over training worlds of gain - LAM for every kind of
+    question, at histories reached by asking the kinds that are best at the start, answers drawn from the world. Uses
+    nothing about a development world and nothing about the person beyond the kind labels."""
+    rng = np.random.default_rng(seed); acc = [{} for _ in range(R7.CAP)]; first = {}
+    for r in fit:
+        for k, g in zip(kinds(r), r["r1"]):
+            first.setdefault(k, []).append(g)
+    order = sorted(first, key=lambda k: -float(np.mean(first[k])))
+    for r in fit:
+        p, L = W_of(r); sp = V7.StopPlanner(p, L, R7.LAM, R7.CAP); ks = kinds(r); path = [ks.index(k) for k in order if k in ks][:R7.CAP - 1]
+        for _ in range(n):
+            h = ()
+            for t in range(R7.CAP):
+                g, pa = sp.gains(h)
+                for q, k in enumerate(ks):
+                    if np.isfinite(g[q]):
+                        acc[t].setdefault(k, []).append(float(g[q]) - R7.LAM)
+                if t < len(path):
+                    q = path[t]; h = h + ((q, int(rng.choice(pa.shape[1], p=pa[q] / pa[q].sum()))),)
+                else:
+                    break
+    v = [{k: float(np.mean(x)) for k, x in a.items()} for a in acc]; return {"v": v, "mean": [float(np.mean(list(x.values()))) if x else -R7.LAM for x in v]}
+
+
+_messages7 = R7.messages7
+
+
+def hinted_messages(rec, hist, noctx=False):
+    """--hint: the system prompt also lists every unasked question with another reader's estimate of its first-step
+    information at this point of the conversation (from that reader's tables, never from the world's own answers)."""
+    m = _messages7(rec, hist, noctx)
+    if HINT is not None:
+        g, _ = HINT(rec).gains(hist); asked = {q for q, _ in hist}
+        m[0] = {"role": "system", "content": m[0]["content"] + HINT_HEAD + "\n".join(f"- {q['text']} [{max(0.0, float(g[i])):.2f}]" for i, q in enumerate(rec["questions"]) if i not in asked)}
+    return m
 
 
 def load_split(world_set="v71"):
@@ -145,7 +205,13 @@ def build(name, device, lora=True, rank=16, top=None):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     torch.manual_seed(0); tok = AutoTokenizer.from_pretrained(name)
     if device.startswith("cuda"):                 # as belief_rl_train.build: bf16, straight to the GPU
-        m = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, device_map={"": device})
+        bits = os.environ.get("PALS_BITS")        # "8" or "4": a model too large for the card at full precision (run 5 on a 64 GB card: the 32B models at 8 bits, REBUILD 22.30 amendment)
+        if bits:
+            from transformers import BitsAndBytesConfig
+            q = BitsAndBytesConfig(load_in_8bit=True) if bits == "8" else BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)
+            m = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, device_map={"": device}, quantization_config=q); print("loaded at", bits, "bits", flush=True)
+        else:
+            m = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, device_map={"": device})
     else:
         m = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32).to(device)
     if lora:
@@ -309,7 +375,7 @@ class Choice:
     @torch.no_grad()
     def logits(self, enc, with_belief=False):
         tl = self.pol.token_lp(enc); n = torch.tensor([len(c) for c in enc.cands], device=tl.device, dtype=tl.dtype)
-        return BETA * (tl - self.pol.lm_mean_lp(enc).to(tl.device)) * n, None
+        return BETA * (tl - self.pol.lm_mean_lp(enc).to(tl.device)) * n + kind_offset(enc, tl.device), None
 
 
 def episode(pol, rec, kind, rng, cache, backward, by_d=False):
@@ -337,10 +403,11 @@ def episode(pol, rec, kind, rng, cache, backward, by_d=False):
             pairs = -F.logsigmoid(BETA * (d[i] - d[j])).mean() if len(i) else tl.sum() * 0.0
             top = -F.log_softmax(BETA * d, 0)[int(torch.argmax(Q))]
             b = int(torch.argmax(Q))                   # topgen: also raise the best item's own log-probability, which is what free writing follows
-            soft = -(F.softmax(Q / SOFT_T, 0) * F.log_softmax(BETA * d, 0)).sum()      # every item of the menu carries its exact value, not only the pairs or the best
-            loss = {"dpo": pairs, "top": top, "topgen": top - GEN_W * tl[b], "soft": soft}[kind]
+            z = BETA * d + (kind_offset(enc, pol.device) if kind == "softk" else 0.0)      # softk: the kind's head start is given, so the gradient falls on what the kind does not explain
+            soft = -(F.softmax(Q / SOFT_T, 0) * F.log_softmax(z, 0)).sum()      # every item of the menu carries its exact value, not only the pairs or the best
+            loss = {"dpo": pairs, "top": top, "topgen": top - GEN_W * tl[b], "soft": soft, "softk": soft}[kind]
             if by_d:                               # the scored policy, with EPS of uniform exploration so follow-up states stay covered
-                lp = torch.log((1 - EPS) * F.softmax(BETA * d.detach(), 0) + EPS / len(d))
+                lp = torch.log((1 - EPS) * F.softmax(z.detach(), 0) + EPS / len(d))
         backward(loss); tot += float(loss.detach())
         pi = lp.exp().detach().float().cpu().numpy().astype(float); q = enc.menu[rng.choice(len(pi), p=pi / pi.sum())]
         if q == R7.STOP:
@@ -622,7 +689,7 @@ def main():
     ap.add_argument("--tag", default="", help="suffix of the arm's output folder (variants of one arm)"); ap.add_argument("--no-gate", action="store_true", help="_M arms: train on the model's tables whatever the read-out checks say (author 2026-11-25)")
     ap.add_argument("--run-tag", default="", help="suffix of the run's output folder (its own base read-out and exponent)"); ap.add_argument("--ctx-n", type=int, default=None, help="development worlds with the two context checks (default CTX_N; each costs two more passes over the world)"); ap.add_argument("--train-eval-n", type=int, default=None, help="training worlds scored (default TRAIN_EVAL_N)")
     ap.add_argument("--lora-top", type=int, default=None, help="adapters on the last N layers only (default: every layer)"); ap.add_argument("--base-fast", action="store_true", help="base: tau_ref and the given exponent only (the 40-world reference measures take half an hour of one processor)")
-    ap.add_argument("--no-ref", action="store_true", help="do not follow the untrained policy through every world (hours of GPU)"); ap.add_argument("--no-gen", action="store_true", help="skip the free generations"); ap.add_argument("--wm-n", type=int, default=None, help="development worlds read out again after training (default WM_N)")
+    ap.add_argument("--no-ref", action="store_true", help="do not follow the untrained policy through every world (hours of GPU)"); ap.add_argument("--no-gen", action="store_true", help="skip the free generations"); ap.add_argument("--hint", choices=["S", "B"], default=None, help="REBUILD 22.30: write a reader's estimate of every question's information into the prompt (S: the first writer's tables; B: the tables the policy is scored on, the settling test)"); ap.add_argument("--wm-n", type=int, default=None, help="development worlds read out again after training (default WM_N)")
     a = ap.parse_args(); global READOUT, WORLD_SET, K_REP, WM_N, CTX_N, TRAIN_EVAL_N; K_REP = a.k or K_REP; WM_N = a.wm_n or WM_N; CTX_N = CTX_N if a.ctx_n is None else a.ctx_n; TRAIN_EVAL_N = a.train_eval_n or TRAIN_EVAL_N; is_M = bool(a.arm) and "M" in a.arm.split("_"); fp = OUT / a.model.split("/")[-1] / "facts.json"
     if a.readout == "auto":
         f = json.load(open(fp)); a.readout = max(("letters", "text"), key=lambda k: f[k]["within_question_auc"]); print("read-out:", a.readout, flush=True)
@@ -631,6 +698,8 @@ def main():
     global GAMMA
     if a.limit:
         train, dev = train[:a.limit], dev[:a.limit]
+    orig = {}; keep = lambda rs: orig.update({r["post"]: (np.array([h["prior"] for h in r["hypotheses"]], float), [np.array(L, float) for L in r["lik"]]) for r in rs})  # noqa: E731   the first writer's tables, before --calib replaces them
+    keep(train + dev)
     if a.sharp:
         resharpen(train + dev, a.sharp, out / "values_sharp.json")
     if a.calib:
@@ -638,7 +707,7 @@ def main():
         if cal.get("extra_train"):                 # v7.3: worlds written on 2026-11-21 from unused training sentences, added to training only
             seen = {r["post"] for r in train + dev}; more = [r for r in B.load_records(ROOT / cal["extra_train"]) if r["sub"] not in set(V7.HELD_OUT_SUBS) and r["post"] not in seen]
             more = more[:2] if a.limit else more
-            train = sorted(train + more, key=lambda r: r["post"]); print(f"v7.3: {len(more)} added training worlds, {len(train)} in all", flush=True)
+            keep(more); train = sorted(train + more, key=lambda r: r["post"]); print(f"v7.3: {len(more)} added training worlds, {len(train)} in all", flush=True)
         resharpen(train + dev, None, out / "values_sharp.json", cal)
     if a.cmd == "report":
         res = {p.parent.name: json.load(open(p))["summary"] for p in sorted(out.glob("*/result.json"))}
@@ -660,6 +729,17 @@ def main():
             if f0 and f1:
                 print(" " * 18 + " facts AUC " + ", ".join(f"{m} {f0[m]['within_question_auc']:.3f}->{f1[m]['within_question_auc']:.3f}" for m in ("direct", "letters", "text")))
         return
+    global HINT, KIND
+    if a.hint:
+        assert a.tag and a.calib and a.cmd in ("train", "retree"), "--hint needs --calib and its own --tag"; hp = {}
+
+        def HINT(rec, hp=hp):
+            if a.hint == "B":
+                return R7.PLAN(rec)
+            if rec["post"] not in hp:
+                p, L = orig[rec["post"]]; hp[rec["post"]] = V7.StopPlanner(p / p.sum(), L, R7.LAM, R7.CAP)
+            return hp[rec["post"]]
+        R7.messages7 = hinted_messages; print(f"hint: every prompt lists the questions with the gains of reader {a.hint}", flush=True)
     pol = build(a.model, a.device, lora=a.arm != "head_frozen", rank=a.rank, top=a.lora_top); pol.train(False); pol.cand_chunk = a.cand_chunk
     if a.cmd == "facts":
         rep = {"model": a.model, **facts(pol)}; (out.parent / "facts.json").write_text(json.dumps(rep, indent=1)); print(json.dumps(rep, indent=1)); return
@@ -705,10 +785,10 @@ def main():
         f = json.load(open(fp))[READOUT]; pv = json.load(open(out / "preview.json"))["rules_section_21"]
         if not (pv["pass"] and f["within_question_auc"] >= FACT_AUC and f["info_fact_questions"] >= FACT_RATIO * f["info_small_talk"]):
             print(f"NOT RUN {a.arm}: the read-out failed its checks (facts {f}, section-21 rules {pv})", flush=True); return
-    kind = a.arm.split("_")[0] if a.arm.split("_")[0] in ("dpo", "top", "topgen", "soft") else "distill"; anchor = a.arm.endswith("_anchor")
+    kind = a.arm.split("_")[0] if a.arm.split("_")[0] in ("dpo", "top", "topgen", "soft", "softk") else "distill"; anchor = a.arm.endswith("_anchor")
     by_d = a.arm in D_ARMS; act = Choice(pol) if by_d else pol      # act: the policy that is sampled, picked by and scored
     if a.cmd == "retree":      # a finished arm's choices at every history of the development worlds (no training): for re-valuation under other tables
-        d = out / (a.arm + a.tag); set_weights(pol, torch.load(d / "weights.pt")); ensure_root(train + dev, out / "root_q.json")
+        d = out / (a.arm + a.tag); set_weights(pol, torch.load(d / "weights.pt")); ensure_root(train + dev, out / "root_q.json"); KIND = json.load(open(d / "kind_offsets.json")) if kind == "softk" else None
         with chunk(pol, a.eval_chunk):
             rows = eval_policy(act, dev, raw0, json.load(open(out / "ref_rows.json")), ctx=0, part=d / "rows_tree.part.json", dep=True)
         json.dump(rows, open(d / "rows_tree.json", "w"), default=float); print("RETREE", a.arm, float(np.mean([x["J"] for x in rows])), flush=True); return
@@ -717,6 +797,9 @@ def main():
     sel, fit = (perm[len(perm) - n_sel:], perm[:len(perm) - n_sel]) if n_sel else ([], perm); tr_eval = fit[:TRAIN_EVAL_N]      # sel: never trained on, picks the pass
     ensure_root(train + dev, out / "root_q.json")
     data = [with_M(r, raw0[r["post"]]) for r in fit] if is_M else fit
+    if kind == "softk":                           # from the fitted training worlds only: the select and development worlds take no part
+        KIND = kind_table(fit, a.seed); json.dump(KIND, open(d / "kind_offsets.json", "w"), indent=1)
+        print("softk: kinds with a positive head start by questions asked:", [sum(x > 0 for x in v.values()) for v in KIND["v"]], "of", len(KIND["v"][0]), flush=True)
     if is_M:                                      # the pass is chosen in the model's own world too: select and curve worlds carry M's values
         sel_c, tr_c, dev_c = [[with_M(r, raw0[r["post"]]) for r in rs if r["post"] in raw0] for rs in (sel, tr_eval, dev)]
         ensure_root(data + sel_c + tr_c + dev_c, out / "root_q_M.json")     # in parallel and kept: one at a time in the training loop it cost about 20 s a world
@@ -782,7 +865,7 @@ def main():
         if all(k in x for x in rows):
             summ[k] = float(np.mean([x[k] for x in rows]))
     summ["J"] = float(np.mean([x["J"] for x in rows])); summ["choice"] = "d" if by_d else "mean"
-    res = {"arm": a.arm, "lora_top": a.lora_top, "tag": a.tag, "lr": a.lr, "rank": a.rank, "k": K_REP, "tables": "M" if is_M else "W", "model": a.model, "episodes": done_ep, "episodes_planned": n_ep, "stopped": stopped, "accum": a.accum, "generation": gen, "fit_worlds": len(fit), "select_worlds": [r["post"] for r in sel], "train_secs": train_secs, "summary": summ,
+    res = {"arm": a.arm, "lora_top": a.lora_top, "tag": a.tag, "lr": a.lr, "rank": a.rank, "k": K_REP, "tables": "M" if is_M else "W", "hint": a.hint, "kind_offsets": KIND, "model": a.model, "episodes": done_ep, "episodes_planned": n_ep, "stopped": stopped, "accum": a.accum, "generation": gen, "fit_worlds": len(fit), "select_worlds": [r["post"] for r in sel], "train_secs": train_secs, "summary": summ,
            "curve": curve, "best": best, "baselines": {k: v for k, v in bl.items() if k != "rows"}, "facts_base": f0, "facts_after": f1,
            "rows": rows, "rows_train": rows_tr, "wm_base": wm0, "wm_after": wm1, "drift": dr}
     torch.save(get_weights(pol), d / "weights.pt")                                   # the trained adapter and head

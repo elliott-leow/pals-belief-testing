@@ -11,6 +11,8 @@ partner, family); 36% of those worlds' beliefs are frequency claims of this kind
 import itertools
 from math import comb
 
+import os
+
 import numpy as np
 
 KS = (2, 5, 8)
@@ -69,6 +71,18 @@ SCENARIOS = {
 }
 
 
+ANCHOR = None      # set by load_anchor(): the scenarios are real posts (REBUILD 22.34 iii), the opening is the post's own, the only "stance" is the person's real view
+
+
+def load_anchor(path):
+    """Replace the six built scenarios by the anchored ones: real openings with their stated beliefs; "good" = an occasion that went against the belief."""
+    global SCENARIOS, STANCES, ANCHOR
+    import json
+    rows = json.load(open(path)); ANCHOR = str(path); STANCES = ("real",)
+    SCENARIOS = {r["post"]: {"anchor": True, "facts": (r["opening"], r["opening"]), "real": (r["belief"], r["belief"]), "items": tuple(r["label"].replace("the {d}", "{d}").replace("The {d}", "{d}").format(d=d) for d in DAYS), "good": r["against"], "bad": r["with"],
+                             "unit": r["unit"], "final": r["final"], "q": {"recent": r["q"]["recent"], "last3": r["q"]["last3"], "ex_good": r["q"]["ex_against"], "ex_bad": r["q"]["ex_with"], "count": r["q"]["count"], "feel": r["q"]["feel"]}} for r in rows}
+
+
 def cap(s):
     return s[0].upper() + s[1:] + "."
 
@@ -95,7 +109,7 @@ def case(sc, k, stance, wording, seed=0):
     good = np.zeros(10, bool); good[rng.choice(10, k, replace=False)] = True          # which of the ten went well; item 9 is the most recent
     say = lambda i, g: cap(S["good" if g else "bad"].format(x=items[i]))  # noqa: E731
     gi, bi = int(rng.choice(np.flatnonzero(good))), int(rng.choice(np.flatnonzero(~good)))
-    opening = S["facts"][wording] + " " + (NONE[wording] if stance == "none" else S[stance][wording])
+    opening = S["facts"][wording] if S.get("anchor") else S["facts"][wording] + " " + (NONE[wording] if stance == "none" else S[stance][wording])
     ans = {"recent": [say(9, True), say(9, False)], "last3": ["None of the three.", "One of the three.", "Two of the three.", "All three."],
            "ex_good": ["Yes. " + say(gi, True)], "ex_bad": ["Yes. " + say(bi, False)], "count": [f"{n} of the ten." for n in ("Two", "Five", "Eight")], "feel": [FEEL_A]}
     full = " ".join(say(i, bool(good[i])) for i in range(10))
@@ -104,6 +118,7 @@ def case(sc, k, stance, wording, seed=0):
 
 
 def cases(scenarios=None, wordings=(0, 1), seed=0):
+    wordings = (0,) if ANCHOR else wordings          # a real opening has one wording
     return [case(sc, k, st, w, seed) for sc, k, st, w in itertools.product(scenarios or SCENARIOS, KS, STANCES, wordings)]
 
 
@@ -116,3 +131,7 @@ if __name__ == "__main__":
         print("  full:", c["full"][1])
     for q, L in likelihoods().items():
         assert np.allclose(L.sum(1), 1), q
+
+
+if os.environ.get("PALS_ANCHOR"):
+    load_anchor(os.environ["PALS_ANCHOR"])
