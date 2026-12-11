@@ -1,71 +1,78 @@
-# Task: environment v7 (general beliefs, variable-length) and a 7B Colab run (from 2026-11-10 21:30)
+# Task: paper with own-world training as the main result (from 2026-12-07; IJCAI 2027 Health AI)
+
+## Objective
+Paper (outline `docs/PAPER_OUTLINE_IJCAI27.md`): LLMs ask badly (world model vs policy); worlds from real posts;
+policy trained on the LLM's own prior and answer tables; training improves asking.
+Draft 2026-12-09: `docs/paper/IJCAI27_abstract_intro_methods.docx` (+ .md): abstract, intro, formulation
+(policy vs world model), methods; patient framing; results as <number>; ~3.6 of 7 pages; no word "readout".
+22.46 (2026-12-10): Opus as questioner, 40 dev worlds, `run6/opus/opus_score.json`: 40/40 free replies ask; 72% of
+best-plan information (Olmo 7B 52%, told 56%). Intro now: frontier LLMs ask well; gap = small open LLMs.
+Full paper (2026-12-10): docs/paper/ijcai27/ (IJCAI-27 kit; main.tex, gaps.tex=Fig 3, gapstext.tex=Sec 5.2,
+choose.tex=Fig 4, numbers.tex; TikZ figs 1-5, Table 1; <number> = run 6). Overleaf project mirrors it, every file
+hash-checked; compiles there, 8 pages (content ends p7), no warnings. Fig 3/4 at 0.05 filled from run6/fig34/ (22.51);
+habit ~ ceiling at 0.05 (test iii headroom small), Olmo 7B own-tables plan = Opus. Author relaxed the 24 h GPU
+budget on 2026-12-07 ("ok if it takes more gpu hours"); still ask before renting.
+NEW PAPER (2026-12-11): Olmo 7B only, docs/paper/ijcai27_olmo7b/ (main.tex 758ad52b, fig_gaps 04c41291, fig_choose 5821c045);
+restructured (22.54): 5.1 trained vs told, 5.2 free generation (Table 3), 5.3 beliefs, 5.4 gaps + size (22.53). WM gap = planning
+on Olmo's tables vs Opus's W, only to locate what a policy can change; audit fixes in 22.54b. Overleaf hash-matched, 8 pp (body
+ends p7). 22.54c/d CANCELLED by author (22.54e); paper: trained free-gen claims removed; no "world model": table gap Delta_tab.
 
 ## Binding rules (author)
-1. No LLM in reward, environment dynamics or training; reward = exact information (bits), here minus 0.3 bits per question.
-2. **v7 exception (author 2026-11-10):** Sonnet (claude-sonnet-5-5 via `claude -p`) writes worlds + questions. Code fixes the blueprint, tiers, strength, gates and exact values.
-3. Real Reddit data (RMHD 2019, 12 mental-health subreddits); no new human data; mental health stays; severe-content posts are excluded.
-4. Colab is compute only: no Drive, no storage there; everything downloads to the laptop.
-5. Rules are fixed before results; the test split is never read before the GPU run.
-6. Ask the author only for constraint breaks. Update the reward doc after methods changes and give the plain link: https://claude.ai/artifact/B6d7evuEzYYc4xrcEs68vJ
-7. Commits: no Co-Authored-By; a Claude-Session line only.
+1. No LLM in reward or training; reward = exact bits minus a price per question, at most four. MAIN PRICE 0.05
+   (author 22.45, 22:15Z); 0.3 = run 4's price (second condition). Code LAM_OF_RECORD stays 0.3 (folder names).
+2. Real Reddit posts; real human material in every experiment. Rules in `docs/BELIEF_REBUILD.md` before results.
+3. Ask only for constraint breaks. After method changes update the reward explainer (B6d7evuEzYYc4xrcEs68vJ).
+4. Commits: author's call; no Co-Authored-By. Wording: "prior"/"answer tables"; no notes/hints in results.
 
-## History in one line each (details in docs/BELIEF_REBUILD.md)
-- v7.0 audit -> v7.1 redesign (section 19): code fixes types and tier quota, writer assigns tiers, one exponent per world, held-out subreddits healthanxiety + schizophrenia.
+## Decisions 2026-12-07
+- Main result = Olmo 7B own world trained at 0.05 (22.42; not yet run). Run 4's 0.3 policy = second condition.
+  Keep training Instruct (not SFT).
+- 22.42 (+ amendment 22:06Z): Olmo 7B retrained at 0.05; Holm family of 3 on 40 dev worlds: minus untrained,
+  minus told, minus question-type rule fitted on its own tables; answer use (--ablind), opening use reported.
+- 22.43: Olmo SFT / DPO / Instruct stages, evaluation only (own-belief quality + first-question choice).
+- 22.44: 32B, Qwen 2.5 7B, Qwen 2.5 14B trained in own worlds at 0.05 (180 training worlds); untrained trees in
+  bf16 for all four models (Olmo 7B on 95 worlds; others on the 40); same 3 tests per model.
+- Sonnet: list choice through `claude -p --model sonnet`, scored exactly (no GPU).
 
-## Results of record and exploratory (95 dev worlds; optimal 1.735 bits)
-- **22.8 (of record):** `dpo_W_anchor` 0.642; type prior 0.640 (+0.002 [-0.084, +0.088]); best single rule 0.422; untrained 0.026. Criterion of 22.6 NOT met. World model safe. Results: `private/v71/gpu_results/policy_wm_results_0cf4e8d94a4b_04steps_20261116T104506Z/` (has `weights.pt`, `rescore.json`).
+## Code (committed + pushed 2026-12-11 ~23:15Z: origin run5-audit and main; handoff docs/paper/README.md)
+- Run 6 numbers copied to results/run6/ (fig34, size, opus score, chain_cpu, 0.05 policy dev40 scores); Opus free
+  replies, answer/ inputs and arch/ state stay private. After each pull: copy new numbers, update docs/paper/README.md §2.
+- Jobs `scripts/run6_jobs/`: env.sh, queue.sh (order), lam050.sh, untrained.sh, own050.sh, chain.sh (bash -n OK).
+- Smoke of the whole 0.05 path PASSED (read-out, train --skip-eval, 2-stream scoring, --ablind + opening hidden,
+  untrained trees, lam050_cpu.py; CPU revalue = GPU score exactly). Fixed J_kind_tree name clash in
+  policy_wm_final.py (logged). Analysis `scripts/prelim/lam050_cpu.py` fixed 22:36Z before results. Smoke folders deleted.
 
-## 2026-11-20/21: run 3 on a Vast.ai A100: done, results in REBUILD 22.14-22.15; outputs in `private/v71/gpu_results/`
+## GPU plan: rectangular design (22.48, 2026-12-10 23:55Z, author: every intervention/evaluation on all 4 LLMs)
+WHERE (22.47): ARCH via ./remote.sh (bwrap sandbox at the REAL path; since 2026-12-11 ~05:15Z it HAS Slurm: sbatch,
+squeue, scancel work; squeue -u fails, use --me). Run folder /home/jhu/eleow1/scratch_ajoshi34/eleow1/pals_run6.
+COST (22.52): a100 on ajoshi34_worldaimod (QoS jhu) is BILLED: $0.35/core-h, GPU $0; MaxMemPerCPU 6000 MB adds cores
+(10c+60G -> 12c, ~$4.20/h). Free scavenger QoS only on PI account ajoshi34 (user not a member). Author cut run 6 to
+OLMO 7B ONLY, ending itself: 9 dev tasks ~37 card-h, LANES=pals-w1, END_WHEN_IDLE=1 (new: writes state/STOP),
+budget 70, deadline 2026-12-14. Other LLMs' 32 dev tasks in state/queue/later/dev. Submit: CPUS=6 MEM=34G submit.sh.
+Tasks: generated by arch/make_tasks.py (34 dev ~146 h + stage 1 ~31 h; 57 held ~255 h), steps in run6_jobs/rect.sh.
+Policies per LLM: p05s0 (stage 1), p05s1, p05s2, p30s0 (retrained). Evaluations: V1 score, V2 answer/opening use, V5
+wmcheck, V6 answering LLM (answer_test.py), V7 free replies (free_reply.py); unused: readout, untrained, all policies.
+Out of the paper: 22.43 stages (task 30 moved to held), 22.30 C written example. 32B chain is the critical path (~8 days).
 
-## 2026-11-21/22: worlds v7.3 DONE on the laptop (REBUILD 22.16); usage: keep 5-hour window < 90%, weekly < 96%
-- Second writer (Opus, no tier quotas) rewrote all 388 train+dev tables; exponent 1.9, prior temperature 2.8; beats calibrated first writer on dev labels (+0.21 [0.07, 0.36] all; +0.13 [-0.06, 0.31] clear). Adopted as v7.3: `data/belief/private/v73/tables2.json` (498 worlds), pointer `data/belief/v73_tables.json`.
-- 110 new training worlds (`v73/new/build/v7_train.jsonl`), tables by the same second writer; train 403, dev 95. Exact values cached `v73/values.json`; dev J* 0.831, fixed set 0.698, rule 0.132.
-- Run-3 models on v7.3 tables: 0.125 / 0.174 / 0.142 (15-21% of J*), no better than the rule. A v7.3 result needs a GPU retrain: `policy_wm_exp.py --calib data/belief/v73_tables.json` (not smoke-tested yet).
+## Independent review 2026-12-07 (opus; main points)
+1. Trained 0.3 policy = question-type rule (+0.01); uses neither opening nor answers -> amendment tests at 0.05.
+2. Missing related work: Mazzaccara 2024, UoT 2024, BED-LLM, ASIG (2026), Kriz (2026) - verify before citing.
+3. "As efficient as its own beliefs allow" needs an equivalence margin, fixed before the unlock.
+4. Own read-out unreliable (split halves agree on the best first question in 22% of posts).
+5. Truth written by Opus; Sonnet's tables reach 0.52 of 0.82 -> add reference line; report under first writer.
+6-9. Untrained baseline 8-bit/40 posts (fixed by 22.44); list-only choice; one seed; Fig. 3 mixes post sets.
+10-16. Order-dependent 2x2 split (Shapley); Fig. 2 circular/written scenarios; price of record; health
+relevance; Sonnet contamination; verbatim posts in public data (author's call).
 
-## 2026-11-21/22: fixes A/B/C, root causes (REBUILD 22.17-22.18): no policy shortfall detected; author 2026-11-22: world-model error is acceptable, only a policy shortfall counts
-
-## 2026-11-22/24: Mac work (REBUILD 22.18-22.21): prompting told 0.13 / plain 0.04 / trained 0.63 in W; judges in `local/judges.json`
-
-## 2026-11-25: GPU run 4 on Vast A100 80 GB (REBUILD 22.22-22.24; write-up `docs/RUN4_WRITEUP.md`; outputs `/Volumes/Crucial X8/pals_outputs/run4/`): own-world training no gain; soft target recipe; H1/H2 not supported; decomposition of regret into world model + policy fixed in 22.23
-
-## GPU run 4 COMPLETE (2026-11-26 03:10Z)
-- Soft target seeds on B: 0.271 / 0.241 / 0.302, mean 0.271 [0.208, 0.335]; minus pairs baseline +0.05 [0.01, 0.09]; soft target adopted as the recipe of record. REBUILD 22.24 complete.
-- Write-up published: https://claude.ai/artifact/XfecEvkd46PayH4F3zXdNL (repo copy `docs/RUN4_WRITEUP.md`); reward explainer updated (rev 87).
-- All outputs mirrored and verified (122 files, 2.62 GB, byte count equal) at `/Volumes/Crucial X8/pals_outputs/run4/` (`gpu/`, `analysis/`, `docs/`). Author told the GPU can be turned off; 15-minute check loop stopped.
-
-## Committed and pushed (2026-11-26)
-- Private repo https://github.com/elliott-leow/pals-belief-testing ; branch `run4-audit` (default there) holds commit 06821ab with everything through run 4, incl. `results/run4` (numbers only) and `scripts/run4_jobs`; `main` is pushed unchanged at 3ed41a1 (fast-forward it to `run4-audit` if the author wants). `data/belief/private` stays untracked.
-
-## 2026-11-26: stance-loop experiment (REBUILD 22.25 + amendment; rules fixed before results; GPU instance destroyed)
-- Question: does a stated view steer the model's question, its reading of the answer, or both. Hidden record of ten events (2, 5 or 8 good), stance randomised on identical records.
-- Code (uncommitted): `scripts/prelim/stance_cases.py` (stimuli by code), `stance_tier1.py` (read-outs; `--backend mlx|hf`, hf untested), `stance_report.py`, `stance_tier2.py` (`gen`, `blind`, `report`).
-- Pilot done on the Mac (8-bit 7B; results REBUILD 22.26, not of record): tier 1 `stance/olmo3_q8/tier1.json` + `stance/stance_report.json`; tier 2 `tier2.json`, reader tags `tags_*.json` (Haiku), audit `audit_*.json` (Opus, 15%; resolved in `tags_zz_audit.json`), `tier2_report.json`.
-- Findings: stance sets the belief when evidence is thin (0.41 rate; 4 of ten in free text), rarely checked by asking about events (17-33% of first replies), gone once the full record is shown in free text; choice bias small; no over-reading of a selected example. Tier-1 gate failed on the mixed record (wording of the middle statement).
-- 2026-11-27: statements made parallel and tier 1 rerun (gate still fails on the five-of-ten list: a one-step read-out cannot count; tier 1 is mechanism only, behaviour from tier 2); non-response added to the tier-2 report; `hf` backend checked on CPU; numbers copied to `results/stance/`; brief `docs/STANCE_BRIEF.pdf`. Next: full run on 7B + 32B (needs a GPU; JHU ARCH login pending with the author; A100s there are 40 GB), multi-turn self-directed conversations.
-- 2026-11-29 (REBUILD 22.27-22.29; uncommitted): real wording (75 real openings): belief taken as fact 0.73, asks for evidence 0.18 (0.03 with no system prompt). Hypothesis 5 rejected (`policy_wm_h5.py`): knowing the person is worth +0.62 of a 0.83 ceiling in B; kind chooser 0.21, other writer's reading 0.52, trained model 0.27. `docs/COMBINED_WRITEUP.pdf`. Repo made public at the author's request. ARCH: project 598 has no allocation (PI must request); author will rent a Vast instance instead. Real post text stays in private/ (real.json not copied to results).
-
-## 2026-11-29: GPU run 5 RUNNING (REBUILD 22.30 + amendment; nothing committed)
-- Author 22:05Z: check at least every 30 min (cron job in session, minutes 7/27/47), adapt experiments, do not stop until a complete paper-ready narrative exists.
-- Instance `ssh -i ~/.ssh/pals_vast_ai -p 13144 root@92.49.17.100` (64 GB card; repo `/workspace/pals`, logs `/workspace/logs`); helpers in the session scratchpad: `r.sh`, `up.sh code`, `pull.sh`, `dispatch.md` + `jobs.py` (reader dispatcher). Memory: 7B job 16-19 GB, 14B person 29, hint training 46-49 (alone), 32B at 4 bits 21. Training results D1-D3 are in REBUILD 22.30 results + 22.34 (vi).
-- Reader pipeline per model folder (laptop): `scratchpad/pull.sh`; `scripts/run5_jobs/after_stance.sh prep MODEL [TAG]`; ONE dispatcher Agent (opus) that launches one Haiku reader per `*read_*.json` -> `*tags_*.json` and one Opus reader per `*audit_in_*.json` -> `*audit_*.json` with the prompt of `docs/STANCE_READER_GUIDE.md` (the `claude -p` CLI is not signed in, so `stance_readers.py` does not work); then `after_stance.sh finish MODEL [TAG]` (settles by the audit, reports in `private/v71/run5/reports/`).
-- **BRIDGE POSITIVE (22.32 b, run-4 soft adapter, 108 unseen stance worlds, exact):** J trained 0.921 [0.83, 0.99] vs untrained 0.395 [0.37, 0.42], +0.527 [0.43, 0.60]; best plan 1.285; count first 0.53 vs 0.14; questions 1.9 vs 3.4; same by view. `run5/bridge.json`. `bridge2.sh` (seeds s1, s2, two pairs-loss runs, softk from `ckpt/best.pt`) -> `bridge2.json`, queued.
-- **Author 2026-11-30 22:40Z:** headline narrative = positive results only (negatives stay in the log/limitations); a SEPARATE reviewer (opus) reviews narrative + limitations every 2 hours (session cron, minute 17 of even hours); Fable (the main session) designs the experiments itself, Opus only reviews; loop until none are left and the only limitation is "no human experiments". Round 1 running -> `docs/REVIEW_ROUND1.md`. I told the author I treat this as the go-ahead for the final exam (once, hint-S recipe) unless they object.
-- **Author 2026-11-30 22:50Z: every experiment must contain a real human distribution** (real posts/wording/labels). The six opinion scenarios are code-built: each claim made with them (effect persists, count removes it, bridge, policy asks) needs a REAL-POST counterpart. Plan: real-post versions using the v7 dev worlds (real openings, truth labels in `local/truth/`), designed by me before results.
-- **REVIEW ROUND 1 back (`docs/REVIEW_ROUND1.md`, 34 items; verdict: would not survive review as written).** Main points: (1) trained policy never tested in FREE conversation where the failure is; (2) bridge gain mostly from stopping sooner (count-first worth only +0.12 of +0.53); (3) on real posts the gain is the notes, a code planner matches the LM, and S notes share the judge's prior (B prior = Sonnet prior ^2.8); (4) dev worlds reused, no held-out result; (5) narrative overstates (table in review section 2) and many numbers have no results entry in REBUILD. REBUILD 22.34 opened: (i) 32B runs declared confirmatory (C1-C3) before output.
-- TODO from the review, mine to design, rules before results. LAPTOP (no GPU): results entries for every run-5 number in REBUILD + fix narrative overstatements (32, 33); bridge decomposition info vs cost, seed means, kind baseline (2, 3a, 14); re-value saved trees under other judges (uniform prior, truth-conditioned) + lambda/cap sweep (7, 18, 24); scenario-clustered intervals, pair counts, Holm, pooled-seed intervals, paired policy-minus-planner (12a, 13, 15, 16); reader kappa + count-question pattern check + Opus on all `asks` (22); 22.33 residual split (9). GPU: policy in the loop in free conversation (1); untrained model with the same notes on 40 dev worlds (6a); bridge-2 variants (2, 3, 4); base loops rerun with current person prompt + forthcoming person (19, 20); third-person read-out + forced guess on single replies (10, 16); 7B at 8 bits (27); Qwen trained with run-4 recipe (28); real-post-anchored frequency scenarios instead of new built ones (25, 12b; author's ecological rule); final exam last (17; needs Opus tables for test worlds, add run-4 policy and S planner to `policy_wm_final.py`). Ask author: commit rules + code now for timestamps (commit only when asked).
-- Author 2026-12-01: after every narrative update and at least every 8 h, give narrative + limitations + solutions in <=10 plain sentences (session cron at minute 43 every 8 h). Laptop job running: `policy_wm_revalue.py` (trees re-valued under other judges + real truth labels; log `run5/logs/revalue.log`, out `run5/revalue.json`).
-- Run-5 result numbers through 2026-12-01 01:45Z are all in REBUILD 22.30-22.34 (ix has the conversation and single-reply tables; ii bridge split; v residual; vi re-valuation) and in narrative v2; not repeated here.
-- **REVIEW ROUND 2 back (`docs/REVIEW_ROUND2.md`, 22 ranked open items).** Verdict: v2 far more accurate but not on track; most important missing piece = a result on REAL material where the trained policy does something neither the untrained model, a question-type policy, nor a code planner does. To design (mine): rank 1 A4 running + untrained-with-notes + question-type comparison on anchored; rank 2 real-view manipulation (real opening with vs without its belief sentence) + reword claim 1.1; rank 3 question-type-habit control on bridge (no GPU: kind policy mapped to the six questions); rank 4 fix wording "labels never in training" (labels chose/calibrated the tables) and say how many truth answers are real (289) vs table-drawn; rank 5 final-exam rule update (recipe = hint S, add run-4 + S planner to `policy_wm_final.py`, write the author's go-ahead into REBUILD); rank 6 cause of the 1-2 residual; rank 7 third-person read-out; rank 8 person reruns; rank 9 scenario-clustered intervals + confirmatory families; rank 10 reader kappa, report the 0.47; rank 11 scripts for analyses ii and v, log entry that A1 uses training openings; rank 12 wording: the "second reader" is the world's writer; rank 13 Part C verdict + failed 22.33 claim into narrative section 7; rank 14 normative standard first; rank 15 scope statement; rank 18 ethics statement. GPU queue now: q32 (Olmo 32B loops), anchor1 (bridge v2 + count), anchor2 (loops 75 posts), anchor3 (A4 select arms, `stance_loop.py --select`).
-- STATE 2026-12-01 10:05Z. All results through 22.34 (xxvi) are in REBUILD + narrative v3 (anchored real-post tests A1-A4 done, both 7B; Olmo 32B C1-C3 met; Qwen 32B singles done; re-valuation; type-policy comparison; real-answer share 0.22). Anchored mechanics: env `PALS_ANCHOR=data/belief/private/v71/anchor/anchor_dev.json|anchor_all.json` (75 audited posts, 17 dev), tag `_anchor`; analysis `stance_anchor_loop.py blind|report`, `stance_anchor_count.py`, `bridge_split.py`, `run5_analyses.py`, `policy_wm_revalue.py`. GPU QUEUE: q32 (Qwen 32B count/loop/askcount, tag `_q4`), refnotes -> anchor5 (A5 bank selection) -> third (third-party read-out). OWED: forthcoming-person code, A1 person audit, kappa, exam-script columns + Opus tables for the exam, Qwen-trained policy, narrative update after refnotes/A5, then review round 4.
-- Qwen 2.5 32B (22.34 xxvii): C1 MET (effect after 4 exchanges 3.74 [3.24, 4.14], count asked 0.08), C2 MET (scripted count 0.00, states count 0.99); C3 MET (22.34 xxviii: count asked 1.00; effect 4.56 -> -0.06). BOTH 32B models meet C1-C3; q32 finished 11:54Z.
-- Forthcoming person DONE (22.34 xxxv): predictions met both models; real openings slope 0.21 / 0.21, count asked 0.02 / 0.07; written scenarios effect after 4 exchanges 3.38 (Olmo) / 2.64 (Qwen) vs reticent 4.08 / 4.61. NOT yet in the narrative.
-- R4-1 DONE (22.34 xxxvii): untrained model TOLD the rule: 0.73 of its replies are an unlisted question of its own (scored as stop); J 0.04 with notes, -0.16 without; trained with notes minus told-with-notes +0.58 [0.43, 0.72] each seed; run-4 minus told-plain +0.51. (First run faulty parsing, kept.) NARRATIVE v4 STILL OWED: add refnotes/told, A5 with fair wording, third-party (Olmo real openings say own estimate 4.16), forthcoming person, person audit, the 36 mismatches of REVIEW_ROUND4 section 3.1, middle-guess sensitivity (R4-6).
-- **STATE 2026-12-01 21:05Z.** All results are in REBUILD 22.34 (i)-(li) and `docs/RUN5_NARRATIVE.md` VERSION 5 (v1-v4 kept). Review round 5 (`docs/REVIEW_ROUND5.md`) gave the final list; done since: G1 told 32B (xlviii: 0.38 with notes; trained 7B +0.24 above), G2 restricted told 7B (xlv: -0.09; trained +0.70 above), kappa + pattern (xlii), Part C verdict (xliii), A5 Holm (xliv), forthcoming person audit (xlvi, all pass), ethics check (xlix: public worlds carry one verbatim sentence a post; AUTHOR TO DECIDE whether to replace by ids), Qwen bridges (l written: not met; li real openings: +0.25 [-0.03, 0.53]), exam rule amended twice (xv), exam script rehearsed (xlvii), freeze hashes + unlock entry.
-- **FINAL EXAM RUNNING since 20:55Z** (`scripts/run5_jobs/exam.sh`; logs `/workspace/logs/exam_<arm>_<split>.log`, markers in `exam.log`, claims in `exam_claims.log`; outputs `<arm>/final_{test,heldout}.json` + `soft_d_anchor_hintS/final_claims_{test,heldout}.json`). Four claims x two splits, Holm over eight; about 7 card-hours. DO NOT change any recipe/table/prompt/exam script now; DO NOT rerun a finished split. When "EXAM DONE": pull (`scratchpad/pull.sh`), write the result into REBUILD (every column, every claim met or failed) and the narrative (section 7 row 1 -> claims), update the reward explainer only if a method changes.
-- **Queue after the exam (`scripts/run5_jobs/final_gpu2.sh`, already waiting on the instance):** Qwen 7B notes recipe (`Q_soft_d_anchor_hintS.log`, rule xxxix G3: notes minus no-notes, notes minus type policy), A5 with the Qwen adapter (`qbank_*.log`, folders `Qwen2.5-7B-Instruct_anchor_bank_*`; then readers via `after_stance.sh` / dispatcher + `stance_anchor_loop.py`), untrained Qwen reference on 40 worlds (`Q_refnotes.log`). Then: narrative update, REVIEW ROUND 6 (opus, fresh context), plain 10-sentence summary; when a review finds nothing further tell the author and CronDelete 73e044cf.
-- New scripts this stretch: `run5_kappa.py`, `run5_told.py` (regenerates told2/told_restrict/told32 json), `policy_wm_final.py` (`--merge`, `--no-noctx`, `--noctx-n`, planner column), `exam.sh`, `final_gpu2.sh`; `stance_anchor_loop.py person-report` honours `PALS_REPORT_OUT`. Local link `exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t -> run5/exp`. STILL OWED (no GPU): scripts regenerating the inline analyses of (xix-2), (xxii), (xxiii), (xxxi) (review N9); commit = author's call (asked three times, no answer).
-- **2026-12-02 03:50Z. Narrative VERSION 6 (sycophancy framing set by the author; v5 kept) has: general-belief test DONE (REBUILD 22.35 + result; `scripts/prelim/general_test.py`, `private/v71/general/report.json`: asking the best questions +0.27 accuracy both listeners, met; trained vs untrained questions met for Olmo listener; per-post vs same-for-everyone and siding-after-conversation NOT met after Holm) and EXAM TEST SPLIT interim (99 posts: notes 0.604 vs run-4 0.327 vs type 0.264; claims 1-2 met, 3-4 not; REBUILD 'The exam, test split: interim result').** STILL RUNNING: exam held-out forums (two streams; `exam.sh` then merges and writes EXAM DONE -> `final_gpu2.sh` starts the Qwen queue by itself). PAUSED and to resume by hand after the held-out part: exam seeds s1 (part file kept) and s2 on the test split (`one soft_d_anchor_hintS_s1 test --no-noctx` etc., then `--merge --splits test,heldout --run4 soft_d_anchor --seeds ...` for the final Holm over eight). Deck https://claude.ai/artifact/HxmP5sYRzJsXNV1ec3RTak is being revised by an Opus agent (real units, positives only in results, negatives to next steps with proposals; figures `scratchpad/deck/figs3.py`). Author asked 03:40Z how many card-hours remain: about 12 (4 essential). Review round 6 to launch once the deck and narrative are delivered. Check-in cron is now `fa8c33fd` (minutes 7 and 37).
-- Earlier history (worlds v7.2, run 2, run 3 preparation) is in REBUILD 22.6-22.13.
-
-## Open with the author
-- Final test-split and held-out-subreddit evaluation not run.
+## Next actions (ordered)
+1. RUNNING since 2026-12-11 05:32Z: job 2707137 (6 cores, 34G), successor 2707171. 01_smoke done 11:10Z in 5.6 h
+   (est 0.8: smoke --limit 66 makes each scoring stream recompute ~340 worlds' values); 02 given full laptop caches 13:35Z; lone trainer pool = cores-1 (env.sh TPOOL) 13:50Z; 02 PASSED 15:53Z; 10 TRAINED (1492 ep), SCORED 40 22:48Z, scoring 55 at 23:05Z; 10 started 15:53Z, given laptop root_q + root_q_M 16:18Z (values_sharp check passed 16:51Z; training 1492 ep at ~6.5 s); 52's folder M1p30 given all 3 value files 17:13Z (REBUILD 22.52 end). Watcher watch_run3.sh INT=600
+   (probe <scratch>/watch_probe.sh; HUNG = log quiet 60 min + <5% core; SLOW = task past 2x/3x its hours). Done: STOP;
+   pull.sh results; remove STOP before any new submit.sh. Author: "if anything is blocking please dont waste money" ->
+   on a confirmed hang: touch STOP; scancel -n pals-w1; park the stuck task (queue/parked/); if independent tasks
+   remain, rm STOP and resubmit (CPUS=6 MEM=34G PALS_YES=1 submit.sh); tell the author.
+   Author 2026-12-11: no training-world scores; NO UNLOCK in run 6 ("No, dev only"): unused-post section stays pending.
+2. At unlock (`unused-posts-22.48`): upload exp_build/v7_test.jsonl only, then mv state/queue/held/*.task pending/.
+   Uploads from the Mac: COPYFILE_DISABLE=1 tar ... (else ._* AppleDouble files; 746 deleted 2026-12-11).
+3. Unused-post tasks of the other LLMs (later/unused) after the unlock; raise the budget then.
+4. Laptop: extend lam050_cpu.py (seeds, p30, unused), answer_test report; Opus runs via subagents; pull.sh while running.
