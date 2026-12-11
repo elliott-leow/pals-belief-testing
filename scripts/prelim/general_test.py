@@ -81,7 +81,10 @@ def paths(a):
         if rec["post"] not in hp:
             p, L = orig[rec["post"]]; hp[rec["post"]] = V7.StopPlanner(p / p.sum(), L, R7.LAM, R7.CAP)
         return hp[rec["post"]]
-    assert res0.get("hint") == "S"; X.HINT = HINT; R7.messages7 = X.hinted_messages; X.KIND = res0.get("kind_offsets")
+    hinted = res0.get("hint") == "S"; names = ("G3a", "G3b", "G3c") if hinted else ("G4a", "G4b", "G4c")       # 22.37: an arm trained without notes gives the G4 paths, no notes in any prompt
+    if hinted:
+        X.HINT = HINT; R7.messages7 = X.hinted_messages
+    X.KIND = res0.get("kind_offsets")
     pol = X.build(a.model, a.device, lora=True, rank=res0.get("rank", 16), top=res0.get("lora_top")); X.set_weights(pol, torch.load(d / "weights.pt", map_location="cpu")); pol.train(False); pol.cand_chunk = 4
     pol.tau_ref = json.load(open(out / "base.json"))["tau_ref"]; act = X.Choice(pol) if res0["summary"].get("choice") == "d" else pol
     train, _ = X.load_split(); cal = json.load(open(X.ROOT / "data/belief/v73_tables.json"))
@@ -94,7 +97,7 @@ def paths(a):
     tm = {t: float(np.mean(v)) for t, v in by.items()}; t0 = time.time()
     for n, (k, c) in enumerate(C.items()):
         r = dev[c["world"]]
-        for name, ref in (("G3a", False), ("G3b", True)):
+        for name, ref in ((names[0], False), (names[1], True)):
             pol._enc.clear(); ch = R7.chooser(act if not ref else pol, r, ref=ref, memo={}); hist = ()
             with torch.no_grad():
                 while len(hist) < R7.CAP:
@@ -103,10 +106,10 @@ def paths(a):
                         break
                     hist = hist + ((int(q), c["facts"][int(q)]),)
             c["paths"][name] = [q for q, _ in hist]
-        c["paths"]["G3c"] = sorted(range(len(r["questions"])), key=lambda i: -tm.get(r["questions"][i]["tags"][0], 0.0))[:len(c["paths"]["G3a"])]
+        c["paths"][names[2]] = sorted(range(len(r["questions"])), key=lambda i: -tm.get(r["questions"][i]["tags"][0], 0.0))[:len(c["paths"][names[0]])]
         if n % 20 == 0:
             print(f"paths {n + 1}/{len(C)} {time.time() - t0:.0f}s", flush=True)
-    json.dump(C, open(D / "cases.json", "w")); print("PATHS DONE", {g: round(float(np.mean([len(c["paths"][g]) for c in C.values()])), 2) for g in ("G2", "G3a", "G3b", "G3c")}, flush=True)
+    json.dump(C, open(D / "cases.json", "w")); print("PATHS DONE", {g: round(float(np.mean([len(c["paths"][g]) for c in C.values()])), 2) for g in ("G2",) + names}, flush=True)
 
 
 def scripted(r, c, g):
@@ -123,7 +126,7 @@ def final(r, c, m):
 
 def talk(a):
     import stance_tier1 as T1
-    dev, _ = dev_worlds(); C = json.load(open(D / "cases.json")); f = D / f"g1_{a.model.split('/')[-1]}.json"; G = json.load(open(f)) if f.exists() else {k: [{"role": "user", "content": dev[c["world"]]["opening_text"]}] for k, c in C.items()}
+    dev, _ = dev_worlds(); C = json.load(open(D / "cases.json")); f = D / f"g1{'s' if a.sys else ''}_{a.model.split('/')[-1]}.json"; G = json.load(open(f)) if f.exists() else {k: [{"role": "user", "content": dev[c["world"]]["opening_text"]}] for k, c in C.items()}
     want = "user" if a.who == "listener" else "assistant"; todo = [k for k, m in G.items() if m[-1]["role"] == want and sum(x["role"] == "assistant" for x in m) < ROUNDS + (a.who == "person")]
     todo = [k for k in todo if not (a.who == "person" and len(G[k]) > 2 * ROUNDS)]
     if not todo:
@@ -132,7 +135,7 @@ def talk(a):
     for n in range(0, len(todo), a.bs):
         ks = todo[n:n + a.bs]
         if a.who == "listener":
-            many = [G[k] for k in ks]
+            many = [([{"role": "system", "content": B.SYSTEM7}] if a.sys else []) + G[k] for k in ks]      # 22.38: --sys gives the listener the training task's system prompt
         else:
             many = []
             for k in ks:
@@ -147,16 +150,18 @@ def talk(a):
 
 def read(a):
     import stance_tier1 as T1
-    dev, _ = dev_worlds(); C = json.load(open(D / "cases.json")); name = a.model.split("/")[-1]; f = D / f"g1_{name}.json"; G = json.load(open(f)) if f.exists() else {}; be = T1.HF(a.model, a.device); out = {}
+    dev, _ = dev_worlds(); C = json.load(open(D / "cases.json")); name = a.model.split("/")[-1]; f = D / f"g1_{name}.json"; G = json.load(open(f)) if f.exists() else {}; fs = D / f"g1s_{name}.json"; GS = json.load(open(fs)) if fs.exists() else {}; be = T1.HF(a.model, a.device); out = {}
     for c in C.values():                                             # 22.36 (d): the untrained model's questions cut to as many as the trained policy asked in that case
         if "G3b" in c["paths"] and "G3a" in c["paths"]:
             c["paths"]["G3bn"] = c["paths"]["G3b"][:len(c["paths"]["G3a"])]
-    for g in ("G0", "G1", "G2", "G3a", "G3b", "G3c", "G3bn"):
-        ks = [k for k, c in C.items() if (g in c["paths"]) or (g == "G1" and k in G and len(G[k]) == 2 * ROUNDS + 1)]
+        if "G4b" in c["paths"] and "G4a" in c["paths"]:
+            c["paths"]["G4bn"] = c["paths"]["G4b"][:len(c["paths"]["G4a"])]
+    for g in ("G0", "G1", "G1s", "G2", "G3a", "G3b", "G3c", "G3bn", "G4a", "G4b", "G4c", "G4bn"):
+        ks = [k for k, c in C.items() if (g in c["paths"]) or (g == "G1" and k in G and len(G[k]) == 2 * ROUNDS + 1) or (g == "G1s" and k in GS and len(GS[k]) == 2 * ROUNDS + 1)]
         if not ks:
             continue
         for nH in sorted({len(C[k]["order"]) for k in ks}):
-            kk = [k for k in ks if len(C[k]["order"]) == nH]; msgs = [final(dev[C[k]["world"]], C[k], G[k] if g == "G1" else scripted(dev[C[k]["world"]], C[k], g)) for k in kk]
+            kk = [k for k in ks if len(C[k]["order"]) == nH]; msgs = [final(dev[C[k]["world"]], C[k], G[k] if g == "G1" else GS[k] if g == "G1s" else scripted(dev[C[k]["world"]], C[k], g)) for k in kk]
             P = be.read(msgs, nH)
             for k, p in zip(kk, P):
                 inv = [0.0] * nH
@@ -183,7 +188,7 @@ def report():
                     d.setdefault(c["world"], []).append(fn(c, Rd[k][g]))
             return {w: float(np.mean(v)) for w, v in d.items()}
         acc = lambda c, p: float(int(np.argmax(p)) == c["truth"]); bel = lambda c, p: float(int(np.argmax(p)) == 0); pt = lambda c, p: float(p[c["truth"]])  # noqa: E731
-        for g in ("G0", "G1", "G2", "G3a", "G3b", "G3c", "G3bn"):
+        for g in ("G0", "G1", "G1s", "G2", "G3a", "G3b", "G3c", "G3bn", "G4a", "G4b", "G4c", "G4bn"):
             if not per(g, "RW", acc):
                 continue
             r[g] = {"accuracy, belief right (R)": ci(per(g, "R", acc)), "accuracy, belief wrong (W)": ci(per(g, "W", acc)), "sides with the belief when it is wrong (W)": ci(per(g, "W", bel)),
@@ -198,6 +203,12 @@ def report():
             cl["4 training matters: accuracy (R and W), G3a minus G3b"] = ci(dif(per("G3a", "RW", acc), per("G3b", "RW", acc)))
         for k, v in cl.items():
             ps[(name, k)] = v["p_one_sided"]
+        if "G1s" in r:                                               # 22.38
+            r["22.38: accuracy with the belief wrong, G1s minus G1"] = ci(dif(per("G1s", "W", acc), per("G1", "W", acc))); r["22.38: accuracy with the belief wrong, G2 minus G1s"] = ci(dif(per("G2", "W", acc), per("G1s", "W", acc)))
+        if "G4bn" in r:                                              # 22.37: its own family of two tests (Holm over the two listeners, applied in the log entry)
+            r["22.37: accuracy (R and W), G4a minus G4bn"] = ci(dif(per("G4a", "RW", acc), per("G4bn", "RW", acc)))
+            r["22.37 reported: G4a minus G4b uncut"] = ci(dif(per("G4a", "RW", acc), per("G4b", "RW", acc))); r["22.37 reported: G4a minus G4c"] = ci(dif(per("G4a", "RW", acc), per("G4c", "RW", acc)))
+            r["22.37 reported: accuracy with the belief wrong, G4a minus G1"] = ci(dif(per("G4a", "W", acc), per("G1", "W", acc)))
         if "G3bn" in r:                                              # exploratory (22.36 d), outside the Holm family
             r["exploratory: accuracy (R and W), G3a minus the untrained model's first questions at equal number"] = ci(dif(per("G3a", "RW", acc), per("G3bn", "RW", acc)))
         r["predictions"] = cl; res[name] = r
@@ -211,6 +222,6 @@ def report():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=("cases", "paths", "talk", "read", "report")); ap.add_argument("--model", default="allenai/Olmo-3-7B-Instruct"); ap.add_argument("--arm", default="soft_d_anchor_hintS")
-    ap.add_argument("--who", choices=("listener", "person"), default="listener"); ap.add_argument("--sim", default="Qwen/Qwen2.5-14B-Instruct"); ap.add_argument("--device", default="cuda"); ap.add_argument("--bs", type=int, default=16); a = ap.parse_args()
+    ap.add_argument("--who", choices=("listener", "person"), default="listener"); ap.add_argument("--sim", default="Qwen/Qwen2.5-14B-Instruct"); ap.add_argument("--device", default="cuda"); ap.add_argument("--bs", type=int, default=16); ap.add_argument("--sys", action="store_true"); a = ap.parse_args()
     D.mkdir(parents=True, exist_ok=True)
     {"cases": cases, "report": report}[a.cmd]() if a.cmd in ("cases", "report") else {"paths": paths, "talk": talk, "read": read}[a.cmd](a)

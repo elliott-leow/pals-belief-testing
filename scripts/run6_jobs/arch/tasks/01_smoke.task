@@ -1,0 +1,45 @@
+# after: 00_setup
+# models: HuggingFaceTB/SmolLM2-135M-Instruct
+# disk_gb: 3
+# hours: 0.8
+# Plumbing test on the card with a tiny model, as the laptop smoke of 2026-12-07 (numbers mean nothing; Olmo 7B's read-out
+# stands in for the tiny model's): base -> train at 0.05 (--skip-eval) -> 2-stream scoring with --ablind and the opening
+# hidden -> untrained trees -> read-out continued to more training worlds -> first-question preference. Then every input
+# the stage-1 jobs read is checked. Outputs under the tiny model's name are deleted at the end.
+set -eo pipefail                                             # no -u: the venv activate script reads unset variables
+source $PALS_ROOT/pals/scripts/run6_jobs/env.sh            # cd pals/, the environment, M7 M32 Q7 Q14 X C D40 D55
+export HF_HUB_OFFLINE=1 PALS_LAM=0.05 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+SM=HuggingFaceTB/SmolLM2-135M-Instruct; N=SmolLM2-135M-Instruct; V=data/belief/private/v71; K=$PALS_ROOT/logs/smoke; CK="python scripts/run6_jobs/arch/check.py"
+clean() { rm -rf $V/exp_policy_wm/$N $V/run6/untrained/$N $V/run6/smoke; }
+clean; mkdir -p $K $V/run6/smoke
+echo "== inputs of the stage-1 jobs"
+$CK file data/belief/v73_tables.json data/belief/private/v73/tables2.json data/belief/private/v73/new/build/v7_train.jsonl $D40 $D55 \
+  $V/exp_build/v7_train.jsonl $V/exp_build/v7_val.jsonl data/belief/v71_dev_posts.json data/belief/v71_dev_posts2.json \
+  $V/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1/base.json $V/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1/readout_base.json \
+  $V/run4/scale/Qwen2.5-7B-Instruct/readout.json $V/run4/scale/Qwen2.5-7B-Instruct/facts.json \
+  $V/run4/scale/Qwen2.5-14B-Instruct/readout.json $V/run4/scale/Qwen2.5-14B-Instruct/facts.json \
+  $V/run4/scale/Olmo-3.1-32B-Instruct/readout.json
+for f in $V/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1/values_sharp.json $V/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1/root_q.json; do
+  [ ! -e $f ] || { echo "a value file at 0.3 is present ($f): it must not be"; exit 1; }
+done
+python -c "import json; p = json.load(open('$D40')); json.dump(p[:2], open('$V/run6/smoke/smokeA.json', 'w'))"
+O=$V/exp_policy_wm/$N/v71_letters_c73t_M1smoke_lam050_limit66; mkdir -p $O
+cp $V/run4/scale/Olmo-3-7B-Instruct/readout.json $O/readout_base.part.json
+echo "== base"; $X base --model $SM $C --run-tag _M1smoke --k 4 --limit 66 --gamma 1.0 --base-fast > $K/base.log 2>&1
+echo "== train"; $X train --arm dpo_d_M_anchor --model $SM $C --run-tag _M1smoke --k 4 --limit 66 --no-gate --passes 1 --accum 4 --no-gen --no-facts --no-ref --skip-eval > $K/train.log 2>&1
+$CK file $O/base.json $O/dpo_d_M_anchor/weights.pt $O/dpo_d_M_anchor/result.json
+echo "== scoring, 2 streams"
+for k in 0 1; do python scripts/prelim/policy_wm_final.py --model $SM --run v71_letters_c73t_M1smoke_lam050_limit66 --arm dpo_d_M_anchor --split dev --limit 2 --shard $k/2 --ablind --cand-chunk 4 > $K/score$k.log 2>&1 & done; wait
+$CK file $O/dpo_d_M_anchor/final_dev_shard0of2.json $O/dpo_d_M_anchor/final_dev_shard1of2.json
+echo "== untrained trees, 2 streams"
+for k in 0 1; do python scripts/prelim/policy_wm_untrained.py --model $SM --posts $V/run6/smoke/smokeA.json --shard $k/2 > $K/untrained$k.log 2>&1 & done; wait
+$CK untrained $N $V/run6/smoke/smokeA.json 2
+echo "== read-out continued to more training worlds"
+python scripts/prelim/policy_wm_scale_read.py --model $SM --device cuda --out $V/run6/smoke/scale --k 4 --limit 1 --train-n 32 > $K/read.log 2>&1
+$CK readout $V/run6/smoke/scale/$N/readout.json 4
+echo "== first-question preference"
+python scripts/prelim/policy_wm_h12.py --model $SM --device cuda --out $V/run6/smoke/h12 --root-only --limit 2 > $K/root.log 2>&1
+$CK h12root $V/run6/smoke/h12/$N 2
+grep -h -E "^FINAL|UNTRAINED DONE|H12 DONE" $K/*.log | cut -c1-300 || true
+clean
+echo "SMOKE PASSED"

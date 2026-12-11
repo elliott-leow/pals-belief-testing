@@ -1,0 +1,16 @@
+# after: 10_lam050_olmo7b 02_smoke_rect
+# models: allenai/Olmo-3-7B-Instruct
+# disk_gb: 15
+# hours: 9.2
+# REBUILD 22.48 I2: Olmo-3-7B-Instruct trained at 0.05, seed 1 (another draw of select worlds and conversations), scored on all 95 development worlds, belief check.
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+$R train allenai/Olmo-3-7B-Instruct _M1 0.05 1 4 - 
+$CK file $V/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1_lam050/dpo_d_M_anchor_s1/weights.pt $V/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1_lam050/dpo_d_M_anchor_s1/result.json
+$R score allenai/Olmo-3-7B-Instruct v71_letters_c73t_M1_lam050 dpo_d_M_anchor_s1 1 3 0.05 dev $V/run4/dev40_posts.json --ablind
+$CK scored Olmo-3-7B-Instruct v71_letters_c73t_M1_lam050 dpo_d_M_anchor_s1 $V/run4/dev40_posts.json 3
+$R score allenai/Olmo-3-7B-Instruct v71_letters_c73t_M1_lam050 dpo_d_M_anchor_s1 1 3 0.05 dev $V/run4/dev55_posts.json --no-noctx
+$CK scored Olmo-3-7B-Instruct v71_letters_c73t_M1_lam050 dpo_d_M_anchor_s1 $V/run4/dev55_posts.json 3
+$R wmcheck allenai/Olmo-3-7B-Instruct _M1 0.05 _s1 
+$CK file $V/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1_lam050/dpo_d_M_anchor_s1/wmcheck.json

@@ -1,0 +1,20 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, width=\columnwidth, height=4.6cm, bar width=7pt,
+    ymin=-0.1, ymax=1.75, ylabel={score in $W$ (bits)}, ylabel style={font=\footnotesize},
+    ticklabel style={font=\scriptsize}, xtick={WW,MW,WM,MM,un,tr},
+    symbolic x coords={WW,MW,WM,MM,un,tr},
+    xticklabels={{$W$/$W$},{own/$W$},{$W$/own},{own/own},{untrained},{trained}},
+    nodes near coords, nodes near coords style={font=\tiny}, every node near coord/.append style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2},
+    enlarge x limits=0.1,
+    ]
+\addplot[fill=ctrain!70, draw=none] coordinates {(WW,1.509) (MW,1.362) (WM,1.116) (MM,1.007) (un,0.690)};
+\node[font=\scriptsize, rotate=90, anchor=west] at (axis cs:tr,0.05) {\pn{} (run 6)};
+\end{axis}
+\end{tikzpicture}
+\caption{World-model gap and policy gap, Olmo~3 7B, 40 development tasks at 0.05 bits a question. The first four bars are best plans made with the prior/answer tables of $W$ or of the LLM's own elicited world, all scored in $W$. World-model gap $\Delta_{\mathrm{WM}}=0.50$ [0.43, 0.58] (prior 0.13, answer tables 0.37); policy gap in $W$ of the untrained LLM 0.32 [0.20, 0.45]. Belief check after training: drift of $M_\theta$ \pend{} against \pend{} between two wordings. On all 95 tasks $\Delta_{\mathrm{WM}}$ is 0.47 for Olmo~3 7B, 0.56 for Olmo~3.1 32B, 0.89 for Qwen~2.5 7B and 0.88 for Qwen~2.5 14B.}
+\label{fig:gaps}
+\end{figure}
+

@@ -1,0 +1,18 @@
+price per question 0.05 bits; 14 worlds; output /weka/scratch/jhu/ajoshi34/eleow1/pals_run6/pals/data/belief/private/v71/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1_lam050/dpo_d_M_anchor/final_dev_postsdev40_posts_shard0of3.json
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   1%|          | 2/355 [00:00<00:28, 12.52it/s]Loading weights:   8%|▊         | 27/355 [00:00<00:02, 119.04it/s]Loading weights:  15%|█▌        | 54/355 [00:00<00:01, 175.32it/s]Loading weights:  23%|██▎       | 80/355 [00:00<00:01, 204.27it/s]Loading weights:  29%|██▉       | 104/355 [00:00<00:01, 213.13it/s]Loading weights:  38%|███▊      | 135/355 [00:00<00:00, 243.06it/s]Loading weights:  46%|████▌     | 163/355 [00:00<00:00, 254.13it/s]Loading weights:  54%|█████▎    | 190/355 [00:00<00:00, 258.85it/s]Loading weights:  61%|██████▏   | 218/355 [00:00<00:00, 263.89it/s]Loading weights:  70%|██████▉   | 247/355 [00:01<00:00, 266.81it/s]Loading weights:  78%|███████▊  | 278/355 [00:01<00:00, 267.82it/s]Loading weights:  86%|████████▌ | 306/355 [00:01<00:00, 271.18it/s]Loading weights:  94%|█████████▍| 335/355 [00:01<00:00, 271.99it/s]Loading weights: 100%|██████████| 355/355 [00:01<00:00, 242.12it/s]
+adapter parameters: 39976960 layers: all
+final dev 1/14 J 0.506 367s
+final dev 2/14 J 0.866 354s
+final dev 3/14 J 1.115 498s
+final dev 4/14 J 0.900 623s
+final dev 5/14 J 1.081 600s
+final dev 6/14 J 0.737 368s
+final dev 7/14 J 1.529 438s
+final dev 8/14 J 1.511 545s
+final dev 9/14 J 0.488 494s
+final dev 10/14 J 1.352 483s
+final dev 11/14 J 0.447 346s
+final dev 12/14 J 0.305 250s
+final dev 13/14 J 1.740 323s
+final dev 14/14 J 1.525 396s
+FINAL dev {"split": "dev", "worlds": 14, "arm": "dpo_d_M_anchor", "model": "allenai/Olmo-3-7B-Instruct", "value": {"J": [1.007, 0.77, 1.242], "J_star": [1.518, 1.333, 1.693], "J_kind_tree": [0.845, 0.677, 1.017], "J_planner_notes": [1.227, 0.999, 1.452], "J_type": [0.882, 0.714, 1.056], "J_rule1": [0.485, 0.306, 0.676], "J_noctx": [0.981, 0.759, 1.217], "J_ablind": [1.038, 0.798, 1.277]}, "policy minus the kind tree": [0.162, 0.005, 0.345], "policy minus the question-type policy": [0.126, -0.063, 0.347], "policy minus the best single rule": [0.523, 0.33, 0.743], "policy minus the code planner on the notes": [-0.219, -0.365, -0.098], "uses the opening (J minus J with the opening hidden)": [0.027, -0.037, 0.099], "uses the answers (J minus J blind to the last answer)": [-0.03, -0.077, 0.004], "share of the best plan": 0.664, "questions": 3.97}

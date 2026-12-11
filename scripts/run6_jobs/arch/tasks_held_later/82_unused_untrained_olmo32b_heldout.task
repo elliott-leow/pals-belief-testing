@@ -1,0 +1,11 @@
+# after: 
+# models: allenai/Olmo-3.1-32B-Instruct
+# disk_gb: 61
+# hours: 8.8
+# REBUILD 22.48: the untrained Olmo-3.1-32B-Instruct's trees (plain, told) on the heldout posts.
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+export PALS_UNLOCK=unused-posts-22.48
+$R untrained allenai/Olmo-3.1-32B-Instruct heldout - 1
+$CK untrainedsplit Olmo-3.1-32B-Instruct heldout 1 85

@@ -1,0 +1,11 @@
+# after: 40_own050_olmo32b 41_dev55_olmo32b 42_wm_olmo32b_p05s0 50a_p30_olmo32b 50b_p30_olmo32b 60a_s1_olmo32b 60b_s1_olmo32b 61a_s2_olmo32b 61b_s2_olmo32b
+# models: allenai/Olmo-3.1-32B-Instruct
+# disk_gb: 61
+# hours: 0.8
+# REBUILD 22.48 V6 + V7 on the development posts, Olmo-3.1-32B-Instruct: the answering-LLM test for every policy of this LLM (paths from the saved trees; free conversation with the simulated person Qwen2.5-14B-Instruct, four rounds; the listener's letters), then free replies.
+# Half-round 1 of 8 (listener).
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+$R apaths allenai/Olmo-3.1-32B-Instruct
+$R talk allenai/Olmo-3.1-32B-Instruct listener

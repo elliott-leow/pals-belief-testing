@@ -1,0 +1,11 @@
+# after: 66_s1_qwen7b
+# models: Qwen/Qwen2.5-7B-Instruct
+# disk_gb: 15
+# hours: 5.1
+# REBUILD 22.48 V1, V2: Qwen2.5-7B-Instruct p05s1 on the test posts (answer-blind and opening hidden on the first 30 in post order).
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+export PALS_UNLOCK=unused-posts-22.48
+$R score Qwen/Qwen2.5-7B-Instruct v71_letters_c73t_M1n180_lam050 dpo_d_M_anchor_s1 1 3 0.05 test - --ablind --variants-n 30
+$CK scoredsplit Qwen2.5-7B-Instruct v71_letters_c73t_M1n180_lam050 dpo_d_M_anchor_s1 test 3 99

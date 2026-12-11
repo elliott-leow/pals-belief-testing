@@ -1,0 +1,14 @@
+# after: 01_smoke
+# models: allenai/Olmo-3-7B-Instruct
+# disk_gb: 17
+# hours: 7.3
+# REBUILD 22.42 with its amendment (the main result): Olmo 3 7B Instruct trained in its own world at 0.05 bits a question
+# (dpo_d_M_anchor, 373 + 30 training worlds, up to 4 passes); scored exactly under the tables of record on the 40
+# development worlds (with --ablind and the opening hidden), then on the other 55. Job: scripts/run6_jobs/lam050.sh.
+set -eo pipefail
+cd $PALS_ROOT/pals
+bash scripts/run6_jobs/lam050.sh
+V=data/belief/private/v71; R=v71_letters_c73t_M1_lam050; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"
+$CK file $V/exp_policy_wm/Olmo-3-7B-Instruct/$R/dpo_d_M_anchor/weights.pt
+$CK scored Olmo-3-7B-Instruct $R dpo_d_M_anchor $V/run4/dev40_posts.json 3
+$CK scored Olmo-3-7B-Instruct $R dpo_d_M_anchor $V/run4/dev55_posts.json 3

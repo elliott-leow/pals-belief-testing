@@ -1,0 +1,12 @@
+# after: 50a_p30_olmo32b
+# models: allenai/Olmo-3.1-32B-Instruct
+# disk_gb: 61
+# hours: 3.3
+# REBUILD 22.48 I3: Olmo 3.1 32B at 0.3 on the other 55, then its belief check.
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+$R score allenai/Olmo-3.1-32B-Instruct v71_letters_c73t_M1n180p30 dpo_d_M_anchor 0 1 0.3 dev $V/run4/dev55_posts.json --no-noctx
+$CK scored Olmo-3.1-32B-Instruct v71_letters_c73t_M1n180p30 dpo_d_M_anchor $V/run4/dev55_posts.json 1
+$R wmcheck allenai/Olmo-3.1-32B-Instruct _M1n180p30 0.3 - --lora-top 21
+$CK file $V/exp_policy_wm/Olmo-3.1-32B-Instruct/v71_letters_c73t_M1n180p30/dpo_d_M_anchor/wmcheck.json

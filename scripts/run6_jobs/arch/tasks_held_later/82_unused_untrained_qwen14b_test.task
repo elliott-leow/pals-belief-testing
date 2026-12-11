@@ -1,0 +1,11 @@
+# after: 
+# models: Qwen/Qwen2.5-14B-Instruct
+# disk_gb: 29
+# hours: 3.3
+# REBUILD 22.48: the untrained Qwen2.5-14B-Instruct's trees (plain, told) on the test posts.
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+export PALS_UNLOCK=unused-posts-22.48
+$R untrained Qwen/Qwen2.5-14B-Instruct test - 2
+$CK untrainedsplit Qwen2.5-14B-Instruct test 2 99

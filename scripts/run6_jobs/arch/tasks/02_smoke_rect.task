@@ -1,0 +1,80 @@
+# after: 01_smoke
+# models: HuggingFaceTB/SmolLM2-135M-Instruct
+# disk_gb: 3
+# hours: 1.0
+# REBUILD 22.48: plumbing test of every step of the rectangular design (scripts/run6_jobs/rect.sh) with a tiny model, as
+# 01_smoke (numbers mean nothing; Olmo 7B's tables stand in for the tiny model's): training with a seed tag (0.05, seed 1)
+# and at 0.3 (base files copied), scoring on the development posts and on the unused splits (answer-blind, opening hidden
+# on the first posts), untrained trees on both, the belief check, the tables of an unused split, the answering-LLM test
+# (cases, paths, four rounds of conversation, the listener's letters), free replies. The unused splits are played by
+# development worlds (PALS_SMOKE_UNUSED=1: policy_wm_final.load reads no unused post; the unused files are not on the
+# cluster before the unlock either). Every output goes under the tiny model's name or run6/smoke_rect, deleted at the end.
+set -eo pipefail                                             # no -u: the venv activate script reads unset variables
+source $PALS_ROOT/pals/scripts/run6_jobs/env.sh            # cd pals/, the environment
+export HF_HUB_OFFLINE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+SM=HuggingFaceTB/SmolLM2-135M-Instruct; N=SmolLM2-135M-Instruct; V=data/belief/private/v71; CK="python scripts/run6_jobs/arch/check.py"; R="bash scripts/run6_jobs/rect.sh"
+export PALS_RUN6_DIR=$V/run6/smoke_rect PALS_SMOKE_UNUSED=1 PALS_EXAM_CALIB=data/belief/v73_tables.json PALS_UNLOCK=unused-posts-22.48 RECT_LIMIT=66
+export RECT_EXTRA="--limit 6 --sim $SM --bs 4" RECT_FREE_EXTRA="--limit 3 --max-new 24 --bs 4" RECT_LOGD=$PALS_ROOT/logs/smoke_rect
+clean() { rm -rf $V/exp_policy_wm/$N $V/run6/untrained/$N $V/run6/unused_read/$N $PALS_RUN6_DIR; }
+clean; rm -rf $RECT_LOGD; mkdir -p $PALS_RUN6_DIR/answer
+echo "== inputs"
+$CK file $V/run6/answer/cases_dev.json data/belief/v73_tables.json $V/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1/base.json $V/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1/readout_base.json
+f=data/belief/private/v71/exp_build/v7_test.jsonl        # the unused posts' worlds (the exam tables, numbers only, are already here)
+[ ! -e $f ] || [ -n "${PALS_LAPTOP:-}" ] || { echo "$f is on the cluster before the unlock: it must not be"; exit 1; }
+cp $V/run6/answer/cases_dev.json $PALS_RUN6_DIR/answer/
+python -c "
+import json, sys; sys.path.insert(0, 'scripts/prelim'); import policy_wm_exp as X
+d = sorted(r['post'] for r in X.load_split()[1]); json.dump(d[:2], open('$PALS_RUN6_DIR/dev40_posts.json', 'w'))"
+P2=$PALS_RUN6_DIR/dev40_posts.json
+O=$V/exp_policy_wm/$N/v71_letters_c73t_M1smoke_lam050_limit66; O3=$V/exp_policy_wm/$N/v71_letters_c73t_M1smokep30_limit66; mkdir -p $O
+cp $V/run4/scale/Olmo-3-7B-Instruct/readout.json $O/readout_base.part.json
+echo "== base"; PALS_LAM=0.05 $X base --model $SM $C --run-tag _M1smoke --k 4 --limit 66 --gamma 1.0 --base-fast > $PALS_RUN6_DIR/base.log 2>&1
+echo "== train at 0.05, seed 1";  $R train $SM _M1smoke 0.05 1 1 -
+echo "== train at 0.3, base files copied"; $R train $SM _M1smokep30 0.3 0 1 $O
+$CK file $O/dpo_d_M_anchor_s1/weights.pt $O3/dpo_d_M_anchor/weights.pt $O3/base.json $O3/readout_base.json
+echo "== scoring on development posts (as the 40, as the 55)"
+$R score $SM v71_letters_c73t_M1smoke_lam050_limit66 dpo_d_M_anchor_s1 1 2 0.05 dev $P2 --ablind
+$CK scored $N v71_letters_c73t_M1smoke_lam050_limit66 dpo_d_M_anchor_s1 $P2 2
+$R score $SM v71_letters_c73t_M1smokep30_limit66 dpo_d_M_anchor 0 1 0.3 dev $P2 --no-noctx
+$CK scored $N v71_letters_c73t_M1smokep30_limit66 dpo_d_M_anchor $P2 1
+echo "== scoring on the unused splits (played by development worlds)"
+for s in test heldout; do $R score $SM v71_letters_c73t_M1smoke_lam050_limit66 dpo_d_M_anchor_s1 1 2 0.05 $s - --ablind --variants-n 2; done
+$CK scoredsplit $N v71_letters_c73t_M1smoke_lam050_limit66 dpo_d_M_anchor_s1 test 2 3
+$CK scoredsplit $N v71_letters_c73t_M1smoke_lam050_limit66 dpo_d_M_anchor_s1 heldout 2 2
+$R score $SM v71_letters_c73t_M1smokep30_limit66 dpo_d_M_anchor 0 1 0.3 test - --ablind --variants-n 2
+$CK scoredsplit $N v71_letters_c73t_M1smokep30_limit66 dpo_d_M_anchor test 1 3
+echo "== untrained trees"
+$R untrained $SM dev $P2 2; $CK untrained $N $P2 2
+$R untrained $SM test - 2; $CK untrainedsplit $N test 2 3
+echo "== belief check"
+$R wmcheck $SM _M1smoke 0.05 _s1 --wm-n 3; $R wmcheck $SM _M1smokep30 0.3 - --wm-n 3
+$CK file $O/dpo_d_M_anchor_s1/wmcheck.json $O3/dpo_d_M_anchor/wmcheck.json
+echo "== tables of an unused split"
+$R readout $SM test; $CK readout $V/run6/unused_read/$N/readout_test.json 3
+echo "== answering LLM"
+PALS_LAM=0.05 $R cases test,heldout $PALS_UNLOCK; $CK file $PALS_RUN6_DIR/answer/cases_test.json $PALS_RUN6_DIR/answer/cases_heldout.json
+$R apaths $SM $PALS_UNLOCK
+$R talk $SM listener $PALS_UNLOCK; $R talk $SM person $PALS_UNLOCK                 # the 32B's alternating half-rounds
+for r in 2 3 4; do $R talk $SM listener $PALS_UNLOCK; $R talk $SM person $PALS_UNLOCK; done
+$R talk4 $SM $PALS_UNLOCK                                                           # nothing left: every step skips
+$R aread $SM $PALS_UNLOCK
+for s in dev test heldout; do $CK answer $N $s 6; done
+echo "== free replies"
+$R free $SM dev,test $PALS_UNLOCK; $CK free $N dev; $CK free $N test
+echo "== no unused post anywhere (development worlds only)"
+python - <<EOF
+import json, glob, sys; sys.path.insert(0, 'scripts/prelim'); import policy_wm_exp as X
+dev = {r['post'] for r in X.load_split()[1]}; seen = set()
+for f in glob.glob('$V/exp_policy_wm/$N/*/*/final_*.json') + glob.glob('$V/run6/untrained/$N/*.json') + glob.glob('$PALS_RUN6_DIR/free/*/*.json'):
+    if f.endswith('_meta.json'):
+        continue
+    d = json.load(open(f)); rows = d['rows'] if isinstance(d, dict) and 'rows' in d else (d if isinstance(d, list) else [])
+    seen |= {x['post'] for x in rows if isinstance(x, dict) and 'post' in x}
+for f in glob.glob('$PALS_RUN6_DIR/answer/cases_*.json'):
+    seen |= {c['post'] for c in json.load(open(f)).values()}
+r = json.load(open('$V/run6/unused_read/$N/readout_test.json')); seen |= set(r) if isinstance(r, dict) else {x['post'] for x in r}
+assert seen and seen <= dev, sorted(seen - dev)[:5]; print('posts seen:', len(seen), 'all development')
+EOF
+grep -h -E "^FINAL|UNTRAINED DONE|WMCHECK DONE|SCALE READ DONE|CASES|PATHS|TALK DONE|READ DONE|FREE " $RECT_LOGD/*.log | cut -c1-240 || true
+clean
+echo "SMOKE RECT PASSED"

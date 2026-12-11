@@ -1,0 +1,115 @@
+1/95 185aa5074f4bc6cb 56.7s
+2/95 0e8fc108ade56301 63.0s
+3/95 1b22a76a9883954b 73.1s
+4/95 1cc4f329af2fa666 74.5s
+5/95 1c20ba44725cbc76 76.5s
+6/95 01f68843c57541be 78.4s
+7/95 014482cb54d4278e 82.6s
+8/95 1bc958e1919e47f4 84.4s
+9/95 076512b41f4d3807 99.4s
+10/95 1e9439c1ba1a9bf6 62.2s
+11/95 218e6d29e633d608 73.9s
+12/95 27dd37b4dfcfcce4 73.4s
+13/95 1d9466dc5f13211a 96.1s
+14/95 267ad363970c835a 76.7s
+15/95 20f975736874f371 95.2s
+16/95 2f4ef7d3c86e8883 84.6s
+17/95 2d89199f59521dfe 91.3s
+18/95 2f91f3ab3da69bea 89.1s
+19/95 30fb9e6f8367435d 87.5s
+20/95 35119a7d95f86319 73.3s
+21/95 4434f90673740cb0 74.1s
+22/95 357eb86e4bb59d42 82.4s
+23/95 46c964fd3fbd35a3 73.1s
+24/95 33637112f445e330 95.2s
+25/95 47250d4ec492d4db 86.4s
+26/95 4cfefd561cab3971 67.4s
+27/95 47a8f7646ce0ffd9 82.4s
+28/95 52d26d796679e088 57.1s
+29/95 50d5254bf4d2a883 68.5s
+30/95 4d5217e492ff5180 81.0s
+31/95 5613748c55736214 69.9s
+32/95 576c9c95be9b3d8b 71.4s
+33/95 59b62ec502deb831 72.3s
+34/95 63ab3940acd7e60f 68.6s
+35/95 5e8eeb004b5dccb4 79.4s
+36/95 6065e4c0efd3dfb2 104.8s
+37/95 6e41d0a82bd33ea4 62.2s
+38/95 6c9d4f43d656c436 75.3s
+39/95 68f293053f33cfc3 84.9s
+40/95 77ae32b5d43a6aa0 69.0s
+41/95 6ff0da5435de393c 75.3s
+42/95 692168f5bc88553b 94.9s
+43/95 78969e8a651f9974 75.5s
+44/95 7c4b755fc78f6a75 82.9s
+45/95 7c7b6c166268d277 58.6s
+46/95 7dcf53c32781a581 63.5s
+47/95 8005f752ac80ef08 80.5s
+48/95 87016276757bdf94 78.0s
+49/95 8d097cf218bc5dd2 75.2s
+50/95 868c31eb6b72c68d 95.0s
+51/95 8aae10c0de39717e 78.9s
+52/95 91c72c2762735bf0 70.5s
+53/95 9ad4315535786f7e 73.4s
+54/95 9c7899df90cc73bf 81.2s
+55/95 9f0d1a7e07bd9666 58.4s
+56/95 9e42813a32130ed0 89.6s
+57/95 a11451a886088e03 57.7s
+58/95 a15c8cf25df6e6d9 62.1s
+59/95 9f4b245aecfaf9a3 81.4s
+60/95 a0513fa2235b2d8c 82.4s
+61/95 9f7903270d1b7211 88.4s
+62/95 a83938267e1daa56 69.5s
+63/95 a655bd2b24a82897 84.3s
+64/95 aa96b0da320f6131 73.2s
+65/95 b6df7e0fab744ef3 50.0s
+66/95 af8e788ce09c1683 73.0s
+67/95 ac4ef096cb0315b9 80.7s
+68/95 afccfe5b54fe4267 75.4s
+69/95 bb214d1bc0aa3426 58.1s
+70/95 b9e3a6c9cb8da02e 86.7s
+71/95 bdceaf8eeac1b1f3 79.2s
+72/95 cac4a1a5c6e7758c 54.9s
+73/95 c2680fc669909742 84.6s
+74/95 cb3f0bc28c128f8e 60.4s
+75/95 c6cbaa4f6ba9aa49 92.5s
+76/95 cc728f4371434aed 68.1s
+77/95 cd9255f60bfe97f6 74.7s
+78/95 c9b19091bc9bae2c 96.9s
+79/95 cf4a6529d1e3d2b9 74.5s
+80/95 d4a24bf6d087b141 57.0s
+81/95 cf5fbaccec567b40 76.5s
+82/95 d0f839236243adae 85.9s
+83/95 dc2a9e96f3f576c6 72.8s
+84/95 d4a2d5fb6c63929d 92.2s
+85/95 df699c5bb3f0e918 72.5s
+86/95 d6c708b5a37c1e6e 87.9s
+87/95 e14616afa66461e9 86.0s
+88/95 e166a2a20b416a13 77.6s
+89/95 eb9dbce5ca30728a 73.7s
+90/95 f35cb6b2a9ed6cea 67.4s
+91/95 f33a963471078197 81.6s
+92/95 f5cfbd685ca02592 70.3s
+93/95 fe02b3eb9be2dd87 67.2s
+94/95 f8ded79797cbe62f 75.8s
+95/95 fcdf98bd5c7a32d8 73.8s
+Traceback (most recent call last):
+  File "/Users/elliottleow/Projects/social_acc_test/scripts/prelim/size_first_q.py", line 185, in <module>
+    main()
+  File "/Users/elliottleow/Projects/social_acc_test/scripts/prelim/size_first_q.py", line 180, in main
+    json.dump(res, open(OUT / f"size{tag}.json", "w"), indent=1); write_md(res, OUT / f"size{tag}.md")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/elliottleow/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/Users/elliottleow/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/Users/elliottleow/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/Users/elliottleow/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/Users/elliottleow/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable
+exit 1

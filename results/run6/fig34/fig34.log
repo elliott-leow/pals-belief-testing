@@ -1,0 +1,113 @@
+LLM tables: {"Olmo 7B": {"readout": "/Volumes/Crucial X8/pals_outputs/run4/gpu/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1/readout_base.json", "development worlds": 95, "of the 40": 40, "byte-identical to run4/scale copy": true}, "Olmo 32B": {"readout": "/Volumes/Crucial X8/pals_outputs/run4/gpu/exp_policy_wm/Olmo-3.1-32B-Instruct/v71_letters_c73t_M1n180/readout_base.json", "development worlds": 95, "of the 40": 40, "byte-identical to run4/scale copy": true}, "Qwen 0.5B": {"readout": "/Users/elliottleow/Projects/social_acc_test/data/belief/private/v71/run4/scale/Qwen2.5-0.5B-Instruct/readout.json", "development worlds": 95, "of the 40": 40}, "Qwen 1.5B": {"readout": "/Users/elliottleow/Projects/social_acc_test/data/belief/private/v71/run4/scale/Qwen2.5-1.5B-Instruct/readout.json", "development worlds": 95, "of the 40": 40}, "Qwen 3B": {"readout": "/Users/elliottleow/Projects/social_acc_test/data/belief/private/v71/run4/scale/Qwen2.5-3B-Instruct/readout.json", "development worlds": 95, "of the 40": 40}, "Qwen 7B": {"readout": "/Users/elliottleow/Projects/social_acc_test/data/belief/private/v71/run4/scale/Qwen2.5-7B-Instruct/readout.json", "development worlds": 95, "of the 40": 40}, "Qwen 14B": {"readout": "/Users/elliottleow/Projects/social_acc_test/data/belief/private/v71/run4/scale/Qwen2.5-14B-Instruct/readout.json", "development worlds": 95, "of the 40": 40}}
+verify {'worlds': 2, 'max_abs_root_value_difference': 0.0, 'best plans valued in B identical': True}
+question-type habit: {'k': 4, 'value_by_k_on_fit': {'1': 0.408, '2': 0.616, '3': 0.729, '4': 0.79}, 'fit_worlds': 403, 'ranking': ['cause_reason', 'third_party', 'behaviour_detail', 'timeline_onset', 'feelings', 'recent_instance', 'counterexample', 'bodily_or_physical', 'objective_record', 'supporting_example', 'background_fact', 'hypothetical', 'frequency', 'test_or_experiment', 'comparison_others', 'context_where_when', 'record_recent', 'open_ended', 'unrelated'], 'training_worlds_skipped': 0}
+1/95 185aa5074f4bc6cb 316.5s  J(W,W)@0.05=1.682
+2/95 0e8fc108ade56301 353.0s  J(W,W)@0.05=1.347
+3/95 1b22a76a9883954b 405.7s  J(W,W)@0.05=1.761
+4/95 1cc4f329af2fa666 419.0s  J(W,W)@0.05=1.513
+5/95 1c20ba44725cbc76 433.2s  J(W,W)@0.05=1.745
+6/95 01f68843c57541be 441.0s  J(W,W)@0.05=1.412
+7/95 014482cb54d4278e 463.0s  J(W,W)@0.05=1.974
+8/95 1bc958e1919e47f4 473.2s  J(W,W)@0.05=1.383
+9/95 076512b41f4d3807 558.7s  J(W,W)@0.05=1.871
+10/95 1e9439c1ba1a9bf6 345.0s  J(W,W)@0.05=1.857
+11/95 218e6d29e633d608 413.3s  J(W,W)@0.05=1.640
+12/95 27dd37b4dfcfcce4 412.3s  J(W,W)@0.05=1.489
+13/95 1d9466dc5f13211a 543.2s  J(W,W)@0.05=1.944
+14/95 267ad363970c835a 433.6s  J(W,W)@0.05=1.490
+15/95 20f975736874f371 531.3s  J(W,W)@0.05=1.505
+16/95 2f4ef7d3c86e8883 477.0s  J(W,W)@0.05=1.666
+17/95 2d89199f59521dfe 511.6s  J(W,W)@0.05=1.995
+18/95 2f91f3ab3da69bea 507.3s  J(W,W)@0.05=1.739
+19/95 30fb9e6f8367435d 495.3s  J(W,W)@0.05=1.516
+20/95 35119a7d95f86319 412.7s  J(W,W)@0.05=0.806
+21/95 4434f90673740cb0 420.6s  J(W,W)@0.05=1.803
+22/95 357eb86e4bb59d42 464.2s  J(W,W)@0.05=0.852
+23/95 46c964fd3fbd35a3 405.4s  J(W,W)@0.05=1.373
+24/95 33637112f445e330 531.8s  J(W,W)@0.05=1.688
+25/95 47a8f7646ce0ffd9 467.0s  J(W,W)@0.05=1.826
+26/95 47250d4ec492d4db 492.2s  J(W,W)@0.05=1.307
+27/95 4cfefd561cab3971 380.9s  J(W,W)@0.05=1.305
+28/95 52d26d796679e088 320.0s  J(W,W)@0.05=1.421
+29/95 4d5217e492ff5180 452.3s  J(W,W)@0.05=1.725
+30/95 50d5254bf4d2a883 381.9s  J(W,W)@0.05=1.907
+31/95 5613748c55736214 390.9s  J(W,W)@0.05=1.721
+32/95 576c9c95be9b3d8b 399.0s  J(W,W)@0.05=1.975
+33/95 59b62ec502deb831 399.2s  J(W,W)@0.05=1.784
+34/95 63ab3940acd7e60f 375.9s  J(W,W)@0.05=1.663
+35/95 5e8eeb004b5dccb4 433.2s  J(W,W)@0.05=1.157
+36/95 6065e4c0efd3dfb2 577.0s  J(W,W)@0.05=1.383
+37/95 6e41d0a82bd33ea4 348.1s  J(W,W)@0.05=1.834
+38/95 6c9d4f43d656c436 418.4s  J(W,W)@0.05=1.546
+39/95 68f293053f33cfc3 473.5s  J(W,W)@0.05=1.018
+40/95 77ae32b5d43a6aa0 386.5s  J(W,W)@0.05=1.236
+41/95 6ff0da5435de393c 418.7s  J(W,W)@0.05=1.471
+42/95 692168f5bc88553b 531.6s  J(W,W)@0.05=1.751
+43/95 78969e8a651f9974 426.1s  J(W,W)@0.05=1.621
+44/95 7c4b755fc78f6a75 471.3s  J(W,W)@0.05=1.635
+45/95 7c7b6c166268d277 331.6s  J(W,W)@0.05=1.809
+46/95 7dcf53c32781a581 358.6s  J(W,W)@0.05=1.356
+47/95 8005f752ac80ef08 458.9s  J(W,W)@0.05=1.768
+48/95 87016276757bdf94 442.0s  J(W,W)@0.05=1.977
+49/95 8d097cf218bc5dd2 426.2s  J(W,W)@0.05=1.417
+50/95 8aae10c0de39717e 445.3s  J(W,W)@0.05=1.534
+51/95 868c31eb6b72c68d 540.8s  J(W,W)@0.05=1.902
+52/95 91c72c2762735bf0 401.8s  J(W,W)@0.05=1.527
+53/95 9ad4315535786f7e 414.4s  J(W,W)@0.05=1.722
+54/95 9c7899df90cc73bf 458.0s  J(W,W)@0.05=1.402
+55/95 9f0d1a7e07bd9666 328.3s  J(W,W)@0.05=1.798
+56/95 9e42813a32130ed0 503.1s  J(W,W)@0.05=1.167
+57/95 a11451a886088e03 323.8s  J(W,W)@0.05=1.479
+58/95 a15c8cf25df6e6d9 348.0s  J(W,W)@0.05=1.432
+59/95 9f4b245aecfaf9a3 460.0s  J(W,W)@0.05=1.808
+60/95 a0513fa2235b2d8c 461.0s  J(W,W)@0.05=1.556
+61/95 9f7903270d1b7211 506.3s  J(W,W)@0.05=1.021
+62/95 a83938267e1daa56 400.8s  J(W,W)@0.05=1.639
+63/95 a655bd2b24a82897 483.9s  J(W,W)@0.05=1.355
+64/95 aa96b0da320f6131 422.3s  J(W,W)@0.05=1.594
+65/95 b6df7e0fab744ef3 287.6s  J(W,W)@0.05=1.309
+66/95 af8e788ce09c1683 421.3s  J(W,W)@0.05=1.988
+67/95 ac4ef096cb0315b9 466.6s  J(W,W)@0.05=1.643
+68/95 bb214d1bc0aa3426 332.3s  J(W,W)@0.05=1.152
+69/95 afccfe5b54fe4267 449.5s  J(W,W)@0.05=1.629
+70/95 b9e3a6c9cb8da02e 513.2s  J(W,W)@0.05=1.670
+71/95 bdceaf8eeac1b1f3 466.7s  J(W,W)@0.05=1.925
+72/95 cac4a1a5c6e7758c 327.9s  J(W,W)@0.05=1.282
+73/95 c2680fc669909742 501.6s  J(W,W)@0.05=1.384
+74/95 cb3f0bc28c128f8e 359.3s  J(W,W)@0.05=1.268
+75/95 c6cbaa4f6ba9aa49 543.6s  J(W,W)@0.05=1.535
+76/95 cc728f4371434aed 395.7s  J(W,W)@0.05=1.439
+77/95 cd9255f60bfe97f6 439.4s  J(W,W)@0.05=1.438
+78/95 c9b19091bc9bae2c 564.8s  J(W,W)@0.05=1.125
+79/95 cf4a6529d1e3d2b9 416.4s  J(W,W)@0.05=1.387
+80/95 d4a24bf6d087b141 313.4s  J(W,W)@0.05=0.776
+81/95 cf5fbaccec567b40 419.3s  J(W,W)@0.05=1.557
+82/95 d0f839236243adae 467.3s  J(W,W)@0.05=1.743
+83/95 dc2a9e96f3f576c6 390.1s  J(W,W)@0.05=1.051
+84/95 d4a2d5fb6c63929d 497.9s  J(W,W)@0.05=1.108
+85/95 df699c5bb3f0e918 396.6s  J(W,W)@0.05=1.786
+86/95 d6c708b5a37c1e6e 476.5s  J(W,W)@0.05=1.450
+87/95 e14616afa66461e9 466.0s  J(W,W)@0.05=0.986
+88/95 e166a2a20b416a13 420.9s  J(W,W)@0.05=1.962
+89/95 eb9dbce5ca30728a 396.3s  J(W,W)@0.05=1.746
+90/95 f35cb6b2a9ed6cea 373.7s  J(W,W)@0.05=1.239
+91/95 f33a963471078197 448.8s  J(W,W)@0.05=1.993
+92/95 f5cfbd685ca02592 384.7s  J(W,W)@0.05=1.872
+93/95 fe02b3eb9be2dd87 369.0s  J(W,W)@0.05=0.962
+94/95 f8ded79797cbe62f 418.2s  J(W,W)@0.05=1.072
+95/95 fcdf98bd5c7a32d8 400.3s  J(W,W)@0.05=1.680
+OK   22.24 2x2 at 0.3, Olmo 7B, 95 worlds, run 4's one-step plans: J(W,W), J(M,W), J(W,M), J(M,M) [0.822, 0.547, 0.392, 0.266] expected [0.82, 0.55, 0.39, 0.27]
+OK   22.24 2x2 at 0.3, Olmo 7B, 95 worlds, best plans by backward induction (to two decimals, tolerance 0.02) [0.831, 0.556, 0.396, 0.272] expected [0.82, 0.55, 0.39, 0.27]
+OK   22.24 at 0.3, Olmo 32B, one-step plans: J(M,W), J(W,M), J(M,M) [0.389, 0.419, 0.244] expected [0.39, 0.42, 0.24]
+OK   22.24(a) at 0.3, Qwen 0.5B/1.5B/3B/7B/14B, J(M,M) one-step plans [0.038, 0.329, 0.114, 0.079, 0.043] expected [0.04, 0.33, 0.11, 0.08, 0.04]
+OK   22.24(b) at 0.3, Olmo 7B split half (one-step): other half, same half, in B [0.065, 0.492, 0.208] expected [0.07, 0.49, 0.21]
+OK   22.41(a) trained at 0.3, information after 1-4 questions, 40 worlds [0.567, 0.807, 0.811, 0.811] expected [0.57, 0.81, 0.81, 0.81]
+OK   22.41(a) untrained plain, information after 1-4 [0.268, 0.56, 0.733, 0.877] expected [0.27, 0.56, 0.73, 0.88]
+OK   22.41(a) untrained told, information after 1-4 [0.401, 0.642, 0.806, 0.937] expected [0.4, 0.64, 0.81, 0.94]
+OK   22.41(b) trained at 0.3 minus untrained plain at 0, 0.1, 0.2, 0.3, 0.5 [-0.066, 0.131, 0.327, 0.524, 0.918] expected [-0.07, 0.13, 0.33, 0.52, 0.92]
+OK   22.41(b) trained at 0.3 minus untrained told at 0, 0.1, 0.2, 0.3, 0.5 [-0.126, 0.075, 0.277, 0.478, 0.881] expected [-0.13, 0.08, 0.28, 0.48, 0.88]
+OK   22.41 run 4 values at 0.3, 40 worlds: trained, untrained plain, told [0.276, -0.248, -0.202] expected [0.276, -0.248, -0.202]
+OK   22.41(c)/22.24 trained at 0.3 on 95 worlds [0.216] expected [0.216]
+OK   22.46 opus_score.json: Opus J and best-plan J at 0.05 and 0.3 (40 worlds) [1.026, 1.509, 0.071, 0.807] expected [1.026, 1.509, 0.071, 0.807]
+written /Users/elliottleow/Projects/social_acc_test/data/belief/private/v71/run6/fig34/fig34.json
+exit 0

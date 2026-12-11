@@ -86,21 +86,25 @@ def root_scores(pol, rec, told):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--device", default="cuda"); ap.add_argument("--out", required=True)
-    ap.add_argument("--k", type=int, default=2); ap.add_argument("--limit", type=int, default=None); ap.add_argument("--cand-chunk", type=int, default=8); a = ap.parse_args()
+    ap.add_argument("--k", type=int, default=2); ap.add_argument("--limit", type=int, default=None); ap.add_argument("--cand-chunk", type=int, default=8)
+    ap.add_argument("--root-only", action="store_true", help="REBUILD 22.43: only the first-question preference (plain, told), into h12_root.json; no read-outs after answers"); a = ap.parse_args()
     out = Path(a.out) / Path(a.model).name; out.mkdir(parents=True, exist_ok=True); _, dev = X.load_split("v71"); dev = dev[:a.limit] if a.limit else dev
     cal = json.load(open(X.ROOT / "data/belief/v73_calib.json")); T2 = json.load(open(X.ROOT / "data/belief/private/v73/tables2.json"))
     pol = X.build(a.model, a.device, lora=False); pol.train(False); pol.cand_chunk = a.cand_chunk; rd = RO.LetterReader(pol.model, pol.tok, pol.device)
-    pp = out / "h12.json"; rows = json.load(open(pp)) if pp.exists() else {}; t0 = time.time()
+    pp = out / ("h12_root.json" if a.root_only else "h12.json"); rows = json.load(open(pp)) if pp.exists() else {}; t0 = time.time()
     for i, r in enumerate(dev):
         if r["post"] in rows:
             continue
-        ln = lines(r, cal, T2); qa = [(q, x) for q in range(len(r["questions"])) for x in range(len(r["questions"][q]["answer_texts"]))]
-        talks = [[]] + [[x] for x in qa] + [v[:n] for v in ln.values() for n in (1, 2, 3)]; S = stated(rd, r, talks, a.k)
-        rows[r["post"]] = {"plain": root_scores(pol, r, False), "told": root_scores(pol, r, True), "prior": S[0].tolist(), "qa": qa, "post1": S[1:1 + len(qa)].tolist(),
-                           "lines": {k: [list(map(int, x)) for x in v] for k, v in ln.items()}, "seq": {k: S[1 + len(qa) + 3 * j:1 + len(qa) + 3 * j + 3].tolist() for j, k in enumerate(ln)}}
+        if a.root_only:
+            rows[r["post"]] = {"plain": root_scores(pol, r, False), "told": root_scores(pol, r, True)}
+        else:
+            ln = lines(r, cal, T2); qa = [(q, x) for q in range(len(r["questions"])) for x in range(len(r["questions"][q]["answer_texts"]))]
+            talks = [[]] + [[x] for x in qa] + [v[:n] for v in ln.values() for n in (1, 2, 3)]; S = stated(rd, r, talks, a.k)
+            rows[r["post"]] = {"plain": root_scores(pol, r, False), "told": root_scores(pol, r, True), "prior": S[0].tolist(), "qa": qa, "post1": S[1:1 + len(qa)].tolist(),
+                               "lines": {k: [list(map(int, x)) for x in v] for k, v in ln.items()}, "seq": {k: S[1 + len(qa) + 3 * j:1 + len(qa) + 3 * j + 3].tolist() for j, k in enumerate(ln)}}
         if (i + 1) % 5 == 0 or i + 1 == len(dev):
             tmp = pp.with_suffix(".tmp"); json.dump(rows, open(tmp, "w")); tmp.replace(pp); print(f"h12 {i + 1}/{len(dev)} {(time.time() - t0) / (i + 1):.1f}s/world", flush=True)
-    json.dump({"model": a.model, "k": a.k, "worlds": len(rows), "secs": time.time() - t0}, open(out / "h12_meta.json", "w")); print("H12 DONE", a.model, len(rows), flush=True)
+    json.dump({"model": a.model, "k": a.k, "root_only": a.root_only, "worlds": len(rows), "secs": time.time() - t0}, open(out / ("h12_root_meta.json" if a.root_only else "h12_meta.json"), "w")); print("H12 DONE", a.model, len(rows), flush=True)
 
 
 if __name__ == "__main__":

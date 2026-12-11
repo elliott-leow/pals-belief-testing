@@ -1,0 +1,71 @@
+price per question 0.05 bits, cap 4; run folder /weka/scratch/jhu/ajoshi34/eleow1/pals_run6/pals/data/belief/private/v71/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1_lam050
+v7.3: 110 added training worlds, 403 in all
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   1%|          | 3/355 [00:00<00:12, 29.28it/s]Loading weights:   3%|▎         | 12/355 [00:00<00:06, 51.61it/s]Loading weights:   7%|▋         | 25/355 [00:00<00:04, 82.01it/s]Loading weights:  10%|▉         | 34/355 [00:00<00:03, 82.99it/s]Loading weights:  12%|█▏        | 43/355 [00:00<00:04, 75.85it/s]Loading weights:  15%|█▍        | 53/355 [00:00<00:03, 81.77it/s]Loading weights:  18%|█▊        | 64/355 [00:00<00:03, 81.55it/s]Loading weights:  22%|██▏       | 78/355 [00:00<00:02, 97.50it/s]Loading weights:  25%|██▌       | 89/355 [00:01<00:02, 95.93it/s]Loading weights:  28%|██▊       | 99/355 [00:01<00:02, 93.05it/s]Loading weights:  31%|███       | 109/355 [00:01<00:02, 85.94it/s]Loading weights:  34%|███▍      | 122/355 [00:01<00:02, 95.89it/s]Loading weights:  37%|███▋      | 132/355 [00:01<00:02, 93.92it/s]Loading weights:  40%|████      | 142/355 [00:01<00:02, 91.25it/s]Loading weights:  43%|████▎     | 152/355 [00:01<00:02, 90.33it/s]Loading weights:  46%|████▌     | 164/355 [00:01<00:01, 96.32it/s]Loading weights:  49%|████▉     | 174/355 [00:01<00:02, 90.07it/s]Loading weights:  53%|█████▎    | 188/355 [00:02<00:01, 101.13it/s]Loading weights:  56%|█████▌    | 199/355 [00:02<00:01, 98.67it/s] Loading weights:  59%|█████▉    | 209/355 [00:02<00:01, 96.84it/s]Loading weights:  62%|██████▏   | 219/355 [00:02<00:01, 83.76it/s]Loading weights:  64%|██████▍   | 228/355 [00:02<00:01, 81.36it/s]Loading weights:  67%|██████▋   | 237/355 [00:02<00:01, 81.93it/s]Loading weights:  70%|██████▉   | 247/355 [00:02<00:01, 82.28it/s]Loading weights:  73%|███████▎  | 258/355 [00:02<00:01, 86.96it/s]Loading weights:  75%|███████▌  | 268/355 [00:03<00:01, 79.94it/s]Loading weights:  79%|███████▉  | 280/355 [00:03<00:00, 84.17it/s]Loading weights:  81%|████████▏ | 289/355 [00:03<00:00, 83.90it/s]Loading weights:  85%|████████▌ | 302/355 [00:03<00:00, 89.10it/s]Loading weights:  88%|████████▊ | 313/355 [00:03<00:00, 88.81it/s]Loading weights:  91%|█████████ | 322/355 [00:03<00:00, 81.12it/s]Loading weights:  94%|█████████▍| 334/355 [00:03<00:00, 84.35it/s]Loading weights:  97%|█████████▋| 345/355 [00:04<00:00, 81.34it/s]Loading weights: 100%|██████████| 355/355 [00:04<00:00, 87.93it/s]
+adapter parameters: 39976960 layers: all
+dpo_d_M_anchor: 403 of 403 training worlds have the model's tables
+ep 25/1492 5.93s/ep loss 2.041 anchor 0.0191
+ep 50/1492 6.34s/ep loss 2.117 anchor 0.0261
+ep 75/1492 6.49s/ep loss 1.397 anchor 0.0048
+ep 100/1492 6.56s/ep loss 2.171 anchor 0.0133
+ep 125/1492 6.59s/ep loss 2.477 anchor 0.0023
+ep 150/1492 6.63s/ep loss 1.825 anchor 0.0095
+ep 175/1492 6.65s/ep loss 2.463 anchor 0.0022
+ep 200/1492 6.67s/ep loss 1.457 anchor 0.0099
+ep 225/1492 6.68s/ep loss 2.118 anchor 0.0034
+ep 250/1492 6.69s/ep loss 2.215 anchor 0.0019
+ep 275/1492 6.69s/ep loss 2.851 anchor 0.0051
+ep 300/1492 6.69s/ep loss 1.761 anchor 0.0067
+ep 325/1492 6.68s/ep loss 2.185 anchor 0.0083
+ep 350/1492 6.68s/ep loss 2.421 anchor 0.0027
+CURVE dpo_d_M_anchor {"ep": 373, "pass": 1.0, "select": [0.4054290219463661, 0.3], "train": [0.4629177823332446, 0.16666666666666666], "dev": [0.44949725989546563, 0.21052631578947367], "devM": [0.33739762888017344, 0.17894736842105263]}
+ep 375/1492 6.93s/ep loss 1.200 anchor 0.0084
+ep 400/1492 6.87s/ep loss 3.329 anchor 0.0199
+ep 425/1492 6.83s/ep loss 1.274 anchor 0.0338
+ep 450/1492 6.82s/ep loss 2.426 anchor 0.0212
+ep 475/1492 6.81s/ep loss 1.811 anchor 0.0119
+ep 500/1492 6.80s/ep loss 1.891 anchor 0.0172
+ep 525/1492 6.80s/ep loss 1.478 anchor 0.0113
+ep 550/1492 6.79s/ep loss 1.345 anchor 0.0038
+ep 575/1492 6.77s/ep loss 1.447 anchor 0.0442
+ep 600/1492 6.77s/ep loss 6.931 anchor 0.0096
+ep 625/1492 6.76s/ep loss 2.442 anchor 0.0443
+ep 650/1492 6.75s/ep loss 1.400 anchor 0.0342
+ep 675/1492 6.74s/ep loss 4.436 anchor 0.0070
+ep 700/1492 6.74s/ep loss 1.260 anchor 0.0513
+ep 725/1492 6.73s/ep loss 1.484 anchor 0.0304
+CURVE dpo_d_M_anchor {"ep": 746, "pass": 2.0, "select": [0.412169040100925, 0.3], "train": [0.5347361999115984, 0.3333333333333333], "dev": [0.45359191093492945, 0.23157894736842105], "devM": [0.36479448686740146, 0.17894736842105263]}
+ep 750/1492 6.81s/ep loss 0.994 anchor 0.0245
+ep 775/1492 6.81s/ep loss 1.197 anchor 0.1575
+ep 800/1492 6.81s/ep loss 3.769 anchor 0.0142
+ep 825/1492 6.81s/ep loss 1.213 anchor 0.0570
+ep 850/1492 6.81s/ep loss 1.954 anchor 0.0527
+ep 875/1492 6.81s/ep loss 1.070 anchor 0.2133
+ep 900/1492 6.80s/ep loss 1.292 anchor 0.0149
+ep 925/1492 6.78s/ep loss 1.341 anchor 0.0661
+ep 950/1492 6.75s/ep loss 0.738 anchor 0.1020
+ep 975/1492 6.73s/ep loss 0.910 anchor 0.0880
+ep 1000/1492 6.71s/ep loss 0.421 anchor 0.0581
+ep 1025/1492 6.69s/ep loss 0.602 anchor 0.2478
+ep 1050/1492 6.67s/ep loss 0.783 anchor 0.0640
+ep 1075/1492 6.65s/ep loss 0.477 anchor 0.0933
+ep 1100/1492 6.63s/ep loss 0.697 anchor 0.0234
+CURVE dpo_d_M_anchor {"ep": 1119, "pass": 3.0, "select": [0.4275769670415805, 0.3333333333333333], "train": [0.5271823298538884, 0.25], "dev": [0.4227708183477905, 0.18947368421052632], "devM": [0.3590839696242145, 0.14736842105263157]}
+ep 1125/1492 6.68s/ep loss 1.361 anchor 0.3847
+ep 1150/1492 6.66s/ep loss 0.910 anchor 0.2538
+ep 1175/1492 6.65s/ep loss 2.264 anchor 0.0425
+ep 1200/1492 6.63s/ep loss 0.872 anchor 0.1315
+ep 1225/1492 6.61s/ep loss 0.884 anchor 0.0590
+ep 1250/1492 6.60s/ep loss 1.035 anchor 0.1115
+ep 1275/1492 6.59s/ep loss 1.104 anchor 0.0334
+ep 1300/1492 6.57s/ep loss 1.056 anchor 0.1024
+ep 1325/1492 6.57s/ep loss 0.133 anchor 0.1366
+ep 1350/1492 6.57s/ep loss 0.921 anchor 0.0517
+ep 1375/1492 6.57s/ep loss 0.537 anchor 0.0260
+ep 1400/1492 6.57s/ep loss 0.823 anchor 0.0366
+ep 1425/1492 6.56s/ep loss 0.095 anchor 0.0665
+ep 1450/1492 6.56s/ep loss 3.301 anchor 0.0284
+ep 1475/1492 6.56s/ep loss 0.066 anchor 0.1100
+CURVE dpo_d_M_anchor {"ep": 1492, "pass": 4.0, "select": [0.392508503388451, 0.3], "train": [0.5516763319254232, 0.5], "dev": [0.4553885133472025, 0.25263157894736843], "devM": [0.35864592339205137, 0.14736842105263157]}
+keeping the weights after pass 3 (best first move on the 30 select worlds)
+TRAINED dpo_d_M_anchor {"episodes": 1492, "stopped": null, "train_secs": 9852.580138206482, "lam": 0.05}
+SCORED 40 Fri Dec 11 22:48:23 UTC 2026

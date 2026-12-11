@@ -1,0 +1,13 @@
+# after: 01_smoke
+# models: allenai/Olmo-3-7B-Instruct
+# disk_gb: 17
+# hours: 2.4
+# REBUILD 22.44 / 22.42 amendment item 3: the untrained Olmo 3 7B's trees in bf16 (plain and told), all 95 development
+# worlds (the 40, then the 55), three streams. Job: scripts/run6_jobs/untrained.sh.
+set -eo pipefail
+cd $PALS_ROOT/pals
+bash scripts/run6_jobs/untrained.sh allenai/Olmo-3-7B-Instruct data/belief/private/v71/run4/dev40_posts.json 3
+bash scripts/run6_jobs/untrained.sh allenai/Olmo-3-7B-Instruct data/belief/private/v71/run4/dev55_posts.json 3
+CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"
+$CK untrained Olmo-3-7B-Instruct data/belief/private/v71/run4/dev40_posts.json 3
+$CK untrained Olmo-3-7B-Instruct data/belief/private/v71/run4/dev55_posts.json 3

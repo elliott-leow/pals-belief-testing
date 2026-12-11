@@ -1,0 +1,15 @@
+# after: 01_smoke
+# models: allenai/Olmo-3-7B-Instruct-SFT allenai/Olmo-3-7B-Instruct-DPO
+# disk_gb: 31
+# hours: 1.8
+# REBUILD 22.43: Olmo 3 7B's post-training stages (Instruct-SFT, Instruct-DPO), evaluation only: fact check and letters
+# read-out of their own prior and answer tables (95 development + 30 fitting worlds), then their first-question
+# preference (root only). Nothing is trained. Job: scripts/run6_jobs/chain.sh.
+set -eo pipefail
+cd $PALS_ROOT/pals
+bash scripts/run6_jobs/chain.sh
+V=data/belief/private/v71/run6; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"
+for n in Olmo-3-7B-Instruct-SFT Olmo-3-7B-Instruct-DPO; do
+  $CK readout $V/scale/$n/readout.json 125
+  $CK h12root $V/h12/$n 95
+done

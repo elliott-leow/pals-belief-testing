@@ -194,7 +194,8 @@ def fit_gamma(recs, raw):
 
 
 def save_raw(raw, path):
-    json.dump({k: {"prior": v["prior"].tolist(), "lik": [L.tolist() for L in v["lik"]]} for k, v in raw.items()}, open(path, "w"))
+    tmp = Path(str(path) + ".tmp")      # written whole, then renamed: a stopped job never leaves half a file under the final name
+    json.dump({k: {"prior": v["prior"].tolist(), "lik": [L.tolist() for L in v["lik"]]} for k, v in raw.items()}, open(tmp, "w")); os.replace(tmp, path)
 
 
 def load_raw(path):
@@ -214,6 +215,10 @@ def build(name, device, lora=True, rank=16, top=None):
             m = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, device_map={"": device})
     else:
         m = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32).to(device)
+    im = tok.convert_tokens_to_ids("<|im_end|>") if "<|im_end|>" in tok.get_vocab() else None     # REBUILD 22.50: the chat template's end of turn
+    g = m.generation_config; e = g.eos_token_id if isinstance(g.eos_token_id, list) else [g.eos_token_id]; e = [x for x in e if x is not None]
+    if im is not None and im not in e:               # Olmo 3.1 32B's generation config stops only at <|endoftext|>: greedy replies ran on past the turn
+        g.eos_token_id = e + [im]; print("stop tokens of generate:", g.eos_token_id, "(<|im_end|> added)", flush=True)
     if lora:
         from peft import LoraConfig, get_peft_model
         n = m.config.num_hidden_layers; lay = list(range(n - top, n)) if top else None      # top: adapters on the last `top` layers only, so nothing below them is kept for the backward pass (32B on an 80 GB card)
@@ -669,7 +674,7 @@ def facts(pol):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["facts", "preview", "base", "train", "report", "retree"])
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["facts", "preview", "base", "train", "report", "retree", "wmcheck"])
     ap.add_argument("--model", default="HuggingFaceTB/SmolLM2-135M-Instruct"); ap.add_argument("--device", default="mps")
     ap.add_argument("--arm", choices=ARMS); ap.add_argument("--passes", type=float, default=3.0); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--world-set", choices=["v71", "simple"], default="v71", help="simple: twenty-questions worlds from a fact table")
@@ -689,12 +694,14 @@ def main():
     ap.add_argument("--tag", default="", help="suffix of the arm's output folder (variants of one arm)"); ap.add_argument("--no-gate", action="store_true", help="_M arms: train on the model's tables whatever the read-out checks say (author 2026-11-25)")
     ap.add_argument("--run-tag", default="", help="suffix of the run's output folder (its own base read-out and exponent)"); ap.add_argument("--ctx-n", type=int, default=None, help="development worlds with the two context checks (default CTX_N; each costs two more passes over the world)"); ap.add_argument("--train-eval-n", type=int, default=None, help="training worlds scored (default TRAIN_EVAL_N)")
     ap.add_argument("--lora-top", type=int, default=None, help="adapters on the last N layers only (default: every layer)"); ap.add_argument("--base-fast", action="store_true", help="base: tau_ref and the given exponent only (the 40-world reference measures take half an hour of one processor)")
+    ap.add_argument("--skip-eval", action="store_true", help="REBUILD 22.42: after training save the adapter and a minimal result.json and stop; policy_wm_final.py scores it")
     ap.add_argument("--no-ref", action="store_true", help="do not follow the untrained policy through every world (hours of GPU)"); ap.add_argument("--no-gen", action="store_true", help="skip the free generations"); ap.add_argument("--hint", choices=["S", "B"], default=None, help="REBUILD 22.30: write a reader's estimate of every question's information into the prompt (S: the first writer's tables; B: the tables the policy is scored on, the settling test)"); ap.add_argument("--wm-n", type=int, default=None, help="development worlds read out again after training (default WM_N)")
     a = ap.parse_args(); global READOUT, WORLD_SET, K_REP, WM_N, CTX_N, TRAIN_EVAL_N; K_REP = a.k or K_REP; WM_N = a.wm_n or WM_N; CTX_N = CTX_N if a.ctx_n is None else a.ctx_n; TRAIN_EVAL_N = a.train_eval_n or TRAIN_EVAL_N; is_M = bool(a.arm) and "M" in a.arm.split("_"); fp = OUT / a.model.split("/")[-1] / "facts.json"
     if a.readout == "auto":
         f = json.load(open(fp)); a.readout = max(("letters", "text"), key=lambda k: f[k]["within_question_auc"]); print("read-out:", a.readout, flush=True)
     READOUT, WORLD_SET = a.readout, a.world_set; assert a.readout != "direct" or a.world_set == "simple"
-    out = OUT / a.model.split("/")[-1] / (f"{a.world_set}_{a.readout}" + (f"_s{round(a.sharp * 100):03d}" if a.sharp else "") + (f"_c{json.load(open(a.calib))['version'].replace('.', '')}" if a.calib else "") + a.run_tag + (f"_limit{a.limit}" if a.limit else "")); out.mkdir(parents=True, exist_ok=True); train, dev = load_split(a.world_set)
+    out = OUT / a.model.split("/")[-1] / (f"{a.world_set}_{a.readout}" + (f"_s{round(a.sharp * 100):03d}" if a.sharp else "") + (f"_c{json.load(open(a.calib))['version'].replace('.', '')}" if a.calib else "") + a.run_tag + R7.lam_tag() + (f"_limit{a.limit}" if a.limit else "")); out.mkdir(parents=True, exist_ok=True); train, dev = load_split(a.world_set)
+    print(f"price per question {R7.LAM} bits, cap {R7.CAP}; run folder {out}", flush=True)
     global GAMMA
     if a.limit:
         train, dev = train[:a.limit], dev[:a.limit]
@@ -792,6 +799,31 @@ def main():
         with chunk(pol, a.eval_chunk):
             rows = eval_policy(act, dev, raw0, json.load(open(out / "ref_rows.json")), ctx=0, part=d / "rows_tree.part.json", dep=True)
         json.dump(rows, open(d / "rows_tree.json", "w"), default=float); print("RETREE", a.arm, float(np.mean([x["J"] for x in rows])), flush=True); return
+    if a.cmd == "wmcheck":     # REBUILD 22.48 V5: the belief check that --skip-eval left out, for a trained adapter (no training, no policy score)
+        d = out / (a.arm + a.tag); set_weights(pol, torch.load(d / "weights.pt", map_location="cpu")); pol.train(False)
+        wm = [r for r in wm_worlds(dev) if r["post"] in raw0]; R = {}
+        for k, base in (("base", True), ("after", False)):              # the same worlds, the same session: adapter off, then on
+            f = d / f"wm_read_{k}.json"
+            if not f.exists():
+                save_raw(read_all(pol, wm, base=base, log=f"belief check, adapter {'off' if base else 'on'}", part=d / f"wm_read_{k}.part.json"), f)
+                (d / f"wm_read_{k}.part.json").unlink(missing_ok=True)
+            R[k] = load_raw(f)
+        m0, m1, ms = ([wm_measures(r, X_[r["post"]]) for r in wm] for X_ in (R["base"], R["after"], raw0))
+        dr = [drift(r, R["base"][r["post"]], R["after"][r["post"]]) for r in wm]; ds = [drift(r, raw0[r["post"]], R["base"][r["post"]]) for r in wm]   # ds: the base read in this session against the stored one
+        with torch.no_grad():
+            tl0, tl1 = text_loss(pol, dev, base=True), text_loss(pol, dev)
+            with pol.model.disable_adapter():
+                f0 = facts(pol)
+            f1 = facts(pol)
+        gap = [y["world_gap"] - x["world_gap"] for x, y in zip(m0, m1)]; mean = lambda xs, k: float(np.nanmean([x[k] for x in xs]))  # noqa: E731
+        res = {"model": a.model, "run": out.name, "arm": a.arm + a.tag, "worlds": len(wm), "lam": R7.LAM, "gamma": GAMMA, "k": K_REP,
+               "d_world_gap": float(np.mean(gap)), "d_world_gap_ci": ci(gap), "world_gap_base": mean(m0, "world_gap"), "world_gap_after": mean(m1, "world_gap"), "world_gap_stored": mean(ms, "world_gap"),
+               "rho_W_base": mean(m0, "rho_W"), "rho_W_after": mean(m1, "rho_W"), "cell_agree_base": mean(m0, "cell_agree"), "cell_agree_after": mean(m1, "cell_agree"),
+               **{k: mean(dr, k) for k in ("drift_t0", "drift_t1", "wording_floor", "prior_drift")}, "session_drift_t0": mean(ds, "drift_t0"), "session_prior_drift": mean(ds, "prior_drift"),
+               "text_loss_base": tl0, "text_loss_after": tl1, "facts_base": f0, "facts_after": f1,
+               "per_world": [{"post": r["post"], **{f"{k}_base": x[k] for k in ("world_gap", "rho_W")}, **{f"{k}_after": y[k] for k in ("world_gap", "rho_W")}, **z} for r, x, y, z in zip(wm, m0, m1, dr)]}
+        json.dump(res, open(d / "wmcheck.json.tmp", "w"), indent=1, default=float); os.replace(d / "wmcheck.json.tmp", d / "wmcheck.json")
+        print("WMCHECK DONE", a.arm + a.tag, json.dumps({k: v for k, v in res.items() if k not in ("per_world", "facts_base", "facts_after")}, default=float), flush=True); return
     d = out / (a.arm + a.tag); d.mkdir(exist_ok=True); ck = d / "ckpt"; ck.mkdir(exist_ok=True); st = ck / "state.json"
     rng = np.random.default_rng(a.seed); perm = [train[i] for i in rng.permutation(len(train))]; n_sel = min(a.select, len(perm) // 3)
     sel, fit = (perm[len(perm) - n_sel:], perm[:len(perm) - n_sel]) if n_sel else ([], perm); tr_eval = fit[:TRAIN_EVAL_N]      # sel: never trained on, picks the pass
@@ -828,9 +860,9 @@ def main():
             pol.train(False)
             with chunk(pol, a.eval_chunk):
                 m = {"ep": ep, "pass": ep / len(data), **{k: root_value(act, rs) for k, rs in (("select", sel_c), ("train", tr_c), ("dev", dev), ("devM", dev_c)) if rs}}
-            curve.append(m); torch.save(get_weights(pol), ck / "last.pt")
+            curve.append(m); torch.save(get_weights(pol), ck / "last.pt.tmp"); os.replace(ck / "last.pt.tmp", ck / "last.pt")   # a stop mid-write leaves the old file
             if sel and (best is None or m["select"][0] > best["value"]):
-                best = {"value": m["select"][0], "ep": ep, "pass": m["pass"]}; shutil.copy(ck / "last.pt", ck / "best.pt")
+                best = {"value": m["select"][0], "ep": ep, "pass": m["pass"]}; shutil.copy(ck / "last.pt", ck / "best.pt.tmp"); os.replace(ck / "best.pt.tmp", ck / "best.pt")
             if (out / f"STOP_{a.arm}{a.tag}").exists():   # the person watching the curve ends the arm here (docs/COLAB_HANDOFF.md section 4)
                 stopped = "stop file"
             elif sel and a.patience and best and (ep - best["ep"]) >= a.patience * len(data):
@@ -842,6 +874,13 @@ def main():
     pol.train(False); train_secs = time.time() - t0; done_ep = curve[-1]["ep"] if curve else n_ep
     if sel and best and best["ep"] != done_ep:    # the development worlds take no part in this choice
         set_weights(pol, torch.load(ck / "best.pt")); print(f"keeping the weights after pass {best['pass']:.0f} (best first move on the {len(sel)} select worlds)", flush=True)
+    if a.skip_eval:                               # REBUILD 22.42: the adapter only; policy_wm_final.py scores it in parallel streams
+        res = {"arm": a.arm, "lora_top": a.lora_top, "tag": a.tag, "lr": a.lr, "rank": a.rank, "k": K_REP, "tables": "M" if is_M else "W", "hint": a.hint, "kind_offsets": KIND,
+               "model": a.model, "episodes": done_ep, "episodes_planned": n_ep, "stopped": stopped, "accum": a.accum, "train_secs": train_secs, "lam": R7.LAM, "cap": R7.CAP,
+               "curve": curve, "best": best, "summary": {"choice": "d" if by_d else "mean"}, "eval": "skipped here; scored by policy_wm_final.py (REBUILD 22.42)"}
+        torch.save(get_weights(pol), d / "weights.pt.tmp"); os.replace(d / "weights.pt.tmp", d / "weights.pt")       # result.json last: the job scripts take it as "trained"
+        json.dump(res, open(d / "result.json.tmp", "w"), indent=1, default=float); os.replace(d / "result.json.tmp", d / "result.json"); shutil.rmtree(ck)
+        print("TRAINED", a.arm, json.dumps({k: res[k] for k in ("episodes", "stopped", "train_secs", "lam")}, default=float), flush=True); return
     bl = baselines(fit, dev, out / f"baselines_s{a.seed}_{len(fit)}.json"); wm = [r for r in wm_worlds(dev) if r["post"] in raw0]
     with chunk(pol, a.eval_chunk):
         ref = ref_rows(pol, dev + tr_eval, raw0, out / "ref_rows.json", a.no_ref, json.load(open(out / "root_q_M.json")) if (a.no_ref and (out / "root_q_M.json").exists()) else None)

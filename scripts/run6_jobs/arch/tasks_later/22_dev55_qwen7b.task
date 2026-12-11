@@ -1,0 +1,12 @@
+# after: 20_own050_qwen7b 02_smoke_rect
+# models: Qwen/Qwen2.5-7B-Instruct
+# disk_gb: 15
+# hours: 3.2
+# REBUILD 22.48 V1: Qwen2.5-7B-Instruct trained at 0.05 (seed 0) scored on the other 55 development worlds (no extra measures, as Olmo 7B's 55), and its untrained trees there.
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+$R score Qwen/Qwen2.5-7B-Instruct v71_letters_c73t_M1n180_lam050 dpo_d_M_anchor 0 3 0.05 dev $V/run4/dev55_posts.json --no-noctx
+$CK scored Qwen2.5-7B-Instruct v71_letters_c73t_M1n180_lam050 dpo_d_M_anchor $V/run4/dev55_posts.json 3
+$R untrained Qwen/Qwen2.5-7B-Instruct dev $V/run4/dev55_posts.json 3
+$CK untrained Qwen2.5-7B-Instruct $V/run4/dev55_posts.json 3

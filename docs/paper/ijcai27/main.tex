@@ -1,0 +1,410 @@
+%%%% IJCAI-27 submission draft (anonymous).
+%%%% Drafting notes (not printed):
+%%%%  - Every \pend (printed as <number>) and \pn (printed as <n> in figures and tables) is a result from runs
+%%%%    not yet finished: GPU run 6 at 0.05 bits per question (REBUILD 22.42-22.49), the unused posts after the
+%%%%    unlock, and the three LLMs other than Olmo 3 7B. Numbers written out come from the design log
+%%%%    (docs/BELIEF_REBUILD.md): data counts and settings; the Claude Opus test (22.46); the answering-LLM test
+%%%%    (22.35, 22.38; run 5, at 0.3 bits); run 4's policy at 0.3 (22.41); and the descriptive 0.05 recomputation
+%%%%    of Figures 3 and 4 from stored tables (22.45 point 4).
+%%%%  - The untrained Olmo 7B values are the 8-bit laptop trees of record (22.42); bf16 trees come with run 6.
+%%%%  - Section 5.5 reports run 4's 0.3 policy; the 0.3 policy of record is run 6's I3 (22.48).
+%%%%  - Citations to verify: all of references.bib. A citation for why mental-health services prefer small
+%%%%    open-weight LLMs on their own hardware is still needed (marked [cite] in the introduction).
+%%%%  - Claude Opus's score is partly agreement with itself, since it wrote the reference tables; keep the
+%%%%    sentences that say so (Sections 4.4 and 5.3).
+%%%%  - IJCAI-27 requires the Use of AI section and labelling of AI-produced parts; the draft statement at the end
+%%%%    must be completed by the authors.
+
+\typeout{IJCAI--27 submission}
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage[switch]{lineno}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Comment out this line in the camera-ready submission
+\linenumbers
+
+\urlstyle{same}
+
+\newtheorem{remark}{Remark}
+
+% Placeholders for results not yet available
+\newcommand{\pend}{\textbf{$\langle$number$\rangle$}}
+\newcommand{\pn}{\textbf{$\langle n\rangle$}}
+\input{numbers}
+
+% Colours used in every figure
+\definecolor{cbest}{RGB}{40,40,40}
+\definecolor{copus}{RGB}{125,60,152}
+\definecolor{ctrain}{RGB}{31,119,180}
+\definecolor{cun}{RGB}{230,120,20}
+\definecolor{chab}{RGB}{140,140,140}
+\definecolor{cown}{RGB}{44,160,44}
+\definecolor{cthree}{RGB}{120,175,220}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{Asking Patients the Right Question: Training a Language Model's Question Policy on Its Own World Model}
+
+\author{
+    Anonymous Submission
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+When a patient says ``my friends always ignore me'', the belief may be accurate, partly accurate or distorted, and a clinician finds out which by asking. Frontier language models (LLMs) question well: in our tasks Claude Opus always asks, and its questions reveal 72\% of the information of the best plan. Mental-health data favour small open-weight LLMs that can run on private hardware, and an untrained 7B LLM reveals 52\%. We separate two causes of the gap: what the LLM believes each answer would reveal (its world model) and how it acts on those beliefs (its policy). From 682 real mental-health forum posts we build questioning tasks with six to eight candidate explanations, 30 candidate questions, and a prior and answer tables, so every strategy gets an exact information score with no LLM judge. We elicit each LLM's own prior and answer tables and train only its policy in that world, at 0.05 bits per question. On four open LLMs from two families, training raises the score by \pend{} bits over the untrained LLM and by \pend{} over a fixed question-type habit fitted to the same beliefs, on unused posts and forums. What remains is set by the LLM's beliefs.
+\end{abstract}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, text width=3.0cm, minimum height=1.05cm, inner sep=3pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick},
+    lab/.style={font=\scriptsize\itshape, align=left}]
+\node[box] (post) at (0,0) {Real forum post\\(RMHD, 2019)\\[1pt]\emph{``my friends\\always ignore me''}};
+\node[box] (task) at (3.5,0) {Task:\\6--8 explanations $z$,\\30 questions $q$,\\2--6 answers $a$ each};
+\node[box, fill=gray!10] (W) at (7.15,1.0) {Reference tables $W$:\\written, then\\calibrated on full posts};
+\node[box, fill=ctrain!10] (M) at (7.15,-1.0) {LLM's own tables $M_{\theta_0}$:\\elicited from its\\letter probabilities};
+\node[box, fill=ctrain!10] (pol) at (10.8,-1.0) {Policy $\pi_\theta$ trained in $M_{\theta_0}$\\on exact values;\\beliefs held fixed};
+\node[box, fill=gray!10] (score) at (14.45,1.0) {Every policy scored\\exactly in $W$:\\$J_W(\pi)=I_W-\lambda\,\mathbb{E}[\tau]$};
+\draw[arr] (post) -- (task);
+\draw[arr] (task.east) -- ++(0.35,0) |- (W.west);
+\draw[arr] (task.east) -- ++(0.35,0) |- (M.west);
+\draw[arr] (W) -- (score);
+\draw[arr] (M) -- (pol);
+\draw[arr] (pol.east) -| (score.south);
+\draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, gray] (W.south) -- (M.north);
+\node[lab, anchor=west] at (7.3,0) {world-model gap $\Delta_{\mathrm{WM}}$: planning on $M$ instead of $W$};
+\node[lab, anchor=north] at (10.8,-1.6) {policy gap $\Delta^{M}_{\mathrm{pol}}$: not acting on $M$};
+\end{tikzpicture}
+\caption{The setup. Each task is built from a statement in a real post (the example is illustrative). The LLM's own prior and answer tables are elicited from it; its policy is trained only in that world, with its beliefs held fixed, and every policy is scored exactly in the reference tables $W$. The shortfall of an LLM splits into a world-model gap (planning on $M$ instead of $W$) and a policy gap (not acting on $M$).}
+\label{fig:setup}
+\end{figure*}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+A patient who tells a clinician ``my friends always ignore me'' has stated a belief about their own life. The belief may be a fair summary, a partial truth (one friend has been distant during a busy month), or a distortion shaped by low mood (invitations were declined and then forgotten). Which of these holds changes what help is appropriate, and the statement alone rarely settles it. Cognitive-behavioural therapy handles this by asking: Socratic questioning collects the specific facts that separate one explanation of a belief from another~\cite{beck2011cbt,padesky1993socratic}. Questions differ in how much they reveal. ``How did that make you feel?'' receives much the same answer under every explanation; ``The last time you messaged them, did anyone reply?'' separates the explanations sharply.
+
+Frontier LLMs already question in this way. Given the patient statements of our tasks with no instruction, Claude Opus asked the patient at least one question in all 40 of its replies, and choosing from a fixed menu of questions it revealed 72\% of the information that the best possible plan reveals (Section~\ref{sec:training}). Mental-health conversations, however, are among the most sensitive data a person shares, and services have good reasons to prefer small open-weight LLMs that can run on their own hardware \textbf{[cite]}. On the same tasks, Olmo~3 7B, untrained, reveals 52\% (56\% when told to be informative); its first question carries 29\% of the information of the best first question, against 55\% for Opus. An assistant that cannot find out what lies behind a belief responds to the belief, not to the patient's situation~\cite{sharma2024sycophancy}.
+
+Why does the small LLM fall short? Asking well needs two things: knowing what each answer would mean under each explanation, and using that knowledge to pick the question whose answer best separates the explanations. We call the first the \emph{world model} and the second the \emph{policy}. A small LLM may hold poorer beliefs about people, or hold adequate beliefs and not act on them. The distinction matters for the remedy: beliefs improve mainly with pretraining data and scale, which a small LLM cannot buy, whereas acting on one's own beliefs is a decision skill that can be trained directly, without teaching new facts. Evaluations that score an LLM's questions against a reference mix the two causes, and rewards from an LLM judge add a third, the judge's own beliefs.
+
+We separate the two causes and train the policy alone (Figure~\ref{fig:setup}). From 682 real posts in mental-health forums we build questioning tasks. Each starts from a sentence in which the writer of a post, whom we call the patient, states a belief, and has six to eight explanations of what is going on (the first restates the belief), 30 candidate questions, and a prior and answer tables that give the probability of each answer under each explanation. With the tables fixed, the information a sequence of questions reveals about the true explanation is computed exactly, with no LLM judge. We elicit the LLM's own prior and answer tables from its probabilities over lettered options, train its policy only inside that world, and hold its beliefs fixed with a penalty; any gain in the reference tables therefore comes from the policy. A question costs 0.05 bits, so the LLM asks up to the limit of four and the comparison is about which questions it chooses, not when it stops.
+
+Untrained LLMs fall short of what their own beliefs allow: for Olmo~3 7B, the best plan on its own tables scores \JownW{} bits in the reference tables and its own choices 0.69. Training on its own beliefs closes \pend\% of this policy gap. On four LLMs from two families (Olmo~3 7B and 32B, Qwen~2.5 7B and 14B), the trained policy scores \pend{} to \pend{} bits above the untrained LLM, with or without an instruction to be informative, and \pend{} to \pend{} bits above a fixed habit of asking the same kinds of question, fitted to the same beliefs. It uses the patient's answers (hiding the last answer costs \pend{} bits), and the gains hold on 99 unused posts and 85 posts from two unused forums. Training closes \pend\% of the gap between the untrained 7B LLM and Claude Opus; the best plan on the 7B LLM's own tables already scores level with Opus, so this gap is a policy gap. The shortfall that remains against the best plan lies in the world model, which policy training leaves untouched by design.
+
+Our contributions are:
+\begin{enumerate}
+    \item A decomposition of an LLM questioner's shortfall into a world-model gap and a policy gap, where the policy gap is measured in the LLM's own beliefs and needs no reference (Section~\ref{sec:formulation}).
+    \item Questioning tasks from real mental-health forum posts, scored exactly in bits with no LLM judge (Section~\ref{sec:tasks}).
+    \item Policy-only training on the LLM's own prior and answer tables, with its beliefs held fixed (Sections~\ref{sec:elicit} and~\ref{sec:train}).
+    \item A frontier LLM as a reference point, and evidence on four open LLMs that the trained policy chooses more informative questions than the untrained LLM and a fixed habit fitted to the same beliefs, on unused posts and forums (Section~\ref{sec:results}).
+\end{enumerate}
+
+%======================================================================
+\section{Related Work}
+%======================================================================
+
+\textbf{Information-seeking questions.} Choosing the next question by expected information gain is Bayesian experiment design~\cite{lindley1956,chaloner1995}, and people's questions have been scored against it~\cite{rothe2018people}. With language models, the expected value of information has been used to rank clarification questions~\cite{rao2018clarification}, to plan over simulated answers~\cite{hu2024uot} and to score questions in a game~\cite{grand2024lips}; other work trains LLMs to ask clarifying questions with simulated users~\cite{andukuri2024stargate}, evaluates interactive question asking in clinical reasoning~\cite{li2024mediq} and studies grounding acts in conversation~\cite{shaikh2024grounding}. These approaches estimate information with the LLM itself or a judge, or reward task success. We compute information exactly from tables, and we separate the LLM's beliefs from its choices.
+
+\textbf{Mental-health support.} Work on emotional-support dialogue~\cite{liu2021esconv} and on empathy in peer support~\cite{sharma2020empathy} studies which responses help. We study which questions find out what lies behind a stated belief, a step that comes before a helpful response. LLMs tend to side with what the user says~\cite{sharma2024sycophancy}, which makes finding out more important.
+
+\textbf{Training.} Our loss is a direct-preference loss~\cite{rafailov2023dpo} whose pairs are ordered by exact values in the LLM's own world rather than by human or LLM preference, with LoRA adapters~\cite{hu2022lora}.
+
+%======================================================================
+\section{Problem Formulation: Policy versus World Model}
+\label{sec:formulation}
+%======================================================================
+
+\subsection{Questioning as Sequential Bayesian Experiment Design}
+
+A task has a patient statement $x$, explanations $\mathcal{Z}=\{1,\dots,K\}$ with $K\in\{6,7,8\}$, a menu $\mathcal{Q}$ of 30 questions, and for each question $q$ two to six answers $\mathcal{A}_q$. One explanation $z$ is true of the patient and hidden from the questioner. A \emph{world model} $m=(p_m,L_m)$ is a prior $p_m(z)$ and answer tables $L_m(a\mid z,q)$, the probability that a patient for whom $z$ holds answers $q$ with $a$; answers are independent given $z$. A history $h=((q_1,a_1),\dots,(q_t,a_t))$ gives the posterior
+\begin{equation}
+b_m(z\mid h)\;\propto\;p_m(z)\prod_{i=1}^{t}L_m(a_i\mid z,q_i).
+\label{eq:post}
+\end{equation}
+A \emph{policy} $\pi(\cdot\mid x,h)$ is a distribution over $\mathcal{Q}\cup\{\mathrm{STOP}\}$; a conversation ends at $\mathrm{STOP}$ or after $T=4$ questions. The score of $\pi$ under $m$ is
+\begin{equation}
+J_m(\pi)=\mathbb{E}\big[H(p_m)-H(b_m(\cdot\mid h_\tau))\big]-\lambda\,\mathbb{E}[\tau],
+\label{eq:score}
+\end{equation}
+with $z\sim p_m$, answers drawn from $L_m$, $h_\tau$ the final history, $\tau\le T$ the number of questions, $H$ the entropy in bits and $\lambda$ the price of a question. The first term is the mutual information $I_m(Z;h_\tau)$, the \emph{information} of the policy: the expected bits learned about the patient's explanation.
+
+The best policy under $m$ follows by backward induction. Write $b_h=b_m(\cdot\mid h)$, $h_{qa}$ for $h$ extended by $(q,a)$, $P_m(a\mid h,q)=\sum_z b_h(z)L_m(a\mid z,q)$, and $g(h,q,a)=H(b_h)-H(b_{h_{qa}})$. Then
+\begin{align}
+Q^*_m(h,q)&=\sum_{a}P_m(a\mid h,q)\big[g(h,q,a)+V^*_m(h_{qa})\big]-\lambda, \label{eq:q}\\
+V^*_m(h)&=\max\big\{0,\,\max_{q\notin h}Q^*_m(h,q)\big\}, \label{eq:v}
+\end{align}
+with $V^*_m(h)=0$ once $|h|=T$. The \emph{best plan} $\pi^*_m$ takes the maximising action and stops when no question has positive value; $J_m(\pi)\le J_m(\pi^*_m)=V^*_m(\varnothing)$ for every $\pi$.
+
+\subsection{The LLM as a World Model and a Policy}
+
+An LLM with parameters $\theta$ plays two roles. As a policy $\pi_\theta$ it chooses the next question. As a world model $M_\theta=(p_\theta,L_\theta)$ it holds beliefs, which we elicit from its next-token probabilities over lettered options (Section~\ref{sec:elicit}): $p_\theta(z)$ is the probability of the letter for $z$ when asked which explanation is really going on, and $L_\theta(a\mid z,q)$ that of the letter for $a$ when asked how a patient for whom $z$ holds would answer $q$. The LLM is never asked how informative a question is; all values under $M_\theta$ follow from (\ref{eq:post})--(\ref{eq:v}). $W$ denotes the reference world model (Section~\ref{sec:tasks}).
+
+\subsection{Decomposing the Shortfall}
+
+Scored in $W$, the LLM's shortfall splits into a \emph{world-model gap} and a \emph{policy gap}:
+\begin{align}
+J_W(\pi^*_W)-J_W(\pi_\theta)&=\Delta_{\mathrm{WM}}(\theta)+\Delta^{W}_{\mathrm{pol}}(\theta), \label{eq:split}\\
+\Delta_{\mathrm{WM}}(\theta)&=J_W(\pi^*_W)-J_W(\pi^*_{M_\theta}), \nonumber\\
+\Delta^{W}_{\mathrm{pol}}(\theta)&=J_W(\pi^*_{M_\theta})-J_W(\pi_\theta). \nonumber
+\end{align}
+$\Delta_{\mathrm{WM}}\ge0$ is the loss from planning perfectly on the LLM's beliefs instead of on $W$. $\Delta^{W}_{\mathrm{pol}}$ is the loss of the LLM's own choices relative to that plan; it can be negative, since a policy that departs from its beliefs may by chance do better in $W$. The policy's shortfall by its own standard,
+\begin{equation}
+\Delta^{M}_{\mathrm{pol}}(\theta)=J_{M_\theta}(\pi^*_{M_\theta})-J_{M_\theta}(\pi_\theta)\;\ge\;0,
+\label{eq:ownpol}
+\end{equation}
+is zero exactly when $\pi_\theta$ is optimal under its own beliefs, and uses no reference tables, so it can serve as a training signal.
+
+\begin{remark}[Ceiling of policy-only training]
+\label{rem:ceiling}
+If training keeps the world model at the untrained $M_0=M_{\theta_0}$ and drives $\Delta^{M}_{\mathrm{pol}}$ to zero, then $\pi_\theta=\pi^*_{M_0}$ (ties broken alike), $J_W(\pi_\theta)=J_W(\pi^*_{M_0})$, and the remaining shortfall is $\Delta_{\mathrm{WM}}(\theta_0)$. Policy-only training can remove the policy gap and nothing more; a gain beyond $J_W(\pi^*_{M_0})$ would need information outside the LLM's beliefs.
+\end{remark}
+
+\textbf{Prior versus answer tables.} Let $J(u,v)=J_W(\pi^*_{(p_u,L_v)})$ score the best plan made with the prior of $u$ and the answer tables of $v$, $u,v\in\{W,M\}$, so $\Delta_{\mathrm{WM}}=J(W,W)-J(M,M)$. The order-free (Shapley) share of the prior is
+\begin{equation}
+\phi_{\text{prior}}=\tfrac12\big[J(W,W)-J(M,W)+J(W,M)-J(M,M)\big],
+\label{eq:shapley}
+\end{equation}
+and $\phi_{\text{ans}}=\Delta_{\mathrm{WM}}-\phi_{\text{prior}}$ is the share of the LLM's beliefs about what answers mean.
+
+\subsection{Policy-Only Training}
+
+Policy-only training solves
+\begin{equation}
+\max_\theta\;J_{M_0}(\pi_\theta)\quad\text{subject to}\quad M_\theta=M_0.
+\label{eq:objective}
+\end{equation}
+The objective uses only the untrained LLM's own beliefs: no reference tables, no other LLM's numbers and no judge. The constraint keeps the beliefs fixed, so any change in $J_W(\pi_\theta)$ is a change in the policy gap of (\ref{eq:split}).
+
+%======================================================================
+\section{Methods}
+\label{sec:methods}
+%======================================================================
+
+\subsection{Questioning Tasks from Mental-Health Forum Posts}
+\label{sec:tasks}
+
+\textbf{Posts.} We use the Reddit Mental Health Dataset~\cite{low2020rmhd}, 2019 posts from twelve forums. Two forums (r/healthanxiety, r/schizophrenia), drawn at random beforehand, are held out. From the other ten, code selects one sentence per author in which the writer states a belief about their own life (a prediction, cause, belief verb, self-label or absolute statement; 8 to 35 words). Posts with severe content or passive suicidal ideation are excluded by a fixed word list. Authors are split into sets by a salted hash, giving 403 training, 95 development and 99 test tasks, plus 85 from the held-out forums. We call each writer the patient and the sentence the patient's statement. No patient took part: the posts are public, and every answer is drawn from tables.
+
+\textbf{Explanations and questions.} For each statement, an LLM writer (Claude Sonnet) writes six to eight explanations, each true, partly true or false of the belief, the first restating it; 30 questions of kinds fixed by code (how often, the last occasion, a supporting example, a counterexample, what others say, feelings, an open question, an unrelated question and others), so that a question's kind does not predict its value; and two to six answers per question, worded as a person would answer and never stating an explanation.
+
+\textbf{Reference tables.} A second writer (Claude Opus) writes each task's prior and answer tables. Code floors entries at 1\% and calibrates them against the full posts: Opus readers named the explanation each full training and development post supports (345 of 388 usable; 1,155 answers settled), and one exponent for all answer tables (1.9) and one temperature for all priors (2.8) are fitted on training labels. On 289 development answers the calibrated tables give the real answer 0.21 bits more log-probability than the first writer's (95\% interval 0.07 to 0.36). Fixed gates require a prior that is not concentrated (largest probability at most 0.6, entropy at least 1.5 bits), questions ranging from nearly uninformative to strongly informative, and no two explanations that answer alike. These tables are $W$; every score of record is computed in $W$ by (\ref{eq:score}), over every answer path. The main price is $\lambda=0.05$, at which the best plan asks 3.6 questions on average on the development tasks; $\lambda=0.3$, where stopping early dominates, is a second condition.
+
+\subsection{Eliciting the LLM's Own World Model}
+\label{sec:elicit}
+
+The frozen LLM sees only text: the statement, explanations, questions and answers, never a value or a table entry. For the prior it is asked which lettered explanation is really going on; for the answer tables, given one explanation as true and one question, which lettered answer the patient would give. Each prompt is repeated over two wordings and four cyclic shifts of the option order and averaged in log-probability, and the probabilities are used without any fitted exponent, so nothing from $W$ enters $M_\theta$. Because elicited tables are noisy, we also report a plan made on half of the repeats and valued on the other half, which estimates how much of $J_M(\pi^*_M)$ reflects stable beliefs.
+
+\subsection{Policy Training in the LLM's Own World}
+\label{sec:train}
+
+\textbf{Policy.} Given the statement, the history and the menu of remaining questions plus a stop option, the LLM scores each item by the log-probability of its wording. With $d_\theta(q\mid h)$ the change in that total log-probability relative to the untrained LLM, the policy is $\pi_\theta(q\mid x,h)\propto\exp(\beta\,d_\theta(q\mid h))$, $\beta=0.1$; at evaluation it asks its top item.
+
+\textbf{Loss.} Training conversations run in $M_0$: the explanation and answers are drawn from $M_0$, and questions are sampled with 10\% uniform exploration. At each history $h$ the exact values $Q^*_{M_0}(h,\cdot)$ of (\ref{eq:q}), at $\lambda=0.05$, order every pair of items at least $0.05$ bits apart, $\mathcal{P}_h=\{(i,j):Q^*_{M_0}(h,i)-Q^*_{M_0}(h,j)\ge0.05\}$, giving a direct-preference loss whose pairs are ordered by exact values rather than by a judge:
+\begin{equation}
+\ell(h)=-\frac{1}{|\mathcal{P}_h|}\!\sum_{(i,j)\in\mathcal{P}_h}\!\!\log\sigma\big(\beta[d_\theta(i\mid h)-d_\theta(j\mid h)]\big).
+\label{eq:loss}
+\end{equation}
+The constraint of (\ref{eq:objective}) becomes a penalty on eight elicitation prompts $r$ of the same task,
+\begin{equation}
+\mathcal{L}(\theta)=\sum_h\ell(h)+\alpha\,\mathbb{E}_r\,\mathrm{KL}\big(P_{\theta_0}(\cdot\mid r)\,\|\,P_\theta(\cdot\mid r)\big),
+\label{eq:anchor}
+\end{equation}
+with $P(\cdot\mid r)$ the distribution over letters and $\alpha=1$. After training we elicit $M_\theta$ again and compare its change with the difference between two wordings.
+
+\textbf{Models.} The main LLM is Olmo~3 7B Instruct~\cite{olmo2025olmo3}; Olmo~3.1 32B, Qwen~2.5 7B and Qwen~2.5 14B Instruct~\cite{qwen2025qwen25} are each trained in their own world. We train LoRA adapters~\cite{hu2022lora} (rank 16, learning rate $2\times10^{-4}$, AdamW, accumulation over four conversations, gradient clipping at 1). Olmo 7B trains on 373 tasks with 30 more choosing the pass kept (by its first question's value in $M_0$), for up to four passes with patience two; the others train on 150 tasks with 30 for selection; the 32B has adapters on its top 21 of 64 layers and trains for two passes. Each LLM is trained with three seeds.
+
+\subsection{Evaluation}
+\label{sec:eval}
+
+All comparisons are exact in $W$ at $\lambda=0.05$, with 95\% intervals from bootstrap draws over tasks; tests fixed in advance use 40 development tasks, and all 95 are reported.
+
+\textbf{Comparisons.} (i) The \emph{untrained LLM}, asking its highest mean-log-probability item, with the usual prompt and when told to ask the most informative question. (ii) The \emph{question-type habit}: kinds of question ranked by mean first-question information in the LLM's own tables on training tasks, the top $k\le4$ asked in order whatever the answers, $k$ chosen on training tasks; it uses the same information as training but makes no patient-specific choice. (iii) The best plan on the LLM's own tables, $\pi^*_{M_0}$ (Remark~\ref{rem:ceiling}). (iv) The best plan $\pi^*_W$. (v) Three fixed two-question rules (open question, then cause; how often, then a counterexample; a record, then what others say). (vi) Claude Opus as a frontier reference: eight independent sessions choose from the same menu with the same view of the conversation, after first writing a free reply to each statement, which is counted for whether it asks a question. The reference tables were written with Claude Opus, so its score in $W$ is partly agreement with itself; its token probabilities are not available, so its own tables cannot be elicited.
+
+\textbf{Tests.} Per LLM, trained minus (i) with each prompt and minus (ii), one-sided, Holm-corrected over the three. Passing the first two but not the third means a habit was learned, not a choice.
+
+\textbf{Use of the patient and equal numbers of questions.} We report the score lost when the follow-up cannot see the last answer or the statement is hidden, and, to separate asking better from asking fewer, the information $I_W$ of each policy's conversation tree cut after $k=0,\dots,4$ questions.
+
+\textbf{Answering LLM and unused data.} An answering LLM (the same LLM, untrained) reads the statement and the exchanges and names the explanation it finds most likely. The exchanges come from the scripted questions of a policy, answered with the task's written answers, or from a free conversation with a simulated patient (Qwen~2.5 14B) who knows the true explanation and answers only from the task's answers. We report how often the answering LLM names the true explanation when the patient's belief is wrong. All tests are repeated once, after every choice is fixed, on the 99 test tasks and the 85 held-out-forum tasks.
+
+%======================================================================
+\section{Results}
+\label{sec:results}
+%======================================================================
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    xbar, scale only axis, width=0.6\columnwidth, height=4.4cm, bar width=3.4pt,
+    xmin=0, xmax=0.62, xlabel={picks the true explanation (belief wrong)},
+    xlabel style={font=\footnotesize}, ticklabel style={font=\scriptsize},
+    symbolic y coords={habit,untrained,trained,best005,best03,freetold,free,none},
+    ytick={habit,untrained,trained,best005,best03,freetold,free,none}, enlarge y limits=0.07,
+    yticklabels={type habit$^\dagger$,untrained$^\dagger$,trained$^\dagger$,best plan (0.05),best plan (0.3),free + prompt,free conversation,statement only},
+    legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east, draw=none, fill=white, fill opacity=0.8, text opacity=1},
+    nodes near coords, nodes near coords style={font=\tiny}, every node near coord/.append style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2},
+    ]
+\addplot[fill=ctrain!70, draw=none, bar shift=-1.9pt] coordinates {(0.16,none) (0.18,free) (0.19,freetold) (0.45,best03)};
+\addplot[fill=cun!70, draw=none, bar shift=1.9pt] coordinates {(0.15,none) (0.20,free) (0.32,freetold) (0.47,best03)};
+\addplot[draw=none, fill=none, bar shift=0pt, forget plot, nodes near coords={}] coordinates {(0,habit) (0,untrained) (0,trained) (0,best005)};
+\legend{Olmo 7B, Qwen 7B}
+\draw[dashed, gray] ({axis cs:0.16,habit}|-{rel axis cs:0,0}) -- ({axis cs:0.16,none}|-{rel axis cs:0,1});
+\node[font=\scriptsize, anchor=west] at (axis cs:0.01,best005) {\pn{} (run 6)};
+\node[font=\scriptsize, anchor=west] at (axis cs:0.01,trained) {\pn{} (run 6)};
+\node[font=\scriptsize, anchor=west] at (axis cs:0.01,untrained) {\pn{} (run 6)};
+\node[font=\scriptsize, anchor=west] at (axis cs:0.01,habit) {\pn{} (run 6)};
+\end{axis}
+\end{tikzpicture}
+\caption{Asking the right question matters. Share of cases in which an answering LLM names the true explanation when the patient's belief is wrong (95 development tasks; dashed: chance, about 0.16), after the statement alone, a free four-round conversation with the simulated patient (with or without a prompt to find out), or a policy's questions. $^\dagger$At the trained policy's number of questions. Olmo 32B and Qwen 14B as answering LLMs: \pend.}
+\label{fig:answer}
+\end{figure}
+
+\input{gaps}
+
+\input{choose}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & untrained & trained & \multicolumn{4}{c}{trained minus} & answer use & opening use & seed s.d. \\
+\cmidrule(lr){4-7}
+LLM & plain / told & & untrained & told & type habit & own plan & & & \\
+\midrule
+Olmo 3 7B   & 0.69 / 0.75 & \pn & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn \\
+Olmo 3.1 32B & \pn{} / \pn & \pn & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn \\
+Qwen 2.5 7B  & \pn{} / \pn & \pn & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn \\
+Qwen 2.5 14B & \pn{} / \pn & \pn & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn{} [\pn, \pn] & \pn \\
+\midrule
+\multicolumn{10}{l}{Reference: best plan in $W$ 1.51 [1.40, 1.61]; Claude Opus choosing from the menu 1.03 [0.93, 1.13].}\\
+\bottomrule
+\end{tabular}
+\caption{Every comparison per LLM at 0.05 bits a question, 40 development tasks, in bits with 95\% intervals. Answer use: score minus the score when the follow-up cannot see the last answer; opening use: minus the score with the statement hidden; seed s.d.: across three training seeds. The first three ``trained minus'' columns are the tests (one-sided, Holm over three per LLM).}
+\label{tab:main}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    name=a, width=0.34\textwidth, height=4.3cm, ybar, bar width=5pt,
+    ymin=0, ymax=1.6, ylabel={score $J_W$ (bits)}, ylabel style={font=\footnotesize},
+    ticklabel style={font=\scriptsize}, xtick={test,heldout}, symbolic x coords={test,heldout},
+    xticklabels={99 test posts, 85 unused-forum posts}, enlarge x limits=0.45,
+    title={(a) score on unused posts}, title style={font=\footnotesize},
+    ]
+\addplot[draw=none, fill=none] coordinates {(test,0) (heldout,0)};
+\node[font=\scriptsize, align=center] at (axis cs:test,0.8) {trained, untrained,\\told, habit,\\own plan, best plan,\\Opus: \pn};
+\node[font=\scriptsize, align=center] at (axis cs:heldout,0.8) {as left: \pn};
+\end{axis}
+\begin{axis}[
+    name=b, at={(a.east)}, anchor=west, xshift=1.1cm, width=0.34\textwidth, height=4.3cm, ybar, bar width=5pt,
+    ymin=0, ymax=0.6, ylabel={picks the truth}, ylabel style={font=\footnotesize},
+    ticklabel style={font=\scriptsize}, xtick={test,heldout}, symbolic x coords={test,heldout},
+    xticklabels={99 test posts, 85 unused-forum posts}, enlarge x limits=0.45,
+    title={(b) answering LLM, equal questions}, title style={font=\footnotesize},
+    ]
+\addplot[draw=none, fill=none] coordinates {(test,0) (heldout,0)};
+\node[font=\scriptsize, align=center] at (axis cs:test,0.3) {trained vs\\untrained: \pn};
+\node[font=\scriptsize, align=center] at (axis cs:heldout,0.3) {trained vs\\untrained: \pn};
+\end{axis}
+\begin{axis}[
+    at={(b.east)}, anchor=west, xshift=1.1cm, width=0.34\textwidth, height=4.3cm, ybar, bar width=7pt,
+    ymin=0, ymax=1.15, ylabel={replies with a question}, ylabel style={font=\footnotesize},
+    ticklabel style={font=\scriptsize}, xtick={opus,un,tr}, symbolic x coords={opus,un,tr}, xmin=opus, xmax=tr,
+    xticklabels={Claude Opus, untrained, trained}, enlarge x limits=0.3,
+    title={(c) free replies}, title style={font=\footnotesize},
+    nodes near coords, nodes near coords style={font=\tiny}, every node near coord/.append style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2},
+    ]
+\addplot[fill=copus!70, draw=none] coordinates {(opus,1.00)};
+\node[font=\scriptsize, rotate=90, anchor=west] at (axis cs:un,0.05) {\pn};
+\node[font=\scriptsize, rotate=90, anchor=west] at (axis cs:tr,0.05) {\pn};
+\end{axis}
+\end{tikzpicture}
+\caption{Unused posts and forums. (a) Scores at 0.05 bits a question on the 99 test posts and the 85 posts of two unused forums. (b) The answering LLM's accuracy with the belief wrong after the trained and untrained policies' questions, at equal numbers. (c) Share of free replies to a statement that ask the patient at least one question; Claude Opus asked in 40 of 40 development replies (2.5 questions a reply). Unused posts and the Olmo and Qwen replies: \pend.}
+\label{fig:unused}
+\end{figure*}
+
+\subsection{Asking the Right Question Matters}
+
+Informative questions help in a downstream use (Figure~\ref{fig:answer}). When the patient's belief is wrong, the answering LLMs name the true explanation in 0.16 (Olmo 7B) and 0.15 (Qwen 7B) of cases from the statement alone, and in 0.18 and 0.20 after a four-round free conversation with the simulated patient. Prompted to find out what is going on, they ask in most turns (0.73 and 1.00 of turns) and reach 0.19 and 0.32. After the best plan's questions they reach 0.45 and 0.47 (+0.27 [0.19, 0.36] and +0.27 [0.16, 0.39] over free conversation; at 0.3 bits a question, 2.1 questions). With their own questions the two 7B listeners are right 0.26 [0.17, 0.36] and 0.16 [0.05, 0.26] less often than with the best plan's. The simulated patient answers only from the task's answers and is ``not sure'' otherwise, which favours questions on the menu. At the main price, the best plan's questions give \pend, the trained policy's \pend{} and the untrained LLM's, at the same number, \pend.
+
+\input{gapstext}
+
+\subsection{Training on Its Own Beliefs}
+\label{sec:training}
+
+Trained in its own world at 0.05 bits a question, Olmo 7B scores \pend{} bits on the 40 development tasks (Table~\ref{tab:main}), \pend{} [\pend, \pend] above the untrained LLM, \pend{} [\pend, \pend] above it when told to be informative, and \pend{} [\pend, \pend] above the question-type habit fitted to the same beliefs (Holm \pend, \pend, \pend). It reaches \pend\% of the plan on its own tables, closing \pend\% of the policy gap. All four LLMs pass \pend{} of the three tests. Because the trained and untrained policies ask about four questions, the gain is in which questions are asked: after the same number of questions the trained policy has learned \pend{} bits more (Figure~\ref{fig:choose}a). Its first question carries \pend{} bits, against 0.27 for the untrained LLM, 0.40 when told, 0.51 for Claude Opus and 0.93 for the best first question. Hiding the last answer costs \pend{} bits and hiding the statement \pend, so the policy uses what the patient says; across three seeds its score varies by \pend.
+
+Claude Opus, choosing from the same menu, scores 1.03 [0.93, 1.13] bits: 68\% of the best plan's score and 72\% of its information, against 46\% and 52\% for the untrained Olmo 7B (Opus minus untrained Olmo 7B, $+0.34$ [0.22, 0.46]). Its first question is the best on the menu in 8 of 40 tasks and in the top three in 15. Part of its lead is agreement with itself, since Opus wrote $W$. The trained Olmo 7B closes \pend\% of the gap between the untrained 7B and Opus.
+
+The trained policy is worth its training only near the price it was trained at (Figure~\ref{fig:choose}b): \pend{} above the untrained LLM at 0.05 and \pend{} at 0.3, where the policy trained at 0.3 leads.
+
+\subsection{Unused Posts and Forums}
+
+On the 99 test posts the trained Olmo 7B scores \pend{} against \pend{} for the untrained LLM, \pend{} when told and \pend{} for the question-type habit; on the 85 posts of the two unused forums, \pend, \pend, \pend{} and \pend{} (Figure~\ref{fig:unused}a; \pend{} of six Holm-corrected tests met per LLM). The answering LLM names the true explanation in \pend{} of cases after the trained policy's questions against \pend{} after the untrained LLM's, at equal numbers (Figure~\ref{fig:unused}b). In free replies, Claude Opus asks in every reply; the untrained and trained Olmo 7B ask in \pend{} and \pend{} (Figure~\ref{fig:unused}c).
+
+\subsection{A Higher Price: Stopping Dominates}
+
+At 0.3 bits a question the best plan asks 2.0 questions, and an earlier policy trained in Olmo 7B's own world at that price asks 1.8 where the untrained LLM asks 3.8. On the 95 development tasks it scores 0.22 bits, against 0.27 for the plan on its own tables ($-0.05$ [$-0.13$, 0.03]), 0.21 for the question-type habit ($+0.01$ [$-0.05$, 0.07]), $-0.09$ for the best fixed two-question rule and 0.82 for the best plan. On the 40 tasks it scores $+0.52$ [0.42, 0.63] above the untrained LLM. Its first question carries 0.57 bits against 0.27 and 0.40, and at equal numbers of questions its information is $+0.32$ [0.23, 0.41] and $+0.20$ [0.11, 0.29] above the untrained LLM's. At this price most of the gain comes from stopping, and a fixed habit matches it; at 0.05 (Section~\ref{sec:training}) the comparison is about which questions are asked.
+
+%======================================================================
+\section{Discussion and Limitations}
+%======================================================================
+
+A small open LLM can be trained to act on what it already believes, using nothing but its own beliefs and exact arithmetic; what remains is set by those beliefs (Remark~\ref{rem:ceiling}). Policy training leaves the world-model gap untouched by design, so closing the rest of the gap to the best plan needs better beliefs, not a better policy.
+
+\textbf{Limitations.} No patient took part: the patients are writers of public posts, answers come from tables, and the downstream test uses a simulated patient. The explanations, questions and reference tables were written by LLMs and calibrated with LLM readers of the full posts; Claude Opus's score is partly agreement with itself. The policy chooses among 30 written questions; free-text questioning is not trained here. Results depend on the price of a question, and policy-only training cannot exceed the plan on the LLM's own tables. We study four open LLMs from two families, 7B to 32B.
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+
+We split an LLM questioner's shortfall into what it believes and how it acts on those beliefs, and trained the second alone, with an exact score and no judge, on tasks built from real mental-health posts. Frontier LLMs already question well. Small open-weight LLMs, which privacy may require, can be trained to choose more informative questions by their own standard, and the gain carries to posts and forums not used in training.
+
+%======================================================================
+\section*{Ethical Statement}
+
+We use the Reddit Mental Health Dataset, a public research corpus; we collected no new data, contacted no writers and had no participants. Posts with severe content or passive suicidal ideation were excluded before any task was built, and no post is quoted in this paper (the example statement is illustrative). The method chooses questions from a fixed menu and is not a clinical tool: any use with people would need clinical evaluation, safeguards for crisis and consent.
+
+\section*{Use of AI}
+
+LLMs are part of the method, as described in Sections~\ref{sec:tasks}--\ref{sec:eval}: Claude Sonnet wrote the explanations, questions and answers of each task; Claude Opus wrote the reference tables, labelled the full posts used to calibrate them, and served as a comparison questioner; Qwen~2.5 14B played the simulated patient. AI coding assistants (Claude Code) helped write the experiment and analysis code and drafted the text of this paper. \textbf{[Authors: state how the code, the analyses and the text were checked.]}
+
+%% The file named.bst is a bibliography style file for BibTeX 0.99c
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

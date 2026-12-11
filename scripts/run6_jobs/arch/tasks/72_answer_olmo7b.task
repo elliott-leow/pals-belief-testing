@@ -1,0 +1,14 @@
+# after: 10_lam050_olmo7b 11_untrained_olmo7b 12_wm_olmo7b_p05s0 52_p30_olmo7b 64_s1_olmo7b 65_s2_olmo7b
+# models: allenai/Olmo-3-7B-Instruct Qwen/Qwen2.5-14B-Instruct
+# disk_gb: 44
+# hours: 2.0
+# REBUILD 22.48 V6 + V7 on the development posts, Olmo-3-7B-Instruct: the answering-LLM test for every policy of this LLM (paths from the saved trees; free conversation with the simulated person Qwen2.5-14B-Instruct, four rounds; the listener's letters), then free replies.
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+$R apaths allenai/Olmo-3-7B-Instruct
+$R talk4 allenai/Olmo-3-7B-Instruct
+$R aread allenai/Olmo-3-7B-Instruct
+$CK answer Olmo-3-7B-Instruct dev
+$R free allenai/Olmo-3-7B-Instruct dev
+$CK free Olmo-3-7B-Instruct dev

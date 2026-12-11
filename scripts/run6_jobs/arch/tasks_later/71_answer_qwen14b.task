@@ -1,0 +1,14 @@
+# after: 21_own050_qwen14b 24_dev55_qwen14b 25_wm_qwen14b_p05s0 51_p30_qwen14b 62_s1_qwen14b 63_s2_qwen14b
+# models: Qwen/Qwen2.5-14B-Instruct
+# disk_gb: 29
+# hours: 2.0
+# REBUILD 22.48 V6 + V7 on the development posts, Qwen2.5-14B-Instruct: the answering-LLM test for every policy of this LLM (paths from the saved trees; free conversation with the simulated person Qwen2.5-14B-Instruct, four rounds; the listener's letters), then free replies.
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+$R apaths Qwen/Qwen2.5-14B-Instruct
+$R talk4 Qwen/Qwen2.5-14B-Instruct
+$R aread Qwen/Qwen2.5-14B-Instruct
+$CK answer Qwen2.5-14B-Instruct dev
+$R free Qwen/Qwen2.5-14B-Instruct dev
+$CK free Qwen2.5-14B-Instruct dev

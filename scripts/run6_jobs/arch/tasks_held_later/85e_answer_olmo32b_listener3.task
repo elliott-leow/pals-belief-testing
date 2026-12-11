@@ -1,0 +1,11 @@
+# after: 85d_answer_olmo32b_person2
+# models: allenai/Olmo-3.1-32B-Instruct
+# disk_gb: 61
+# hours: 0.8
+# REBUILD 22.48 V6 + V7 on the unused posts, Olmo-3.1-32B-Instruct: the answering-LLM test for every policy of this LLM (paths from the saved trees; free conversation with the simulated person Qwen2.5-14B-Instruct, four rounds; the listener's letters), then free replies.
+# Half-round 5 of 8 (listener).
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+export PALS_UNLOCK=unused-posts-22.48
+$R talk allenai/Olmo-3.1-32B-Instruct listener $PALS_UNLOCK

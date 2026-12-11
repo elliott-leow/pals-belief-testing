@@ -1,0 +1,15 @@
+# after: 01_smoke
+# models: Qwen/Qwen2.5-7B-Instruct
+# disk_gb: 17
+# hours: 4.2
+# REBUILD 22.44: Qwen 2.5 7B Instruct (another family, the main model's size) trained in its own world at 0.05 bits a question (run 4's dpo_d_M_anchor, 180 training worlds; its
+# scale-test read-out extended from 125 to 275 worlds first), scored on the 40 development worlds (--ablind, opening hidden),
+# then its untrained trees (plain, told) on the same 40. Job: scripts/run6_jobs/own050.sh.
+set -eo pipefail
+cd $PALS_ROOT/pals
+bash scripts/run6_jobs/own050.sh Qwen/Qwen2.5-7B-Instruct extend 4 3
+V=data/belief/private/v71; R=v71_letters_c73t_M1n180_lam050; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"
+$CK readout $V/run6/scale/Qwen2.5-7B-Instruct/readout.json 275
+$CK file $V/exp_policy_wm/Qwen2.5-7B-Instruct/$R/dpo_d_M_anchor/weights.pt
+$CK scored Qwen2.5-7B-Instruct $R dpo_d_M_anchor $V/run4/dev40_posts.json 3
+$CK untrained Qwen2.5-7B-Instruct $V/run4/dev40_posts.json 3

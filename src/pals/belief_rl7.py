@@ -17,6 +17,7 @@ gain minus LAM bits, and "stop" earns 0. All values come from belief_world7.Stop
 """
 from __future__ import annotations
 
+import os
 from collections import OrderedDict
 
 import numpy as np
@@ -26,7 +27,15 @@ import torch.nn.functional as F
 from . import belief_rl as B
 from . import belief_world7 as V7
 
-LAM, CAP = 0.3, 4                       # bits per question, most questions (fixed on pilot worlds before training)
+LAM_OF_RECORD = 0.3                     # bits per question, fixed on pilot worlds before training; run 4's price. Since REBUILD 22.45
+                                        # the paper's main price is 0.05 (PALS_LAM=0.05); this stays 0.3 so run 4's folders keep their names
+LAM, CAP = float(os.environ.get("PALS_LAM", LAM_OF_RECORD)), 4   # PALS_LAM (REBUILD 22.42): another price; run folders then carry it
+
+
+def lam_tag():
+    """Suffix for run folders trained or scored at a price other than the one of record ("" at 0.3; "_lam050" at 0.05),
+    so exact values cached at one price are never read at another."""
+    return "" if LAM == LAM_OF_RECORD else f"_lam{round(LAM * 1000):03d}"
 STOP = -1
 STOP_TEXT = "Thank you, I think I have a clear enough picture now."
 NOCTX_TEXT = "(The person's opening message is not shown.)"

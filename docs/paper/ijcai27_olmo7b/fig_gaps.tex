@@ -1,0 +1,50 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    paper, name=a, set layers, scale only axis, width=5.6cm, height=3.0cm,
+    xbar, bar width=7pt, bar shift=0pt,
+    xmin=0, xmax=1.75, xtick={0,0.5,1,1.5}, xmajorgrids,
+    xlabel={score $J_W$ (bits)},
+    symbolic y coords={U,UT,OP,MM,WW,padA,padB}, ymin=U, ymax=padB,
+    ytick={U,UT,OP,MM,WW}, ytick style={draw=none},
+    yticklabels={untrained, {untrained, told}, Claude Opus, {best plan, own tables}, {best plan in $W$}},
+    enlarge y limits={abs=0.25cm},
+    title={(a) Olmo 3 7B, 40 tasks},
+    error bars/x dir=both, error bars/x explicit,
+    ]
+\draw[on layer=axis background, black!35, densely dotted, line width=0.5pt] (axis cs:1.509,WW) -- (axis cs:1.509,padB);
+\draw[on layer=axis background, black!35, densely dotted, line width=0.5pt] (axis cs:1.007,MM) -- (axis cs:1.007,padB);
+\draw[on layer=axis background, black!35, densely dotted, line width=0.5pt] (axis cs:0.690,U) -- (axis cs:0.690,padA);
+\addplot[fill=cww, draw=none] coordinates {(1.509,WW) += (0.103,0) -= (0.107,0)};
+\addplot[fill=cown, draw=none] coordinates {(1.007,MM) += (0.131,0) -= (0.131,0)};
+\addplot[fill=copus, draw=none] coordinates {(1.026,OP) += (0.104,0) -= (0.101,0)};
+\addplot[fill=cun!45, draw=none] coordinates {(0.747,UT) += (0.101,0) -= (0.099,0)};
+\addplot[fill=cun, draw=none] coordinates {(0.690,U) += (0.105,0) -= (0.106,0)};
+\draw[{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}, black!70, line width=0.6pt] (axis cs:1.017,padB) -- (axis cs:1.499,padB);
+\node[anchor=east, font=\scriptsize, text=black!85, inner sep=2pt] at (axis cs:1.007,padB) {table gap 0.50};
+\draw[{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}, black!70, line width=0.6pt] (axis cs:0.700,padA) -- (axis cs:0.997,padA);
+\node[anchor=east, font=\scriptsize, text=black!85, inner sep=2pt] at (axis cs:0.690,padA) {policy gap 0.32};
+\end{axis}
+\begin{axis}[
+    paper, name=b, at={(a.east)}, anchor=west, xshift=2.75cm, scale only axis, width=5.0cm, height=3.0cm,
+    xmin=0, xmax=1.0, xtick={0,0.25,0.5,0.75,1}, xmajorgrids,
+    xticklabel style={/pgf/number format/fixed},
+    xlabel={first question, $I_W$ (bits)},
+    ymin=1, ymax=7, ytick={1,...,7}, ytick style={draw=none},
+    yticklabels={Olmo 3.1 32B, \textbf{Olmo 3 7B}, Qwen 2.5 14B, Qwen 2.5 7B, Qwen 2.5 3B, Qwen 2.5 1.5B, Qwen 2.5 0.5B},
+    enlarge y limits={abs=0.25cm},
+    title={(b) First question, 95 tasks},
+    only marks,
+    ]
+% rows bottom to top: Olmo 32B, Olmo 7B, Qwen 14B, 7B, 3B, 1.5B, 0.5B; 95 tasks, in W (REBUILD 22.53, size.json)
+\draw[black!45, densely dashed, line width=0.5pt] (axis cs:0.227,0.5) -- (axis cs:0.227,7.5);
+\draw[black!45, densely dotted, line width=0.6pt] (axis cs:0.945,0.5) -- (axis cs:0.945,7.5);
+\addplot[cun, mark=*, mark size=1.7pt] coordinates {(0.313,0.84) (0.264,1.84) (0.342,2.84) (0.330,3.84) (0.309,4.84) (0.246,5.84) (0.232,6.84)};
+\addplot[cun!50, mark=*, mark size=1.7pt] coordinates {(0.380,1) (0.333,2) (0.305,3) (0.313,4) (0.308,5) (0.269,6) (0.268,7)};
+\addplot[cown, mark=diamond*, mark size=2.2pt] coordinates {(0.561,1.16) (0.611,2.16) (0.347,3.16) (0.360,4.16) (0.420,5.16) (0.669,6.16) (0.476,7.16)};
+\end{axis}
+\end{tikzpicture}
+\caption{Where the score is lost, at 0.05 bits per question, scored in Opus's tables $W$. (a) Olmo~3 7B on the 40 development tasks of the tests: best plans made with $W$ and with the LLM's elicited tables, the untrained LLM (usual prompt; told to be informative) and Claude Opus. Table gap: the cost of planning on Olmo's tables instead of Opus's, which policy training cannot recover; policy gap: what it can. Error bars: 95\% bootstrap intervals over tasks. (b) Information in $W$ of each untrained LLM's first question (\mkr{*}{1.7pt}{cun}, told: \mkr{*}{1.7pt}{cun!50}) and of the first question of the best plan on its own tables (\mkr{diamond*}{2.2pt}{cown}), means over the 95 development tasks; dashed: a question drawn at random; dotted: the most informative first question.}
+\label{fig:gaps}
+\end{figure*}

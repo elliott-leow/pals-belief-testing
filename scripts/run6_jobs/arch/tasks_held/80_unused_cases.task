@@ -1,0 +1,12 @@
+# after: 
+# models: 
+# disk_gb: 1
+# hours: 1.0
+# REBUILD 22.48 V6: the answering-LLM cases R and W of the unused posts (no model; no labels on unused posts).
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+export PALS_UNLOCK=unused-posts-22.48
+export PALS_LAM=0.05
+$R cases test,heldout $PALS_UNLOCK
+$CK file $V/run6/answer/cases_test.json $V/run6/answer/cases_heldout.json

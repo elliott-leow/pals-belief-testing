@@ -1,0 +1,14 @@
+# after: 01_smoke
+# models: allenai/Olmo-3.1-32B-Instruct
+# disk_gb: 66
+# hours: 10.2
+# REBUILD 22.44: Olmo 3.1 32B Instruct trained in its own world at 0.05 bits a question (run 4's 32B setting: adapters on
+# the top 21 layers, 2 passes over 150 + 30 training worlds, bf16 on the 80 GB card; run 4's read-out of 275 worlds),
+# scored on the 40 development worlds (--ablind, opening hidden), then its untrained trees on the same 40. One stream.
+set -eo pipefail
+cd $PALS_ROOT/pals
+bash scripts/run6_jobs/own050.sh allenai/Olmo-3.1-32B-Instruct data/belief/private/v71/run4/scale/Olmo-3.1-32B-Instruct/readout.json 2 1 --cand-chunk 4 --ctx-n 0 --train-eval-n 4 --wm-n 12 --lora-top 21
+V=data/belief/private/v71; R=v71_letters_c73t_M1n180_lam050; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"
+$CK file $V/exp_policy_wm/Olmo-3.1-32B-Instruct/$R/dpo_d_M_anchor/weights.pt
+$CK scored Olmo-3.1-32B-Instruct $R dpo_d_M_anchor $V/run4/dev40_posts.json 1
+$CK untrained Olmo-3.1-32B-Instruct $V/run4/dev40_posts.json 1

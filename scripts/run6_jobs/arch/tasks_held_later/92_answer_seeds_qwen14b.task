@@ -1,0 +1,16 @@
+# after: 86_answer_qwen14b 89_unused_p05s1_qwen14b_heldout 89_unused_p05s1_qwen14b_test 90_unused_p05s2_qwen14b_heldout 90_unused_p05s2_qwen14b_test
+# models: Qwen/Qwen2.5-14B-Instruct
+# disk_gb: 29
+# hours: 0.5
+# REBUILD 22.48 V6 + V7 on the unused posts, Qwen2.5-14B-Instruct: the paths and the listener's letters of the seeds 1 and 2 (the rest is done; every step skips what exists).
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+export PALS_UNLOCK=unused-posts-22.48
+$R apaths Qwen/Qwen2.5-14B-Instruct $PALS_UNLOCK
+$R aread Qwen/Qwen2.5-14B-Instruct $PALS_UNLOCK
+$R free Qwen/Qwen2.5-14B-Instruct test,heldout $PALS_UNLOCK
+$CK answer Qwen2.5-14B-Instruct test
+$CK free Qwen2.5-14B-Instruct test
+$CK answer Qwen2.5-14B-Instruct heldout
+$CK free Qwen2.5-14B-Instruct heldout

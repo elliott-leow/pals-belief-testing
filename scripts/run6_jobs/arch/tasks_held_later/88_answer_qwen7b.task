@@ -1,0 +1,17 @@
+# after: 73_answer_qwen7b 80_unused_cases 82_unused_untrained_qwen7b_heldout 82_unused_untrained_qwen7b_test 83_unused_p05s0_qwen7b_heldout 83_unused_p05s0_qwen7b_test 84_unused_p30s0_qwen7b_heldout 84_unused_p30s0_qwen7b_test
+# models: Qwen/Qwen2.5-7B-Instruct Qwen/Qwen2.5-14B-Instruct
+# disk_gb: 44
+# hours: 2.5
+# REBUILD 22.48 V6 + V7 on the unused posts, Qwen2.5-7B-Instruct: the answering-LLM test for every policy of this LLM (paths from the saved trees; free conversation with the simulated person Qwen2.5-14B-Instruct, four rounds; the listener's letters), then free replies.
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+export PALS_UNLOCK=unused-posts-22.48
+$R apaths Qwen/Qwen2.5-7B-Instruct $PALS_UNLOCK
+$R talk4 Qwen/Qwen2.5-7B-Instruct $PALS_UNLOCK
+$R aread Qwen/Qwen2.5-7B-Instruct $PALS_UNLOCK
+$CK answer Qwen2.5-7B-Instruct test
+$CK answer Qwen2.5-7B-Instruct heldout
+$R free Qwen/Qwen2.5-7B-Instruct test,heldout $PALS_UNLOCK
+$CK free Qwen2.5-7B-Instruct test
+$CK free Qwen2.5-7B-Instruct heldout

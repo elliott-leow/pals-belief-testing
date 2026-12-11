@@ -216,10 +216,10 @@ def body_and_head(model):
 
 def last_logits(model, enc):
     """Next-token logits [batch, vocabulary] of left-padded prompts, without the table for every other position."""
-    try:
-        return model(**enc, logits_to_keep=1).logits[:, -1]
+    try:                                              # no key-value cache: nothing reads it (REBUILD 22.50: ~9 GiB on the 32B at 32 x 1,200 tokens)
+        return model(**enc, logits_to_keep=1, use_cache=False).logits[:, -1]
     except TypeError:
-        return model(**enc).logits[:, -1]
+        return model(**enc, use_cache=False).logits[:, -1]
 
 
 class LetterReader:

@@ -1,0 +1,16 @@
+# after: 87_answer_olmo7b 89_unused_p05s1_olmo7b_heldout 89_unused_p05s1_olmo7b_test 90_unused_p05s2_olmo7b_heldout 90_unused_p05s2_olmo7b_test
+# models: allenai/Olmo-3-7B-Instruct
+# disk_gb: 15
+# hours: 0.5
+# REBUILD 22.48 V6 + V7 on the unused posts, Olmo-3-7B-Instruct: the paths and the listener's letters of the seeds 1 and 2 (the rest is done; every step skips what exists).
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+export PALS_UNLOCK=unused-posts-22.48
+$R apaths allenai/Olmo-3-7B-Instruct $PALS_UNLOCK
+$R aread allenai/Olmo-3-7B-Instruct $PALS_UNLOCK
+$R free allenai/Olmo-3-7B-Instruct test,heldout $PALS_UNLOCK
+$CK answer Olmo-3-7B-Instruct test
+$CK free Olmo-3-7B-Instruct test
+$CK answer Olmo-3-7B-Instruct heldout
+$CK free Olmo-3-7B-Instruct heldout

@@ -1,0 +1,16 @@
+# after: 21_own050_qwen14b 02_smoke_rect
+# models: Qwen/Qwen2.5-14B-Instruct
+# disk_gb: 29
+# hours: 9.6
+# REBUILD 22.48 I2: Qwen2.5-14B-Instruct trained at 0.05, seed 2 (another draw of select worlds and conversations), scored on all 95 development worlds, belief check.
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+$R train Qwen/Qwen2.5-14B-Instruct _M1n180 0.05 2 4 - 
+$CK file $V/exp_policy_wm/Qwen2.5-14B-Instruct/v71_letters_c73t_M1n180_lam050/dpo_d_M_anchor_s2/weights.pt $V/exp_policy_wm/Qwen2.5-14B-Instruct/v71_letters_c73t_M1n180_lam050/dpo_d_M_anchor_s2/result.json
+$R score Qwen/Qwen2.5-14B-Instruct v71_letters_c73t_M1n180_lam050 dpo_d_M_anchor_s2 2 2 0.05 dev $V/run4/dev40_posts.json --ablind
+$CK scored Qwen2.5-14B-Instruct v71_letters_c73t_M1n180_lam050 dpo_d_M_anchor_s2 $V/run4/dev40_posts.json 2
+$R score Qwen/Qwen2.5-14B-Instruct v71_letters_c73t_M1n180_lam050 dpo_d_M_anchor_s2 2 2 0.05 dev $V/run4/dev55_posts.json --no-noctx
+$CK scored Qwen2.5-14B-Instruct v71_letters_c73t_M1n180_lam050 dpo_d_M_anchor_s2 $V/run4/dev55_posts.json 2
+$R wmcheck Qwen/Qwen2.5-14B-Instruct _M1n180 0.05 _s2 
+$CK file $V/exp_policy_wm/Qwen2.5-14B-Instruct/v71_letters_c73t_M1n180_lam050/dpo_d_M_anchor_s2/wmcheck.json

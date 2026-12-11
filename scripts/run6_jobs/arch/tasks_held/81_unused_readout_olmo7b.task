@@ -1,0 +1,13 @@
+# after: 
+# models: allenai/Olmo-3-7B-Instruct
+# disk_gb: 15
+# hours: 1.4
+# REBUILD 22.48 V4: Olmo-3-7B-Instruct's own prior and answer tables on the unused posts (K=4, as on the development worlds).
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+export PALS_UNLOCK=unused-posts-22.48
+$R readout allenai/Olmo-3-7B-Instruct test
+$CK readout $V/run6/unused_read/Olmo-3-7B-Instruct/readout_test.json 99
+$R readout allenai/Olmo-3-7B-Instruct heldout
+$CK readout $V/run6/unused_read/Olmo-3-7B-Instruct/readout_heldout.json 85

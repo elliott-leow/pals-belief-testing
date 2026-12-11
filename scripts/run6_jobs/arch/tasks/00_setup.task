@@ -1,0 +1,30 @@
+# after:
+# models:
+# disk_gb: 14
+# hours: 0.3
+# The Python 3.12 environment of run 6 in <run>/venv: torch 2.14.1 with CUDA 12.6 wheels (13.0 if 12.6 fails on the node)
+# and requirements-a100.txt, as on the A100 of runs 4 and 5 (docs/A100_SETUP.md section 1). Built on the compute node.
+set -euo pipefail
+cd $PALS_ROOT
+ok() { venv/bin/python -c "import torch, transformers, peft, scipy, huggingface_hub; assert torch.cuda.is_available(); print('torch', torch.__version__, 'cuda', torch.version.cuda, torch.cuda.get_device_name(0), 'transformers', transformers.__version__, 'peft', peft.__version__)"; }
+if [ -x venv/bin/python ] && ok; then echo "environment ready"; exit 0; fi
+nvidia-smi
+for u in https://pypi.org/simple/pip/ https://download.pytorch.org/whl/cu126/ https://huggingface.co/api/models/allenai/Olmo-3-7B-Instruct https://github.com; do
+  curl -sS -m 30 -o /dev/null -w "%{http_code} $u\n" $u || echo "NO NETWORK to $u"
+done
+export UV_CACHE_DIR=$PALS_ROOT/.uvcache UV_PYTHON_INSTALL_DIR=$PALS_ROOT/.uvpython
+rm -rf .boot venv
+python3 -m venv .boot; .boot/bin/pip install -q --upgrade pip; .boot/bin/pip install -q uv; UV=.boot/bin/uv; $UV --version
+$UV venv venv --python 3.12
+for cu in cu126 cu130; do                     # torch 2.14.1 is built for CUDA 12.6 and 13.0 only (13.0 needs a newer driver)
+  if $UV pip install --python venv/bin/python --reinstall-package torch torch==2.14.1 --index-url https://download.pytorch.org/whl/$cu \
+     && venv/bin/python -c "import torch; assert torch.cuda.is_available()"; then echo "torch from $cu sees the card"; break; fi
+  echo "torch from $cu does not work on this node; trying the next"
+done
+venv/bin/python -c "import torch; assert torch.cuda.is_available(), 'no torch build sees the card'"
+$UV pip install --python venv/bin/python -r pals/requirements-a100.txt
+$UV pip install --python venv/bin/python -e pals --no-deps
+ok
+venv/bin/python -c "import torch; x = torch.randn(2048, 2048, device='cuda', dtype=torch.bfloat16); print('bf16 matmul on the card', float((x @ x).float().abs().mean()))"
+rm -rf .uvcache .boot
+du -sh venv .uvpython

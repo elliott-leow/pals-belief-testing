@@ -1,0 +1,12 @@
+# after: 40_own050_olmo32b 02_smoke_rect
+# models: allenai/Olmo-3.1-32B-Instruct
+# disk_gb: 61
+# hours: 10.2
+# REBUILD 22.48 V1: Olmo-3.1-32B-Instruct trained at 0.05 (seed 0) scored on the other 55 development worlds (no extra measures, as Olmo 7B's 55), and its untrained trees there.
+set -eo pipefail
+cd $PALS_ROOT/pals
+R="bash scripts/run6_jobs/rect.sh"; CK="$PALS_VENV/bin/python scripts/run6_jobs/arch/check.py"; V=data/belief/private/v71
+$R score allenai/Olmo-3.1-32B-Instruct v71_letters_c73t_M1n180_lam050 dpo_d_M_anchor 0 1 0.05 dev $V/run4/dev55_posts.json --no-noctx
+$CK scored Olmo-3.1-32B-Instruct v71_letters_c73t_M1n180_lam050 dpo_d_M_anchor $V/run4/dev55_posts.json 1
+$R untrained allenai/Olmo-3.1-32B-Instruct dev $V/run4/dev55_posts.json 1
+$CK untrained Olmo-3.1-32B-Instruct $V/run4/dev55_posts.json 1

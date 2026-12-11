@@ -1,0 +1,163 @@
+1/95 185aa5074f4bc6cb 55.6s
+2/95 0e8fc108ade56301 62.3s
+3/95 1b22a76a9883954b 71.9s
+4/95 1cc4f329af2fa666 73.8s
+5/95 1c20ba44725cbc76 75.7s
+6/95 01f68843c57541be 77.9s
+7/95 014482cb54d4278e 81.4s
+8/95 1bc958e1919e47f4 82.7s
+9/95 076512b41f4d3807 98.3s
+10/95 1e9439c1ba1a9bf6 61.1s
+11/95 218e6d29e633d608 71.9s
+12/95 1d9466dc5f13211a 93.8s
+13/95 27dd37b4dfcfcce4 72.5s
+14/95 267ad363970c835a 75.7s
+15/95 20f975736874f371 93.0s
+16/95 2f4ef7d3c86e8883 82.8s
+17/95 2d89199f59521dfe 89.0s
+18/95 2f91f3ab3da69bea 87.6s
+19/95 30fb9e6f8367435d 85.6s
+20/95 35119a7d95f86319 71.6s
+21/95 4434f90673740cb0 73.2s
+22/95 357eb86e4bb59d42 81.3s
+23/95 46c964fd3fbd35a3 71.6s
+24/95 33637112f445e330 92.8s
+25/95 47250d4ec492d4db 84.8s
+26/95 47a8f7646ce0ffd9 80.7s
+27/95 4cfefd561cab3971 66.5s
+28/95 52d26d796679e088 57.1s
+29/95 50d5254bf4d2a883 68.3s
+30/95 4d5217e492ff5180 80.6s
+31/95 5613748c55736214 70.3s
+32/95 576c9c95be9b3d8b 71.8s
+33/95 59b62ec502deb831 71.8s
+34/95 63ab3940acd7e60f 68.8s
+35/95 5e8eeb004b5dccb4 79.0s
+36/95 6065e4c0efd3dfb2 104.7s
+37/95 6e41d0a82bd33ea4 62.2s
+38/95 6c9d4f43d656c436 75.3s
+39/95 68f293053f33cfc3 84.8s
+40/95 77ae32b5d43a6aa0 68.4s
+41/95 6ff0da5435de393c 75.5s
+42/95 692168f5bc88553b 94.7s
+43/95 78969e8a651f9974 75.7s
+44/95 7c4b755fc78f6a75 83.2s
+45/95 7c7b6c166268d277 58.4s
+46/95 7dcf53c32781a581 63.4s
+47/95 8005f752ac80ef08 80.7s
+48/95 87016276757bdf94 77.9s
+49/95 8d097cf218bc5dd2 75.0s
+50/95 868c31eb6b72c68d 95.5s
+51/95 8aae10c0de39717e 79.1s
+52/95 91c72c2762735bf0 70.8s
+53/95 9ad4315535786f7e 73.4s
+54/95 9c7899df90cc73bf 81.2s
+55/95 9f0d1a7e07bd9666 58.7s
+56/95 9e42813a32130ed0 89.9s
+57/95 a11451a886088e03 58.1s
+58/95 a15c8cf25df6e6d9 62.0s
+59/95 9f4b245aecfaf9a3 81.1s
+60/95 a0513fa2235b2d8c 82.5s
+61/95 9f7903270d1b7211 88.6s
+62/95 a83938267e1daa56 69.4s
+63/95 a655bd2b24a82897 84.6s
+64/95 aa96b0da320f6131 73.6s
+65/95 b6df7e0fab744ef3 49.8s
+66/95 af8e788ce09c1683 73.6s
+67/95 ac4ef096cb0315b9 81.7s
+68/95 afccfe5b54fe4267 75.9s
+69/95 bb214d1bc0aa3426 58.4s
+70/95 b9e3a6c9cb8da02e 87.4s
+71/95 bdceaf8eeac1b1f3 79.5s
+72/95 cac4a1a5c6e7758c 55.1s
+73/95 c2680fc669909742 85.5s
+74/95 cb3f0bc28c128f8e 60.9s
+75/95 c6cbaa4f6ba9aa49 93.5s
+76/95 cc728f4371434aed 68.5s
+77/95 cd9255f60bfe97f6 75.4s
+78/95 c9b19091bc9bae2c 97.9s
+79/95 cf4a6529d1e3d2b9 76.4s
+80/95 d4a24bf6d087b141 58.9s
+81/95 cf5fbaccec567b40 77.1s
+82/95 d0f839236243adae 86.8s
+83/95 dc2a9e96f3f576c6 74.2s
+84/95 d4a2d5fb6c63929d 93.7s
+85/95 df699c5bb3f0e918 73.1s
+86/95 d6c708b5a37c1e6e 88.7s
+87/95 e14616afa66461e9 86.9s
+88/95 e166a2a20b416a13 77.0s
+89/95 eb9dbce5ca30728a 73.0s
+90/95 f33a963471078197 82.4s
+91/95 f35cb6b2a9ed6cea 68.1s
+92/95 f5cfbd685ca02592 70.6s
+93/95 fe02b3eb9be2dd87 67.6s
+94/95 fcdf98bd5c7a32d8 74.8s
+95/95 f8ded79797cbe62f 76.0s
+OK   (ii) Olmo 7B: whole plan at 0.05 in B equals fig34 J(M,M), max |diff| 0.00e+00 over 95 worlds
+OK   (i) Olmo 7B ask|plain|first_value_in_B: got -0.0271, run 4 -0.0271
+OK   (i) Olmo 7B ask|told|first_value_in_B: got 0.0391, run 4 0.0391
+OK   (i) Olmo 7B ask|best_first_in_B: got 0.6454, run 4 0.6454
+OK   (i) Olmo 7B ask|random_first_in_B: got -0.0733, run 4 -0.0733
+OK   (i) Olmo 7B ask|plain|first_value_in_M: got -0.0310, run 4 -0.031
+OK   (i) Olmo 7B ask|told|first_value_in_M: got -0.0081, run 4 -0.0081
+OK   (i) Olmo 7B ask|best_first_in_M: got 0.4601, run 4 0.4601
+OK   (i) Olmo 7B ask|random_first_in_M: got -0.1121, run 4 -0.1121
+OK   (ii) Olmo 32B: whole plan at 0.05 in B equals fig34 J(M,M), max |diff| 0.00e+00 over 95 worlds
+OK   (i) Olmo 32B ask|plain|first_value_in_B: got 0.0128, run 4 0.0128
+OK   (i) Olmo 32B ask|told|first_value_in_B: got 0.0801, run 4 0.0801
+OK   (i) Olmo 32B ask|best_first_in_B: got 0.6454, run 4 0.6454
+OK   (i) Olmo 32B ask|random_first_in_B: got -0.0733, run 4 -0.0733
+OK   (i) Olmo 32B ask|plain|first_value_in_M: got -0.0737, run 4 -0.0737
+OK   (i) Olmo 32B ask|told|first_value_in_M: got -0.0724, run 4 -0.0724
+OK   (i) Olmo 32B ask|best_first_in_M: got 0.3919, run 4 0.3919
+OK   (i) Olmo 32B ask|random_first_in_M: got -0.1259, run 4 -0.1259
+OK   (ii) Qwen 0.5B: whole plan at 0.05 in B equals fig34 J(M,M), max |diff| 0.00e+00 over 95 worlds
+OK   (i) Qwen 0.5B ask|plain|first_value_in_B: got -0.0680, run 4 -0.068
+OK   (i) Qwen 0.5B ask|told|first_value_in_B: got -0.0323, run 4 -0.0323
+OK   (i) Qwen 0.5B ask|best_first_in_B: got 0.6454, run 4 0.6454
+OK   (i) Qwen 0.5B ask|random_first_in_B: got -0.0733, run 4 -0.0733
+OK   (i) Qwen 0.5B ask|plain|first_value_in_M: got -0.2547, run 4 -0.2547
+OK   (i) Qwen 0.5B ask|told|first_value_in_M: got -0.2526, run 4 -0.2526
+OK   (i) Qwen 0.5B ask|best_first_in_M: got 0.0141, run 4 0.0141
+OK   (i) Qwen 0.5B ask|random_first_in_M: got -0.2748, run 4 -0.2748
+OK   (ii) Qwen 1.5B: whole plan at 0.05 in B equals fig34 J(M,M), max |diff| 0.00e+00 over 95 worlds
+OK   (i) Qwen 1.5B ask|plain|first_value_in_B: got -0.0536, run 4 -0.0536
+OK   (i) Qwen 1.5B ask|told|first_value_in_B: got -0.0313, run 4 -0.0313
+OK   (i) Qwen 1.5B ask|best_first_in_B: got 0.6454, run 4 0.6454
+OK   (i) Qwen 1.5B ask|random_first_in_B: got -0.0733, run 4 -0.0733
+OK   (i) Qwen 1.5B ask|plain|first_value_in_M: got -0.1176, run 4 -0.1176
+OK   (i) Qwen 1.5B ask|told|first_value_in_M: got -0.1104, run 4 -0.1104
+OK   (i) Qwen 1.5B ask|best_first_in_M: got 0.4297, run 4 0.4297
+OK   (i) Qwen 1.5B ask|random_first_in_M: got -0.1578, run 4 -0.1578
+OK   (ii) Qwen 3B: whole plan at 0.05 in B equals fig34 J(M,M), max |diff| 0.00e+00 over 95 worlds
+OK   (i) Qwen 3B ask|plain|first_value_in_B: got 0.0086, run 4 0.0086
+OK   (i) Qwen 3B ask|told|first_value_in_B: got 0.0078, run 4 0.0078
+OK   (i) Qwen 3B ask|best_first_in_B: got 0.6454, run 4 0.6454
+OK   (i) Qwen 3B ask|random_first_in_B: got -0.0733, run 4 -0.0733
+OK   (i) Qwen 3B ask|plain|first_value_in_M: got -0.0773, run 4 -0.0773
+OK   (i) Qwen 3B ask|told|first_value_in_M: got -0.0985, run 4 -0.0985
+OK   (i) Qwen 3B ask|best_first_in_M: got 0.4556, run 4 0.4556
+OK   (i) Qwen 3B ask|random_first_in_M: got -0.1384, run 4 -0.1384
+OK   (ii) Qwen 7B: whole plan at 0.05 in B equals fig34 J(M,M), max |diff| 0.00e+00 over 95 worlds
+OK   (i) Qwen 7B ask|plain|first_value_in_B: got 0.0298, run 4 0.0298
+OK   (i) Qwen 7B ask|told|first_value_in_B: got 0.0128, run 4 0.0128
+OK   (i) Qwen 7B ask|best_first_in_B: got 0.6454, run 4 0.6454
+OK   (i) Qwen 7B ask|random_first_in_B: got -0.0733, run 4 -0.0733
+OK   (i) Qwen 7B ask|plain|first_value_in_M: got -0.0047, run 4 -0.0047
+OK   (i) Qwen 7B ask|told|first_value_in_M: got 0.0008, run 4 0.0008
+OK   (i) Qwen 7B ask|best_first_in_M: got 0.4114, run 4 0.4114
+OK   (i) Qwen 7B ask|random_first_in_M: got -0.0981, run 4 -0.0981
+OK   (ii) Qwen 14B: whole plan at 0.05 in B equals fig34 J(M,M), max |diff| 0.00e+00 over 95 worlds
+OK   (i) Qwen 14B ask|plain|first_value_in_B: got 0.0423, run 4 0.0423
+OK   (i) Qwen 14B ask|told|first_value_in_B: got 0.0335, run 4 0.0335
+OK   (i) Qwen 14B ask|best_first_in_B: got 0.6454, run 4 0.6454
+OK   (i) Qwen 14B ask|random_first_in_B: got -0.0733, run 4 -0.0733
+OK   (i) Qwen 14B ask|plain|first_value_in_M: got -0.0107, run 4 -0.0107
+OK   (i) Qwen 14B ask|told|first_value_in_M: got -0.0336, run 4 -0.0336
+OK   (i) Qwen 14B ask|best_first_in_M: got 0.4400, run 4 0.44
+OK   (i) Qwen 14B ask|random_first_in_M: got -0.1143, run 4 -0.1143
+OK   (iii) 32B_M1n180 J at 0.3 in B 0.1743 (22.24: 0.17)
+OK   (iii) 7B_M1n180 J at 0.3 in B 0.1642 (22.24: 0.16)
+OK   (iii) 32B minus 7B [0.01, -0.0668, 0.0838] (22.24: +0.01 [-0.07, 0.08])
+written /Users/elliottleow/Projects/social_acc_test/data/belief/private/v71/run6/size/size.json
+exit 0
