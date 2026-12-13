@@ -194,7 +194,7 @@ def analyse(label, name, run, recs, tags, dev, posts40, cal, T2):
                     ib, nb = info_n(b, u[arm][p]); im, nm = info_n(m, u[arm][p])
                     x[f"U_{src}_{arm}"], x[f"U_{src}_{arm}_own"], x[f"U_{src}_{arm}_n"], x[f"U_{src}_{arm}_at_0.3"] = ib - R7.LAM * nb, im - R7.LAM * nm, nb, ib - HI * nb
                     x[f"U_{src}_{arm}_first"] = u[arm][p].get("[]")
-        rows[p] = x
+        rows[p] = x; b.memo.clear(); m.memo.clear()      # memory only (2026-12-12): a planner's table of values is about 100 MB a world and 95 worlds did not fit in 17 GB; nothing later reads it
     out["max_abs_J_minus_J_cpu"] = round(max(abs(x["J"] - x["J_cpu"]) for x in rows.values()), 6)
     t40 = sorted(p for p in posts40 if p in rows and all(f"U_{rec_src}_{a}" in rows[p] for a in ("plain", "told")))
     col = lambda k, ps: np.array([rows[p][k] for p in ps], float)  # noqa: E731
@@ -233,14 +233,15 @@ def analyse(label, name, run, recs, tags, dev, posts40, cal, T2):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--only", default=None, help="LABEL=MODEL_DIR:RUN_FOLDER"); ap.add_argument("--posts", default=str(P / "run4/dev40_posts.json"))
-    ap.add_argument("--out", default=str(P / "run6/lam050_cpu.json")); a = ap.parse_args()
+    ap.add_argument("--out", default=str(P / "run6/lam050_cpu.json")); ap.add_argument("--arm", default=ARM, help="the arm's folder; a seed's is dpo_d_M_anchor_s<seed> (22.48 I2)"); a = ap.parse_args()
+    globals()["ARM"] = a.arm
     assert R7.lam_tag() == "_lam050", "run with PALS_LAM=0.05 (REBUILD 22.42, 22.45)"
     models = MODELS if not a.only else {a.only.split("=")[0]: tuple(a.only.split("=", 1)[1].split(":", 1))}
     train, dev = X.load_split("v71"); calt = json.load(open(X.ROOT / "data/belief/v73_tables.json"))
     more = [r for r in B.load_records(X.ROOT / calt["extra_train"]) if r["sub"] not in set(V7.HELD_OUT_SUBS)] if calt.get("extra_train") else []
     recs = {r["post"]: r for r in more + train + dev}; tags = {p: [q["tags"][0] for q in r["questions"]] for p, r in recs.items()}
     cal = json.load(open(X.ROOT / "data/belief/v73_calib.json")); T2 = json.load(open(X.ROOT / "data/belief/private/v73/tables2.json")); posts40 = set(json.load(open(a.posts)))
-    res = {"price": R7.LAM, "cap": R7.CAP, "posts": a.posts, "models": {}}
+    res = {"price": R7.LAM, "cap": R7.CAP, "posts": a.posts, "arm": ARM, "models": {}}
     for label, (name, run) in models.items():
         r = analyse(label, name, run, recs, tags, dev, posts40, cal, T2); res["models"][label] = r
         print(label, json.dumps({k: v for k, v in r.items() if k != "rows"}, default=float), flush=True)

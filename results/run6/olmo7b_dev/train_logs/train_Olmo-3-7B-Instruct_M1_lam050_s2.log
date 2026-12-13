@@ -1,0 +1,72 @@
+price per question 0.05 bits, cap 4; run folder <cluster>/pals_run6/pals/data/belief/private/v71/exp_policy_wm/Olmo-3-7B-Instruct/v71_letters_c73t_M1_lam050
+v7.3: 110 added training worlds, 403 in all
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  10%|▉         | 35/355 [00:00<00:00, 347.46it/s]Loading weights:  20%|█▉        | 70/355 [00:00<00:01, 275.38it/s]Loading weights:  28%|██▊       | 99/355 [00:00<00:00, 280.98it/s]Loading weights:  36%|███▌      | 128/355 [00:00<00:00, 265.35it/s]Loading weights:  44%|████▍     | 157/355 [00:00<00:00, 268.61it/s]Loading weights:  52%|█████▏    | 185/355 [00:00<00:00, 263.60it/s]Loading weights:  60%|██████    | 213/355 [00:00<00:00, 262.12it/s]Loading weights:  68%|██████▊   | 241/355 [00:00<00:00, 262.82it/s]Loading weights:  75%|███████▌  | 268/355 [00:01<00:00, 257.63it/s]Loading weights:  83%|████████▎ | 295/355 [00:01<00:00, 259.49it/s]Loading weights:  90%|█████████ | 321/355 [00:01<00:00, 258.91it/s]Loading weights:  98%|█████████▊| 347/355 [00:01<00:00, 246.41it/s]Loading weights: 100%|██████████| 355/355 [00:01<00:00, 264.56it/s]
+adapter parameters: 39976960 layers: all
+dpo_d_M_anchor: 403 of 403 training worlds have the model's tables
+ep 25/1492 5.71s/ep loss 2.565 anchor 0.0024
+ep 50/1492 6.08s/ep loss 2.957 anchor 0.0029
+ep 75/1492 6.38s/ep loss 2.068 anchor 0.0020
+ep 100/1492 6.53s/ep loss 2.025 anchor 0.0040
+ep 125/1492 6.57s/ep loss 1.912 anchor 0.0041
+ep 150/1492 6.62s/ep loss 1.882 anchor 0.0016
+ep 175/1492 6.65s/ep loss 4.709 anchor 0.0005
+ep 200/1492 6.68s/ep loss 2.115 anchor 0.0170
+ep 225/1492 6.70s/ep loss 2.363 anchor 0.0045
+ep 250/1492 6.72s/ep loss 2.167 anchor 0.0119
+ep 275/1492 6.72s/ep loss 1.724 anchor 0.0088
+ep 300/1492 6.72s/ep loss 1.759 anchor 0.0055
+ep 325/1492 6.72s/ep loss 2.201 anchor 0.0046
+ep 350/1492 6.73s/ep loss 2.677 anchor 0.0058
+CURVE dpo_d_M_anchor {"ep": 373, "pass": 1.0, "select": [0.47612584055716345, 0.13333333333333333], "train": [0.658150729712856, 0.5833333333333334], "dev": [0.4687308049423903, 0.23157894736842105], "devM": [0.35874173435083023, 0.17894736842105263]}
+ep 375/1492 7.05s/ep loss 0.519 anchor 0.0150
+ep 400/1492 7.01s/ep loss 1.622 anchor 0.0091
+ep 425/1492 6.97s/ep loss 0.996 anchor 0.0129
+ep 450/1492 6.94s/ep loss 1.920 anchor 0.0368
+ep 475/1492 6.93s/ep loss 1.842 anchor 0.0237
+ep 500/1492 6.91s/ep loss 0.012 anchor 0.0312
+ep 525/1492 6.90s/ep loss 0.780 anchor 0.0133
+ep 550/1492 6.89s/ep loss 0.728 anchor 0.0503
+ep 575/1492 6.87s/ep loss 1.294 anchor 0.0173
+ep 600/1492 6.86s/ep loss 1.917 anchor 0.0664
+ep 625/1492 6.85s/ep loss 1.303 anchor 0.0188
+ep 650/1492 6.84s/ep loss 1.793 anchor 0.0322
+ep 675/1492 6.83s/ep loss 0.908 anchor 0.0308
+ep 700/1492 6.83s/ep loss 1.018 anchor 0.0038
+ep 725/1492 6.82s/ep loss 2.212 anchor 0.0251
+CURVE dpo_d_M_anchor {"ep": 746, "pass": 2.0, "select": [0.5075699017944735, 0.13333333333333333], "train": [0.7716811807200887, 0.4166666666666667], "dev": [0.43922872582483885, 0.18947368421052632], "devM": [0.3572159501000328, 0.16842105263157894]}
+ep 750/1492 6.90s/ep loss 0.710 anchor 0.0191
+ep 775/1492 6.89s/ep loss 1.632 anchor 0.0413
+ep 800/1492 6.86s/ep loss 0.774 anchor 0.0178
+ep 825/1492 6.83s/ep loss 0.377 anchor 0.0176
+ep 850/1492 6.80s/ep loss 0.906 anchor 0.0133
+ep 875/1492 6.77s/ep loss 1.619 anchor 0.0827
+ep 900/1492 6.74s/ep loss 0.859 anchor 0.0795
+ep 925/1492 6.72s/ep loss 1.092 anchor 0.1593
+ep 950/1492 6.69s/ep loss 0.460 anchor 0.0307
+ep 975/1492 6.67s/ep loss 1.669 anchor 0.0449
+ep 1000/1492 6.65s/ep loss 0.517 anchor 0.0323
+ep 1025/1492 6.62s/ep loss 1.852 anchor 0.0551
+ep 1050/1492 6.60s/ep loss 0.570 anchor 0.0416
+ep 1075/1492 6.58s/ep loss 0.068 anchor 0.0501
+ep 1100/1492 6.56s/ep loss 0.251 anchor 0.0790
+CURVE dpo_d_M_anchor {"ep": 1119, "pass": 3.0, "select": [0.49611702180033124, 0.1], "train": [0.6499668568220979, 0.5], "dev": [0.43053799703778894, 0.16842105263157894], "devM": [0.3430490039022443, 0.17894736842105263]}
+ep 1125/1492 6.60s/ep loss 0.721 anchor 0.0481
+ep 1150/1492 6.58s/ep loss 0.624 anchor 0.0526
+ep 1175/1492 6.56s/ep loss 1.314 anchor 0.0216
+ep 1200/1492 6.55s/ep loss 0.059 anchor 0.0883
+ep 1225/1492 6.54s/ep loss 0.358 anchor 0.0167
+ep 1250/1492 6.52s/ep loss 0.489 anchor 0.1110
+ep 1275/1492 6.52s/ep loss 10.038 anchor 0.0218
+ep 1300/1492 6.52s/ep loss 1.091 anchor 0.0482
+ep 1325/1492 6.52s/ep loss 0.549 anchor 0.0122
+ep 1350/1492 6.51s/ep loss 0.791 anchor 0.0192
+ep 1375/1492 6.51s/ep loss 0.766 anchor 0.2332
+ep 1400/1492 6.51s/ep loss 0.826 anchor 0.0269
+ep 1425/1492 6.51s/ep loss 0.314 anchor 0.1586
+ep 1450/1492 6.50s/ep loss 0.586 anchor 0.0647
+ep 1475/1492 6.50s/ep loss 1.467 anchor 0.0194
+CURVE dpo_d_M_anchor {"ep": 1492, "pass": 4.0, "select": [0.4787759520579237, 0.16666666666666666], "train": [0.6196025042183416, 0.3333333333333333], "dev": [0.46191318638271056, 0.22105263157894736], "devM": [0.3708939171514282, 0.16842105263157894]}
+training of dpo_d_M_anchor ends after pass 4: no better first move on the select worlds for 2 passes
+keeping the weights after pass 2 (best first move on the 30 select worlds)
+TRAINED dpo_d_M_anchor {"episodes": 1492, "stopped": "no better first move on the select worlds for 2 passes", "train_secs": 9758.379471302032, "lam": 0.05}
+TRAINED Olmo-3-7B-Instruct _M1 0.05 seed 2 Sat Dec 12 19:07:45 UTC 2026

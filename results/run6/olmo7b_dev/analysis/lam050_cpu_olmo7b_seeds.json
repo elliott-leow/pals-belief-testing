@@ -1,0 +1,284 @@
+{
+ "what": "Olmo 7B at 0.05, mean of seeds 0, 1, 2 per world, then 95% bootstrap interval over worlds (10,000 draws, seed 0); descriptive (REBUILD 22.48 I2)",
+ "files": [
+  "lam050_cpu_olmo7b_s0.json (= run6/lam050_cpu_olmo7b_interim.json on the laptop)",
+  "lam050_cpu_olmo7b_s1.json",
+  "lam050_cpu_olmo7b_s2.json"
+ ],
+ "per_seed_value_95": [
+  0.956,
+  1.046,
+  0.945
+ ],
+ "per_seed_value_own_tables_40": [
+  0.806,
+  0.811,
+  0.83
+ ],
+ "95_worlds": {
+  "trained": [
+   0.982,
+   0.919,
+   1.046,
+   95
+  ],
+  "questions": [
+   3.981,
+   3.971,
+   3.989,
+   95
+  ],
+  "information": [
+   1.181,
+   1.118,
+   1.245,
+   95
+  ],
+  "minus best plan": [
+   -0.552,
+   -0.594,
+   -0.511,
+   95
+  ],
+  "minus the plan on its own tables": [
+   -0.07,
+   -0.124,
+   -0.018,
+   95
+  ],
+  "minus the question-type rule fitted on its own tables": [
+   0.039,
+   -0.016,
+   0.096,
+   95
+  ],
+  "minus the question-type rule fitted on B": [
+   0.036,
+   -0.022,
+   0.096,
+   95
+  ],
+  "minus untrained bf16 plain": [
+   0.341,
+   0.269,
+   0.415,
+   95
+  ],
+  "minus untrained bf16 told": [
+   0.292,
+   0.223,
+   0.364,
+   95
+  ],
+  "untrained bf16 plain": [
+   0.641,
+   0.572,
+   0.711,
+   95
+  ],
+  "untrained bf16 told": [
+   0.69,
+   0.621,
+   0.757,
+   95
+  ],
+  "best plan": [
+   1.534,
+   1.475,
+   1.592,
+   95
+  ],
+  "plan on its own tables": [
+   1.052,
+   0.978,
+   1.124,
+   95
+  ],
+  "question-type rule fitted on its own tables": [
+   0.944,
+   0.872,
+   1.016,
+   95
+  ]
+ },
+ "40_worlds": {
+  "minus untrained 8-bit plain": [
+   0.332,
+   0.234,
+   0.433,
+   40
+  ],
+  "minus untrained 8-bit told": [
+   0.275,
+   0.186,
+   0.367,
+   40
+  ],
+  "minus the question-type rule on its own tables": [
+   0.06,
+   -0.02,
+   0.153,
+   40
+  ],
+  "own tables: trained": [
+   0.816,
+   0.649,
+   0.979,
+   40
+  ],
+  "own tables: minus the question-type rule": [
+   0.049,
+   0.005,
+   0.094,
+   40
+  ],
+  "uses the answers": [
+   -0.018,
+   -0.029,
+   -0.008,
+   40
+  ]
+ },
+ "seed_pairs_95": {
+  "seed 1 minus seed 0": [
+   0.09,
+   0.054,
+   0.128,
+   95
+  ],
+  "seed 2 minus seed 0": [
+   -0.011,
+   -0.052,
+   0.031,
+   95
+  ],
+  "seed 2 minus seed 1": [
+   -0.101,
+   -0.144,
+   -0.059,
+   95
+  ]
+ },
+ "40_worlds_all_quantities": {
+  "trained": [
+   1.022,
+   0.909,
+   1.13,
+   40
+  ],
+  "per seed": [
+   0.996,
+   1.107,
+   0.963
+  ],
+  "untrained bf16 plain": [
+   0.689,
+   0.582,
+   0.796,
+   40
+  ],
+  "untrained bf16 told": [
+   0.748,
+   0.65,
+   0.846,
+   40
+  ],
+  "best plan": [
+   1.509,
+   1.402,
+   1.612,
+   40
+  ],
+  "plan on its own tables": [
+   1.003,
+   0.87,
+   1.132,
+   40
+  ],
+  "minus untrained bf16 plain": [
+   0.333,
+   0.234,
+   0.435,
+   40
+  ],
+  "minus untrained bf16 told": [
+   0.274,
+   0.186,
+   0.367,
+   40
+  ],
+  "minus the question-type rule fitted on its own tables": [
+   0.06,
+   -0.02,
+   0.153,
+   40
+  ],
+  "minus the plan on its own tables": [
+   0.019,
+   -0.058,
+   0.104,
+   40
+  ]
+ },
+ "55_worlds": {
+  "trained": [
+   0.953,
+   0.879,
+   1.029,
+   55
+  ],
+  "per seed": [
+   0.927,
+   1.002,
+   0.931
+  ],
+  "untrained bf16 plain": [
+   0.607,
+   0.514,
+   0.7,
+   55
+  ],
+  "untrained bf16 told": [
+   0.648,
+   0.555,
+   0.744,
+   55
+  ],
+  "best plan": [
+   1.553,
+   1.484,
+   1.622,
+   55
+  ],
+  "plan on its own tables": [
+   1.088,
+   1.004,
+   1.175,
+   55
+  ],
+  "minus untrained bf16 plain": [
+   0.346,
+   0.246,
+   0.451,
+   55
+  ],
+  "minus untrained bf16 told": [
+   0.305,
+   0.204,
+   0.411,
+   55
+  ],
+  "minus the question-type rule fitted on its own tables": [
+   0.023,
+   -0.049,
+   0.096,
+   55
+  ],
+  "minus the plan on its own tables": [
+   -0.135,
+   -0.204,
+   -0.072,
+   55
+  ]
+ }
+}

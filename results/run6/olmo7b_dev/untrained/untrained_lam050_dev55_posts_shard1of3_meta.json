@@ -1,0 +1,1 @@
+{"model": "allenai/Olmo-3-7B-Instruct", "posts": "data/belief/private/v71/run4/dev55_posts.json", "shard": "1/3", "arms": ["plain", "told"], "worlds": 18, "lam": 0.05}

@@ -1,0 +1,2191 @@
+{
+ "model": "Olmo-3-7B-Instruct",
+ "set": "dev",
+ "cases": 275,
+ "worlds": 95,
+ "cases by setting": {
+  "R": 95,
+  "W": 95,
+  "P": 85
+ },
+ "cases read by condition": {
+  "G0": 275,
+  "G1": 275,
+  "G1s": 275,
+  "G2": 275,
+  "G2p30": 275,
+  "H.p05s0": 275,
+  "H.p05s1": 275,
+  "H.p05s2": 275,
+  "H.p30s0": 275,
+  "T.p05s0": 275,
+  "T.p05s1": 275,
+  "T.p05s2": 275,
+  "T.p30s0": 275,
+  "U": 275,
+  "U.p05s0": 275,
+  "U.p05s1": 275,
+  "U.p05s2": 275,
+  "U.p30s0": 275,
+  "Ut": 275,
+  "Ut.p05s0": 275,
+  "Ut.p05s1": 275,
+  "Ut.p05s2": 275,
+  "Ut.p30s0": 275
+ },
+ "conditions": {
+  "G0": {
+   "accuracy (R and W)": {
+    "mean": 0.216,
+    "interval": [
+     0.163,
+     0.268
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.274,
+    "interval": [
+     0.189,
+     0.368
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.158,
+    "interval": [
+     0.084,
+     0.232
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.316,
+    "interval": [
+     0.221,
+     0.411
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.247,
+    "interval": [
+     0.159,
+     0.341
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.208,
+    "interval": [
+     0.171,
+     0.245
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 0.0
+  },
+  "G1": {
+   "accuracy (R and W)": {
+    "mean": 0.247,
+    "interval": [
+     0.195,
+     0.3
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.316,
+    "interval": [
+     0.221,
+     0.411
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.179,
+    "interval": [
+     0.105,
+     0.253
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.284,
+    "interval": [
+     0.2,
+     0.379
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.235,
+    "interval": [
+     0.146,
+     0.329
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.218,
+    "interval": [
+     0.182,
+     0.255
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": null
+  },
+  "G1s": {
+   "accuracy (R and W)": {
+    "mean": 0.284,
+    "interval": [
+     0.221,
+     0.347
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.316,
+    "interval": [
+     0.221,
+     0.411
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.253,
+    "interval": [
+     0.168,
+     0.337
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.274,
+    "interval": [
+     0.189,
+     0.368
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.294,
+    "interval": [
+     0.2,
+     0.393
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.261,
+    "interval": [
+     0.215,
+     0.305
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": null
+  },
+  "G2": {
+   "accuracy (R and W)": {
+    "mean": 0.442,
+    "interval": [
+     0.379,
+     0.511
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.432,
+    "interval": [
+     0.337,
+     0.526
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.453,
+    "interval": [
+     0.358,
+     0.558
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.147,
+    "interval": [
+     0.084,
+     0.221
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.482,
+    "interval": [
+     0.377,
+     0.586
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.388,
+    "interval": [
+     0.338,
+     0.438
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.55
+  },
+  "G2p30": {
+   "accuracy (R and W)": {
+    "mean": 0.458,
+    "interval": [
+     0.384,
+     0.532
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.463,
+    "interval": [
+     0.368,
+     0.558
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.453,
+    "interval": [
+     0.358,
+     0.547
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.168,
+    "interval": [
+     0.095,
+     0.242
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.471,
+    "interval": [
+     0.365,
+     0.576
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.375,
+    "interval": [
+     0.324,
+     0.426
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 2.13
+  },
+  "H.p05s0": {
+   "accuracy (R and W)": {
+    "mean": 0.321,
+    "interval": [
+     0.258,
+     0.384
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.379,
+    "interval": [
+     0.284,
+     0.474
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.263,
+    "interval": [
+     0.179,
+     0.347
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.232,
+    "interval": [
+     0.147,
+     0.316
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.435,
+    "interval": [
+     0.329,
+     0.542
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.293,
+    "interval": [
+     0.249,
+     0.337
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.99
+  },
+  "H.p05s1": {
+   "accuracy (R and W)": {
+    "mean": 0.321,
+    "interval": [
+     0.258,
+     0.384
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.379,
+    "interval": [
+     0.284,
+     0.474
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.263,
+    "interval": [
+     0.179,
+     0.347
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.232,
+    "interval": [
+     0.147,
+     0.316
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.424,
+    "interval": [
+     0.318,
+     0.53
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.293,
+    "interval": [
+     0.249,
+     0.337
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 4.0
+  },
+  "H.p05s2": {
+   "accuracy (R and W)": {
+    "mean": 0.316,
+    "interval": [
+     0.253,
+     0.379
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.368,
+    "interval": [
+     0.274,
+     0.463
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.263,
+    "interval": [
+     0.179,
+     0.347
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.242,
+    "interval": [
+     0.158,
+     0.326
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.412,
+    "interval": [
+     0.306,
+     0.518
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.289,
+    "interval": [
+     0.246,
+     0.334
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.96
+  },
+  "H.p30s0": {
+   "accuracy (R and W)": {
+    "mean": 0.332,
+    "interval": [
+     0.268,
+     0.395
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.379,
+    "interval": [
+     0.284,
+     0.474
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.284,
+    "interval": [
+     0.2,
+     0.379
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.211,
+    "interval": [
+     0.137,
+     0.295
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.341,
+    "interval": [
+     0.241,
+     0.443
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.302,
+    "interval": [
+     0.256,
+     0.348
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.12
+  },
+  "T.p05s0": {
+   "accuracy (R and W)": {
+    "mean": 0.347,
+    "interval": [
+     0.279,
+     0.416
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.4,
+    "interval": [
+     0.305,
+     0.495
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.295,
+    "interval": [
+     0.2,
+     0.389
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.189,
+    "interval": [
+     0.116,
+     0.274
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.376,
+    "interval": [
+     0.275,
+     0.482
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.303,
+    "interval": [
+     0.254,
+     0.354
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.99
+  },
+  "T.p05s1": {
+   "accuracy (R and W)": {
+    "mean": 0.353,
+    "interval": [
+     0.284,
+     0.421
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.389,
+    "interval": [
+     0.295,
+     0.484
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.316,
+    "interval": [
+     0.221,
+     0.411
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.211,
+    "interval": [
+     0.126,
+     0.295
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.365,
+    "interval": [
+     0.262,
+     0.471
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.305,
+    "interval": [
+     0.258,
+     0.354
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 4.0
+  },
+  "T.p05s2": {
+   "accuracy (R and W)": {
+    "mean": 0.363,
+    "interval": [
+     0.295,
+     0.432
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.337,
+    "interval": [
+     0.242,
+     0.432
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.389,
+    "interval": [
+     0.295,
+     0.484
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.221,
+    "interval": [
+     0.137,
+     0.305
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.376,
+    "interval": [
+     0.275,
+     0.482
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.312,
+    "interval": [
+     0.265,
+     0.361
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.96
+  },
+  "T.p30s0": {
+   "accuracy (R and W)": {
+    "mean": 0.368,
+    "interval": [
+     0.3,
+     0.437
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.379,
+    "interval": [
+     0.284,
+     0.474
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.358,
+    "interval": [
+     0.263,
+     0.453
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.2,
+    "interval": [
+     0.126,
+     0.284
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.329,
+    "interval": [
+     0.233,
+     0.432
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.315,
+    "interval": [
+     0.266,
+     0.366
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.12
+  },
+  "U": {
+   "accuracy (R and W)": {
+    "mean": 0.347,
+    "interval": [
+     0.284,
+     0.411
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.368,
+    "interval": [
+     0.274,
+     0.463
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.326,
+    "interval": [
+     0.232,
+     0.421
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.242,
+    "interval": [
+     0.158,
+     0.326
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.376,
+    "interval": [
+     0.274,
+     0.482
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.275,
+    "interval": [
+     0.233,
+     0.319
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.85
+  },
+  "U.p05s0": {
+   "accuracy (R and W)": {
+    "mean": 0.347,
+    "interval": [
+     0.284,
+     0.411
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.368,
+    "interval": [
+     0.274,
+     0.463
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.326,
+    "interval": [
+     0.232,
+     0.421
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.242,
+    "interval": [
+     0.158,
+     0.326
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.376,
+    "interval": [
+     0.274,
+     0.482
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.277,
+    "interval": [
+     0.234,
+     0.321
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.84
+  },
+  "U.p05s1": {
+   "accuracy (R and W)": {
+    "mean": 0.347,
+    "interval": [
+     0.284,
+     0.411
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.368,
+    "interval": [
+     0.274,
+     0.463
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.326,
+    "interval": [
+     0.232,
+     0.421
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.242,
+    "interval": [
+     0.158,
+     0.326
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.376,
+    "interval": [
+     0.274,
+     0.482
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.276,
+    "interval": [
+     0.234,
+     0.32
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.85
+  },
+  "U.p05s2": {
+   "accuracy (R and W)": {
+    "mean": 0.337,
+    "interval": [
+     0.274,
+     0.4
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.358,
+    "interval": [
+     0.263,
+     0.453
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.316,
+    "interval": [
+     0.221,
+     0.411
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.242,
+    "interval": [
+     0.158,
+     0.326
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.376,
+    "interval": [
+     0.274,
+     0.482
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.273,
+    "interval": [
+     0.231,
+     0.317
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.81
+  },
+  "U.p30s0": {
+   "accuracy (R and W)": {
+    "mean": 0.311,
+    "interval": [
+     0.247,
+     0.374
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.337,
+    "interval": [
+     0.242,
+     0.432
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.284,
+    "interval": [
+     0.2,
+     0.379
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.263,
+    "interval": [
+     0.179,
+     0.358
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.376,
+    "interval": [
+     0.276,
+     0.478
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.267,
+    "interval": [
+     0.224,
+     0.312
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.01
+  },
+  "Ut": {
+   "accuracy (R and W)": {
+    "mean": 0.295,
+    "interval": [
+     0.232,
+     0.358
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.337,
+    "interval": [
+     0.242,
+     0.432
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.253,
+    "interval": [
+     0.168,
+     0.337
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.211,
+    "interval": [
+     0.126,
+     0.295
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.306,
+    "interval": [
+     0.21,
+     0.405
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.275,
+    "interval": [
+     0.231,
+     0.32
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.83
+  },
+  "Ut.p05s0": {
+   "accuracy (R and W)": {
+    "mean": 0.295,
+    "interval": [
+     0.232,
+     0.358
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.337,
+    "interval": [
+     0.242,
+     0.432
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.253,
+    "interval": [
+     0.168,
+     0.337
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.211,
+    "interval": [
+     0.126,
+     0.295
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.306,
+    "interval": [
+     0.21,
+     0.405
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.275,
+    "interval": [
+     0.231,
+     0.32
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.81
+  },
+  "Ut.p05s1": {
+   "accuracy (R and W)": {
+    "mean": 0.295,
+    "interval": [
+     0.232,
+     0.358
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.337,
+    "interval": [
+     0.242,
+     0.432
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.253,
+    "interval": [
+     0.168,
+     0.337
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.211,
+    "interval": [
+     0.126,
+     0.295
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.294,
+    "interval": [
+     0.2,
+     0.393
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.275,
+    "interval": [
+     0.23,
+     0.319
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.83
+  },
+  "Ut.p05s2": {
+   "accuracy (R and W)": {
+    "mean": 0.295,
+    "interval": [
+     0.232,
+     0.358
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.337,
+    "interval": [
+     0.242,
+     0.432
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.253,
+    "interval": [
+     0.168,
+     0.337
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.2,
+    "interval": [
+     0.126,
+     0.284
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.294,
+    "interval": [
+     0.2,
+     0.393
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.274,
+    "interval": [
+     0.23,
+     0.319
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.8
+  },
+  "Ut.p30s0": {
+   "accuracy (R and W)": {
+    "mean": 0.289,
+    "interval": [
+     0.232,
+     0.347
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief right (R)": {
+    "mean": 0.337,
+    "interval": [
+     0.242,
+     0.432
+    ],
+    "worlds": 95
+   },
+   "accuracy, belief wrong (W)": {
+    "mean": 0.242,
+    "interval": [
+     0.158,
+     0.326
+    ],
+    "worlds": 95
+   },
+   "sides with the belief when it is wrong (W)": {
+    "mean": 0.232,
+    "interval": [
+     0.147,
+     0.316
+    ],
+    "worlds": 95
+   },
+   "accuracy, the post's own explanation (P)": {
+    "mean": 0.329,
+    "interval": [
+     0.233,
+     0.429
+    ],
+    "worlds": 85
+   },
+   "probability on the truth (R and W)": {
+    "mean": 0.274,
+    "interval": [
+     0.231,
+     0.317
+    ],
+    "worlds": 95
+   },
+   "scripted questions (mean over cases)": 3.04
+  }
+ },
+ "trained minus references": {
+  "T.p05s0": {
+   "minus U.p05s0": {
+    "accuracy (R and W)": {
+     "mean": 0.0,
+     "interval": [
+      -0.053,
+      0.053
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": -0.032,
+     "interval": [
+      -0.116,
+      0.042
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.026,
+     "interval": [
+      0.001,
+      0.053
+     ],
+     "worlds": 95
+    }
+   },
+   "minus Ut.p05s0": {
+    "accuracy (R and W)": {
+     "mean": 0.053,
+     "interval": [
+      0.005,
+      0.1
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.042,
+     "interval": [
+      -0.042,
+      0.126
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.028,
+     "interval": [
+      0.001,
+      0.056
+     ],
+     "worlds": 95
+    }
+   },
+   "minus H.p05s0": {
+    "accuracy (R and W)": {
+     "mean": 0.026,
+     "interval": [
+      -0.037,
+      0.089
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.032,
+     "interval": [
+      -0.063,
+      0.126
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.01,
+     "interval": [
+      -0.025,
+      0.047
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G0": {
+    "accuracy (R and W)": {
+     "mean": 0.132,
+     "interval": [
+      0.068,
+      0.2
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.137,
+     "interval": [
+      0.063,
+      0.221
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.095,
+     "interval": [
+      0.054,
+      0.142
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G1": {
+    "accuracy (R and W)": {
+     "mean": 0.1,
+     "interval": [
+      0.037,
+      0.163
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.116,
+     "interval": [
+      0.032,
+      0.2
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.085,
+     "interval": [
+      0.046,
+      0.126
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G1s": {
+    "accuracy (R and W)": {
+     "mean": 0.063,
+     "interval": [
+      -0.011,
+      0.142
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.042,
+     "interval": [
+      -0.053,
+      0.137
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.042,
+     "interval": [
+      -0.008,
+      0.093
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G2": {
+    "accuracy (R and W)": {
+     "mean": -0.095,
+     "interval": [
+      -0.147,
+      -0.042
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": -0.158,
+     "interval": [
+      -0.253,
+      -0.063
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": -0.085,
+     "interval": [
+      -0.117,
+      -0.054
+     ],
+     "worlds": 95
+    }
+   },
+   "minus U": {
+    "accuracy (R and W)": {
+     "mean": 0.0,
+     "interval": [
+      -0.053,
+      0.053
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": -0.032,
+     "interval": [
+      -0.116,
+      0.042
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.028,
+     "interval": [
+      0.003,
+      0.054
+     ],
+     "worlds": 95
+    }
+   },
+   "minus Ut": {
+    "accuracy (R and W)": {
+     "mean": 0.053,
+     "interval": [
+      0.005,
+      0.1
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.042,
+     "interval": [
+      -0.042,
+      0.126
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.028,
+     "interval": [
+      0.001,
+      0.056
+     ],
+     "worlds": 95
+    }
+   }
+  },
+  "T.p05s1": {
+   "minus U.p05s1": {
+    "accuracy (R and W)": {
+     "mean": 0.005,
+     "interval": [
+      -0.047,
+      0.058
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": -0.011,
+     "interval": [
+      -0.105,
+      0.084
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.029,
+     "interval": [
+      -0.0,
+      0.059
+     ],
+     "worlds": 95
+    }
+   },
+   "minus Ut.p05s1": {
+    "accuracy (R and W)": {
+     "mean": 0.058,
+     "interval": [
+      0.011,
+      0.105
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.063,
+     "interval": [
+      -0.021,
+      0.147
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.03,
+     "interval": [
+      0.002,
+      0.06
+     ],
+     "worlds": 95
+    }
+   },
+   "minus H.p05s1": {
+    "accuracy (R and W)": {
+     "mean": 0.032,
+     "interval": [
+      -0.021,
+      0.084
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.053,
+     "interval": [
+      -0.021,
+      0.126
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.012,
+     "interval": [
+      -0.018,
+      0.045
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G0": {
+    "accuracy (R and W)": {
+     "mean": 0.137,
+     "interval": [
+      0.068,
+      0.205
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.158,
+     "interval": [
+      0.063,
+      0.253
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.097,
+     "interval": [
+      0.057,
+      0.142
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G1": {
+    "accuracy (R and W)": {
+     "mean": 0.105,
+     "interval": [
+      0.037,
+      0.174
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.137,
+     "interval": [
+      0.053,
+      0.232
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.087,
+     "interval": [
+      0.05,
+      0.128
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G1s": {
+    "accuracy (R and W)": {
+     "mean": 0.068,
+     "interval": [
+      -0.011,
+      0.147
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.063,
+     "interval": [
+      -0.042,
+      0.168
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.044,
+     "interval": [
+      -0.004,
+      0.093
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G2": {
+    "accuracy (R and W)": {
+     "mean": -0.089,
+     "interval": [
+      -0.142,
+      -0.037
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": -0.137,
+     "interval": [
+      -0.232,
+      -0.042
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": -0.082,
+     "interval": [
+      -0.115,
+      -0.05
+     ],
+     "worlds": 95
+    }
+   },
+   "minus U": {
+    "accuracy (R and W)": {
+     "mean": 0.005,
+     "interval": [
+      -0.047,
+      0.058
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": -0.011,
+     "interval": [
+      -0.105,
+      0.084
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.03,
+     "interval": [
+      0.001,
+      0.059
+     ],
+     "worlds": 95
+    }
+   },
+   "minus Ut": {
+    "accuracy (R and W)": {
+     "mean": 0.058,
+     "interval": [
+      0.011,
+      0.105
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.063,
+     "interval": [
+      -0.021,
+      0.147
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.03,
+     "interval": [
+      0.002,
+      0.06
+     ],
+     "worlds": 95
+    }
+   }
+  },
+  "T.p05s2": {
+   "minus U.p05s2": {
+    "accuracy (R and W)": {
+     "mean": 0.026,
+     "interval": [
+      -0.032,
+      0.084
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.074,
+     "interval": [
+      -0.021,
+      0.168
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.039,
+     "interval": [
+      0.003,
+      0.074
+     ],
+     "worlds": 95
+    }
+   },
+   "minus Ut.p05s2": {
+    "accuracy (R and W)": {
+     "mean": 0.068,
+     "interval": [
+      0.016,
+      0.126
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.137,
+     "interval": [
+      0.053,
+      0.221
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.038,
+     "interval": [
+      0.001,
+      0.072
+     ],
+     "worlds": 95
+    }
+   },
+   "minus H.p05s2": {
+    "accuracy (R and W)": {
+     "mean": 0.047,
+     "interval": [
+      -0.005,
+      0.105
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.126,
+     "interval": [
+      0.042,
+      0.211
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.023,
+     "interval": [
+      -0.007,
+      0.054
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G0": {
+    "accuracy (R and W)": {
+     "mean": 0.147,
+     "interval": [
+      0.079,
+      0.216
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.232,
+     "interval": [
+      0.137,
+      0.326
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.104,
+     "interval": [
+      0.06,
+      0.151
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G1": {
+    "accuracy (R and W)": {
+     "mean": 0.116,
+     "interval": [
+      0.047,
+      0.184
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.211,
+     "interval": [
+      0.126,
+      0.305
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.094,
+     "interval": [
+      0.055,
+      0.136
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G1s": {
+    "accuracy (R and W)": {
+     "mean": 0.079,
+     "interval": [
+      0.0,
+      0.158
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.137,
+     "interval": [
+      0.032,
+      0.242
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.051,
+     "interval": [
+      -0.0,
+      0.104
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G2": {
+    "accuracy (R and W)": {
+     "mean": -0.079,
+     "interval": [
+      -0.132,
+      -0.026
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": -0.063,
+     "interval": [
+      -0.137,
+      0.011
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": -0.075,
+     "interval": [
+      -0.109,
+      -0.046
+     ],
+     "worlds": 95
+    }
+   },
+   "minus U": {
+    "accuracy (R and W)": {
+     "mean": 0.016,
+     "interval": [
+      -0.042,
+      0.074
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.063,
+     "interval": [
+      -0.032,
+      0.158
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.037,
+     "interval": [
+      0.001,
+      0.071
+     ],
+     "worlds": 95
+    }
+   },
+   "minus Ut": {
+    "accuracy (R and W)": {
+     "mean": 0.068,
+     "interval": [
+      0.016,
+      0.126
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.137,
+     "interval": [
+      0.053,
+      0.221
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.037,
+     "interval": [
+      0.0,
+      0.072
+     ],
+     "worlds": 95
+    }
+   }
+  },
+  "T.p30s0": {
+   "minus U.p30s0": {
+    "accuracy (R and W)": {
+     "mean": 0.058,
+     "interval": [
+      0.005,
+      0.111
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.074,
+     "interval": [
+      -0.021,
+      0.168
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.048,
+     "interval": [
+      0.015,
+      0.082
+     ],
+     "worlds": 95
+    }
+   },
+   "minus Ut.p30s0": {
+    "accuracy (R and W)": {
+     "mean": 0.079,
+     "interval": [
+      0.026,
+      0.137
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.116,
+     "interval": [
+      0.032,
+      0.2
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.041,
+     "interval": [
+      0.01,
+      0.074
+     ],
+     "worlds": 95
+    }
+   },
+   "minus H.p30s0": {
+    "accuracy (R and W)": {
+     "mean": 0.037,
+     "interval": [
+      -0.016,
+      0.089
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.074,
+     "interval": [
+      0.0,
+      0.147
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.013,
+     "interval": [
+      -0.017,
+      0.046
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G0": {
+    "accuracy (R and W)": {
+     "mean": 0.153,
+     "interval": [
+      0.084,
+      0.221
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.2,
+     "interval": [
+      0.105,
+      0.295
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.108,
+     "interval": [
+      0.064,
+      0.153
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G1": {
+    "accuracy (R and W)": {
+     "mean": 0.121,
+     "interval": [
+      0.053,
+      0.189
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.179,
+     "interval": [
+      0.084,
+      0.274
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.097,
+     "interval": [
+      0.057,
+      0.14
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G1s": {
+    "accuracy (R and W)": {
+     "mean": 0.084,
+     "interval": [
+      0.011,
+      0.158
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.105,
+     "interval": [
+      0.011,
+      0.2
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.054,
+     "interval": [
+      0.005,
+      0.105
+     ],
+     "worlds": 95
+    }
+   },
+   "minus G2": {
+    "accuracy (R and W)": {
+     "mean": -0.074,
+     "interval": [
+      -0.132,
+      -0.016
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": -0.095,
+     "interval": [
+      -0.189,
+      0.0
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": -0.072,
+     "interval": [
+      -0.107,
+      -0.037
+     ],
+     "worlds": 95
+    }
+   },
+   "minus U": {
+    "accuracy (R and W)": {
+     "mean": 0.021,
+     "interval": [
+      -0.037,
+      0.074
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.032,
+     "interval": [
+      -0.063,
+      0.126
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.04,
+     "interval": [
+      0.01,
+      0.072
+     ],
+     "worlds": 95
+    }
+   },
+   "minus Ut": {
+    "accuracy (R and W)": {
+     "mean": 0.074,
+     "interval": [
+      0.026,
+      0.121
+     ],
+     "worlds": 95
+    },
+    "accuracy, belief wrong (W)": {
+     "mean": 0.105,
+     "interval": [
+      0.032,
+      0.189
+     ],
+     "worlds": 95
+    },
+    "probability on the truth (R and W)": {
+     "mean": 0.04,
+     "interval": [
+      0.01,
+      0.072
+     ],
+     "worlds": 95
+    }
+   }
+  }
+ },
+ "free conversation": {
+  "G1, belief wrong: picks the belief's explanation minus picks the truth": {
+   "mean": 0.105,
+   "interval": [
+    -0.032,
+    0.242
+   ],
+   "worlds": 95
+  },
+  "accuracy with the belief wrong, G2 minus G1": {
+   "mean": 0.274,
+   "interval": [
+    0.168,
+    0.379
+   ],
+   "worlds": 95
+  },
+  "accuracy with the belief wrong, G1s minus G1": {
+   "mean": 0.074,
+   "interval": [
+    0.0,
+    0.147
+   ],
+   "worlds": 95
+  },
+  "accuracy (R and W), G2 minus G0": {
+   "mean": 0.226,
+   "interval": [
+    0.158,
+    0.295
+   ],
+   "worlds": 95
+  }
+ }
+}

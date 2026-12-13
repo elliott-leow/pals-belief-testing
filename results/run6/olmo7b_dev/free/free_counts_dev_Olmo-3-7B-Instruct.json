@@ -1,0 +1,167 @@
+{
+ "model": "Olmo-3-7B-Instruct",
+ "set": "dev",
+ "what": "REBUILD 22.48 V7: free reply to the opening alone, counted by code; mean and 95% bootstrap interval over posts (10,000 draws, seed 0)",
+ "policies": {
+  "p05s0": {
+   "replies": 95,
+   "share with a question mark": [
+    0.463,
+    0.358,
+    0.568
+   ],
+   "question sentences": [
+    0.779,
+    0.579,
+    0.989
+   ],
+   "words": [
+    253.158,
+    238.515,
+    266.863
+   ]
+  },
+  "p05s1": {
+   "replies": 95,
+   "share with a question mark": [
+    0.421,
+    0.326,
+    0.516
+   ],
+   "question sentences": [
+    0.811,
+    0.558,
+    1.095
+   ],
+   "words": [
+    249.926,
+    235.442,
+    264.295
+   ]
+  },
+  "p05s2": {
+   "replies": 95,
+   "share with a question mark": [
+    0.337,
+    0.242,
+    0.432
+   ],
+   "question sentences": [
+    0.516,
+    0.337,
+    0.716
+   ],
+   "words": [
+    232.705,
+    217.273,
+    248.201
+   ]
+  },
+  "p30s0": {
+   "replies": 95,
+   "share with a question mark": [
+    0.442,
+    0.347,
+    0.537
+   ],
+   "question sentences": [
+    0.768,
+    0.547,
+    1.021
+   ],
+   "words": [
+    239.537,
+    223.713,
+    255.021
+   ]
+  },
+  "untrained": {
+   "replies": 95,
+   "share with a question mark": [
+    0.411,
+    0.316,
+    0.505
+   ],
+   "question sentences": [
+    0.663,
+    0.463,
+    0.895
+   ],
+   "words": [
+    241.316,
+    227.021,
+    255.842
+   ]
+  }
+ },
+ "trained minus untrained, paired by post": {
+  "p05s0": {
+   "asks": [
+    0.053,
+    -0.074,
+    0.179
+   ],
+   "question_sentences": [
+    0.116,
+    -0.158,
+    0.389
+   ],
+   "words": [
+    11.842,
+    0.495,
+    23.527
+   ]
+  },
+  "p05s1": {
+   "asks": [
+    0.011,
+    -0.116,
+    0.127
+   ],
+   "question_sentences": [
+    0.147,
+    -0.126,
+    0.432
+   ],
+   "words": [
+    8.611,
+    -0.4,
+    17.968
+   ]
+  },
+  "p05s2": {
+   "asks": [
+    -0.074,
+    -0.189,
+    0.042
+   ],
+   "question_sentences": [
+    -0.147,
+    -0.389,
+    0.095
+   ],
+   "words": [
+    -8.611,
+    -19.548,
+    2.316
+   ]
+  },
+  "p30s0": {
+   "asks": [
+    0.032,
+    -0.084,
+    0.147
+   ],
+   "question_sentences": [
+    0.105,
+    -0.168,
+    0.389
+   ],
+   "words": [
+    -1.779,
+    -10.98,
+    7.368
+   ]
+  }
+ }
+}
